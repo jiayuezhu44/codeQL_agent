@@ -1,0 +1,5 @@
+# Python 3.11; existing myenv supplies Chroma and CodeQL workflow dependencies.
+chromadb>=1.0.15,<2
+mcp>=1.8.1,<2
+python-dotenv>=1.1,<2
+PyYAML>=6,<7

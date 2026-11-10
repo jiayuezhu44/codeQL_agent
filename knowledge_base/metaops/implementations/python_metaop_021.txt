@@ -1,0 +1,6 @@
+import python
+from Module m, Assign a, GlobalVariable v
+where
+    m.getAStmt() = a and
+    a.defines(v)
+select a, v

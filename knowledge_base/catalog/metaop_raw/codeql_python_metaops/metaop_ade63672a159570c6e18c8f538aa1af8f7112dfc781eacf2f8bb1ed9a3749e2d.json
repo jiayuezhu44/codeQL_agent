@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ade63672a159570c6e18c8f538aa1af8f7112dfc781eacf2f8bb1ed9a3749e2d",
+  "raw_text": "/**\n * @name python_metaop_315\n * @description Generated final CodeQL for MetaOp: 获取参数的类型注解\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_315\n */\n\nimport python\n\nfrom Parameter p, Expr ann\nwhere ann = p.getAnnotation()\nselect p, ann, \"Parameter type annotation.\"\n",
+  "text": "# 获取参数的类型注解\n\nCapability: 获取参数的类型注解. Category: Python Decorator 与 Type Annotation. Implementation description: Generated final CodeQL for MetaOp: 获取参数的类型注解 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_315\n * @description Generated final CodeQL for MetaOp: 获取参数的类型注解\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_315\n */\n\nimport python\n\nfrom Parameter p, Expr ann\nwhere ann = p.getAnnotation()\nselect p, ann, \"Parameter type annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_315",
+    "name": "获取参数的类型注解",
+    "description": "Capability: 获取参数的类型注解. Category: Python Decorator 与 Type Annotation. Implementation description: Generated final CodeQL for MetaOp: 获取参数的类型注解 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_315.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_ade63672a159570c6e18c8f538aa1af8f7112dfc781eacf2f8bb1ed9a3749e2d",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_315",
+    "category": "Python Decorator 与 Type Annotation",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 315,
+    "source_sha256": "895952738ba5843bba40a9c5e1a37bde9e87ca0d2537d2483252e96edc748656"
+  },
+  "collection": "codeql_python_metaops"
+}

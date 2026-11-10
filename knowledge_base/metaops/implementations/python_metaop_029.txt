@@ -1,0 +1,40 @@
+import python
+predicate isClassNameExpr(Expr expr, string className) {
+    (
+        expr instanceof Name
+        and
+        expr.(Name).getId() = className
+    )
+    or
+    (
+        expr instanceof Subscript
+        and
+        expr.(Subscript).getValue() instanceof Name
+        and
+        expr.(Subscript).getValue().(Name).getId() = className
+    )
+}
+predicate isDirectSubclass(Class c, Class parent) {
+    exists(Expr base |
+        base = c.getABase()
+        and
+        isClassNameExpr(base, parent.getName())
+    )
+}
+predicate isIndirectSubclass(Class c, Class parent) {
+    exists(Class middle |
+        isDirectSubclass(c, middle)
+        and
+        (
+            isDirectSubclass(middle, parent)
+            or
+            isIndirectSubclass(middle, parent)
+        )
+    )
+}
+from Class c, Class parent
+where
+    parent.getName() = "待填充"
+    and
+    isIndirectSubclass(c, parent)
+select c

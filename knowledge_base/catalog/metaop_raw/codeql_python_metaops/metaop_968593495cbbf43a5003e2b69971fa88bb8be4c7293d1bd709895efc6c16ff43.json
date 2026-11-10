@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_968593495cbbf43a5003e2b69971fa88bb8be4c7293d1bd709895efc6c16ff43",
+  "raw_text": "import python\nfrom ImportStar i\nselect i\n",
+  "text": "# 检查 import 语句是否为通配符导入\n\nCapability: 检查 import 语句是否为通配符导入. Category: Python Module 与 Import. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\nfrom ImportStar i\nselect i\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_015",
+    "name": "检查 import 语句是否为通配符导入",
+    "description": "Capability: 检查 import 语句是否为通配符导入. Category: Python Module 与 Import. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_015.txt",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_968593495cbbf43a5003e2b69971fa88bb8be4c7293d1bd709895efc6c16ff43",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "ql_reference_fragment",
+    "meta_op_id": "python_metaop_015",
+    "category": "Python Module 与 Import",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 15,
+    "source_sha256": "524460324581c3e2bb9e2d39cd630a653949087d9f48b2b44e7bf4308a646f0b"
+  },
+  "collection": "codeql_python_metaops"
+}

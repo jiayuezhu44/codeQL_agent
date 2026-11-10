@@ -1,0 +1,23 @@
+import python
+import semmle.python.types.FunctionObject
+predicate callsFunctionInModule(Function caller, string moduleName) {
+    exists(
+        FunctionObject callerObj,
+        FunctionObject calleeObj,
+        Function callee,
+        Module m
+    |
+        callerObj.getFunction() = caller
+        and
+        calleeObj = callerObj.getACallee()
+        and
+        calleeObj.getFunction() = callee
+        and
+        callee.getEnclosingModule() = m
+        and
+        m.getName() = moduleName
+    )
+}
+from Function f
+where callsFunctionInModule(f, "<TARGET_MODULE_NAME>")
+select f, "Function calls a function in the specified module."

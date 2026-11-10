@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cd0c02591157c1ca6c336fb8e399b3cdb03ef16208f4f9a481a26dc7dd51d09d",
+  "raw_text": "from Import i, Class c\nwhere c.contains(i)\nselect i\n",
+  "text": "# 检查 import 语句是否位于类内部\n\nCapability: 检查 import 语句是否位于类内部. Category: Python Module 与 Import. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.\n\nfrom Import i, Class c\nwhere c.contains(i)\nselect i\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_017",
+    "name": "检查 import 语句是否位于类内部",
+    "description": "Capability: 检查 import 语句是否位于类内部. Category: Python Module 与 Import. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_017.txt",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_cd0c02591157c1ca6c336fb8e399b3cdb03ef16208f4f9a481a26dc7dd51d09d",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "ql_reference_fragment",
+    "meta_op_id": "python_metaop_017",
+    "category": "Python Module 与 Import",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 17,
+    "source_sha256": "a5dbcc853b23281df7c7240fe47270f03f0fed515ff8d0bcf5f55144bb981095"
+  },
+  "collection": "codeql_python_metaops"
+}

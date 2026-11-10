@@ -1,0 +1,23 @@
+import python
+predicate isClassNameExpr(Expr expr, string className) {
+    expr instanceof Name
+    and
+    expr.(Name).getId() = className
+    or
+    expr instanceof Subscript
+    and
+    expr.(Subscript).getValue() instanceof Name
+    and
+    expr.(Subscript).getValue().(Name).getId() = className
+}
+predicate isDirectSubclass(Class c, string parentName) {
+    exists(Expr base |
+        base = c.getABase()
+        and
+        isClassNameExpr(base, parentName)
+    )
+}
+from Class c
+where
+    isDirectSubclass(c, "待填充")
+select c

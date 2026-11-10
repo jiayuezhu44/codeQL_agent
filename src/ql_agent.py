@@ -1,0 +1,1147 @@
+#!/usr/bin/env python3
+
+import asyncio
+import json
+import sys
+import os
+import re
+import logging
+from typing import Dict
+from pathlib import Path
+from types import SimpleNamespace
+
+import argparse
+from datetime import datetime 
+os.environ["ANONYMIZED_TELEMETRY"] = "false"
+try:
+    from .utils import save_output_to_chroma, extract_phase1_sections
+    from .data_types import IterationResult
+    from .ast_extraction import run_phase2
+    from .agent_backends import ABLATION_MODES, create_backend
+    from .config import CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
+    from .query_subagents_evaluation import run_query_with_evaluation_results, compile_query_once
+except ImportError:
+    from utils import save_output_to_chroma, extract_phase1_sections
+    from data_types import IterationResult
+    from ast_extraction import run_phase2
+    from agent_backends import ABLATION_MODES, create_backend
+    from config import CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
+    from query_subagents_evaluation import run_query_with_evaluation_results, compile_query_once
+
+
+def phase1_requires_path_query(phase1_output: str) -> bool:
+    """Read the explicit query-structure decision from the Phase 1 output."""
+    match = re.search(
+        r"(?im)^\s*-\s*(?:\*\*)?Query structure(?:\*\*)?\s*:\s*"
+        r"`?(problem|path-problem)`?\s*$",
+        phase1_output or "",
+    )
+    if not match:
+        raise ValueError(
+            "Phase 1 output is missing the required '- Query structure: "
+            "problem | path-problem' decision"
+        )
+    return match.group(1).lower() == "path-problem"
+
+class QLAgentIterative:
+
+    def __init__(self, working_dir: str = None, agent_type: str = "codex", model: str = "sonnet-4",
+                 ablation_mode: str = "full"):
+        if working_dir:
+            self.working_dir = working_dir
+        else:
+            script_dir = os.path.dirname(os.path.abspath(__file__))
+            self.working_dir = os.path.dirname(script_dir)
+
+        self.temp_dir = None
+        self.chroma_db_path = CHROMA_DB_PATH
+        self.logger = logging.getLogger(__name__)
+        self.backend = create_backend(agent_type, model, self.logger, ablation_mode=ablation_mode)
+        self.iteration_results = []
+
+    def setup_logging(self, output_dir: str):
+        """Setup detailed logging for debugging"""
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        log_file = os.path.join(output_dir, f"iterative_vuln_analysis_{timestamp}.log")
+
+        logging.basicConfig(
+            level=logging.DEBUG,
+            format='%(asctime)s - %(levelname)s - %(message)s',
+            handlers=[
+                logging.FileHandler(log_file, encoding="utf-8"),
+                logging.StreamHandler(sys.stdout)
+            ]
+        )
+        self.logger = logging.getLogger(__name__)
+        self.logger.info(f"Log file: {log_file}")
+    
+    def setup_chroma_db(self):
+        """Setup ChromaDB using existing shared database path"""
+        self.chroma_db_path = CHROMA_DB_PATH 
+        self.logger.info(f"Using ChromaDB: {self.chroma_db_path}")
+        
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        self.run_id = f"{os.getpid()}_{timestamp}"
+        
+        return self.chroma_db_path
+
+    async def cleanup_mcp_servers(self):
+        # Each CLI invocation owns its MCP children. Never kill unrelated runs.
+        self.logger.debug("CLI invocation owns MCP cleanup")
+
+    async def run_iterative_analysis(self, task, use_cache: bool = True) -> Dict:
+        """Run iterative analysis with context windows and automated testing"""
+        
+        start_time = datetime.now()
+        self.setup_chroma_db()
+        
+        # Setup output directory
+        output_base = os.path.join(self.working_dir, task.output_dir)
+        os.makedirs(output_base, exist_ok=True)
+        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+        dir_name = f"ql_agent_{task.rule_id}_{timestamp}_{task.max_iteration}-iterations_{task.model}_{self.backend.ablation_mode}"
+        self.temp_dir = os.path.join(output_base, dir_name)
+        os.makedirs(self.temp_dir, exist_ok=True)
+        
+        # Create collection name for ChromaDB if caching is enabled
+        collection_name = None
+        if use_cache and self.backend.ablation_mode not in ("no_tools", "no_rag", "no_rag_no_feedback"):
+            collection_name = f"rule_analysis_{task.rule_id.lower().replace('-', '_')}_{self.run_id}"
+            self.collection_name = collection_name
+        
+        try:
+            self.logger.info(f"Starting iterative analysis for {task.rule_id}")
+            self.logger.info(f"Max iterations: {task.max_iteration}")
+             
+            output_dir = os.path.join(self.temp_dir, "results")
+            self.output_dir = output_dir
+            os.makedirs(output_dir, exist_ok=True)
+            self.setup_logging(output_dir)
+
+            # Update task with the actual working directory that will be used
+            task.working_dir = os.path.abspath(output_dir)
+            qlpack_dest = os.path.join(output_dir, "qlpack.yml")
+            with open(qlpack_dest, "w", encoding="utf-8") as qlpack_file:
+                qlpack_file.write(
+                    "name: ql-coder/python-query-generation\n"
+                    "version: 0.0.0\n"
+                    "dependencies:\n"
+                    '  codeql/python-all: "*"\n'
+                )
+            self.logger.info(f"Created Python qlpack.yml at {qlpack_dest}")
+            # agent backend specific workspace setup (MCP config, project scoped servers) 
+            config_path = self.backend.setup_workspace(output_dir, task)
+            # Phase 1 & 2: Run once (context setup)
+            self.logger.info("Running Phase 1 & 2 (one-time setup)")
+            phase1_result, phase2_result = await self._run_setup_phases(
+                task, config_path, output_dir, use_cache, collection_name
+            )
+            
+            if not phase1_result["success"] or not phase2_result["success"]:
+                return {"success": False, "error": "Setup phases failed"}
+            
+            # Phase 3: Iterative query refinement
+            self.logger.info("Starting iterative Phase 3")
+            phase1_text = self.backend.extract_text_output(phase1_result.get("output", "")) \
+                if hasattr(self.backend, "extract_text_output") else phase1_result.get("output", "")
+            if self.backend.ablation_mode in ("no_rag", "no_rag_no_feedback"):
+                include_dataflow_skeleton = False
+            else:
+                include_dataflow_skeleton = phase1_requires_path_query(phase1_text)
+                self.logger.info(
+                    "Phase 1 query structure: %s",
+                    "path-problem" if include_dataflow_skeleton else "problem",
+                )
+
+            if self.backend.ablation_mode == "no_tools":
+                sections = extract_phase1_sections(phase1_text)
+                phase1_output = "\n\n".join(v for v in sections.values() if v)
+                json_path = os.path.join(output_dir, f"phase1_extracted_sections_{task.rule_id}.json")
+                with open(json_path, "w", encoding="utf-8") as f:
+                    json.dump(sections, f, indent=2)
+                self.logger.info(f"Saved extracted sections to: {json_path}")
+            else:
+                phase1_output = phase1_text
+
+            ast_context = ""
+            ast_csv_path = phase2_result.get("output_files", {}).get("ast_csv")
+            if ast_csv_path:
+                with open(ast_csv_path, "r", encoding="utf-8") as ast_file:
+                    ast_context = (
+                        "\n\n## Complete AST nodes for the single source file\n\n"
+                        "Use the following complete AST CSV for this task. "
+                        "It replaces the vulnerable/fixed AST context and does not "
+                        "require retrieving AST documents from Chroma.\n\n"
+                        + ast_file.read()
+                    )
+
+            final_result = await self._run_iterative_phase3(
+                task, config_path, output_dir, use_cache, collection_name,
+                phase1_output=phase1_output, ast_context=ast_context,
+                include_dataflow_skeleton=include_dataflow_skeleton,
+            )
+            
+            # Combine results
+            result = {
+                "success": final_result["success"],
+                "analysis_dir": self.temp_dir,
+                "output_dir": output_dir,
+                "phase1_output": phase1_result["output"],
+                "phase2_output": phase2_result["output"],
+                "phase3_iterations": self.iteration_results,
+                "final_query": final_result.get("final_query"),
+                "total_iterations": len(self.iteration_results),
+                "error": final_result.get("error")
+            }
+            
+            # Generate comprehensive cost summary with real API usage data
+            self._create_cost_usage_summary(output_dir, task.rule_id)
+            
+            # Save metadata
+            end_time = datetime.now()
+            self._save_metadata(task, result, start_time, end_time, use_cache, collection_name)
+            
+            return result
+            
+        except Exception as e:
+            self.logger.error(f"Iterative analysis failed: {e}")
+            return {"success": False, "error": str(e), "analysis_dir": self.temp_dir}
+        finally:
+            await self.cleanup_mcp_servers()
+    
+    async def _run_setup_phases(self, task, config_path: str,
+                               output_dir: str, use_cache: bool, collection_name: str) -> tuple:
+        """Run Phase 1 and 2 once to establish context"""
+        ablation = self.backend.ablation_mode
+
+        # Phase 1: Identify security components
+        phase1_prompt = self.backend.create_phase1_prompt(task)
+        phase1_result = await self._execute_single_context_window(
+            config_path, phase1_prompt, output_dir, task, 1, "phase1"
+        )
+        if not phase1_result["success"]:
+            raise RuntimeError("Phase 1 failed; see phase1_output.txt and phase1_stderr.txt")
+
+        if ablation not in ("no_tools", "no_rag", "no_rag_no_feedback") and use_cache and phase1_result["success"]:
+            phase1_cache_result = dict(phase1_result)
+            if hasattr(self.backend, "extract_text_output"):
+                extracted_text = self.backend.extract_text_output(
+                    phase1_result.get("output", "")
+                )
+                if extracted_text:
+                    phase1_cache_result["output"] = extracted_text
+                else:
+                    self.logger.warning(
+                        "Phase 1 text extraction returned empty output; "
+                        "caching the original output"
+                    )
+            save_output_to_chroma(
+                phase1_cache_result, 1, task, self.temp_dir,
+                self.logger, collection_name
+            )
+
+        if ablation in ("no_tools", "no_ast", "no_rag_no_feedback"):
+            self.logger.info(f"Ablation mode '{ablation}': skipping Phase 2 (AST extraction)")
+            phase2_result = {"success": True, "output": ""}
+        else:
+            phase2_result = await run_phase2(self, task, output_dir)
+
+        if (
+            use_cache and ablation not in ("no_tools", "no_rag", "no_rag_no_feedback")
+            and phase2_result["success"] and phase2_result.get("output")
+        ):
+            save_output_to_chroma(
+                phase2_result, 2, task, self.temp_dir,
+                self.logger, collection_name
+            )
+
+        return phase1_result, phase2_result
+    
+    async def _run_iterative_phase3(self, task, config_path: str,
+                                   output_dir: str, use_cache: bool, collection_name: str,
+                                   phase1_output: str = "", ast_context: str = "",
+                                   include_dataflow_skeleton: bool = False) -> Dict:
+        """Run Phase 3 with iterative context windows"""
+
+        previous_feedback = None
+
+        for iteration in range(1, task.max_iteration + 1):
+            self.logger.info(f"Starting iteration {iteration}/{task.max_iteration}")
+
+            # Create iteration-specific prompt
+            if iteration == 1:
+                prompt = self.backend.create_phase3_initial_prompt(
+                    task, use_cache=use_cache, collection_name=collection_name,
+                    phase1_output=phase1_output, ast_output=ast_context,
+                    include_dataflow_skeleton=include_dataflow_skeleton,
+                )
+            else:
+                # Refinement prompt with previous feedback
+                self.logger.info(f"Creating refinement prompt for iteration {iteration} with feedback: {len(previous_feedback) if previous_feedback else 0} chars")
+                previous_query = ""
+                if self.iteration_results:
+                    previous_path = self.iteration_results[-1].query_path
+                    if previous_path and os.path.isfile(previous_path):
+                        with open(previous_path, "r", encoding="utf-8") as query_file:
+                            previous_query = query_file.read()
+                prompt = self._create_refinement_prompt(
+                    task, previous_feedback, iteration, collection_name,
+                    previous_query=(
+                        previous_query
+                        if self.backend.ablation_mode == "no_rag_no_feedback"
+                        else ""
+                    ),
+                    phase1_output=phase1_output,
+                    ast_output=ast_context)
+
+
+            # AST is passed through the Backend once, not appended again.
+            
+            # Execute context window
+            self.logger.info(f"Executing Phase 3 iteration {iteration} context window...")
+            result = await self._execute_single_context_window(
+                config_path, prompt, output_dir, task, 3, f"phase3_iter_{iteration}"
+            )
+            
+            # Debug the result
+            self.logger.info(f"Context window result: success={result.get('success')}, output_length={len(result.get('output', ''))}")
+            if not result.get('success'):
+                self.logger.error(f"Context window failed: {result.get('error', 'Unknown error')}")
+
+            if use_cache and self.backend.ablation_mode not in ("no_tools", "no_rag", "no_rag_no_feedback") and result.get("success"):
+                phase3_cache_result = dict(result)
+                phase3_cache_result["iteration"] = iteration
+                if hasattr(self.backend, "extract_text_output"):
+                    extracted_text = self.backend.extract_text_output(
+                        result.get("output", "")
+                    )
+                    if extracted_text:
+                        phase3_cache_result["output"] = extracted_text
+                save_output_to_chroma(
+                    phase3_cache_result, 3, task, self.temp_dir,
+                    self.logger, collection_name
+                )
+            
+            # Extract query and test it
+            iteration_result = await self._test_iteration_query(
+                result, task, output_dir, iteration
+            )
+            
+            self.iteration_results.append(iteration_result)
+            
+            # Save feedback for every iteration, including the successful one.
+            previous_feedback = self._generate_feedback(iteration_result, task)
+            self.logger.info(f"Generated feedback for iteration {iteration}: {len(previous_feedback) if previous_feedback else 0} chars")
+            
+            # Save iteration feedback to results directory (output_dir is already results)
+            os.makedirs(output_dir, exist_ok=True)
+            feedback_path = os.path.join(output_dir, f"feedback_iter_{iteration}.txt")
+            with open(feedback_path, 'w', encoding="utf-8") as f:
+                f.write(previous_feedback or "No feedback generated")
+            self.logger.info(f"Saved iteration {iteration} feedback: {feedback_path}")
+
+            if use_cache and self.backend.ablation_mode not in ("no_tools", "no_rag", "no_rag_no_feedback"):
+                save_output_to_chroma(
+                    {
+                        "success": True,
+                        "output": previous_feedback or "No feedback generated",
+                        "iteration": iteration,
+                    },
+                    4, task, self.temp_dir, self.logger, collection_name
+                )
+
+            if self._is_iteration_successful(iteration_result):
+                self.logger.info(f"Successful query found in iteration {iteration}")
+                return {
+                    "success": True,
+                    "final_query": iteration_result.query_path,
+                    "iterations_used": iteration
+                }
+            
+            # Log iteration summary
+            self.logger.info(f"Iteration {iteration} summary: {previous_feedback[:200]}...")
+        
+        # Max iterations reached
+        self.logger.warning(f"Max iterations ({task.max_iteration}) reached without success")
+        return {
+            "success": False,
+            "error": f"Max iterations ({task.max_iteration}) reached",
+            "iterations_used": task.max_iteration
+        }
+    
+    async def _execute_single_context_window(self, config_path: str, prompt: str,
+                                           output_dir: str, task,
+                                           phase_num: int, phase_name: str) -> Dict:
+        """Execute a single context window (up to 50 turns)"""
+        
+        # Create prompt file
+        prompt_path = os.path.join(output_dir, f"{phase_name}_prompt.txt")
+        with open(prompt_path, 'w', encoding="utf-8") as f:
+            f.write(prompt)
+        
+        # Prepare environment
+        env = os.environ.copy()
+        env["CHROMA_DATA_DIR"] = os.path.abspath(self.chroma_db_path)
+        
+        env["CODEQL_DATABASE"] = os.path.abspath(task.database_path)
+
+        result = await self.backend.execute_prompt(prompt, env, output_dir, phase_name)  
+        stdout_str = result["stdout"]
+        stderr_str = result["stderr"]
+        api_usage = result.get("api_usage", {})
+        
+        # Save ALL outputs with detailed metrics
+        output_path = os.path.join(output_dir, f"{phase_name}_output.txt")
+        with open(output_path, 'w', encoding="utf-8") as f:
+            f.write(stdout_str)
+        
+        # Save stderr if it contains useful info
+        if stderr_str.strip():
+            stderr_path = os.path.join(output_dir, f"{phase_name}_stderr.txt")
+            with open(stderr_path, 'w', encoding="utf-8") as f:
+                f.write(stderr_str)
+         
+        # Save detailed metrics
+        success = result["returncode"] == 0 
+        metrics = {
+            "phase_name": phase_name,
+            "success": success,
+            "return_code": result['returncode'],
+            "character_count": len(stdout_str),
+            "stderr_characters": len(stderr_str),
+            "output_file": output_path,
+            "timestamp": datetime.now().isoformat(),
+            "api_usage": api_usage
+        }
+        
+        metrics_path = os.path.join(output_dir, f"{phase_name}_metrics.json")
+        with open(metrics_path, 'w', encoding="utf-8") as f:
+            json.dump(metrics, f, indent=2)
+        
+        
+        return {
+            "success": success,
+            "output": stdout_str,
+            "stderr": stderr_str,
+            "context_length": len(stdout_str),
+            "metrics_file": metrics_path
+        }
+              
+    async def _test_iteration_query(self, context_result: Dict, task,
+                                   output_dir: str, iteration: int) -> IterationResult:
+        """Extract query from context and test it automatically"""
+        
+        iteration_result = IterationResult(
+            iteration_number=iteration,
+            context_length=context_result.get("context_length", 0)
+        )
+        
+        if not context_result["success"]:
+            iteration_result.error = context_result.get("error", "Context execution failed")
+            return iteration_result
+        
+        # The prompt specifies one exact file per iteration. Do not parse raw
+        # JSONL tool commands or accept a directory/stale query as model output.
+        expected_filename = f"{task.rule_id}-query-iter-{iteration}.ql"
+        expected_path = Path(output_dir).resolve() / expected_filename
+        if not expected_path.is_file():
+            iteration_result.error = f"Query file not found. Expected: {expected_path}"
+            return iteration_result
+        query_path = str(expected_path)
+
+        self.logger.info(f"Extracted query: {query_path}")
+        
+        iteration_result.query_path = query_path
+        
+        # Update metrics file with query information
+        self._update_metrics_with_query(output_dir, iteration, query_path)
+        
+        try:
+            # Test compilation and save output
+            compilation_summary = await compile_query_once(query_path, self.logger)
+            iteration_result.compilation_summary = compilation_summary
+            
+            # Save compilation results
+            compilation_path = os.path.join(output_dir, f"compilation_iter_{iteration}.txt")
+            with open(compilation_path, 'w', encoding="utf-8") as f:
+                f.write(compilation_summary)
+            self.logger.info(f"Saved compilation results: {compilation_path}")
+            
+            # If compilation successful, run on databases
+            if "COMPILATION SUCCESS" in compilation_summary:
+                iteration_result.compilation_successful = True
+                
+                execution_summary, evaluation, execution_successful = await run_query_with_evaluation_results(
+                    query_path=query_path,
+                    database_path=task.database_path,
+                    annotations_path=task.annotations_path,
+                    rule_id=task.rule_id,
+                    iteration_number=iteration,
+                    output_dir=output_dir,
+                    logger=self.logger
+                )
+                iteration_result.execution_summary = execution_summary
+                iteration_result.vulnerable_results = evaluation.get("num_results", 0)
+                iteration_result.success = execution_successful
+                iteration_result.vuln_eval_result = evaluation
+                
+                # Save execution results 
+                execution_path = os.path.join(output_dir, f"execution_iter_{iteration}.txt")
+                with open(execution_path, 'w', encoding="utf-8") as f:
+                    f.write(execution_summary)
+                self.logger.info(f"Saved execution results: {execution_path}") 
+ 
+            else:
+                iteration_result.error = "Compilation failed"
+            
+        except Exception as e:
+            iteration_result.error = f"Testing failed: {str(e)}"
+        
+        return iteration_result
+    
+    def _is_iteration_successful(self, iteration_result: IterationResult) -> bool:
+        """A rule succeeds after execution when it has no false positives or misses."""
+        evaluation = iteration_result.vuln_eval_result
+        success = bool(
+            iteration_result.compilation_successful
+            and iteration_result.success
+            and evaluation
+            and evaluation["num_positive_samples"] > 0
+            and evaluation["fp"] == 0
+            and evaluation["fn"] == 0
+            and evaluation["num_unmatched_results"] == 0
+            and evaluation["num_unlocalizable_results"] == 0
+        )
+        self.logger.info(
+            "Success check - compilation=%s execution=%s TP=%s FP=%s FN=%s TN=%s",
+            iteration_result.compilation_successful,
+            iteration_result.success,
+            evaluation.get("tp", 0) if evaluation else 0,
+            evaluation.get("fp", 0) if evaluation else 0,
+            evaluation.get("fn", 0) if evaluation else 0,
+            evaluation.get("tn", 0) if evaluation else 0,
+        )
+        return success
+    
+
+    def _generate_feedback(self, iteration_result: IterationResult, task) -> str:
+        """Generate detailed, actionable feedback for next iteration"""
+
+        feedback = [f"## Iteration {iteration_result.iteration_number} Results"]
+
+        # Always include the previous query contents for reference
+        if iteration_result.query_path and os.path.exists(iteration_result.query_path):
+            try:
+                with open(iteration_result.query_path, 'r', encoding="utf-8") as f:
+                    query_contents = f.read()
+                feedback.append(f"\n## Previous Query (Iteration {iteration_result.iteration_number})")
+                feedback.append("```ql")
+                feedback.append(query_contents)
+                feedback.append("```")
+            except Exception as e:
+                feedback.append(f"\nCould not read previous query: {e}")
+
+        # Handle different error/result scenarios
+        if iteration_result.error:
+            feedback.append(f"\nError in iteration {iteration_result.iteration_number}: {iteration_result.error}")
+
+            # Still include compilation details if available
+            if iteration_result.compilation_summary:
+                feedback.append("\n## Compilation Details")
+                feedback.append(iteration_result.compilation_summary)
+
+            # Still include execution details if available
+            if iteration_result.execution_summary:
+                feedback.append("\n## Execution Details")
+                feedback.append(iteration_result.execution_summary)
+
+        elif not iteration_result.compilation_summary:
+            feedback.append(f"\nNo compilation attempted in iteration {iteration_result.iteration_number}")
+
+        else:
+            # Normal case - include compilation and execution summaries
+            feedback.append("\n## Compilation Results")
+            feedback.append(iteration_result.compilation_summary)
+
+            if iteration_result.execution_summary:
+                feedback.append("\n## Execution Results")
+                feedback.append(iteration_result.execution_summary)
+
+        # Add detailed evaluation-based feedback with SARIF analysis
+        evaluation = iteration_result.vuln_eval_result
+
+        if iteration_result.compilation_successful and iteration_result.success and evaluation:
+            feedback.append("\n## Detailed Evaluation Analysis")
+
+            tp = evaluation["tp"]
+            fp = evaluation["fp"]
+            fn = evaluation["fn"]
+            tn = evaluation["tn"]
+
+            # Coverage summary
+            total_positive = tp + fn
+            total_negative = tn + fp
+
+            feedback.append(
+                f"\n**Positive Sample Coverage**: {tp}/{total_positive}"
+            )
+            feedback.append(
+                f"**Negative Sample Correctness**: {tn}/{total_negative}"
+            )
+
+            # Show successfully targeted positive samples
+            if evaluation.get("matched_positive_samples"):
+                feedback.append("\n**Successfully targeted positive samples:**")
+                items = evaluation["matched_positive_samples"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Show missed positive samples
+            if evaluation.get("missed_positive_samples"):
+                feedback.append("\n**Missed positive samples (focus on these):**")
+                items = evaluation["missed_positive_samples"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Show false positives in negative samples
+            if evaluation.get("hit_negative_samples"):
+                feedback.append("\n**False positives (hit negative samples):**")
+                items = evaluation["hit_negative_samples"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Show unmatched query results
+            if evaluation.get("unmatched_results"):
+                feedback.append("\n**Unmatched query results:**")
+                items = evaluation["unmatched_results"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Show unlocalizable results
+            if evaluation.get("unlocalizable_results"):
+                feedback.append("\n**Unlocalizable results:**")
+                items = evaluation["unlocalizable_results"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Show duplicate positive results
+            if evaluation.get("duplicate_positive_results"):
+                feedback.append("\n**Duplicate positive results:**")
+                items = evaluation["duplicate_positive_results"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Show repeated negative results
+            if evaluation.get("repeated_negative_results"):
+                feedback.append("\n**Repeated negative results:**")
+                items = evaluation["repeated_negative_results"]
+
+                for item in items[:5]:
+                    feedback.append(
+                        f"   - {json.dumps(item, ensure_ascii=False)}"
+                    )
+
+                if len(items) > 5:
+                    feedback.append(f"   ... and {len(items) - 5} more")
+
+            # Evaluation summary
+            precision = tp / (tp + fp) if (tp + fp) else None
+            recall = tp / (tp + fn) if (tp + fn) else None
+
+            if precision is not None and recall is not None:
+                f1 = (
+                    2 * precision * recall / (precision + recall)
+                    if precision + recall > 0
+                    else 0.0
+                )
+            else:
+                f1 = None
+
+            def format_metric(value):
+                return f"{value:.4f}" if value is not None else "N/A"
+
+            feedback.append("\n**Evaluation Summary:**")
+            feedback.append(f"- TP: {tp}")
+            feedback.append(f"- FP: {fp}")
+            feedback.append(f"- FN: {fn}")
+            feedback.append(f"- TN: {tn}")
+            feedback.append(f"- Precision: {format_metric(precision)}")
+            feedback.append(f"- Recall: {format_metric(recall)}")
+            feedback.append(f"- F1: {format_metric(f1)}")
+
+            feedback.append(
+                f"- Unmatched Results: "
+                f"{len(evaluation.get('unmatched_results') or [])}"
+            )
+            feedback.append(
+                f"- Unlocalizable Results: "
+                f"{len(evaluation.get('unlocalizable_results') or [])}"
+            )
+            feedback.append(
+                f"- Duplicate Positive Results: "
+                f"{len(evaluation.get('duplicate_positive_results') or [])}"
+            )
+            feedback.append(
+                f"- Repeated Negative Results: "
+                f"{len(evaluation.get('repeated_negative_results') or [])}"
+            )
+
+        # Next steps
+        feedback.append("\n## Next Steps")
+        feedback.append(
+            "We want to detect all positive samples "
+            "and avoid false positives in negative or unannotated ranges!"
+        )
+
+        if not iteration_result.compilation_summary:
+            feedback.append(
+                "**Priority**: No compilation result is available. "
+                "Resolve the reported error and generate or locate the query file "
+                "before compiling it."
+            )
+
+        elif not iteration_result.compilation_successful:
+            feedback.append(
+                "**Priority**: Fix compilation errors in the query."
+            )
+
+        elif not iteration_result.success:
+            feedback.append(
+                "**Priority**: Query execution or evaluation failed. "
+                "Resolve the reported error before assessing sample coverage."
+            )
+
+        elif evaluation:
+            fn = evaluation["fn"]
+            fp = evaluation["fp"]
+
+            if evaluation["num_positive_samples"] == 0:
+                feedback.append(
+                    "**Priority**: No positive samples are available. "
+                    "Check the annotations and current acceptance criteria "
+                    "before determining success."
+                )
+
+            elif fn > 0 and fp > 0:
+                feedback.append(
+                    "**Priority**: Improve positive sample coverage "
+                    "and reduce false positives. "
+                    "Compare missed positive samples, false-positive results, "
+                    "and successfully matched positive samples. "
+                    "Determine whether query predicates should be relaxed, "
+                    "tightened, or semantically corrected. "
+                    "Preserve existing true positives and avoid introducing "
+                    "new false positives."
+                )
+
+            elif fn > 0:
+                feedback.append(
+                    "**Priority**: Improve positive sample coverage. "
+                    "Compare missed positive samples with successfully matched "
+                    "positive samples. "
+                    "Identify whether the missing matches require relaxing "
+                    "overly restrictive predicates, covering additional code "
+                    "patterns, or correcting query semantics. "
+                    "Preserve existing true positives and avoid new false positives."
+                )
+
+            elif fp > 0:
+                feedback.append(
+                    "**Priority**: Reduce false positives. "
+                    "Compare false-positive results with successfully matched "
+                    "positive samples. "
+                    "Identify whether incorrect matches require tightening "
+                    "overly broad predicates or correcting query semantics. "
+                    "Preserve existing true positives and avoid introducing "
+                    "new false negatives."
+                )
+
+            elif (
+                evaluation.get("unmatched_results")
+                or evaluation.get("unlocalizable_results")
+            ):
+                feedback.append(
+                    "**Priority**: Investigate unmatched or unlocalizable "
+                    "query results before declaring complete success."
+                )
+
+            else:
+                feedback.append(
+                    "**Success**: The query satisfies the current "
+                    "sample-level TP/FP/FN/TN evaluation."
+                )
+
+        else:
+            feedback.append(
+                "**Priority**: Evaluation is unavailable. "
+                "Run the query evaluation before determining success."
+            )
+
+        return "\n".join(feedback)
+
+    
+    def _update_metrics_with_query(self, output_dir: str, iteration: int, query_path: str):
+        """Update the phase 3 iteration metrics file with query information"""
+        try:
+            metrics_file = os.path.join(output_dir, f"phase3_iter_{iteration}_metrics.json")
+            if os.path.exists(metrics_file):
+                with open(metrics_file, 'r', encoding="utf-8") as f:
+                    metrics = json.load(f)
+                
+                # Add query information
+                metrics["query_file_path"] = query_path
+                metrics["query_filename"] = os.path.basename(query_path) if query_path else None
+                metrics["query_extracted"] = bool(query_path)
+                
+                # Save updated metrics
+                with open(metrics_file, 'w', encoding="utf-8") as f:
+                    json.dump(metrics, f, indent=2)
+                
+                self.logger.info(f"Updated metrics with query info: {metrics_file}")
+        except Exception as e:
+            self.logger.warning(f"Failed to update metrics with query info: {e}")
+    
+    def _create_cost_usage_summary(self, output_dir: str, rule_id: str):
+        """Create comprehensive token usage and cost summary from actual API data"""
+        try:
+            summary_path = os.path.join(output_dir, "token_usage_summary.txt")
+            
+            # Collect all API usage data from metrics files
+            phase1_usage = None
+            phase2_usage = None
+            phase3_iterations = []
+            
+            # Parse Phase 1 metrics
+            phase1_metrics_path = os.path.join(output_dir, "phase1_metrics.json")
+            if os.path.exists(phase1_metrics_path):
+                with open(phase1_metrics_path, 'r', encoding="utf-8") as f:
+                    phase1_metrics = json.load(f)
+                    phase1_usage = phase1_metrics.get("api_usage", {})
+            
+            # Parse Phase 2 metrics
+            phase2_metrics_path = os.path.join(output_dir, "phase2_metrics.json")
+            if os.path.exists(phase2_metrics_path):
+                with open(phase2_metrics_path, 'r', encoding="utf-8") as f:
+                    phase2_metrics = json.load(f)
+                    phase2_usage = phase2_metrics.get("api_usage", {})
+            
+            # Parse all Phase 3 iteration metrics
+            for i in range(1, 31):  # Max 30 iterations
+                iter_metrics_path = os.path.join(output_dir, f"phase3_iter_{i}_metrics.json")
+                if os.path.exists(iter_metrics_path):
+                    with open(iter_metrics_path, 'r', encoding="utf-8") as f:
+                        iter_metrics = json.load(f)
+                        iter_usage = iter_metrics.get("api_usage", {})
+                        if iter_usage.get("total_cost_usd", 0) > 0 or iter_usage.get("total_input_tokens", 0) > 0:
+                            phase3_iterations.append((i, iter_usage))
+            
+            # Calculate totals
+            total_cost = 0.0
+            total_input_tokens = 0
+            total_cache_creation = 0
+            total_cache_read = 0
+            total_output_tokens = 0
+            
+            for usage in [phase1_usage, phase2_usage] + [iter_data[1] for iter_data in phase3_iterations]:
+                if usage:
+                    total_cost += usage.get("total_cost_usd", 0)
+                    total_input_tokens += usage.get("total_input_tokens", 0)
+                    total_cache_creation += usage.get("total_cache_creation_tokens", 0)
+                    total_cache_read += usage.get("total_cache_read_tokens", 0)
+                    total_output_tokens += usage.get("total_output_tokens", 0)
+            
+            # Create summary report
+            with open(summary_path, 'w', encoding="utf-8") as f:
+                f.write(f"# Token Usage Summary for {rule_id}\n\n")
+                f.write(f"**Total Cost**: ${total_cost:.6f}\n")
+                f.write(f"**Total Input Tokens**: {total_input_tokens:,}\n") 
+                f.write(f"**Total Cache Creation Tokens**: {total_cache_creation:,}\n")
+                f.write(f"**Total Cache Read Tokens**: {total_cache_read:,}\n")
+                f.write(f"**Total Output Tokens**: {total_output_tokens:,}\n")
+                f.write(f"**Effective Total Tokens**: {total_input_tokens + total_cache_creation + total_cache_read + total_output_tokens:,}\n\n")
+                
+                # Phase breakdown
+                f.write("## Breakdown by Phase:\n")
+                if phase1_usage:
+                    f.write(f"- **Phase 1**: ${phase1_usage.get('total_cost_usd', 0):.6f} ({phase1_usage.get('total_input_tokens', 0) + phase1_usage.get('total_cache_read_tokens', 0) + phase1_usage.get('total_output_tokens', 0):,} tokens)\n")
+                if phase2_usage:
+                    f.write(f"- **Phase 2**: ${phase2_usage.get('total_cost_usd', 0):.6f} ({phase2_usage.get('total_input_tokens', 0) + phase2_usage.get('total_cache_read_tokens', 0) + phase2_usage.get('total_output_tokens', 0):,} tokens)\n")
+                
+                f.write(f"- **Phase 3 Iterations ({len(phase3_iterations)} iterations)**:\n")
+                for iter_num, iter_usage in phase3_iterations:
+                    iter_total_tokens = iter_usage.get('total_input_tokens', 0) + iter_usage.get('total_cache_read_tokens', 0) + iter_usage.get('total_output_tokens', 0)
+                    f.write(f"  - Iteration {iter_num}: ${iter_usage.get('total_cost_usd', 0):.6f} ({iter_total_tokens:,} tokens)\n")
+                
+                f.write(f"\n## Summary Statistics:\n")
+                f.write(f"- Total phases completed: {1 + (1 if phase2_usage else 0) + len(phase3_iterations)}\n")
+                f.write(f"- Phase 3 iterations: {len(phase3_iterations)}\n")
+                avg_iter_cost = (sum(iter_usage.get('total_cost_usd', 0) for _, iter_usage in phase3_iterations) / len(phase3_iterations)) if phase3_iterations else 0
+                f.write(f"- Average cost per Phase 3 iteration: ${avg_iter_cost:.6f}\n")
+
+            
+            self.logger.info(f"Created comprehensive cost summary: {summary_path}")
+            self.logger.info(f"Total actual cost: ${total_cost:.6f} across {1 + (1 if phase2_usage else 0) + len(phase3_iterations)} phases")
+            
+        except Exception as e:
+            self.logger.error(f"Failed to create cost usage summary: {e}")
+     
+    def _create_refinement_prompt(self, task, previous_feedback: str,
+                                 iteration: int, collection_name: str,
+                                 previous_query: str = "", phase1_output: str = "",
+                                 ast_output: str = "") -> str:
+        """Create refinement prompt with the available iteration context."""
+        return self.backend.create_refinement_prompt(
+            task, previous_feedback, iteration, collection_name,
+            previous_query=previous_query, phase1_output=phase1_output,
+            ast_output=ast_output)
+    
+    def _save_metadata(self, task, result: Dict, start_time: datetime,
+                      end_time: datetime, use_cache: bool, collection_name: str):
+        """Save comprehensive iteration metadata with real API token usage"""
+        
+        # Calculate actual token usage from API data in metrics files
+        output_dir = result["output_dir"]
+        total_cost = 0.0
+        total_input_tokens = 0
+        total_cache_creation_tokens = 0
+        total_cache_read_tokens = 0
+        total_output_tokens = 0
+        phase_tokens = {}
+        
+        # Parse actual API usage from metrics files
+        for file_name in os.listdir(output_dir):
+            if file_name.endswith("_metrics.json"):
+                file_path = os.path.join(output_dir, file_name)
+                try:
+                    with open(file_path, 'r', encoding="utf-8") as f:
+                        metrics = json.load(f)
+                        api_usage = metrics.get("api_usage", {})
+                        
+                    if api_usage and (api_usage.get("total_cost_usd", 0) > 0 or api_usage.get("total_input_tokens", 0) > 0):
+                        # Extract real API usage data
+                        phase_cost = api_usage.get("total_cost_usd", 0)
+                        phase_input = api_usage.get("total_input_tokens", 0)
+                        phase_cache_creation = api_usage.get("total_cache_creation_tokens", 0)
+                        phase_cache_read = api_usage.get("total_cache_read_tokens", 0)
+                        phase_output = api_usage.get("total_output_tokens", 0)
+                        phase_total_tokens = phase_input + phase_cache_creation + phase_cache_read + phase_output
+                        
+                        # Accumulate totals
+                        total_cost += phase_cost
+                        total_input_tokens += phase_input
+                        total_cache_creation_tokens += phase_cache_creation
+                        total_cache_read_tokens += phase_cache_read
+                        total_output_tokens += phase_output
+                        
+                        # Store phase breakdown
+                        phase_tokens[file_name] = {
+                            "cost_usd": phase_cost,
+                            "input_tokens": phase_input,
+                            "cache_creation_tokens": phase_cache_creation,
+                            "cache_read_tokens": phase_cache_read,
+                            "output_tokens": phase_output,
+                            "total_tokens": phase_total_tokens
+                        }
+                    else:
+                        phase_tokens[file_name] = {
+                            "cost_usd": 0.0,
+                            "note": "character_estimate_fallback"
+                        }
+                        
+                except Exception as e:
+                    self.logger.warning(f"Failed to parse API usage from {file_name}: {e}")
+        
+        total_effective_tokens = total_input_tokens + total_cache_creation_tokens + total_cache_read_tokens + total_output_tokens
+        
+        metadata = {
+            "analysis_metadata": {
+                "approach": "iterative_context_windows",
+                "rule_id": task.rule_id,
+                "total_iterations": result["total_iterations"],
+                "success": result["success"],
+                "duration_seconds": (end_time - start_time).total_seconds(),
+                "collection_name": collection_name,
+                "api_usage_summary": {
+                    "total_cost_usd": total_cost,
+                    "total_input_tokens": total_input_tokens,
+                    "total_cache_creation_tokens": total_cache_creation_tokens,
+                    "total_cache_read_tokens": total_cache_read_tokens,
+                    "total_output_tokens": total_output_tokens,
+                    "total_effective_tokens": total_effective_tokens
+                },
+                # Backward compatibility (deprecated)
+                "total_estimated_tokens": int(total_effective_tokens),
+                "token_breakdown_by_phase": phase_tokens,
+                "iterations": [
+                    {
+                        "iteration": ir.iteration_number,
+                        "query_path": ir.query_path,
+                        "success": ir.success,
+                        "vulnerable_results": ir.vulnerable_results,
+                        "compilation_successful": ir.compilation_successful,
+                        "context_length": ir.context_length,
+                        "compilation_summary": ir.compilation_summary,
+                        "execution_summary": ir.execution_summary,
+                        "error": ir.error
+                    }
+                    for ir in self.iteration_results
+                ]
+            },
+            "file_inventory": {
+                "all_outputs": [f for f in os.listdir(output_dir) if f.endswith(('.txt', '.json', '.ql', '.csv', '.bqrs'))],
+                "agent_outputs": [f for f in os.listdir(output_dir) if f.endswith('_output.txt')],
+                "metrics_files": [f for f in os.listdir(output_dir) if f.endswith('_metrics.json')],
+                "query_files": [f for f in os.listdir(output_dir) if f.endswith('.ql')],
+                "result_files": [f for f in os.listdir(output_dir) if f.endswith(('.csv', '.bqrs'))]
+            }
+        }
+        
+        metadata_path = os.path.join(output_dir, "iterative_metadata.json")
+        with open(metadata_path, 'w', encoding="utf-8") as f:
+            json.dump(metadata, f, indent=2)
+        
+        self.logger.info(f"Saved metadata: {metadata_path}")
+        self.logger.info(f"Real API cost: ${total_cost:.6f}")
+        self.logger.info(f"Total effective tokens: {total_effective_tokens:,} (input: {total_input_tokens:,}, cache: {total_cache_read_tokens:,}, output: {total_output_tokens:,})")
+        self.logger.info(f"Completed {result['total_iterations']} iterations")
+
+
+class QLAgentIterativeCLI:
+    def __init__(self, working_dir: str = None, agent_type: str = "codex", model: str = "sonnet-4",
+                 ablation_mode: str = "full"):
+        self.agent = QLAgentIterative(working_dir, agent_type=agent_type, model=model,
+                                      ablation_mode=ablation_mode)
+    
+    async def analyze_task(self, task_path: str, output_dir: str = None,
+                           max_iteration: int = 5,
+                           cache_phase_output: bool = True,
+                           model: str = "sonnet-4") -> bool:
+        task_file = Path(task_path).resolve()
+        data = json.loads(task_file.read_text(encoding="utf-8"))
+        if data.get("schema_version") != 1 or data.get("language") != "python":
+            raise ValueError("Expected task schema_version=1 and language=python")
+        task_root = task_file.parent
+        task = SimpleNamespace(
+            rule_id=data["rule_id"],
+            description=data["description"],
+            source_dir=str((task_root / data["source_dir"]).resolve()),
+            database_path=str((task_root / data["database_dir"]).resolve()),
+            annotations_path=str((task_root / data["annotations_file"]).resolve()),
+            output_dir=output_dir or "output",
+            working_dir=None,
+            max_iteration=max_iteration,
+            model=model,
+            ql_metaop_catalog_path=(
+                str((task_root / data["ql_metaop_catalog_path"]).resolve())
+                if data.get("ql_metaop_catalog_path") else None
+            ),
+            guides_collection=data.get("guides_collection"),
+            reference_collection=data.get("reference_collection"),
+            python_stdlib_collection=data.get("python_stdlib_collection"),
+            local_queries_collection=data.get("local_queries_collection"),
+            qll_collection=data.get("qll_collection"),
+            metaop_collection=data.get("metaop_collection"),
+        )
+
+        print("Starting iterative rule analysis")
+        print(f"Rule ID: {task.rule_id}")
+        print(f"Max iterations: {max_iteration}")
+        print(f"Model: {model}")
+        
+        result = await self.agent.run_iterative_analysis(task, use_cache=cache_phase_output)
+        
+        if result["success"]:
+            print("Iterative analysis completed successfully!")
+            print(f"Results: {result.get('output_dir')}")
+            print(f"Total iterations: {result['total_iterations']}")
+            if result.get("final_query"):
+                print(f"Final query: {result['final_query']}")
+        else:
+            print("Iterative analysis failed!")
+            print(f"Error: {result.get('error')}")
+            print(f"Completed iterations: {result.get('total_iterations', 0)}")
+        summary_dir = Path(result.get("analysis_dir") or output_dir or "output")
+        summary_dir.mkdir(parents=True, exist_ok=True)
+        (summary_dir / "run_status.json").write_text(json.dumps({
+            "rule_id": task.rule_id, "mode": self.agent.backend.ablation_mode,
+            "success": bool(result["success"]), "error": result.get("error"),
+            "output_dir": result.get("output_dir"),
+            "total_iterations": result.get("total_iterations", 0),
+            "final_query": result.get("final_query"),
+        }, ensure_ascii=False, indent=2), encoding="utf-8")
+        return bool(result["success"])
+
+
+async def main():
+    """Main CLI interface"""
+    parser = argparse.ArgumentParser(
+        description="QLCoder Agent",
+        formatter_class=argparse.RawDescriptionHelpFormatter
+    )
+    
+    parser.add_argument("--task", required=True, help="Path to a prepared rule task.json")
+    parser.add_argument("--output-dir", default="output", help="Output directory")
+    parser.add_argument("--max-iteration", default=5, type=int, help="Max iterations")
+    parser.add_argument("--cache-phase-output", action="store_true", default=True)
+    parser.add_argument("--no-cache-phase-output", dest="cache_phase_output", action="store_false")
+    parser.add_argument("--model", default="gpt-6-luna",
+                        help="Model ID supported by the configured agent/provider")
+    parser.add_argument("--agent", default="codex", choices=["claude", "gemini", "codex"],
+                        help="Agent backend to use")
+    parser.add_argument("--ablation-mode", default="full",
+                        choices=ABLATION_MODES,
+                        help="Ablation mode (default: full)")
+
+    args = parser.parse_args()
+
+    cli = QLAgentIterativeCLI(agent_type=args.agent, model=args.model,
+                              ablation_mode=args.ablation_mode)
+    success = await cli.analyze_task(
+        task_path=args.task,
+        output_dir=args.output_dir,
+        max_iteration=args.max_iteration,
+        cache_phase_output=args.cache_phase_output,
+        model=args.model
+    )
+
+    return 0 if success else 1
+
+
+if __name__ == "__main__":
+    raise SystemExit(asyncio.run(main()))

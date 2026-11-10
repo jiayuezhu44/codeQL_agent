@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e4240ec70bc142c2734993b608154c5e5e3542e764ffbbc4ffc6132bd8412eb2",
+  "raw_text": "import python\n\nfrom FunctionExpr function, Call decorator, Expr arg\nwhere decorator = function.getADecoratorCall() and\n  arg = decorator.getAnArg() and\n  (decorator.getFunc() instanceof Call or arg instanceof IntegerLiteral)\nselect decorator, arg, \"Decorator call argument.\"",
+  "text": "# 获取 decorator 的调用参数\n\nCapability: 获取 decorator 的调用参数. Category: Python Decorator 与 Type Annotation. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\n\nfrom FunctionExpr function, Call decorator, Expr arg\nwhere decorator = function.getADecoratorCall() and\n  arg = decorator.getAnArg() and\n  (decorator.getFunc() instanceof Call or arg instanceof IntegerLiteral)\nselect decorator, arg, \"Decorator call argument.\"",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_311",
+    "name": "获取 decorator 的调用参数",
+    "description": "Capability: 获取 decorator 的调用参数. Category: Python Decorator 与 Type Annotation. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_311.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_e4240ec70bc142c2734993b608154c5e5e3542e764ffbbc4ffc6132bd8412eb2",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_311",
+    "category": "Python Decorator 与 Type Annotation",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 311,
+    "source_sha256": "407edf4d93d3b85e7f9692373fa203892f22e6595be683828f8343b3a68c2f4e"
+  },
+  "collection": "codeql_python_metaops"
+}

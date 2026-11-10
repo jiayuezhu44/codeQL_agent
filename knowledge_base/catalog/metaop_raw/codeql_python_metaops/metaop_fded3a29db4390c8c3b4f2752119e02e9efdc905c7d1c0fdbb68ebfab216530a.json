@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fded3a29db4390c8c3b4f2752119e02e9efdc905c7d1c0fdbb68ebfab216530a",
+  "raw_text": "/**\n * @name python_metaop_136\n * @description Generated final CodeQL for MetaOp: 检查变量是否为函数参数\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_136\n */\n\nimport python\n\nfrom Variable v\nwhere v.isParameter()\nselect v, \"Variable is a function parameter.\"\n",
+  "text": "# 检查变量是否为函数参数\n\nCapability: 检查变量是否为函数参数. Category: Python Variable 与 Scope. Implementation description: Generated final CodeQL for MetaOp: 检查变量是否为函数参数 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_136\n * @description Generated final CodeQL for MetaOp: 检查变量是否为函数参数\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_136\n */\n\nimport python\n\nfrom Variable v\nwhere v.isParameter()\nselect v, \"Variable is a function parameter.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_136",
+    "name": "检查变量是否为函数参数",
+    "description": "Capability: 检查变量是否为函数参数. Category: Python Variable 与 Scope. Implementation description: Generated final CodeQL for MetaOp: 检查变量是否为函数参数 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_136.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_fded3a29db4390c8c3b4f2752119e02e9efdc905c7d1c0fdbb68ebfab216530a",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_136",
+    "category": "Python Variable 与 Scope",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 136,
+    "source_sha256": "6e37900ce67495e3e21d3cb05262f1b9f63fca4e937addef21b7710da1ffd72f"
+  },
+  "collection": "codeql_python_metaops"
+}

@@ -1,0 +1,34 @@
+# Local secrets and agent state
+.env
+.env.*
+!.env.example
+/.codex/
+*.pem
+*.key
+
+# Installed dependencies and caches
+/.runtime/
+/codeql_runtime/
+.venv/
+venv/
+node_modules/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+/tools/codeql-lsp-mcp/dist/
+
+# Experiments and generated artifacts
+/output/
+/outputs/
+/tmp/
+/tmp_*
+/src.zip
+*.bqrs
+/datasets/**/database/
+/knowledge_base/chroma_db/
+/knowledge_base/raw_documents/
+/knowledge_base/reports/
+/datasets/**/database_build.json
+/datasets/**/database_build.log

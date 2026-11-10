@@ -1,0 +1,106 @@
+{
+  "schema_version": 1,
+  "rule_id": "hardcoded-token",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 5,
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_002",
+      "label": 1,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 8,
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 12,
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 17,
+      "start_line": 17,
+      "end_line": 23
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_005",
+      "label": 1,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 29,
+      "start_line": 29,
+      "end_line": 35
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_006",
+      "label": 0,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 39,
+      "start_line": 39,
+      "end_line": 45
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_007",
+      "label": 0,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 49,
+      "start_line": 49,
+      "end_line": 56
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_008",
+      "label": 0,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 59,
+      "start_line": 59,
+      "end_line": 59
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_009",
+      "label": 0,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 62,
+      "start_line": 62,
+      "end_line": 67
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_010",
+      "label": 0,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 70,
+      "start_line": 70,
+      "end_line": 75
+    },
+    {
+      "rule_id": "hardcoded-token",
+      "sample_id": "sample_011",
+      "label": 0,
+      "file_path": "hardcoded-token.py",
+      "anchor_line": 78,
+      "start_line": 78,
+      "end_line": 78
+    }
+  ]
+}

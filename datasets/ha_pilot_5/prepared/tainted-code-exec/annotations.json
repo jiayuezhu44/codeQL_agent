@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "rule_id": "tainted-code-exec",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "tainted-code-exec",
+      "sample_id": "sample_001",
+      "label": 0,
+      "file_path": "tainted-code-exec.py",
+      "anchor_line": 3,
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "rule_id": "tainted-code-exec",
+      "sample_id": "sample_002",
+      "label": 0,
+      "file_path": "tainted-code-exec.py",
+      "anchor_line": 7,
+      "start_line": 7,
+      "end_line": 7
+    },
+    {
+      "rule_id": "tainted-code-exec",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "tainted-code-exec.py",
+      "anchor_line": 11,
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "rule_id": "tainted-code-exec",
+      "sample_id": "sample_004",
+      "label": 0,
+      "file_path": "tainted-code-exec.py",
+      "anchor_line": 14,
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "rule_id": "tainted-code-exec",
+      "sample_id": "sample_005",
+      "label": 0,
+      "file_path": "tainted-code-exec.py",
+      "anchor_line": 18,
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "rule_id": "tainted-code-exec",
+      "sample_id": "sample_006",
+      "label": 1,
+      "file_path": "tainted-code-exec.py",
+      "anchor_line": 22,
+      "start_line": 22,
+      "end_line": 22
+    }
+  ]
+}

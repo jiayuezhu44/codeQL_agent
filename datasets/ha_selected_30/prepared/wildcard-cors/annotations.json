@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "rule_id": "wildcard-cors",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "wildcard-cors",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "wildcard-cors.py",
+      "anchor_line": 12,
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "rule_id": "wildcard-cors",
+      "sample_id": "sample_002",
+      "label": 1,
+      "file_path": "wildcard-cors.py",
+      "anchor_line": 21,
+      "start_line": 21,
+      "end_line": 21
+    },
+    {
+      "rule_id": "wildcard-cors",
+      "sample_id": "sample_003",
+      "label": 0,
+      "file_path": "wildcard-cors.py",
+      "anchor_line": 30,
+      "start_line": 30,
+      "end_line": 30
+    },
+    {
+      "rule_id": "wildcard-cors",
+      "sample_id": "sample_004",
+      "label": 0,
+      "file_path": "wildcard-cors.py",
+      "anchor_line": 38,
+      "start_line": 38,
+      "end_line": 38
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rule_id": "regex_dos",
+  "language": "python",
+  "description": "Detected usage of re.compile with an inefficient regular expression. This can lead to regular expression denial of service, which can result in service down time. Instead, check all regexes or use safer alternatives such as pyre2.",
+  "source_dir": "source",
+  "annotations_file": "annotations.json",
+  "database_dir": "database"
+}

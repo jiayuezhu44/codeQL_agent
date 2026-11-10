@@ -1,0 +1,142 @@
+{
+  "schema_version": 1,
+  "rule_id": "unspecified-open-encoding",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 3,
+      "start_line": 3,
+      "end_line": 3
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_002",
+      "label": 1,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 8,
+      "start_line": 8,
+      "end_line": 8
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 15,
+      "start_line": 15,
+      "end_line": 16
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 21,
+      "start_line": 21,
+      "end_line": 22
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_005",
+      "label": 1,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 26,
+      "start_line": 26,
+      "end_line": 26
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_006",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 31,
+      "start_line": 31,
+      "end_line": 31
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_007",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 36,
+      "start_line": 36,
+      "end_line": 36
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_008",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 41,
+      "start_line": 41,
+      "end_line": 41
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_009",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 46,
+      "start_line": 46,
+      "end_line": 46
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_010",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 51,
+      "start_line": 51,
+      "end_line": 51
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_011",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 56,
+      "start_line": 56,
+      "end_line": 56
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_012",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 61,
+      "start_line": 61,
+      "end_line": 61
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_013",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 66,
+      "start_line": 66,
+      "end_line": 66
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_014",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 71,
+      "start_line": 71,
+      "end_line": 71
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "sample_id": "sample_015",
+      "label": 0,
+      "file_path": "unspecified-open-encoding.py",
+      "anchor_line": 76,
+      "start_line": 76,
+      "end_line": 76
+    }
+  ]
+}

@@ -1,0 +1,92 @@
+import python
+/**
+ * 判断父类表达式是否对应指定类名
+ *
+ * 支持:
+ * class A(Entity)
+ * class A(Entity[T])
+ */
+predicate isClassNameExpr(Expr expr, string className) {
+    // 普通继承:
+    // Entity
+    (
+        expr instanceof Name
+        and
+        expr.(Name).getId() = className
+    )
+    or
+    // 泛型继承:
+    // Entity[T]
+    (
+        expr instanceof Subscript
+        and
+        expr.(Subscript).getValue() instanceof Name
+        and
+        expr.(Subscript).getValue().(Name).getId() = className
+    )
+}
+/**
+ * 根据类名判断是否直接继承
+ *
+ * 示例:
+ * class A(DataUpdateCoordinator)
+ * class A(DataUpdateCoordinator[MyData])
+ */
+predicate isDirectSubclassByName(Class c, string parentName) {
+
+    exists(Expr base |
+        base = c.getABase()
+        and
+        isClassNameExpr(base, parentName)
+    )
+}
+/**
+ * 根据 Class 对象判断是否直接继承
+ */
+predicate isDirectSubclassByClass(Class c, Class parent) {
+
+    exists(Expr base |
+        base = c.getABase()
+        and
+        isClassNameExpr(base, parent.getName())
+    )
+}
+/**
+ * 根据类名判断是否间接继承
+ *
+ * 示例:
+ *
+ * class A(B)
+ * class B(Entity)
+ *
+ * A is subclass of Entity
+ */
+predicate isSubclassByName(Class c, string parentName) {
+    // 直接继承
+    isDirectSubclassByName(c, parentName)
+    or
+    // 间接继承
+    exists(Class base |
+        isDirectSubclassByClass(c, base)
+        and
+        isSubclassByName(base, parentName)
+    )
+}
+/**
+ * 根据 Class 对象判断是否间接继承
+ */
+predicate isSubclassByClass(Class c, Class parent) {
+    // 直接继承
+    isDirectSubclassByClass(c, parent)
+    or
+    // 间接继承
+    exists(Class base |
+        isDirectSubclassByClass(c, base)
+        and
+        isSubclassByClass(base, parent)
+    )
+}
+from Class c
+where
+    isSubclassByName(c, "待填充")
+select c

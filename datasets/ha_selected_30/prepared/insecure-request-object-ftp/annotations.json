@@ -1,0 +1,70 @@
+{
+  "schema_version": 1,
+  "rule_id": "insecure-request-object-ftp",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 5,
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_002",
+      "label": 0,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 9,
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 13,
+      "start_line": 13,
+      "end_line": 13
+    },
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 15,
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_005",
+      "label": 0,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 19,
+      "start_line": 19,
+      "end_line": 19
+    },
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_006",
+      "label": 1,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 23,
+      "start_line": 23,
+      "end_line": 24
+    },
+    {
+      "rule_id": "insecure-request-object-ftp",
+      "sample_id": "sample_007",
+      "label": 0,
+      "file_path": "insecure-request-object-ftp.py",
+      "anchor_line": 27,
+      "start_line": 27,
+      "end_line": 28
+    }
+  ]
+}

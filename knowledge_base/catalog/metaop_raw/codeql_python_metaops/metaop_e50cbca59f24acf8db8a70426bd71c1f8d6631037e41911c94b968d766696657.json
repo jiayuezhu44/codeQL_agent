@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e50cbca59f24acf8db8a70426bd71c1f8d6631037e41911c94b968d766696657",
+  "raw_text": "import python\n\nfrom Function f\nwhere f.getPositionalParameterCount() = 2\nselect f, f.getPositionalParameterCount(), \"Function has this many declared non-star parameters.\"\n",
+  "text": "# 获取函数形式参数数量\n\nCapability: 获取函数形式参数数量. Category: Python Function 与 Method. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\n\nfrom Function f\nwhere f.getPositionalParameterCount() = 2\nselect f, f.getPositionalParameterCount(), \"Function has this many declared non-star parameters.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_077",
+    "name": "获取函数形式参数数量",
+    "description": "Capability: 获取函数形式参数数量. Category: Python Function 与 Method. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_077.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_e50cbca59f24acf8db8a70426bd71c1f8d6631037e41911c94b968d766696657",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_077",
+    "category": "Python Function 与 Method",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 77,
+    "source_sha256": "751a5a2c38b7b71605f4b2649fd8347ae796924434979fa197b411300906cf22"
+  },
+  "collection": "codeql_python_metaops"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3019abba0e725c34c5ed6375d2f893006c55215060409bcff7d38330b29cc53e",
+  "raw_text": "/**\n * @name python_metaop_048_enum\n * @description Generated final CodeQL for MetaOp: 检查类是否为 enum 类\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_048_enum\n */\n\nimport python\n\nfrom Class c, Expr base\nwhere\n  base = c.getABase() and\n  (base.toString() = \"Enum\" or base.toString().matches(\"%.Enum\") or base.toString().matches(\"%IntEnum%\") or base.toString().matches(\"%StrEnum%\"))\nselect c, base, \"Class inherits from an enum base.\"\n",
+  "text": "# 检查类是否为 enum 类\n\nCapability: 检查类是否为 enum 类. Category: Python Class. Implementation description: Generated final CodeQL for MetaOp: 检查类是否为 enum 类 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_048_enum\n * @description Generated final CodeQL for MetaOp: 检查类是否为 enum 类\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_048_enum\n */\n\nimport python\n\nfrom Class c, Expr base\nwhere\n  base = c.getABase() and\n  (base.toString() = \"Enum\" or base.toString().matches(\"%.Enum\") or base.toString().matches(\"%IntEnum%\") or base.toString().matches(\"%StrEnum%\"))\nselect c, base, \"Class inherits from an enum base.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_048",
+    "name": "检查类是否为 enum 类",
+    "description": "Capability: 检查类是否为 enum 类. Category: Python Class. Implementation description: Generated final CodeQL for MetaOp: 检查类是否为 enum 类 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_048.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_3019abba0e725c34c5ed6375d2f893006c55215060409bcff7d38330b29cc53e",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_048",
+    "category": "Python Class",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 48,
+    "source_sha256": "6af99201b108dc6c2039872f71514bd31e4dc17905ee3fbadbafdac0e87d4080"
+  },
+  "collection": "codeql_python_metaops"
+}

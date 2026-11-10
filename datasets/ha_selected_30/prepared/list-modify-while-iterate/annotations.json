@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "rule_id": "list-modify-while-iterate",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "list-modify-while-iterate",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "list-modify-iterating.py",
+      "anchor_line": 3,
+      "start_line": 3,
+      "end_line": 7
+    },
+    {
+      "rule_id": "list-modify-while-iterate",
+      "sample_id": "sample_002",
+      "label": 1,
+      "file_path": "list-modify-iterating.py",
+      "anchor_line": 11,
+      "start_line": 11,
+      "end_line": 13
+    },
+    {
+      "rule_id": "list-modify-while-iterate",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "list-modify-iterating.py",
+      "anchor_line": 17,
+      "start_line": 17,
+      "end_line": 19
+    },
+    {
+      "rule_id": "list-modify-while-iterate",
+      "sample_id": "sample_004",
+      "label": 0,
+      "file_path": "list-modify-iterating.py",
+      "anchor_line": 23,
+      "start_line": 23,
+      "end_line": 25
+    },
+    {
+      "rule_id": "list-modify-while-iterate",
+      "sample_id": "sample_005",
+      "label": 0,
+      "file_path": "list-modify-iterating.py",
+      "anchor_line": 30,
+      "start_line": 30,
+      "end_line": 32
+    },
+    {
+      "rule_id": "list-modify-while-iterate",
+      "sample_id": "sample_006",
+      "label": 1,
+      "file_path": "list-modify-iterating.py",
+      "anchor_line": 35,
+      "start_line": 35,
+      "end_line": 37
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+import python
+predicate getDirectBaseClass(Class child, Class parent) {
+    exists(Name n |
+        child.getABase() = n
+        and
+        parent.getName() = n.getId()
+    )
+}
+from Class c, Class parent
+where
+    getDirectBaseClass(c, parent)
+select
+    c,
+    parent

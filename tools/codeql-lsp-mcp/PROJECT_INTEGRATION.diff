@@ -1,0 +1,402 @@
+--- before/src/agent_backends/__init__.py
++++ after/src/agent_backends/__init__.py
+@@ -16,6 +16,7 @@
+     "full", "no_tools", "no_lsp", "no_docs", "no_ast",
+     "no_rag", "no_rag_no_feedback", "rag_atomic", "rag_whole",
+     "rag_atomic_no_metaop", "rag_whole_no_metaop",
++    "rag_atomic_mcp", "rag_whole_mcp",
+ )
+ 
+ 
+--- before/src/agent_backends/codex_backend.py
++++ after/src/agent_backends/codex_backend.py
+@@ -11,7 +11,7 @@
+ from typing import Dict, List, Optional
+ 
+ from . import AgentBackend
+-from config import CHROMA_AUTH_TOKEN, CHROMA_HOST, CHROMA_PORT, CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
++from config import CHROMA_AUTH_TOKEN, CHROMA_HOST, CHROMA_PORT, CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH, CODEQL_PATH
+ from . import codex_prompt_my6 as prompts
+ 
+ # Ablation modes that skip Chroma MCP setup
+@@ -310,7 +310,7 @@
+     def _prompt_mode(self) -> str:
+         if self.ablation_mode in ("no_tools", "no_rag", "no_rag_no_feedback", "no_docs"):
+             return "no_rag"
+-        if self.ablation_mode in ("rag_whole", "rag_whole_no_metaop"):
++        if self.ablation_mode in ("rag_whole", "rag_whole_no_metaop", "rag_whole_mcp"):
+             return "rag_whole"
+         return "rag_atomic"
+ 
+@@ -402,6 +402,7 @@
+                 include_dataflow_skeleton=include_dataflow_skeleton,
+                 include_ast=self.ablation_mode != "no_rag_no_feedback")
+         common = dict(
++            use_codeql_mcp=self.ablation_mode in ("rag_atomic_mcp", "rag_whole_mcp"),
+             phase1_output=phase1_output,
+             ast_output=ast_output,
+             include_dataflow_skeleton=include_dataflow_skeleton,
+@@ -435,6 +436,7 @@
+                 previous_query=previous_query, phase1_output=phase1_output,
+                 ast_output=ast_output)
+         common = dict(
++            use_codeql_mcp=self.ablation_mode in ("rag_atomic_mcp", "rag_whole_mcp"),
+             previous_query=previous_query,
+             phase1_output=phase1_output,
+             ast_output=ast_output,
+@@ -480,7 +482,11 @@
+                 "startup_timeout_sec": 60,
+             }
+         if include_codeql:
+-            servers["codeql"] = {"command": "node", "args": [f"{CODEQL_LSP_MCP_PATH}/dist/index.js"]}
++            servers["codeql"] = {
++                "command": "node",
++                "args": [str(Path(CODEQL_LSP_MCP_PATH).resolve() / "dist" / "index.js")],
++                "env": {"CODEQL_PATH": os.path.abspath(CODEQL_PATH)},
++            }
+         overrides = {"mcp_servers": servers,
+                      "model_reasoning_effort": self.model_reasoning_effort or "medium"}
+         # Keep provider routing, but exclude global MCP, instructions and project settings.
+--- before/src/agent_backends/codex_prompt_my6.py
++++ after/src/agent_backends/codex_prompt_my6.py
+@@ -5,6 +5,7 @@
+ """
+ 
+ import os
++from pathlib import Path
+ 
+ try:
+     from .prompt_helpers_my6 import (
+@@ -116,7 +117,7 @@
+     qll_collection: str = "",
+     metaop_collection: str = "",
+     catalog_name: str = "",
+-    heading: str = "### Knowledge Sources (use only those required)", include_metaops: bool = True) -> str:
++    heading: str = "### Knowledge Sources (use only those required)", include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
+     """Seven logical knowledge sources; the QL/QLL split may share one Chroma collection."""
+     metaop_source_description = (
+@@ -140,7 +141,7 @@
+ Retrieval decision: uncertain API usage -> API docs, then QLL if needed;
+ missing detection composition/reusable pattern with known APIs -> {knowledge_kind}.
+ Do not search when existing verified evidence is sufficient.
+-Do not use CodeQL LSP. Use Chroma only for knowledge retrieval.
++{'Use CodeQL MCP for query development. Use Chroma only for knowledge retrieval.' if use_codeql_mcp else 'Do not use CodeQL LSP. Use Chroma only for knowledge retrieval.'}
+ Collection names are supplied by the workflow. Do not call collection or MCP
+ resource listing tools; use only `chroma_query_documents` and
+ `chroma_get_documents` for Chroma retrieval.
+@@ -343,6 +344,53 @@
+ """
+ 
+ 
++
++def codeql_mcp_initial_guidance(query_path: str) -> str:
++    """Adapted from QLCoder codex_prompts.phase3_full: initial LSP checks."""
++    uri = Path(query_path).resolve().as_uri()
++    return f"""
++### CodeQL MCP: Initial Syntax Check and Development
++Query file: {query_path}
++CodeQL MCP file_uri: {uri}
++
++1. Save the complete query using an available file-writing tool.
++2. Open it with codeql_open_file(file_uri, content), passing the full current
++   query text. After edits, synchronize that text with codeql_update_file.
++3. MANDATORY: use codeql_diagnostics to check errors and warnings.
++4. For errors, use codeql_hover for types and signatures, codeql_complete for
++   suggestions, and codeql_definition for library definitions.
++   Tool line and character positions are zero-based.
++5. Fix issues and re-run diagnostics after synchronizing changes.
++6. Use codeql_format for formatting; apply returned edits and save the file.
++
++LSP document updates do not save the query to disk. Save the final complete
++query using a file-writing tool before returning QUERY_FILE_PATH.
++The outer workflow still performs formal compilation, execution and evaluation.
++"""
++
++
++def codeql_mcp_refinement_guidance(query_path: str) -> str:
++    """Adapted from QLCoder codex_prompts.refinement_full: optional LSP help."""
++    uri = Path(query_path).resolve().as_uri()
++    return f"""
++#### Practical CodeQL MCP Development Process
++Query file: {query_path}
++CodeQL MCP file_uri: {uri}
++
++1. Write the complete revised query using an available file-writing tool.
++2. VALIDATE WITH LSP (optional): open the current query with codeql_open_file,
++   providing file_uri and full content; synchronize edits with codeql_update_file.
++   Check codeql_diagnostics; use codeql_hover and codeql_complete for help.
++3. Complete the query first, validate second. Preserve correct logic from feedback.
++4. Use codeql_definition for library symbols and codeql_references when useful.
++   Tool line and character positions are zero-based. Formatting is optional.
++5. After LSP work, save the final complete query to disk. LSP updates only change
++   the in-memory document; formatting returns edits that must be applied.
++
++Use tools when helpful, not as mandatory checkpoints. Do not let tool usage
++block query completion. The outer workflow still compiles, executes and evaluates.
++"""
++
+ def phase3_no_rag(task, phase1_output: str = "", ast_output: str = "",
+                   include_dataflow_skeleton: bool = False,
+                   include_ast: bool = True) -> str:
+@@ -362,13 +410,13 @@
+                            guides_collection: str = "codeql_language_guides",
+                            reference_collection: str = "codeql_ql_reference",
+                            catalog_name: str = "QL / MetaOp catalog",
+-                           include_dataflow_skeleton: bool = False, include_metaops: bool = True) -> str:
++                           include_dataflow_skeleton: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
+     path = _ql_path(task, 1)
+     return (metaop_policy(include_metaops) + _phase3_header(task, phase1_output, ast_output)
+             + phase3_knowledge_sources(guides_collection, reference_collection,
+                                       python_stdlib_collection, local_queries_collection,
+-                                      qll_collection, metaop_collection, include_metaops=include_metaops)
++                                      qll_collection, metaop_collection, include_metaops=include_metaops, use_codeql_mcp=use_codeql_mcp)
+             + _exact_reuse(metaop_collection, include_metaops=include_metaops)
+             + f"""
+ ### Step 2: API Questions for Planned Atomic Capabilities
+@@ -384,6 +432,7 @@
+ Reuse verified patterns, implement remaining requirements, and write the query.
+ """ + query_skeleton()
+         + (dataflow_query_skeleton_detailed() if include_dataflow_skeleton else "")
++        + (codeql_mcp_initial_guidance(path) if use_codeql_mcp else "")
+         + phase3_expected_output(path))
+ 
+ 
+@@ -392,13 +441,13 @@
+                            metaop_collection: str = "", python_stdlib_collection: str = "codeql_python_stdlib",
+                           guides_collection: str = "codeql_language_guides",
+                           reference_collection: str = "codeql_ql_reference",
+-                          include_dataflow_skeleton: bool = False, include_metaops: bool = True) -> str:
++                          include_dataflow_skeleton: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
+     path = _ql_path(task, 1)
+     return (metaop_policy(include_metaops) + _phase3_header(task, phase1_output, ast_output)
+             + phase3_knowledge_sources(guides_collection, reference_collection,
+                                       python_stdlib_collection, local_queries_collection,
+-                                      qll_collection, metaop_collection, include_metaops=include_metaops)
++                                      qll_collection, metaop_collection, include_metaops=include_metaops, use_codeql_mcp=use_codeql_mcp)
+             + _exact_reuse(metaop_collection, include_metaops=include_metaops)
+             + f"""
+ ### Step 2: API Lookup and Implementation
+@@ -411,6 +460,7 @@
+ Reuse verified {knowledge_kind} code where applicable and implement the entire rule.
+ """ + query_skeleton()
+         + (dataflow_query_skeleton_detailed() if include_dataflow_skeleton else "")
++        + (codeql_mcp_initial_guidance(path) if use_codeql_mcp else "")
+         + phase3_expected_output(path))
+ 
+ 
+@@ -430,7 +480,7 @@
+ 
+ def _retry_header(task, previous_feedback: str, iteration: int,
+                   previous_query: str = "", phase1_output: str = "",
+-                  ast_output: str = "", collection_name: str = "") -> str:
++                  ast_output: str = "", collection_name: str = "", use_codeql_mcp: bool = False) -> str:
+     cache_instruction = (
+         "A complete Phase 1 plan is already supplied above; reuse it directly. "
+         "Do not retrieve the Chroma plan cache again."
+@@ -481,7 +531,7 @@
+ 
+ ### Step 4: Retrieve Missing Evidence and Revise
+ Reuse already verified evidence and follow the mode-specific retrieval guidance below.
+-Use Chroma for missing evidence only; do not use CodeQL LSP.
++{'Use Chroma for missing evidence only; use CodeQL MCP for query development.' if use_codeql_mcp else 'Use Chroma for missing evidence only; do not use CodeQL LSP.'}
+ Read the previous QL, preserve correct predicates, and write the complete revision.
+ 
+ """
+@@ -553,15 +603,15 @@
+                                reference_collection: str = "codeql_ql_reference",
+                                catalog_name: str = "QL / MetaOp catalog",
+                                ql_metaop_catalog: str = "", *, collection_name: str = "",
+-                               enable_catalog_rematch: bool = False, include_metaops: bool = True) -> str:
++                               enable_catalog_rematch: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
+     return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase1_output, ast_output,
+-                          collection_name=collection_name)
++                          collection_name=collection_name, use_codeql_mcp=use_codeql_mcp)
+             + phase3_knowledge_sources(guides_collection, reference_collection,
+                                       python_stdlib_collection, local_queries_collection,
+                                       qll_collection, metaop_collection,
+                                       catalog_name if enable_catalog_rematch and ql_metaop_catalog.strip() else "",
+-                                      include_metaops=include_metaops, heading="#### Knowledge Sources (use only those required)")
++                                      include_metaops=include_metaops, heading="#### Knowledge Sources (use only those required)", use_codeql_mcp=use_codeql_mcp)
+             + (f"\n## {knowledge_kind} Catalog (explicit rematch)\n{ql_metaop_catalog}\n"
+                if enable_catalog_rematch and ql_metaop_catalog.strip() else "")
+             + _exact_reuse(metaop_collection,
+@@ -579,7 +629,8 @@
+         + """
+ ### Step 5: Save and Hand Off
+ Compilation and semantic tests are handled by the workflow after the file is saved.
+-""" + refinement_expected_output(_ql_path(task, iteration)))
++""" + (codeql_mcp_refinement_guidance(_ql_path(task, iteration)) if use_codeql_mcp else "")
++        + refinement_expected_output(_ql_path(task, iteration)))
+ 
+ 
+ def refinement_with_rag_whole(task, previous_feedback: str, iteration: int,
+@@ -590,14 +641,14 @@
+                               python_stdlib_collection: str = "codeql_python_stdlib",
+                               guides_collection: str = "codeql_language_guides",
+                               reference_collection: str = "codeql_ql_reference",
+-                              *, collection_name: str = "", include_metaops: bool = True) -> str:
++                              *, collection_name: str = "", include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
+     return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase1_output, ast_output,
+-                          collection_name=collection_name)
++                          collection_name=collection_name, use_codeql_mcp=use_codeql_mcp)
+             + phase3_knowledge_sources(guides_collection, reference_collection,
+                                       python_stdlib_collection, local_queries_collection,
+                                       qll_collection, metaop_collection,
+-                                      include_metaops=include_metaops, heading="#### Knowledge Sources (use only those required)")
++                                      include_metaops=include_metaops, heading="#### Knowledge Sources (use only those required)", use_codeql_mcp=use_codeql_mcp)
+             + _exact_reuse(metaop_collection,
+                            include_metaops=include_metaops, heading="#### Reuse Phase 1 Selected QL / MetaOp Sources")
+             + f"""#### API / QLL Verification
+@@ -611,7 +662,8 @@
+         + """
+ ### Step 5: Save and Hand Off
+ Compilation and semantic tests are handled by the workflow after the file is saved.
+-""" + refinement_expected_output(_ql_path(task, iteration)))
++""" + (codeql_mcp_refinement_guidance(_ql_path(task, iteration)) if use_codeql_mcp else "")
++        + refinement_expected_output(_ql_path(task, iteration)))
+ 
+ 
+ # Compatibility aliases for older workflow imports.
+--- before/src/config.py
++++ after/src/config.py
+@@ -16,7 +16,10 @@
+     "LIBRARY_QLPACK_PATH",
+     f"{_CODEQL_HOME}/qlpacks/codeql/python-all/7.2.7/semmle",
+ )
+-CODEQL_LSP_MCP_PATH = os.environ.get("CODEQL_LSP_MCP_PATH", "/path/to/codeql-lsp-mcp")
++CODEQL_LSP_MCP_PATH = os.environ.get(
++    "CODEQL_LSP_MCP_PATH",
++    os.path.join(QL_CODER_ROOT_DIR, "tools", "codeql-lsp-mcp"),
++)
+ CODEQL_PATH = os.environ.get(
+     "CODEQL_PATH",
+     os.path.join(_CODEQL_HOME, "codeql.exe" if os.name == "nt" else "codeql"),
+--- before/scripts/run_pilot_experiments.py
++++ after/scripts/run_pilot_experiments.py
+@@ -1,4 +1,4 @@
+-"""Run the FIRST CSV example once in each of five modes (sequentially)."""
++"""Run the selected CSV example once in each of eight modes (sequentially)."""
+ 
+ import argparse
+ import csv
+@@ -10,7 +10,7 @@
+ from datetime import datetime
+ 
+ ROOT = Path(__file__).resolve().parents[1]
+-MODES = ("no_rag", "no_rag_no_feedback", "rag_atomic", "rag_whole", "rag_atomic_no_metaop", "rag_whole_no_metaop")
++MODES = ("no_rag", "no_rag_no_feedback", "rag_atomic", "rag_whole", "rag_atomic_no_metaop", "rag_whole_no_metaop", "rag_atomic_mcp", "rag_whole_mcp")
+ 
+ 
+ def main():
+--- before/tests/test_pilot_modes.py
++++ after/tests/test_pilot_modes.py
+@@ -42,6 +42,12 @@
+                            backend.create_phase3_initial_prompt(self.task, False, "", phase1_output="plan"),
+                            backend.create_refinement_prompt(self.task, "feedback", 2, "", phase1_output="plan",
+                                                             enable_catalog_rematch=True)]
++                if mode.endswith("_mcp"):
++                    self.assertEqual(backend._prompt_mode(), mode.removesuffix("_mcp"))
++                    for prompt in prompts[1:]:
++                        self.assertIn("codeql_diagnostics", prompt)
++                        self.assertIn("file:///", prompt)
++                        self.assertNotIn("do not use codeql lsp", prompt.lower())
+                 for prompt in prompts:
+                     self.assertNotIn("{knowledge_kind}", prompt)
+                 if mode.endswith("_no_metaop"):
+@@ -52,10 +58,10 @@
+                     if "atomic" in mode:
+                         self.assertIn("ql:visible", prompts[0])
+                         self.assertIn("ql:visible", prompts[2])
+-                elif mode == "rag_atomic":
++                elif mode in ("rag_atomic", "rag_atomic_mcp"):
+                     self.assertIn("METAOP_SECRET", prompts[0])
+                     self.assertIn("METAOP_SECRET", prompts[2])
+-                elif mode == "rag_whole":
++                elif mode in ("rag_whole", "rag_whole_mcp"):
+                     self.assertIn("codeql_python_metaops", prompts[0])
+                 elif mode == "no_rag_no_feedback":
+                     self.assertNotIn("## Feedback", prompts[2])
+@@ -71,7 +77,11 @@
+                          tomllib.loads(backend.config_args[i])[backend.config_args[i].split("=", 1)[0]]
+                          for i in range(1, len(backend.config_args), 2)}
+             servers = overrides["mcp_servers"]
+-            self.assertNotIn("codeql", servers)
++            if mode.endswith("_mcp"):
++                self.assertIn("codeql", servers)
++                self.assertIn("CODEQL_PATH", servers["codeql"]["env"])
++            else:
++                self.assertNotIn("codeql", servers)
+             if mode in ("no_rag", "no_rag_no_feedback"):
+                 self.assertEqual({}, servers)
+             elif mode.endswith("_no_metaop"):
+@@ -89,10 +99,10 @@
+     def test_runner_defaults_to_first_row_only(self):
+         result = subprocess.run([sys.executable, str(ROOT / "scripts/run_pilot_experiments.py"), "--dry-run"],
+                                 capture_output=True, text=True, check=True)
+-        self.assertEqual(result.stdout.count("--task "), 6)
+-        self.assertEqual(result.stdout.count("--max-iteration 5"), 6)
++        self.assertEqual(result.stdout.count("--task "), 8)
++        self.assertEqual(result.stdout.count("--max-iteration 5"), 8)
+         self.assertNotIn("sqlalchemy-sql-injection", result.stdout)
+-        self.assertIn("First example only: eval-detected", result.stdout)
++        self.assertIn("Example 1: eval-detected", result.stdout)
+ 
+ 
+ class ReadOnlyMCPTest(unittest.IsolatedAsyncioTestCase):
+diff --git a/package.json b/package.json
+index c09351d..357c677 100644
+--- a/package.json
++++ b/package.json
+@@ -13,7 +13,7 @@
+         "@modelcontextprotocol/sdk": "^1.26.0",
+         "vscode-jsonrpc": "^8.2.0",
+         "vscode-languageserver": "^9.0.1",
+-        "vscode-languageserver-protocol": "^3.17.5"
++        "vscode-languageserver-protocol": "3.17.5"
+     },
+     "devDependencies": {
+         "@types/node": "^20.11.0",
+diff --git a/src/codeql-lsp-client.ts b/src/codeql-lsp-client.ts
+index 695318e..2adb19c 100644
+--- a/src/codeql-lsp-client.ts
++++ b/src/codeql-lsp-client.ts
+@@ -1,3 +1,4 @@
++import { pathToFileURL } from "node:url";
+ import { spawn, ChildProcess, ChildProcessWithoutNullStreams } from "child_process";
+ import {
+     createMessageConnection,
+@@ -222,15 +223,15 @@ export class CodeQLLanguageServer {
+                     workspaceFolders: true,
+                 },
+             },
+-            rootUri: this.workspaceFolders.length > 0 ? `file://${this.workspaceFolders[0]}` : `file://${process.cwd()}`,
++            rootUri: this.workspaceFolders.length > 0 ? pathToFileURL(this.workspaceFolders[0]).href : pathToFileURL(process.cwd()).href,
+             workspaceFolders: this.workspaceFolders.length > 0
+                 ? this.workspaceFolders.map((folder, index) => ({
+-                    uri: `file://${folder}`,
++                    uri: pathToFileURL(folder).href,
+                     name: `workspace${index}`,
+                 }))
+                 : [
+                     {
+-                        uri: `file://${process.cwd()}`,
++                        uri: pathToFileURL(process.cwd()).href,
+                         name: "workspace",
+                     },
+                 ],
+@@ -582,8 +583,8 @@ export class CodeQLLanguageServer {
+         }
+ 
+         // Build the added/removed lists
+-        const oldUris = oldFolders.map((f, i) => ({ uri: `file://${f}`, name: `workspace${i}` }));
+-        const newUris = folders.map((f, i) => ({ uri: `file://${f}`, name: `workspace${i}` }));
++        const oldUris = oldFolders.map((f, i) => ({ uri: pathToFileURL(f).href, name: `workspace${i}` }));
++        const newUris = folders.map((f, i) => ({ uri: pathToFileURL(f).href, name: `workspace${i}` }));
+ 
+         this.log(`Sending workspace/didChangeWorkspaceFolders`);
+         this.log(`Removing: ${JSON.stringify(oldUris)}`);

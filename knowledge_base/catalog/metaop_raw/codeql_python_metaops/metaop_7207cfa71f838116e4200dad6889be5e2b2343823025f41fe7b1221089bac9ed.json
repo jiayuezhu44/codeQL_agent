@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7207cfa71f838116e4200dad6889be5e2b2343823025f41fe7b1221089bac9ed",
+  "raw_text": "/**\n * @name python_metaop_242\n * @description Generated final CodeQL for MetaOp: 检查表达式是否为下标访问\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_242\n */\n\nimport python\n\nfrom Expr e\nwhere e instanceof Subscript\nselect e, \"Expression is a subscript access.\"\n",
+  "text": "# 检查表达式是否为下标访问\n\nCapability: 检查表达式是否为下标访问. Category: Python Expression 与 Operator. Implementation description: Generated final CodeQL for MetaOp: 检查表达式是否为下标访问 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_242\n * @description Generated final CodeQL for MetaOp: 检查表达式是否为下标访问\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_242\n */\n\nimport python\n\nfrom Expr e\nwhere e instanceof Subscript\nselect e, \"Expression is a subscript access.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_242",
+    "name": "检查表达式是否为下标访问",
+    "description": "Capability: 检查表达式是否为下标访问. Category: Python Expression 与 Operator. Implementation description: Generated final CodeQL for MetaOp: 检查表达式是否为下标访问 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_242.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_7207cfa71f838116e4200dad6889be5e2b2343823025f41fe7b1221089bac9ed",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_242",
+    "category": "Python Expression 与 Operator",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 242,
+    "source_sha256": "5e206e3b3b1725bb2d96acc0af8a7a8c5bc818642d46ccd784d109d53691f5ee"
+  },
+  "collection": "codeql_python_metaops"
+}

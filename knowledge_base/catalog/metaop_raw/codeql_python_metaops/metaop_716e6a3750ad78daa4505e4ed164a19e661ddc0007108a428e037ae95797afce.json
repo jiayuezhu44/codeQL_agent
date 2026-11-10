@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_716e6a3750ad78daa4505e4ed164a19e661ddc0007108a428e037ae95797afce",
+  "raw_text": "/**\n * @name python_metaop_067_async_function\n * @description Generated final CodeQL for MetaOp: 检查函数是否为 async function\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_067_async_function\n */\n\nimport python\n\nfrom Function f\nwhere f.isAsync()\nselect f, \"Function is async.\"\n",
+  "text": "# 检查函数是否为 async function\n\nCapability: 检查函数是否为 async function. Category: Python Function 与 Method. Implementation description: Generated final CodeQL for MetaOp: 检查函数是否为 async function Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_067_async_function\n * @description Generated final CodeQL for MetaOp: 检查函数是否为 async function\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_067_async_function\n */\n\nimport python\n\nfrom Function f\nwhere f.isAsync()\nselect f, \"Function is async.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_067",
+    "name": "检查函数是否为 async function",
+    "description": "Capability: 检查函数是否为 async function. Category: Python Function 与 Method. Implementation description: Generated final CodeQL for MetaOp: 检查函数是否为 async function Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_067.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_716e6a3750ad78daa4505e4ed164a19e661ddc0007108a428e037ae95797afce",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_067",
+    "category": "Python Function 与 Method",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 67,
+    "source_sha256": "18f72ec53e7264a94a7ea0f2bbe7e82460efdfb0feddb98eb77dd71e83d90e13"
+  },
+  "collection": "codeql_python_metaops"
+}

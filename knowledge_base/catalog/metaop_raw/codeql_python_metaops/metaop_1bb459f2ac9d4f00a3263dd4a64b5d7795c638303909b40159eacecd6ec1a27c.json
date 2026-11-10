@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1bb459f2ac9d4f00a3263dd4a64b5d7795c638303909b40159eacecd6ec1a27c",
+  "raw_text": "import python\npredicate isClassNameExpr(Expr expr, string className) {\n    (\n        expr instanceof Name\n        and\n        expr.(Name).getId() = className\n    )\n    or\n    (\n        expr instanceof Subscript\n        and\n        expr.(Subscript).getValue() instanceof Name\n        and\n        expr.(Subscript).getValue().(Name).getId() = className\n    )\n}\npredicate isDirectSubclass(Class c, Class parent) {\n    exists(Expr base |\n        base = c.getABase()\n        and\n        isClassNameExpr(base, parent.getName())\n    )\n}\npredicate isIndirectSubclass(Class c, Class parent) {\n    exists(Class middle |\n        isDirectSubclass(c, middle)\n        and\n        (\n            isDirectSubclass(middle, parent)\n            or\n            isIndirectSubclass(middle, parent)\n        )\n    )\n}\nfrom Class c, Class parent\nwhere\n    parent.getName() = \"待填充\"\n    and\n    isIndirectSubclass(c, parent)\nselect c\n",
+  "text": "# 检查类是否间接继承指定的 x 类\n\nCapability: 检查类是否间接继承指定的 x 类. Category: Python Class. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\npredicate isClassNameExpr(Expr expr, string className) {\n    (\n        expr instanceof Name\n        and\n        expr.(Name).getId() = className\n    )\n    or\n    (\n        expr instanceof Subscript\n        and\n        expr.(Subscript).getValue() instanceof Name\n        and\n        expr.(Subscript).getValue().(Name).getId() = className\n    )\n}\npredicate isDirectSubclass(Class c, Class parent) {\n    exists(Expr base |\n        base = c.getABase()\n        and\n        isClassNameExpr(base, parent.getName())\n    )\n}\npredicate isIndirectSubclass(Class c, Class parent) {\n    exists(Class middle |\n        isDirectSubclass(c, middle)\n        and\n        (\n            isDirectSubclass(middle, parent)\n            or\n            isIndirectSubclass(middle, parent)\n        )\n    )\n}\nfrom Class c, Class parent\nwhere\n    parent.getName() = \"待填充\"\n    and\n    isIndirectSubclass(c, parent)\nselect c\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_029",
+    "name": "检查类是否间接继承指定的 x 类",
+    "description": "Capability: 检查类是否间接继承指定的 x 类. Category: Python Class. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_029.txt",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_1bb459f2ac9d4f00a3263dd4a64b5d7795c638303909b40159eacecd6ec1a27c",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "ql_reference_fragment",
+    "meta_op_id": "python_metaop_029",
+    "category": "Python Class",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 29,
+    "source_sha256": "cc7406a0bb5b53f1dde1fa793cc101a00b4813e2c78b1b09deda92187b2e3d58"
+  },
+  "collection": "codeql_python_metaops"
+}

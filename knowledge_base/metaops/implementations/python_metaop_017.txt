@@ -1,0 +1,3 @@
+from Import i, Class c
+where c.contains(i)
+select i

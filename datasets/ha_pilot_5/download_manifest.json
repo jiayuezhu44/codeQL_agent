@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "source_manifest": "datasets/ha_pilot_5.csv",
+  "fetched_at": "2026-10-20T11:51:00.510802+00:00",
+  "task_count": 5,
+  "file_count": 10,
+  "records": [
+    {
+      "rule_id": "eval-detected",
+      "rule_file": "python/lang/security/audit/eval-detected.yaml",
+      "test_file": "python/lang/security/audit/eval-detected.py",
+      "files": [
+        {
+          "kind": "rule",
+          "path": "raw/python/lang/security/audit/eval-detected.yaml",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/security/audit/eval-detected.yaml",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/security/audit/eval-detected.yaml",
+          "sha256": "4a7d2769392c93fecb74a76b313b36b499c0ca22b42966d48f174761d85a5eec",
+          "bytes": 1263,
+          "existing_copy": "semgrep-rules/python/lang/security/audit/eval-detected.yaml",
+          "existing_sha256": "0ce3f2a0da106398520b1ab4bf87e142d3d49f369ccf14390290691eaa3d9479",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        },
+        {
+          "kind": "test",
+          "path": "raw/python/lang/security/audit/eval-detected.py",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/security/audit/eval-detected.py",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/security/audit/eval-detected.py",
+          "sha256": "d4e806bfeab29e1c12a42be9b510677ff8ea822fb705da97a1db09e8b0889d7e",
+          "bytes": 780,
+          "existing_copy": "semgrep-rules/python/lang/security/audit/eval-detected.py",
+          "existing_sha256": "71d87ef86af5ba6bf3dabe045099c658e333a8afe72a68560e5a82a85e126a63",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        }
+      ]
+    },
+    {
+      "rule_id": "unspecified-open-encoding",
+      "rule_file": "python/lang/best-practice/unspecified-open-encoding.yaml",
+      "test_file": "python/lang/best-practice/unspecified-open-encoding.py",
+      "files": [
+        {
+          "kind": "rule",
+          "path": "raw/python/lang/best-practice/unspecified-open-encoding.yaml",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/best-practice/unspecified-open-encoding.yaml",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/best-practice/unspecified-open-encoding.yaml",
+          "sha256": "4174ff27080cb33e9fa00200e4c96da659e9da5f43cbb3992fd571d62e2168a8",
+          "bytes": 1328,
+          "existing_copy": "semgrep-rules/python/lang/best-practice/unspecified-open-encoding.yaml",
+          "existing_sha256": "c6f91dc4472e29f6a79cffca66d0d449a70d1b0d77b13bc06d9bc8113dc6cf10",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        },
+        {
+          "kind": "test",
+          "path": "raw/python/lang/best-practice/unspecified-open-encoding.py",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/best-practice/unspecified-open-encoding.py",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/best-practice/unspecified-open-encoding.py",
+          "sha256": "c755c0fc81fa0c9d577471df5c2832bc51f41883c0c32595214313a78205ae85",
+          "bytes": 1631,
+          "existing_copy": "semgrep-rules/python/lang/best-practice/unspecified-open-encoding.py",
+          "existing_sha256": "a18dc266552d593bba9b5c9fbb65117cb0a19a134edf83aae8216f65fb85720e",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        }
+      ]
+    },
+    {
+      "rule_id": "tempfile-without-flush",
+      "rule_file": "python/lang/correctness/tempfile/flush.yaml",
+      "test_file": "python/lang/correctness/tempfile/flush.py",
+      "files": [
+        {
+          "kind": "rule",
+          "path": "raw/python/lang/correctness/tempfile/flush.yaml",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/correctness/tempfile/flush.yaml",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/correctness/tempfile/flush.yaml",
+          "sha256": "5933ea35191b7166bf82b8f2ad30aab1a618bda6bf1e5ec5a5c8c1d2f05b7a16",
+          "bytes": 2355,
+          "existing_copy": "semgrep-rules/python/lang/correctness/tempfile/flush.yaml",
+          "existing_sha256": "dd7e1cd4a982edf70992a4ce4b3c8f2f3872d66803fa302955e8c527d41a8a9a",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        },
+        {
+          "kind": "test",
+          "path": "raw/python/lang/correctness/tempfile/flush.py",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/correctness/tempfile/flush.py",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/lang/correctness/tempfile/flush.py",
+          "sha256": "022dbb6b7f9e0d231615575f017ceb06d25e6b8c83d2d75f3fcd6d5a571fc017",
+          "bytes": 2391,
+          "existing_copy": "semgrep-rules/python/lang/correctness/tempfile/flush.py",
+          "existing_sha256": "9a9aa912c8f4838942cb30882cb785adab6661cf11667f4cf3dcf12fb0c18e59",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        }
+      ]
+    },
+    {
+      "rule_id": "sqlalchemy-sql-injection",
+      "rule_file": "python/sqlalchemy/security/sqlalchemy-sql-injection.yaml",
+      "test_file": "python/sqlalchemy/security/sqlalchemy-sql-injection.py",
+      "files": [
+        {
+          "kind": "rule",
+          "path": "raw/python/sqlalchemy/security/sqlalchemy-sql-injection.yaml",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/sqlalchemy/security/sqlalchemy-sql-injection.yaml",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/sqlalchemy/security/sqlalchemy-sql-injection.yaml",
+          "sha256": "94efc2a706da4cc0fce95cf50e8ea65e0a0480503cd7d55c7841ed34905350de",
+          "bytes": 1845,
+          "existing_copy": "semgrep-rules/python/sqlalchemy/security/sqlalchemy-sql-injection.yaml",
+          "existing_sha256": "53eeb49658c67f06ed10a363f04be8f5a6568071ec20b271b54b6b1b21cd3f01",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        },
+        {
+          "kind": "test",
+          "path": "raw/python/sqlalchemy/security/sqlalchemy-sql-injection.py",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/sqlalchemy/security/sqlalchemy-sql-injection.py",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/sqlalchemy/security/sqlalchemy-sql-injection.py",
+          "sha256": "ab3575ab5d64ff1a0d2a5ddde194a2a00fc6d2d1f5f85b3630bdc3f11d3c5d97",
+          "bytes": 1382,
+          "existing_copy": "semgrep-rules/python/sqlalchemy/security/sqlalchemy-sql-injection.py",
+          "existing_sha256": "8ac4d8d7a5e6869540047ce0f244fc02edc5fe9bf1472aff15ef11928320255a",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-code-exec",
+      "rule_file": "python/aws-lambda/security/tainted-code-exec.yaml",
+      "test_file": "python/aws-lambda/security/tainted-code-exec.py",
+      "files": [
+        {
+          "kind": "rule",
+          "path": "raw/python/aws-lambda/security/tainted-code-exec.yaml",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/aws-lambda/security/tainted-code-exec.yaml",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/aws-lambda/security/tainted-code-exec.yaml",
+          "sha256": "6ffdf9d4cf4509b4fb5fc85e42d60b0009f6df98382304a801c67966577171ba",
+          "bytes": 1349,
+          "existing_copy": "semgrep-rules/python/aws-lambda/security/tainted-code-exec.yaml",
+          "existing_sha256": "95a30651bfec09c51e2b54e7c6ad105c7bd1be4258d72b8b6da9ed154512883d",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        },
+        {
+          "kind": "test",
+          "path": "raw/python/aws-lambda/security/tainted-code-exec.py",
+          "source_url": "https://github.com/semgrep/semgrep-rules/blob/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/aws-lambda/security/tainted-code-exec.py",
+          "raw_url": "https://raw.githubusercontent.com/semgrep/semgrep-rules/17e31e11ebac99fb7dfe1cd288f7a32151b6f3f9/python/aws-lambda/security/tainted-code-exec.py",
+          "sha256": "5a89cceaf294a8591ad568e5ff8a6ee2458b57c3c0dcb23443a192e1903ec158",
+          "bytes": 630,
+          "existing_copy": "semgrep-rules/python/aws-lambda/security/tainted-code-exec.py",
+          "existing_sha256": "b6eb55d820aff23bb3ffebddd0f22c03b8c5706fe142090efab0f91e2b0b05b0",
+          "byte_exact_match": false,
+          "content_match_normalized_newlines": true
+        }
+      ]
+    }
+  ]
+}

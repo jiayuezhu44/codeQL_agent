@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b0549ae6b0448692cc167867d3c5e43e44c63ffea2fc9170a3080ef0ce55fcab",
+  "raw_text": "/**\n * @name class_is_empty\n * @description Checks whether a class has no body statements except pass.\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/class-is-empty\n */\n\nimport python\n\nfrom Class c\nwhere not exists(Stmt s |\n  s = c.getAStmt() and\n  not s instanceof Pass\n)\nselect c, \"Class body is empty except for pass statements.\"\n",
+  "text": "# 检查类是否为空类\n\nCapability: 检查类是否为空类. Category: Python Class. Implementation description: Checks whether a class has no body statements except pass. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name class_is_empty\n * @description Checks whether a class has no body statements except pass.\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/class-is-empty\n */\n\nimport python\n\nfrom Class c\nwhere not exists(Stmt s |\n  s = c.getAStmt() and\n  not s instanceof Pass\n)\nselect c, \"Class body is empty except for pass statements.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_041",
+    "name": "检查类是否为空类",
+    "description": "Capability: 检查类是否为空类. Category: Python Class. Implementation description: Checks whether a class has no body statements except pass. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_041.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_b0549ae6b0448692cc167867d3c5e43e44c63ffea2fc9170a3080ef0ce55fcab",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_041",
+    "category": "Python Class",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 41,
+    "source_sha256": "4a64a58e6ac978a56863f6125b43197a90ace93a79cdf831d69d9eac4a11fc28"
+  },
+  "collection": "codeql_python_metaops"
+}

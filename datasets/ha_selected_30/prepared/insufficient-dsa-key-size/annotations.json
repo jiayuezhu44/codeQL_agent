@@ -1,0 +1,43 @@
+{
+  "schema_version": 1,
+  "rule_id": "insufficient-dsa-key-size",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "insufficient-dsa-key-size",
+      "sample_id": "sample_001",
+      "label": 0,
+      "file_path": "insufficient-dsa-key-size.py",
+      "anchor_line": 5,
+      "start_line": 5,
+      "end_line": 6
+    },
+    {
+      "rule_id": "insufficient-dsa-key-size",
+      "sample_id": "sample_002",
+      "label": 0,
+      "file_path": "insufficient-dsa-key-size.py",
+      "anchor_line": 9,
+      "start_line": 9,
+      "end_line": 10
+    },
+    {
+      "rule_id": "insufficient-dsa-key-size",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "insufficient-dsa-key-size.py",
+      "anchor_line": 13,
+      "start_line": 13,
+      "end_line": 14
+    },
+    {
+      "rule_id": "insufficient-dsa-key-size",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "insufficient-dsa-key-size.py",
+      "anchor_line": 17,
+      "start_line": 17,
+      "end_line": 18
+    }
+  ]
+}

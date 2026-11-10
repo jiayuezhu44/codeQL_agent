@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rule_id": "exec-injection",
+  "language": "python",
+  "description": "Detected user data flowing into exec. This is code injection and should be avoided.",
+  "source_dir": "source",
+  "annotations_file": "annotations.json",
+  "database_dir": "database"
+}

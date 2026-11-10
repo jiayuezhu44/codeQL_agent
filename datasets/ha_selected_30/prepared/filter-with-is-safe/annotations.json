@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "rule_id": "filter-with-is-safe",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "filter-with-is-safe",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "filter-with-is-safe.py",
+      "anchor_line": 20,
+      "start_line": 20,
+      "end_line": 20
+    },
+    {
+      "rule_id": "filter-with-is-safe",
+      "sample_id": "sample_002",
+      "label": 1,
+      "file_path": "filter-with-is-safe.py",
+      "anchor_line": 61,
+      "start_line": 61,
+      "end_line": 61
+    },
+    {
+      "rule_id": "filter-with-is-safe",
+      "sample_id": "sample_003",
+      "label": 0,
+      "file_path": "filter-with-is-safe.py",
+      "anchor_line": 99,
+      "start_line": 99,
+      "end_line": 99
+    },
+    {
+      "rule_id": "filter-with-is-safe",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "filter-with-is-safe.py",
+      "anchor_line": 126,
+      "start_line": 126,
+      "end_line": 126
+    },
+    {
+      "rule_id": "filter-with-is-safe",
+      "sample_id": "sample_005",
+      "label": 0,
+      "file_path": "filter-with-is-safe.py",
+      "anchor_line": 145,
+      "start_line": 145,
+      "end_line": 145
+    },
+    {
+      "rule_id": "filter-with-is-safe",
+      "sample_id": "sample_006",
+      "label": 0,
+      "file_path": "filter-with-is-safe.py",
+      "anchor_line": 172,
+      "start_line": 172,
+      "end_line": 172
+    }
+  ]
+}

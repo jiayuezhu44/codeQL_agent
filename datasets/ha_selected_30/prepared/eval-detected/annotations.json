@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "rule_id": "eval-detected",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_001",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 2,
+      "start_line": 2,
+      "end_line": 2
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_002",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 5,
+      "start_line": 5,
+      "end_line": 5
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_003",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 9,
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "eval-detected.py",
+      "anchor_line": 13,
+      "start_line": 13,
+      "end_line": 13
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_005",
+      "label": 1,
+      "file_path": "eval-detected.py",
+      "anchor_line": 18,
+      "start_line": 18,
+      "end_line": 18
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_006",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 24,
+      "start_line": 24,
+      "end_line": 24
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_007",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 27,
+      "start_line": 27,
+      "end_line": 27
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_008",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 30,
+      "start_line": 30,
+      "end_line": 30
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_009",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 33,
+      "start_line": 33,
+      "end_line": 33
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_010",
+      "label": 0,
+      "file_path": "eval-detected.py",
+      "anchor_line": 36,
+      "start_line": 36,
+      "end_line": 36
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_011",
+      "label": 1,
+      "file_path": "eval-detected.py",
+      "anchor_line": 40,
+      "start_line": 40,
+      "end_line": 40
+    },
+    {
+      "rule_id": "eval-detected",
+      "sample_id": "sample_012",
+      "label": 1,
+      "file_path": "eval-detected.py",
+      "anchor_line": 44,
+      "start_line": 44,
+      "end_line": 44
+    }
+  ]
+}

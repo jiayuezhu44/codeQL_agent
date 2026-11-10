@@ -1,0 +1,9 @@
+.git
+.agents
+.codex
+.runtime
+output
+docker_output
+knowledge_base
+__pycache__
+*.pyc

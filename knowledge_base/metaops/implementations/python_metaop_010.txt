@@ -1,0 +1,7 @@
+import python
+predicate importsModule(Module m, string x) {
+  m.getAnImportedModuleName() = x
+}
+from Module m
+where importsModule(m, "datetime")
+select m

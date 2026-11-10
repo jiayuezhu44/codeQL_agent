@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_28b8a1ca0f43ce66442fcd0bc99cff5b43dd7dc021fbe6f4b11f857291c53712",
+  "raw_text": "import python\npredicate isExternalVariableOfFunction(Function f, Variable v) {\n    exists(Name access |\n        access = v.getAnAccess() and\n        access.getScope() = f and\n        v.getScope() != f\n    )\n}\nfrom Function f, Variable v\nwhere isExternalVariableOfFunction(f, v)\nselect f, v\n",
+  "text": "# 获取函数捕获的外部变量\n\nCapability: 获取函数捕获的外部变量. Category: Python Function 与 Method. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\npredicate isExternalVariableOfFunction(Function f, Variable v) {\n    exists(Name access |\n        access = v.getAnAccess() and\n        access.getScope() = f and\n        v.getScope() != f\n    )\n}\nfrom Function f, Variable v\nwhere isExternalVariableOfFunction(f, v)\nselect f, v\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_093",
+    "name": "获取函数捕获的外部变量",
+    "description": "Capability: 获取函数捕获的外部变量. Category: Python Function 与 Method. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_093.txt",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_28b8a1ca0f43ce66442fcd0bc99cff5b43dd7dc021fbe6f4b11f857291c53712",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "ql_reference_fragment",
+    "meta_op_id": "python_metaop_093",
+    "category": "Python Function 与 Method",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 93,
+    "source_sha256": "46cb9de8ba2fd1b44fca54424bf60b049b99efa89a4e1b5806da2eb09da7f080"
+  },
+  "collection": "codeql_python_metaops"
+}

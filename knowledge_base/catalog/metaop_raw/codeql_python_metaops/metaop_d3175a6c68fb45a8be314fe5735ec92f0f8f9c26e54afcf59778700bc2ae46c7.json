@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d3175a6c68fb45a8be314fe5735ec92f0f8f9c26e54afcf59778700bc2ae46c7",
+  "raw_text": "import python\nfrom Stmt cur, Stmt next\nwhere cur.getScope() = next.getScope() and\n  cur.getLocation().getStartLine() < next.getLocation().getStartLine() and\n  not exists(Stmt mid |\n    mid.getScope() = cur.getScope() and\n    cur.getLocation().getStartLine() < mid.getLocation().getStartLine() and\n    mid.getLocation().getStartLine() < next.getLocation().getStartLine()\n  )\nselect cur, next\n",
+  "text": "# 获取节点的后一个兄弟节点\n\nCapability: 获取节点的后一个兄弟节点. Category: Python AST Structure 与 Location. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\nfrom Stmt cur, Stmt next\nwhere cur.getScope() = next.getScope() and\n  cur.getLocation().getStartLine() < next.getLocation().getStartLine() and\n  not exists(Stmt mid |\n    mid.getScope() = cur.getScope() and\n    cur.getLocation().getStartLine() < mid.getLocation().getStartLine() and\n    mid.getLocation().getStartLine() < next.getLocation().getStartLine()\n  )\nselect cur, next\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_397",
+    "name": "获取节点的后一个兄弟节点",
+    "description": "Capability: 获取节点的后一个兄弟节点. Category: Python AST Structure 与 Location. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_397.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_d3175a6c68fb45a8be314fe5735ec92f0f8f9c26e54afcf59778700bc2ae46c7",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_397",
+    "category": "Python AST Structure 与 Location",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 397,
+    "source_sha256": "3e99cb8accc00749c83d5e48103afac2b7843d5d58e7cfe239221f5bb00b81fb"
+  },
+  "collection": "codeql_python_metaops"
+}

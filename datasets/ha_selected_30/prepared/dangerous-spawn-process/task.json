@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rule_id": "dangerous-spawn-process",
+  "language": "python",
+  "description": "Detected `os` function with argument tainted by `event` object. This is dangerous if external data can reach this function call because it allows a malicious actor to execute commands. Ensure no external data reaches here.",
+  "source_dir": "source",
+  "annotations_file": "annotations.json",
+  "database_dir": "database"
+}

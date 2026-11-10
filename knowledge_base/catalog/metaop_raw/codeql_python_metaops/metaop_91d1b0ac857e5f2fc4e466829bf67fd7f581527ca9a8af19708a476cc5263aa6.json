@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_91d1b0ac857e5f2fc4e466829bf67fd7f581527ca9a8af19708a476cc5263aa6",
+  "raw_text": "import python\n\nfrom With w, With additionalManager, Expr firstContext, Expr additionalContext\nwhere\n  firstContext = w.getContextExpr() and\n  // C1: comma-separated managers are extracted as same-line nested With nodes.\n  additionalManager = w.getAStmt() and\n  additionalManager.getLocation().getStartLine() = w.getLocation().getStartLine() and\n  additionalContext = additionalManager.getContextExpr()\nselect w, \"With statement contains multiple context managers.\"\n",
+  "text": "# 检查 with 语句是否包含多个 context manager\n\nCapability: 检查 with 语句是否包含多个 context manager. Category: Python Exception 与 Context Manager. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\n\nfrom With w, With additionalManager, Expr firstContext, Expr additionalContext\nwhere\n  firstContext = w.getContextExpr() and\n  // C1: comma-separated managers are extracted as same-line nested With nodes.\n  additionalManager = w.getAStmt() and\n  additionalManager.getLocation().getStartLine() = w.getLocation().getStartLine() and\n  additionalContext = additionalManager.getContextExpr()\nselect w, \"With statement contains multiple context managers.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_353",
+    "name": "检查 with 语句是否包含多个 context manager",
+    "description": "Capability: 检查 with 语句是否包含多个 context manager. Category: Python Exception 与 Context Manager. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_353.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_91d1b0ac857e5f2fc4e466829bf67fd7f581527ca9a8af19708a476cc5263aa6",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_353",
+    "category": "Python Exception 与 Context Manager",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 353,
+    "source_sha256": "44ff55c6df62b53cd99bf97077cc7562e5bb1bc185a11f913e70e783cb1a7daf"
+  },
+  "collection": "codeql_python_metaops"
+}

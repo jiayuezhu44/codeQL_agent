@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3dd5b09442a5302b199e5792d4c5b5c6e16211dee408ea40a3b7ad602dd6bce6",
+  "raw_text": "/**\n * @name python_metaop_316\n * @description Generated final CodeQL for MetaOp: 获取函数返回值类型注解\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_316\n */\n\nimport python\n\nfrom Function f, FunctionExpr fe, Expr ann\nwhere fe = f.getDefinition() and ann = fe.getReturns()\nselect f, ann, \"Function return type annotation.\"\n",
+  "text": "# 获取函数返回值类型注解\n\nCapability: 获取函数返回值类型注解. Category: Python Decorator 与 Type Annotation. Implementation description: Generated final CodeQL for MetaOp: 获取函数返回值类型注解 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_316\n * @description Generated final CodeQL for MetaOp: 获取函数返回值类型注解\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_316\n */\n\nimport python\n\nfrom Function f, FunctionExpr fe, Expr ann\nwhere fe = f.getDefinition() and ann = fe.getReturns()\nselect f, ann, \"Function return type annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_316",
+    "name": "获取函数返回值类型注解",
+    "description": "Capability: 获取函数返回值类型注解. Category: Python Decorator 与 Type Annotation. Implementation description: Generated final CodeQL for MetaOp: 获取函数返回值类型注解 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_316.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_3dd5b09442a5302b199e5792d4c5b5c6e16211dee408ea40a3b7ad602dd6bce6",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_316",
+    "category": "Python Decorator 与 Type Annotation",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 316,
+    "source_sha256": "7a7aea41e7540fa098ff825bfb36426e61311d85c5397c945fa68090dbb30c64"
+  },
+  "collection": "codeql_python_metaops"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_13806e13b9fa1919f4955338ee9192c26c186981d59deac5dd1cb7c0c751644d",
+  "raw_text": "/**\n * @name python_metaop_266_pass\n * @description Generated final CodeQL for MetaOp: 获取 pass 语句\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_266_pass\n */\n\nimport python\n\nfrom Pass p\nselect p, \"Pass statement.\"\n",
+  "text": "# 获取 pass 语句\n\nCapability: 获取 pass 语句. Category: Python Control Statement 与 Loop. Implementation description: Generated final CodeQL for MetaOp: 获取 pass 语句 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_266_pass\n * @description Generated final CodeQL for MetaOp: 获取 pass 语句\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_266_pass\n */\n\nimport python\n\nfrom Pass p\nselect p, \"Pass statement.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_266",
+    "name": "获取 pass 语句",
+    "description": "Capability: 获取 pass 语句. Category: Python Control Statement 与 Loop. Implementation description: Generated final CodeQL for MetaOp: 获取 pass 语句 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_266.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_13806e13b9fa1919f4955338ee9192c26c186981d59deac5dd1cb7c0c751644d",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_266",
+    "category": "Python Control Statement 与 Loop",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 266,
+    "source_sha256": "36547ead3f5b3a99e51f01fb38ed73b0fc4038334795d3d94739803b76e87bd8"
+  },
+  "collection": "codeql_python_metaops"
+}

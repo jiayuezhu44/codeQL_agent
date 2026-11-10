@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rule_id": "pyramid-authtkt-cookie-samesite",
+  "language": "python",
+  "description": "Found a Pyramid Authentication Ticket without the samesite option correctly set. Pyramid cookies should be handled securely by setting samesite='Lax'. If this parameter is not properly set, your cookies are not properly protected and are at risk of being stolen by an attacker.",
+  "source_dir": "source",
+  "annotations_file": "annotations.json",
+  "database_dir": "database"
+}

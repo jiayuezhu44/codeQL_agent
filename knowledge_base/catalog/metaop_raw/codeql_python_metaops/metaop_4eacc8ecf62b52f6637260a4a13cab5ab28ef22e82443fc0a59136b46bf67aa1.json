@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4eacc8ecf62b52f6637260a4a13cab5ab28ef22e82443fc0a59136b46bf67aa1",
+  "raw_text": "/**\n * @name 检查变量是否在使用前已赋值\n * @description 检查变量的每次使用是否都被同一变量之前的赋值严格支配。\n */\n\nimport python\n\nfrom Variable v, NameNode use\nwhere\n  use = v.getAUse() and\n  forall(NameNode otherUse |\n    otherUse = v.getAUse()\n  |\n    exists(Name store, ControlFlowNode storeNode |\n      store = v.getAStore() and\n      storeNode.getNode() = store and\n      storeNode.strictlyDominates(otherUse)\n    )\n  )\nselect v, use, \"Variable use is dominated by an earlier assignment/store.\"\n",
+  "text": "# 检查变量是否在使用前赋值\n\nCapability: 检查变量是否在使用前赋值. Category: Python Variable 与 Scope. Implementation description: 检查变量的每次使用是否都被同一变量之前的赋值严格支配。 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name 检查变量是否在使用前已赋值\n * @description 检查变量的每次使用是否都被同一变量之前的赋值严格支配。\n */\n\nimport python\n\nfrom Variable v, NameNode use\nwhere\n  use = v.getAUse() and\n  forall(NameNode otherUse |\n    otherUse = v.getAUse()\n  |\n    exists(Name store, ControlFlowNode storeNode |\n      store = v.getAStore() and\n      storeNode.getNode() = store and\n      storeNode.strictlyDominates(otherUse)\n    )\n  )\nselect v, use, \"Variable use is dominated by an earlier assignment/store.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_145",
+    "name": "检查变量是否在使用前赋值",
+    "description": "Capability: 检查变量是否在使用前赋值. Category: Python Variable 与 Scope. Implementation description: 检查变量的每次使用是否都被同一变量之前的赋值严格支配。 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_145.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_4eacc8ecf62b52f6637260a4a13cab5ab28ef22e82443fc0a59136b46bf67aa1",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_145",
+    "category": "Python Variable 与 Scope",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 145,
+    "source_sha256": "303eb245508f178bec0420458852f5a77b271ab4547e9bf8b3cadfa37a187fde"
+  },
+  "collection": "codeql_python_metaops"
+}

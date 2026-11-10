@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3b23430c529fa974f06a0e9588b74ac2b49748f525a94e2577e073792355a034",
+  "raw_text": "/**\n * @name python_metaop_265_continue\n * @description Generated final CodeQL for MetaOp: 获取 continue 语句\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_265_continue\n */\n\nimport python\n\nfrom Continue c\nselect c, \"Continue statement.\"\n",
+  "text": "# 获取 continue 语句\n\nCapability: 获取 continue 语句. Category: Python Control Statement 与 Loop. Implementation description: Generated final CodeQL for MetaOp: 获取 continue 语句 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_265_continue\n * @description Generated final CodeQL for MetaOp: 获取 continue 语句\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_265_continue\n */\n\nimport python\n\nfrom Continue c\nselect c, \"Continue statement.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_265",
+    "name": "获取 continue 语句",
+    "description": "Capability: 获取 continue 语句. Category: Python Control Statement 与 Loop. Implementation description: Generated final CodeQL for MetaOp: 获取 continue 语句 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_265.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_3b23430c529fa974f06a0e9588b74ac2b49748f525a94e2577e073792355a034",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_265",
+    "category": "Python Control Statement 与 Loop",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 265,
+    "source_sha256": "2bbdf0725c65f8bafd0a22c3d8240e8c95cd5dd1a483dd926dfba30449847db0"
+  },
+  "collection": "codeql_python_metaops"
+}

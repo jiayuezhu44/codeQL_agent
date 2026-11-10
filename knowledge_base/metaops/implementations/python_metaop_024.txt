@@ -1,0 +1,3 @@
+import python
+from ClassDef c
+select c, c.getLocation().getFile()

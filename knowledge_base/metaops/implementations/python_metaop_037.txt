@@ -1,0 +1,10 @@
+import python
+predicate hasMethod(Class c, string methodName) {
+    exists(Function f |
+        f = c.getAMethod() and
+        f.getName() = methodName
+    )
+}
+from Class c
+where hasMethod(c, "<TARGET_METHOD_NAME>")
+select c, "Class defines target method"

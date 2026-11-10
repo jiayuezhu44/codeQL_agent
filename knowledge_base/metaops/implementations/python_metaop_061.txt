@@ -1,0 +1,5 @@
+import python
+from Function f, Class c
+where
+    f.getEnclosingScope() = c
+select f, c

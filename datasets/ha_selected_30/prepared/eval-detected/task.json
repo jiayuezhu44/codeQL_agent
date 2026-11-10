@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rule_id": "eval-detected",
+  "language": "python",
+  "description": "Detected the use of eval(). eval() can be dangerous if used to evaluate dynamic content. If this content can be input from outside the program, this may be a code injection vulnerability. Ensure evaluated content is not definable by external sources.",
+  "source_dir": "source",
+  "annotations_file": "annotations.json",
+  "database_dir": "database"
+}

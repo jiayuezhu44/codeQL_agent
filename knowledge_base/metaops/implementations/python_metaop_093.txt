@@ -1,0 +1,11 @@
+import python
+predicate isExternalVariableOfFunction(Function f, Variable v) {
+    exists(Name access |
+        access = v.getAnAccess() and
+        access.getScope() = f and
+        v.getScope() != f
+    )
+}
+from Function f, Variable v
+where isExternalVariableOfFunction(f, v)
+select f, v

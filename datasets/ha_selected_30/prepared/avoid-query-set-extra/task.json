@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "rule_id": "avoid-query-set-extra",
+  "language": "python",
+  "description": "QuerySet.extra' does not provide safeguards against SQL injection and requires very careful use. SQL injection can lead to critical data being stolen by attackers. Instead of using '.extra', use the Django ORM and parameterized queries such as `People.objects.get(name='Bob')`.",
+  "source_dir": "source",
+  "annotations_file": "annotations.json",
+  "database_dir": "database"
+}

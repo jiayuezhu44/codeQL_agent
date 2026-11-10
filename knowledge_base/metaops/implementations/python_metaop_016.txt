@@ -1,0 +1,5 @@
+import python
+from Import i, Function f
+where
+    f.getBody().contains(i)
+select i, f

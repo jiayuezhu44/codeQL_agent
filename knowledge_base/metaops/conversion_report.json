@@ -1,0 +1,24 @@
+{
+  "schema_version": 2,
+  "input": "/mnt/d/study/inclass/groupreport/chenwei/code_my/meta_api_db.jsonl",
+  "source_report": "/mnt/d/study/inclass/groupreport/chenwei/code_my/report.json",
+  "records": 408,
+  "manifest": "manifest.json",
+  "implementations_dir": "implementations",
+  "validation_claims": {
+    "not_verified": 408
+  },
+  "source_validation": "not_run",
+  "manifest_entries": 408,
+  "reference_query_files": 365,
+  "additional_ql_reference_fragments": 21,
+  "additional_api_expression_snippets": 22,
+  "source_jsonl": "meta_api_db_completed.jsonl",
+  "notes": [
+    "Existing 365 .ql files preserved unchanged.",
+    "Additional 43 entries are original Excel fragments stored as .txt in implementations/, not compiled/verified QL.",
+    "Paths in manifest are relative to metaops/ root; document_id/collection_name are not fabricated.",
+    "Do not treat all 408 entries as ready-to-compile QL files."
+  ],
+  "implementation_files_total": 408
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2c9a16d341a9c40c1b888346f79564d800cb5df6c3f8dee63da1871c72069361",
+  "raw_text": "/**\n * @name python_metaop_064\n * @description Generated final CodeQL for MetaOp: 检查方法是否为实例方法\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_064\n */\n\nimport python\n\nfrom Function f\nwhere f.isMethod() and f.getArgName(0) = \"self\"\nselect f, \"Function is an instance method candidate.\"\n",
+  "text": "# 检查方法是否为实例方法\n\nCapability: 检查方法是否为实例方法. Category: Python Function 与 Method. Implementation description: Generated final CodeQL for MetaOp: 检查方法是否为实例方法 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_064\n * @description Generated final CodeQL for MetaOp: 检查方法是否为实例方法\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_064\n */\n\nimport python\n\nfrom Function f\nwhere f.isMethod() and f.getArgName(0) = \"self\"\nselect f, \"Function is an instance method candidate.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_064",
+    "name": "检查方法是否为实例方法",
+    "description": "Capability: 检查方法是否为实例方法. Category: Python Function 与 Method. Implementation description: Generated final CodeQL for MetaOp: 检查方法是否为实例方法 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_064.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_2c9a16d341a9c40c1b888346f79564d800cb5df6c3f8dee63da1871c72069361",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_064",
+    "category": "Python Function 与 Method",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 64,
+    "source_sha256": "c9e3bc503e9f234812c4d584ccb54ef913a8e1c3aefe4b77645caa3aee548ad2"
+  },
+  "collection": "codeql_python_metaops"
+}

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_138503ef2f672cafa31e4d95ccd9e86a4c5cb8b610fefc8f145905700eebd7d3",
+  "raw_text": "import python\nimport semmle.python.types.FunctionObject\n\nfrom Function caller, Function callee,\n     FunctionObject callerObj, FunctionObject calleeObj\nwhere callerObj.getFunction() = caller\n  and calleeObj = callerObj.getACallee()\n  and calleeObj.getFunction() = callee\n  and callee.getName() = \"target\"\nselect caller, callee\n",
+  "text": "# 检查函数是否调用指定的 x 函数\n\nCapability: 检查函数是否调用指定的 x 函数. Category: Python Function 与 Method. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\nimport semmle.python.types.FunctionObject\n\nfrom Function caller, Function callee,\n     FunctionObject callerObj, FunctionObject calleeObj\nwhere callerObj.getFunction() = caller\n  and calleeObj = callerObj.getACallee()\n  and calleeObj.getFunction() = callee\n  and callee.getName() = \"target\"\nselect caller, callee\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_094",
+    "name": "检查函数是否调用指定的 x 函数",
+    "description": "Capability: 检查函数是否调用指定的 x 函数. Category: Python Function 与 Method. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_094.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_138503ef2f672cafa31e4d95ccd9e86a4c5cb8b610fefc8f145905700eebd7d3",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_094",
+    "category": "Python Function 与 Method",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 94,
+    "source_sha256": "285967db37bc6ef3acdc253a86ed4bb38c8e16309800e47fb350afa6971633a2"
+  },
+  "collection": "codeql_python_metaops"
+}

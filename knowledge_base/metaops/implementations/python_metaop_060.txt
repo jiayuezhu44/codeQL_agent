@@ -1,0 +1,5 @@
+import python
+from Function f, File file
+where
+    file = f.getLocation().getFile()
+select f, file

@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_236b65f9b7167fd7b99d7b1c51f8e2fea655d34e03b95a84a47cb9479e4c729c",
+  "raw_text": "/**\n * @name python_metaop_335_except_except\n * @description Generated final CodeQL for MetaOp: 检查 except 是否为裸 except\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_335_except_except\n */\n\nimport python\n\nfrom ExceptionHandler h\nwhere not exists(Expr typ | typ = h.getType())\nselect h, \"Bare except handler.\"\n",
+  "text": "# 检查 except 是否为裸 except\n\nCapability: 检查 except 是否为裸 except. Category: Python Exception 与 Context Manager. Implementation description: Generated final CodeQL for MetaOp: 检查 except 是否为裸 except Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_335_except_except\n * @description Generated final CodeQL for MetaOp: 检查 except 是否为裸 except\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_335_except_except\n */\n\nimport python\n\nfrom ExceptionHandler h\nwhere not exists(Expr typ | typ = h.getType())\nselect h, \"Bare except handler.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_335",
+    "name": "检查 except 是否为裸 except",
+    "description": "Capability: 检查 except 是否为裸 except. Category: Python Exception 与 Context Manager. Implementation description: Generated final CodeQL for MetaOp: 检查 except 是否为裸 except Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_335.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_236b65f9b7167fd7b99d7b1c51f8e2fea655d34e03b95a84a47cb9479e4c729c",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_335",
+    "category": "Python Exception 与 Context Manager",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 335,
+    "source_sha256": "a27c6ae7a5084610f2396c77cc1f3ff84b6729163e81757c89fcc1b3f7ae8d4e"
+  },
+  "collection": "codeql_python_metaops"
+}

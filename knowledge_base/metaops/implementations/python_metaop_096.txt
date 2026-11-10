@@ -1,0 +1,11 @@
+import python
+import semmle.python.types.FunctionObject
+predicate directlyCallsItself(Function f) {
+    exists(FunctionObject fo |
+        fo.getFunction() = f and
+        fo.getACallee() = fo
+    )
+}
+from Function f
+where directlyCallsItself(f)
+select f

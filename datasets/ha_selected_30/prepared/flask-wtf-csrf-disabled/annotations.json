@@ -1,0 +1,115 @@
+{
+  "schema_version": 1,
+  "rule_id": "flask-wtf-csrf-disabled",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 6,
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_002",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 9,
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_003",
+      "label": 0,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 12,
+      "start_line": 12,
+      "end_line": 12
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_004",
+      "label": 0,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 14,
+      "start_line": 14,
+      "end_line": 14
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_005",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 17,
+      "start_line": 17,
+      "end_line": 17
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_006",
+      "label": 0,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 19,
+      "start_line": 19,
+      "end_line": 19
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_007",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 27,
+      "start_line": 27,
+      "end_line": 27
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_008",
+      "label": 0,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 35,
+      "start_line": 35,
+      "end_line": 35
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_009",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 45,
+      "start_line": 45,
+      "end_line": 45
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_010",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 52,
+      "start_line": 52,
+      "end_line": 52
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_011",
+      "label": 1,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 62,
+      "start_line": 62,
+      "end_line": 62
+    },
+    {
+      "rule_id": "flask-wtf-csrf-disabled",
+      "sample_id": "sample_012",
+      "label": 0,
+      "file_path": "wtf-csrf-disabled.py",
+      "anchor_line": 69,
+      "start_line": 69,
+      "end_line": 69
+    }
+  ]
+}

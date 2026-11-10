@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a5c19177b54aebca3f0dba2eb0088814803c40bb1027ff0b6fa5b2c686b891ff",
+  "raw_text": "getAnArg()\n",
+  "text": "# 获取函数的一个位置形式参数\n\nCapability: 获取函数的一个位置形式参数. Category: Python Function 与 Method. Source: Excel original fragment. Implementation role: api_expression_not_executable_ql. Validation status: not verified by a CodeQL rerun.\n\ngetAnArg()\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_076",
+    "name": "获取函数的一个位置形式参数",
+    "description": "Capability: 获取函数的一个位置形式参数. Category: Python Function 与 Method. Source: Excel original fragment. Implementation role: api_expression_not_executable_ql. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_076.txt",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_a5c19177b54aebca3f0dba2eb0088814803c40bb1027ff0b6fa5b2c686b891ff",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "api_expression",
+    "meta_op_id": "python_metaop_076",
+    "category": "Python Function 与 Method",
+    "implementation_role": "api_expression_not_executable_ql",
+    "validation_claim": "not_verified",
+    "excel_row": 76,
+    "source_sha256": "9eb41dfe3c6972410b357ef4e285489bce04da135ad187dcd6f28c40db604051"
+  },
+  "collection": "codeql_python_metaops"
+}

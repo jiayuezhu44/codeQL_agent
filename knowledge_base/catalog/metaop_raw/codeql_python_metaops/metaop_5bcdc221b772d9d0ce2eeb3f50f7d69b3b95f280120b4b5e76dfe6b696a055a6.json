@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5bcdc221b772d9d0ce2eeb3f50f7d69b3b95f280120b4b5e76dfe6b696a055a6",
+  "raw_text": "/**\n * @name Import statement uses an explicit alias\n * @description Finds import aliases that contain a source-level as-name.\n * @kind table\n */\n\nimport python\n\nfrom Alias a, Expr aliasName\nwhere\n  aliasName = a.getAsname() and\n  // C1: generated Alias nodes also model unaliased imports, so require the\n  // as-name expression to start after the imported value.\n  aliasName.getLocation().getStartColumn() > a.getLocation().getStartColumn()\nselect a, aliasName, \"Import uses an explicit alias.\"\n",
+  "text": "# 检查 import 语句是否使用别名\n\nCapability: 检查 import 语句是否使用别名. Category: Python Module 与 Import. Implementation description: Finds import aliases that contain a source-level as-name. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name Import statement uses an explicit alias\n * @description Finds import aliases that contain a source-level as-name.\n * @kind table\n */\n\nimport python\n\nfrom Alias a, Expr aliasName\nwhere\n  aliasName = a.getAsname() and\n  // C1: generated Alias nodes also model unaliased imports, so require the\n  // as-name expression to start after the imported value.\n  aliasName.getLocation().getStartColumn() > a.getLocation().getStartColumn()\nselect a, aliasName, \"Import uses an explicit alias.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_009",
+    "name": "检查 import 语句是否使用别名",
+    "description": "Capability: 检查 import 语句是否使用别名. Category: Python Module 与 Import. Implementation description: Finds import aliases that contain a source-level as-name. Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_009.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_5bcdc221b772d9d0ce2eeb3f50f7d69b3b95f280120b4b5e76dfe6b696a055a6",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_009",
+    "category": "Python Module 与 Import",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 9,
+    "source_sha256": "101f349ce4a9036daca02ca0249a8791229058e0e4962488e96a3c1eaea72be2"
+  },
+  "collection": "codeql_python_metaops"
+}

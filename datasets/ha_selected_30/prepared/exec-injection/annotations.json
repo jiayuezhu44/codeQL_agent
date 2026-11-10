@@ -1,0 +1,97 @@
+{
+  "schema_version": 1,
+  "rule_id": "exec-injection",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_001",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 9,
+      "start_line": 9,
+      "end_line": 9
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_002",
+      "label": 0,
+      "file_path": "user-exec.py",
+      "anchor_line": 15,
+      "start_line": 15,
+      "end_line": 15
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_003",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 21,
+      "start_line": 21,
+      "end_line": 21
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_004",
+      "label": 0,
+      "file_path": "user-exec.py",
+      "anchor_line": 27,
+      "start_line": 27,
+      "end_line": 27
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_005",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 32,
+      "start_line": 32,
+      "end_line": 32
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_006",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 38,
+      "start_line": 38,
+      "end_line": 38
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_007",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 44,
+      "start_line": 44,
+      "end_line": 44
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_008",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 50,
+      "start_line": 50,
+      "end_line": 50
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_009",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 57,
+      "start_line": 57,
+      "end_line": 57
+    },
+    {
+      "rule_id": "exec-injection",
+      "sample_id": "sample_010",
+      "label": 1,
+      "file_path": "user-exec.py",
+      "anchor_line": 64,
+      "start_line": 64,
+      "end_line": 64
+    }
+  ]
+}

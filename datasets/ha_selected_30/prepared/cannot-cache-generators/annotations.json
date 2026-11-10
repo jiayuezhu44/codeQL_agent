@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "rule_id": "cannot-cache-generators",
+  "match_policy": "alert_start_line_in_inclusive_range",
+  "samples": [
+    {
+      "rule_id": "cannot-cache-generators",
+      "sample_id": "sample_001",
+      "label": 0,
+      "file_path": "cannot-cache-generators.py",
+      "anchor_line": 6,
+      "start_line": 6,
+      "end_line": 6
+    },
+    {
+      "rule_id": "cannot-cache-generators",
+      "sample_id": "sample_002",
+      "label": 0,
+      "file_path": "cannot-cache-generators.py",
+      "anchor_line": 11,
+      "start_line": 11,
+      "end_line": 11
+    },
+    {
+      "rule_id": "cannot-cache-generators",
+      "sample_id": "sample_003",
+      "label": 0,
+      "file_path": "cannot-cache-generators.py",
+      "anchor_line": 17,
+      "start_line": 17,
+      "end_line": 17
+    },
+    {
+      "rule_id": "cannot-cache-generators",
+      "sample_id": "sample_004",
+      "label": 1,
+      "file_path": "cannot-cache-generators.py",
+      "anchor_line": 23,
+      "start_line": 23,
+      "end_line": 23
+    },
+    {
+      "rule_id": "cannot-cache-generators",
+      "sample_id": "sample_005",
+      "label": 1,
+      "file_path": "cannot-cache-generators.py",
+      "anchor_line": 28,
+      "start_line": 28,
+      "end_line": 28
+    },
+    {
+      "rule_id": "cannot-cache-generators",
+      "sample_id": "sample_006",
+      "label": 1,
+      "file_path": "cannot-cache-generators.py",
+      "anchor_line": 34,
+      "start_line": 34,
+      "end_line": 34
+    }
+  ]
+}

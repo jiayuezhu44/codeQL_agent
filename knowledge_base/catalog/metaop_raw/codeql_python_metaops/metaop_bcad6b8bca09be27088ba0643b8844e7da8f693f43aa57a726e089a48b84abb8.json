@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bcad6b8bca09be27088ba0643b8844e7da8f693f43aa57a726e089a48b84abb8",
+  "raw_text": "/**\n * @name python_metaop_171\n * @description Generated final CodeQL for MetaOp: 检查属性是否为实例属性\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_171\n */\n\nimport python\n\nfrom Attribute attr\nwhere attr.getObject().toString() = \"self\"\nselect attr, \"Attribute is an instance attribute candidate.\"\n",
+  "text": "# 检查属性是否为实例属性\n\nCapability: 检查属性是否为实例属性. Category: Python Attribute 与 Subscript. Implementation description: Generated final CodeQL for MetaOp: 检查属性是否为实例属性 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.\n\n/**\n * @name python_metaop_171\n * @description Generated final CodeQL for MetaOp: 检查属性是否为实例属性\n * @kind problem\n * @problem.severity recommendation\n * @id py/metaop/manual/python_metaop_171\n */\n\nimport python\n\nfrom Attribute attr\nwhere attr.getObject().toString() = \"self\"\nselect attr, \"Attribute is an instance attribute candidate.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_171",
+    "name": "检查属性是否为实例属性",
+    "description": "Capability: 检查属性是否为实例属性. Category: Python Attribute 与 Subscript. Implementation description: Generated final CodeQL for MetaOp: 检查属性是否为实例属性 Implementation role: reference query, not a drop-in predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_171.ql",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_bcad6b8bca09be27088ba0643b8844e7da8f693f43aa57a726e089a48b84abb8",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "reference_query",
+    "meta_op_id": "python_metaop_171",
+    "category": "Python Attribute 与 Subscript",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 171,
+    "source_sha256": "3efd66e4d75600613d3a2c338baea38abd73317c9ff13a5cde0d85c85ffff2c7"
+  },
+  "collection": "codeql_python_metaops"
+}

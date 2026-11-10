@@ -1,0 +1,24 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bd88db94d6abd24ee6775ec26023bc28984ac0552d25286622892539ac7cfb81",
+  "raw_text": "import python\npredicate isClassNameExpr(Expr expr, string className) {\n    expr instanceof Name\n    and\n    expr.(Name).getId() = className\n    or\n    expr instanceof Subscript\n    and\n    expr.(Subscript).getValue() instanceof Name\n    and\n    expr.(Subscript).getValue().(Name).getId() = className\n}\npredicate isDirectSubclass(Class c, string parentName) {\n    exists(Expr base |\n        base = c.getABase()\n        and\n        isClassNameExpr(base, parentName)\n    )\n}\nfrom Class c\nwhere\n    isDirectSubclass(c, \"待填充\")\nselect c\n",
+  "text": "# 检查类是否直接继承指定的 x 类\n\nCapability: 检查类是否直接继承指定的 x 类. Category: Python Class. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.\n\nimport python\npredicate isClassNameExpr(Expr expr, string className) {\n    expr instanceof Name\n    and\n    expr.(Name).getId() = className\n    or\n    expr instanceof Subscript\n    and\n    expr.(Subscript).getValue() instanceof Name\n    and\n    expr.(Subscript).getValue().(Name).getId() = className\n}\npredicate isDirectSubclass(Class c, string parentName) {\n    exists(Expr base |\n        base = c.getABase()\n        and\n        isClassNameExpr(base, parentName)\n    )\n}\nfrom Class c\nwhere\n    isDirectSubclass(c, \"待填充\")\nselect c\n",
+  "metadata": {
+    "catalog_id": "metaop:python_metaop_028",
+    "name": "检查类是否直接继承指定的 x 类",
+    "description": "Capability: 检查类是否直接继承指定的 x 类. Category: Python Class. Source: Excel original fragment. Implementation role: reference_query_not_drop_in_predicate. Validation status: not verified by a CodeQL rerun.",
+    "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\knowledge_base\\metaops\\implementations\\python_metaop_028.txt",
+    "collection_name": "codeql_python_metaops",
+    "document_id": "metaop_bd88db94d6abd24ee6775ec26023bc28984ac0552d25286622892539ac7cfb81",
+    "type": "metaop",
+    "language": "python",
+    "artifact_type": "ql_reference_fragment",
+    "meta_op_id": "python_metaop_028",
+    "category": "Python Class",
+    "implementation_role": "reference_query_not_drop_in_predicate",
+    "validation_claim": "not_verified",
+    "excel_row": 28,
+    "source_sha256": "765bbb4e9e191a50dd7f4b203ec1e6214fdc7602859603c5494053cff80ddb2c"
+  },
+  "collection": "codeql_python_metaops"
+}
