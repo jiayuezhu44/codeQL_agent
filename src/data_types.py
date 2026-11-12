@@ -18,3 +18,5 @@ class IterationResult:
     compilation_successful: bool = False
     # Detailed evaluation information for feedback
     vuln_eval_result: Optional[Any] = None
+    plan: str = ""
+    plan_status: str = "not_provided"

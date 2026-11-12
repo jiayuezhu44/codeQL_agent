@@ -1,7 +1,7 @@
 """CodeQL prompts for No RAG, Atomic RAG and Whole RAG experiments.
 
 MetaOp and CodeQL MCP behavior is controlled through prompt parameters.
-Only RAG modes retrieve external knowledge. Phase 2 remains in the workflow.
+Only RAG modes retrieve external knowledge. Phase 1 remains in the workflow.
 """
 
 import os
@@ -9,8 +9,8 @@ from pathlib import Path
 
 try:
     from .prompt_helpers_my6 import (
-        phase1_no_rag_expected_output,
-        phase1_rag_expected_output,
+        phase2_no_rag_expected_output,
+        phase2_rag_expected_output,
         analysis_technique_examples,
         ql_metaop_matching_examples,
         qll_retrieval_examples,
@@ -18,11 +18,12 @@ try:
         dataflow_query_skeleton_detailed,
         phase3_expected_output,
         refinement_expected_output,
+        codeql_compile_guidance,
     )
 except ImportError:
     from prompt_helpers_my6 import (
-        phase1_no_rag_expected_output,
-        phase1_rag_expected_output,
+        phase2_no_rag_expected_output,
+        phase2_rag_expected_output,
         analysis_technique_examples,
         ql_metaop_matching_examples,
         qll_retrieval_examples,
@@ -30,6 +31,7 @@ except ImportError:
         dataflow_query_skeleton_detailed,
         phase3_expected_output,
         refinement_expected_output,
+        codeql_compile_guidance,
     )
 
 
@@ -65,8 +67,8 @@ def _ql_path(task, iteration: int) -> str:
     )
 
 
-def _phase1_header(task) -> str:
-    return f"""# Phase 1: CodeQL Query Planning
+def _phase2_header(task) -> str:
+    return f"""# Phase 2: CodeQL Query Planning
 
 ## Objective
 Produce a CodeQL query implementation plan preserving the rule's semantics.
@@ -79,7 +81,7 @@ Do not generate QL code; API lookup and implementation belong to Phase 3.
 """
 
 
-def phase1_document_retrieval(
+def phase2_document_retrieval(
     guides_collection: str = "codeql_language_guides",
     reference_collection: str = "codeql_ql_reference",
     whole_rule: bool = False,
@@ -106,7 +108,7 @@ collection exists until the workflow confirms its configuration.
 Collection names are supplied by the workflow. Do not call collection or MCP
 resource listing tools; use only `chroma_query_documents` and
 `chroma_get_documents` for Chroma retrieval.
-Do not search QLL classes or APIs in Phase 1.
+Do not search QLL classes or APIs in Phase 2.
 """
 
 
@@ -134,7 +136,7 @@ def phase3_knowledge_sources(
     retrieval_policy = (
         f"missing detection composition/reusable pattern with known APIs -> {knowledge_kind}."
         if allow_supplementary_retrieval else
-        f"Use only the {knowledge_kind} entries selected in Phase 1.\n"
+        f"Use only the {knowledge_kind} entries selected in Phase 2.\n"
         "Read their full implementations by exact ID or source path.\n"
         f"Do not discover additional {knowledge_kind} entries in this phase.\n"
         "For implementation questions, consult API documentation, QLL,\n"
@@ -165,7 +167,7 @@ For API questions, query classes, predicates, parameters, return types and usage
 """
 
 
-def phase1_rule_analysis(use_rag: bool = False) -> str:
+def phase2_rule_analysis(use_rag: bool = False) -> str:
     reusable_knowledge = (
         "5. Reusable Knowledge: summarize the selected entries' support and gaps "
         "using the output format below.\n"
@@ -189,15 +191,15 @@ def phase1_rule_analysis(use_rag: bool = False) -> str:
 """
 
 
-def phase1_no_rag(task) -> str:
-    return (_phase1_header(task) + """### Step 1: Rule Analysis and Planning
+def phase2_no_rag(task) -> str:
+    return (_phase2_header(task) + """### Step 1: Rule Analysis and Planning
 Understand the original rule and propose a concise implementation plan using
 your own knowledge. Do not retrieve external knowledge.
 
-""" + phase1_no_rag_expected_output())
+""" + phase2_no_rag_expected_output())
 
 
-def phase1_with_rag_atomic(
+def phase2_with_rag_atomic(
     task,
     guides_collection: str = "codeql_language_guides",
     reference_collection: str = "codeql_ql_reference",
@@ -206,8 +208,8 @@ def phase1_with_rag_atomic(
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     catalog_filter = ('{"type": "catalog_entry"}' if include_metaops else
                       '{"$and": [{"type": "catalog_entry"}, {"kind": "ql"}]}')
-    return (metaop_policy(include_metaops) + _phase1_header(task)
-            + phase1_document_retrieval(guides_collection, reference_collection)
+    return (metaop_policy(include_metaops) + _phase2_header(task)
+            + phase2_document_retrieval(guides_collection, reference_collection)
             + f"""### Step 2: Catalog-Guided Operation Decomposition and Matching
 Decompose every requirement in the complete rule into the smallest capabilities
 needed for detection, while preserving required relationships between them.
@@ -235,10 +237,10 @@ Do not force a match; requirements unsupported by the catalog remain uncovered.
 
 ### Step 4: Rule Analysis and Planning
 """
-            + phase1_rule_analysis(use_rag=True) + phase1_rag_expected_output(atomic=True, include_metaops=include_metaops))
+            + phase2_rule_analysis(use_rag=True) + phase2_rag_expected_output(atomic=True, include_metaops=include_metaops))
 
 
-def phase1_with_rag_whole(
+def phase2_with_rag_whole(
     task,
     guides_collection: str = "codeql_language_guides",
     reference_collection: str = "codeql_ql_reference",
@@ -250,8 +252,8 @@ Search it only if accessible, using rule-derived natural-language queries:
 `chroma_query_documents(collection_name="{metaop_collection}", query_texts=["<rule-derived natural-language query>"], n_results=3)`
 ''' if include_metaops and metaop_collection else
                         "")
-    return (metaop_policy(include_metaops) + _phase1_header(task)
-            + phase1_document_retrieval(guides_collection, reference_collection, whole_rule=True)
+    return (metaop_policy(include_metaops) + _phase2_header(task)
+            + phase2_document_retrieval(guides_collection, reference_collection, whole_rule=True)
             + f"""### Step 2: Natural-Language {knowledge_kind} Retrieval
 Generate one or more natural-language queries from the original rule to search
 the configured {knowledge_kind} collections. Queries may use alternative wording
@@ -269,29 +271,29 @@ Similarity is not coverage.
 
 ### Step 4: Rule Analysis and Planning
 """
-            + phase1_rule_analysis(use_rag=True) + phase1_rag_expected_output(include_metaops=include_metaops))
+            + phase2_rule_analysis(use_rag=True) + phase2_rag_expected_output(include_metaops=include_metaops))
 
 
-def _phase3_header(task, phase1_output: str, ast_output: str,
+def _phase3_header(task, phase2_output: str, ast_output: str,
                    include_ast: bool = True, include_structure_guidance: bool = True) -> str:
     structure_guidance = (
         "Choose `@kind problem` or `@kind path-problem` according to the analysis.\n"
         if include_structure_guidance else ""
     )
-    ast_section = (f"""## Phase 2 AST Results
+    ast_section = (f"""## Phase 1 AST Results
 {ast_output or 'Not provided'}
 
 """ if include_ast else "")
     return f"""# Phase 3: CodeQL Query Generation
 
 ## Objective
-Write a complete CodeQL query implementing the original rule and Phase 1 plan.
+Write a complete CodeQL query implementing the original rule and Phase 2 plan.
 
 ## Input Data
 {_task_context(task)}
 
-## Phase 1 Plan
-{phase1_output or 'Not provided'}
+## Phase 2 Plan
+{phase2_output or 'Not provided'}
 
 {ast_section}
 ## Analysis Task
@@ -301,12 +303,12 @@ Preserve detection conditions, relationships, exclusions and expected behavior.
 
 def _exact_reuse(
     metaop_collection: str = "",
-    heading: str = "### Step 1: Reuse Selected QL / MetaOp Sources", include_metaops: bool = True) -> str:
+    heading: str = "#### Reuse Selected QL / MetaOp Sources", include_metaops: bool = True) -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     metaop_hint = (f"MetaOp sources: use actual IDs in `{metaop_collection}` or their source files."
                    if include_metaops and metaop_collection else ("Use existing exact MetaOp source paths if available." if include_metaops else ""))
     return f"""{heading.replace('QL / MetaOp', knowledge_kind)}
-Use the {knowledge_kind} entries selected in Phase 1. Reuse any full sources
+Use the {knowledge_kind} entries selected in Phase 2. Reuse any full sources
 already retrieved and verified. For selected entries whose full sources have not
 been inspected, fetch them using their actual `collection_name` plus `document_id`,
 or their `source_path` when no Chroma document is available.
@@ -325,7 +327,7 @@ mark that source unresolved; do not claim its implementation was verified.
 def supplementary_ql_metaop_retrieval(
     ql_collection: str = "codeql_local_queries",
     metaop_collection: str = "",
-    heading: str = "### Step 4: Supplementary QL / MetaOp Retrieval (only when needed)", include_metaops: bool = True) -> str:
+    heading: str = "#### Supplementary QL / MetaOp Retrieval (only when needed)", include_metaops: bool = True) -> str:
     """Optional discovery for an unresolved detection capability, not API signatures."""
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     metaop_search = (
@@ -334,7 +336,7 @@ def supplementary_ql_metaop_retrieval(
         if include_metaops and metaop_collection else ""
     )
     return f"""{heading.replace('QL / MetaOp', knowledge_kind)}
-Reuse Phase 1 selections and verified evidence first. Search only when an
+Reuse Phase 2 selections and verified evidence first. Search only when an
 unresolved detection condition, relationship, or reusable implementation pattern
 remains (including gaps revealed by feedback). Known-API composition gaps may
 be searched directly; API uncertainties follow the API/QLL route instead.
@@ -343,7 +345,7 @@ QL query examples:
 Use queries specific to the gap. Verify each candidate's actual semantics,
 relationships and exclusions before reuse; preserve exact IDs/paths. Do not
 repeat searches without a new need. Whole may search without a catalog;
-Atomic relies on Phase 1 capability mappings, not an assumed full catalog.
+Atomic relies on Phase 2 capability mappings, not an assumed full catalog.
 """
 
 
@@ -431,7 +433,7 @@ Use CodeQL MCP throughout query development, starting with the initial skeleton:
 
 For missing implementation evidence, follow the knowledge-source and retrieval
 instructions earlier in this prompt. Do not call collection-listing or MCP-resource-
-listing tools. Read only the QL / MetaOp implementations selected in Phase 1;
+listing tools. Read only the QL / MetaOp implementations selected in Phase 2;
 do not discover additional entries. Consult API documentation, QLL, guides and
 the QL reference as needed. Chroma provides implementation evidence; CodeQL MCP
 assists development and checks the current query.
@@ -499,72 +501,78 @@ CodeQL MCP file URI: `{uri}`
   and report it using the required `QUERY_FILE_PATH` format.
 """
 
-def phase3_no_rag(task, phase1_output: str = "", ast_output: str = "",
+def phase3_no_rag(task, phase2_output: str = "", ast_output: str = "",
                   include_dataflow_skeleton: bool = False,
-                  include_ast: bool = True) -> str:
+                  include_ast: bool = True, use_codeql_compile_mcp: bool = False) -> str:
     path = _ql_path(task, 1)
-    return (_phase3_header(task, phase1_output, ast_output, include_ast,
+    return (_phase3_header(task, phase2_output, ast_output, include_ast,
                                    include_structure_guidance=False) + """### Step 1: QL Implementation
 Write a complete Python CodeQL query implementing the original rule, using
 your own knowledge and the supplied context. No external QL/MetaOp/QLL
 knowledge retrieval. Do not present guessed API usage as verified evidence.
 
-""" + phase3_expected_output(path))
+""" + (codeql_compile_guidance() if use_codeql_compile_mcp else "") + "\n### Step 2: Save and Return\n" + phase3_expected_output(path))
 
 
-def phase3_with_rag_atomic(task, phase1_output: str = "", ast_output: str = "",
+def phase3_with_rag_atomic(task, phase2_output: str = "", ast_output: str = "",
                            qll_collection: str = "", local_queries_collection: str = "codeql_local_queries",
                            metaop_collection: str = "", python_stdlib_collection: str = "codeql_python_stdlib",
                            guides_collection: str = "codeql_language_guides",
                            reference_collection: str = "codeql_ql_reference",
-                           include_dataflow_skeleton: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+                           include_dataflow_skeleton: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False) -> str:
     path = _ql_path(task, 1)
-    return (metaop_policy(include_metaops) + _phase3_header(task, phase1_output, ast_output)
+    return (metaop_policy(include_metaops) + _phase3_header(task, phase2_output, ast_output)
             + phase3_knowledge_sources(guides_collection, reference_collection,
                                       python_stdlib_collection, local_queries_collection,
                                       qll_collection, metaop_collection, include_metaops=include_metaops, use_codeql_mcp=use_codeql_mcp,
                                       allow_supplementary_retrieval=False)
-            + _exact_reuse(metaop_collection, include_metaops=include_metaops)
+            + "\n### Step 1: Reuse Selected Sources\n"
+            + _exact_reuse(metaop_collection, include_metaops=include_metaops, heading="")
             + f"""
 ### Step 2: API Questions for Planned Atomic Capabilities
-Use the atomic capabilities in the Phase 1 plan to identify specific implementation
+Use the atomic capabilities in the Phase 2 plan to identify specific implementation
 questions. Consult `{python_stdlib_collection}` for unresolved API usage.
 Preserve the original rule and relations between covered and missing parts.
 {qll_retrieval_examples()}
 ### Step 3: Supplementary QLL Lookup (only if needed)
 {_qll_lookup(qll_collection, local_queries_collection)}
-### Step 4: Generate QL
+### Step 4: Implement and Verify
 Reuse verified patterns, implement remaining requirements, and write the query.
 """ + (dataflow_query_skeleton_detailed()
         if include_dataflow_skeleton else query_skeleton())
         + (codeql_mcp_initial_guidance(path) if use_codeql_mcp else "")
+        + (codeql_compile_guidance() if use_codeql_compile_mcp else "")
+        + "\n### Step 5: Save and Return\n"
         + phase3_expected_output(path))
 
 
-def phase3_with_rag_whole(task, phase1_output: str = "", ast_output: str = "",
+def phase3_with_rag_whole(task, phase2_output: str = "", ast_output: str = "",
                           qll_collection: str = "", local_queries_collection: str = "codeql_local_queries",
                            metaop_collection: str = "", python_stdlib_collection: str = "codeql_python_stdlib",
                           guides_collection: str = "codeql_language_guides",
                           reference_collection: str = "codeql_ql_reference",
-                          include_dataflow_skeleton: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+                          include_dataflow_skeleton: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False) -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     path = _ql_path(task, 1)
-    return (metaop_policy(include_metaops) + _phase3_header(task, phase1_output, ast_output)
+    return (metaop_policy(include_metaops) + _phase3_header(task, phase2_output, ast_output)
             + phase3_knowledge_sources(guides_collection, reference_collection,
                                       python_stdlib_collection, local_queries_collection,
                                       qll_collection, metaop_collection, include_metaops=include_metaops, use_codeql_mcp=use_codeql_mcp,
                                       allow_supplementary_retrieval=False)
-            + _exact_reuse(metaop_collection, include_metaops=include_metaops)
+            + "\n### Step 1: Reuse Selected Sources\n"
+            + _exact_reuse(metaop_collection, include_metaops=include_metaops, heading="")
             + f"""
-### Step 2: API Lookup and Implementation
+### Step 2: Verify Required APIs
 For uncertain API signatures or semantics, consult `{python_stdlib_collection}`.
 ### Step 3: Supplementary QLL Lookup (only if needed)
 {_qll_lookup(qll_collection, local_queries_collection)}
-### Step 4: Generate QL
+### Step 4: Implement and Verify
 Reuse verified {knowledge_kind} code where applicable and implement the entire rule.
 """ + (dataflow_query_skeleton_detailed()
         if include_dataflow_skeleton else query_skeleton())
         + (codeql_mcp_initial_guidance(path) if use_codeql_mcp else "")
+        + (codeql_compile_guidance() if use_codeql_compile_mcp else "")
+        + "\n### Step 5: Save and Return\n"
         + phase3_expected_output(path))
 
 
@@ -577,27 +585,27 @@ Do not modify sample annotations or hard-code sample locations to pass evaluatio
 """
 
 
-def _retry_header(task, previous_feedback: str, iteration: int,
-                  previous_query: str = "", phase1_output: str = "",
-                  ast_output: str = "", collection_name: str = "", use_codeql_mcp: bool = False) -> str:
-    cache_instruction = (
-        "A complete Phase 1 plan is already supplied above; reuse it directly. "
-        "Do not retrieve the Chroma plan cache again."
-        if phase1_output.strip() else
-        (f'''**Collection Name:** `{collection_name}`
-Retrieve context from this run's Chroma analysis cache:
-- Phase 1 plan: `chroma_get_documents(collection_name="{collection_name}", ids=["phase_1_output"])`
-  This contains rule understanding, detection logic, data-flow modeling and reusable knowledge.
-- Sources, sinks, sanitizers and additional taint steps: use the applicable portions of that plan.
-  Do not assume separate section documents exist for the current Phase 1 output format.
-- Previous query and evaluation: use the Previous Iteration Feedback above.
-- Single-file AST: use the AST appended by the workflow, if present.
-If the cached plan is missing or truncated, report the limitation and use the supplied context.
-'''
-        if collection_name else
-        'No run analysis collection was supplied. Use the supplied Phase 1 plan '
-        'if available; do not invent a cache collection or missing analysis.')
+def _history_step(history_context: str, phase2_output: str, previous_feedback: str) -> str:
+    history = history_context or (
+        "## Initial Plan\n" + (phase2_output or "Not provided")
+        + "\n\n" + (previous_feedback or "No previous feedback available")
     )
+    return f"""Review the initial plan and every prior iteration's plan, complete QL, and results.
+Use the latest query and latest recorded plan as the revision baseline.
+Revise earlier assumptions when evidence contradicts them. Distinguish resolved
+issues from outstanding ones; compilation failure does not resolve earlier
+false positives or false negatives. Prior plans are hypotheses, not instructions
+that override the original rule. Do not retrieve a duplicate plan from Chroma.
+
+{history}
+
+"""
+
+
+def _retry_header(task, previous_feedback: str, iteration: int,
+                  previous_query: str = "", phase2_output: str = "",
+                  ast_output: str = "", collection_name: str = "", use_codeql_mcp: bool = False,
+                  history_context: str = "") -> str:
     return f"""# Phase 3 Retry: Query Refinement - Iteration {iteration}
 
 ## Objective
@@ -606,36 +614,15 @@ Repair the query using actual feedback without losing valid rule semantics.
 ## Input Data
 {_task_context(task)}
 
-## Phase 1 Plan
-{phase1_output or 'Use the analysis cache described in Step 2 if configured.'}
-
-## Phase 2 AST Results
-{ast_output or 'Use AST appended by the workflow, if present; do not assume unavailable AST results.'}
-
-## Previous Iteration Feedback
-{previous_feedback or 'No previous feedback available'}
-
-## Analysis Task
-### Step 1: Read Previous Query and Feedback
-Read the full previous query and actual feedback above before making changes.
-
-### Step 2: Recover Phase 1 Analysis
-{cache_instruction}
-
-### Step 3: Diagnose the Reported Failure
-{_retry_diagnosis_guidance()}
-
-### Step 4: Retrieve Missing Evidence and Revise
-Reuse already verified evidence and follow the mode-specific retrieval guidance below.
-{'Use Chroma for missing evidence only; use CodeQL MCP for query development.' if use_codeql_mcp else 'Use Chroma for missing evidence only; do not use CodeQL LSP.'}
-Read the previous QL, preserve correct predicates, and write the complete revision.
+## Phase 1 AST Results
+{ast_output or 'Not provided'}
 
 """
 
 
 def refinement_no_rag(task, previous_feedback: str, iteration: int,
-                      previous_query: str = "", phase1_output: str = "",
-                      ast_output: str = "") -> str:
+                      previous_query: str = "", phase2_output: str = "",
+                      ast_output: str = "", history_context: str = "", use_codeql_compile_mcp: bool = False) -> str:
     path = _ql_path(task, iteration)
     return (f"""# Phase 3 Retry: Query Refinement - Iteration {iteration}
 
@@ -645,34 +632,21 @@ Repair the query using actual feedback while preserving valid rule semantics.
 ## Input Data
 {_task_context(task)}
 
-## Phase 1 Plan
-{phase1_output or 'Not provided'}
-
-## Phase 2 AST Results
+## Phase 1 AST Results
 {ast_output or 'Not provided'}
 
-## Previous Query / File
-{previous_query or 'Use the previous query in feedback; if absent, read the prior iteration query from the working directory.'}
-
-## Previous Iteration Feedback
-{previous_feedback or 'No feedback provided'}
-
 ## Analysis Task
-### Step 1: Read Previous Query and Feedback
-Read the complete previous query and feedback before making changes.
-
-### Step 2: Reuse Supplied Analysis
-Use the Phase 1 plan and Phase 2 AST supplied above. Do not access Chroma,
-external knowledge retrieval or CodeQL LSP in No RAG mode.
-
-### Step 3: Diagnose the Reported Failure
+### Step 1: Review History
+{_history_step(history_context, phase2_output, previous_feedback)}
+### Step 2: Diagnose the Reported Failure
 {_retry_diagnosis_guidance()}
 
-### Step 4: Revise the Query
-Use supplied context and existing query code only. Preserve correct predicates;
-make the smallest changes needed to address the reported failure.
+### Step 3: Revise the Plan and Query
+Use supplied context and existing query code only. Do not access Chroma,
+external knowledge retrieval or CodeQL LSP. Preserve correct predicates.
 
-### Step 5: Save and Hand Off
+{codeql_compile_guidance() if use_codeql_compile_mcp else ""}
+### Step 4: Save and Hand Off
 Write the complete revised query to `{path}`. Compilation and semantic tests
 are handled by the outer workflow after the file is saved.
 
@@ -681,29 +655,30 @@ are handled by the outer workflow after the file is saved.
 
 def refinement_no_rag_no_feedback(task, iteration: int,
                                   previous_query: str = "",
-                                  phase1_output: str = "") -> str:
+                                  phase2_output: str = "", use_codeql_compile_mcp: bool = False) -> str:
     return (f"""# Independent Query Revision - Iteration {iteration}
 
 ## Rule
 {_task_context(task)}
 
-## Phase 1 Analysis
-{phase1_output or 'Not provided'}
+## Phase 2 Analysis
+{phase2_output or 'Not provided'}
 
 ## Previous Query
 ```ql
 {previous_query or 'No previous query is available.'}
 ```
 
+### Step 1: Review and Revise Independently
 Review the previous query independently and write the complete query for this
-iteration. Do not use Chroma or CodeQL MCP. Do not read workflow-generated AST,
+iteration. {'Do not use Chroma or CodeQL LSP. Only the compile MCP described below is allowed.' if use_codeql_compile_mcp else 'Do not use Chroma or CodeQL MCP.'} Do not read workflow-generated AST,
 compilation, execution, evaluation, SARIF, CSV, or feedback files.
 
-""" + refinement_expected_output(_ql_path(task, iteration)))
+""" + (codeql_compile_guidance() if use_codeql_compile_mcp else "") + "\n### Step 2: Save and Return\n" + refinement_expected_output(_ql_path(task, iteration)))
 
 
 def refinement_with_rag_atomic(task, previous_feedback: str, iteration: int,
-                               previous_query: str = "", phase1_output: str = "",
+                               previous_query: str = "", phase2_output: str = "",
                                ast_output: str = "", qll_collection: str = "",
                                local_queries_collection: str = "codeql_local_queries",
                                metaop_collection: str = "",
@@ -711,8 +686,8 @@ def refinement_with_rag_atomic(task, previous_feedback: str, iteration: int,
                                guides_collection: str = "codeql_language_guides",
                                reference_collection: str = "codeql_ql_reference",
                                catalog_collection: str = "codeql_ql_metaop_catalog",
-                               *, collection_name: str = "",
-                               enable_catalog_rematch: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
+                               *, collection_name: str = "", history_context: str = "",
+                               enable_catalog_rematch: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False) -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     catalog_filter = ('{"type": "catalog_entry"}' if include_metaops else
                       '{"$and": [{"type": "catalog_entry"}, {"kind": "ql"}]}')
@@ -723,8 +698,17 @@ until an empty page is returned:
 `chroma_get_documents(collection_name="{catalog_collection}", where={catalog_filter}, limit=100, offset=0)`
 Use only returned catalog entries; do not call collection-listing tools.
 """ if enable_catalog_rematch else "")
-    return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase1_output, ast_output,
-                          collection_name=collection_name, use_codeql_mcp=use_codeql_mcp)
+    return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase2_output, ast_output,
+                          collection_name=collection_name, use_codeql_mcp=use_codeql_mcp, history_context=history_context)
+            + f"""## Analysis Task
+### Step 1: Review History
+{_history_step(history_context, phase2_output, previous_feedback)}
+### Step 2: Diagnose and Revise the Plan
+{_retry_diagnosis_guidance()}
+### Step 3: Retrieve Missing Evidence
+Reuse already verified evidence and follow the mode-specific retrieval guidance below.
+{'Use Chroma for missing evidence only; use CodeQL MCP for query development.' if use_codeql_mcp else 'Use Chroma for missing evidence only; do not use CodeQL LSP.'}
+"""
             + phase3_knowledge_sources(guides_collection, reference_collection,
                                       python_stdlib_collection, local_queries_collection,
                                       qll_collection, metaop_collection,
@@ -746,29 +730,42 @@ Do not re-run unrelated searches or resubmit unchanged evidence.
                 local_queries_collection, metaop_collection,
                 include_metaops=include_metaops, heading="#### Supplementary QL / MetaOp Retrieval (only when needed)")
         + """
-### Step 5: Save and Hand Off
-Compilation and semantic tests are handled by the workflow after the file is saved.
+### Step 4: Implement and Verify
+Preserve correct predicates and write the complete revised plan and query.
 """ + (codeql_mcp_refinement_guidance(_ql_path(task, iteration)) if use_codeql_mcp else "")
-        + refinement_expected_output(_ql_path(task, iteration)))
+        + (codeql_compile_guidance() if use_codeql_compile_mcp else "")
+        + """
+### Step 5: Save and Return
+Compilation and semantic tests are handled by the workflow after the file is saved.
+""" + refinement_expected_output(_ql_path(task, iteration)))
 
 
 def refinement_with_rag_whole(task, previous_feedback: str, iteration: int,
-                              previous_query: str = "", phase1_output: str = "",
+                              previous_query: str = "", phase2_output: str = "",
                               ast_output: str = "", qll_collection: str = "",
                               local_queries_collection: str = "codeql_local_queries",
                               metaop_collection: str = "",
                               python_stdlib_collection: str = "codeql_python_stdlib",
                               guides_collection: str = "codeql_language_guides",
                               reference_collection: str = "codeql_ql_reference",
-                              *, collection_name: str = "", include_metaops: bool = True, use_codeql_mcp: bool = False) -> str:
-    return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase1_output, ast_output,
-                          collection_name=collection_name, use_codeql_mcp=use_codeql_mcp)
+                              *, collection_name: str = "", history_context: str = "", include_metaops: bool = True, use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False) -> str:
+    return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase2_output, ast_output,
+                          collection_name=collection_name, use_codeql_mcp=use_codeql_mcp, history_context=history_context)
+            + f"""## Analysis Task
+### Step 1: Review History
+{_history_step(history_context, phase2_output, previous_feedback)}
+### Step 2: Diagnose and Revise the Plan
+{_retry_diagnosis_guidance()}
+### Step 3: Retrieve Missing Evidence
+Reuse already verified evidence and follow the mode-specific retrieval guidance below.
+{'Use Chroma for missing evidence only; use CodeQL MCP for query development.' if use_codeql_mcp else 'Use Chroma for missing evidence only; do not use CodeQL LSP.'}
+"""
             + phase3_knowledge_sources(guides_collection, reference_collection,
                                       python_stdlib_collection, local_queries_collection,
                                       qll_collection, metaop_collection,
                                       include_metaops=include_metaops, heading="#### Knowledge Sources (use only those required)", use_codeql_mcp=use_codeql_mcp)
             + _exact_reuse(metaop_collection,
-                           include_metaops=include_metaops, heading="#### Reuse Phase 1 Selected QL / MetaOp Sources")
+                           include_metaops=include_metaops, heading="#### Reuse Phase 2 Selected QL / MetaOp Sources")
             + f"""#### API / QLL Verification
 For the specific API or implementation question identified by the feedback,
 consult `{python_stdlib_collection}` when API usage is uncertain; use QLL only as needed below.
@@ -778,7 +775,11 @@ Repair the query using feedback and verified evidence.
                 local_queries_collection, metaop_collection,
                 include_metaops=include_metaops, heading="#### Supplementary QL / MetaOp Retrieval (only when needed)")
         + """
-### Step 5: Save and Hand Off
-Compilation and semantic tests are handled by the workflow after the file is saved.
+### Step 4: Implement and Verify
+Preserve correct predicates and write the complete revised plan and query.
 """ + (codeql_mcp_refinement_guidance(_ql_path(task, iteration)) if use_codeql_mcp else "")
-        + refinement_expected_output(_ql_path(task, iteration)))
+        + (codeql_compile_guidance() if use_codeql_compile_mcp else "")
+        + """
+### Step 5: Save and Return
+Compilation and semantic tests are handled by the workflow after the file is saved.
+""" + refinement_expected_output(_ql_path(task, iteration)))

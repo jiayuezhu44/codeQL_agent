@@ -24,10 +24,10 @@ def extract_section(text: str, start_marker: str, end_marker: Optional[str]) -> 
         return text[start_idx:].strip()
 
 
-def extract_phase1_sections(text: str) -> dict:
-    """Extract structured sections from phase 1 output text."""
+def extract_phase2_sections(text: str) -> dict:
+    """Extract structured sections from Phase 2 planning output text."""
     research_summary = extract_section(text, "## Vulnerability Research Summary", "## CVE Information")
-    vulnerability_summary = extract_section(text, "## Vulnerability Summary", "[PHASE_1_COMPLETE]")
+    vulnerability_summary = extract_section(text, "## Vulnerability Summary", "[PHASE_2_COMPLETE]")
 
     if research_summary and vulnerability_summary:
         combined_summary = research_summary + "\n\n" + vulnerability_summary
@@ -54,6 +54,43 @@ def extract_codeql_from_text(text: str) -> str:
     codeql_pattern = r'```(?:codeql|ql)\s*\n(.*?)\n```'
     matches = re.findall(codeql_pattern, text, re.DOTALL | re.IGNORECASE)
     return matches[-1].strip() if matches else ""
+
+
+def chunk_cache_documents(entries, max_bytes=10000):
+    """Keep stable IDs as manifests for long documents, with lossless UTF-8 chunks."""
+    stored = []
+    for entry in entries:
+        document = entry["document"]
+        if len(document.encode("utf-8")) <= max_bytes:
+            stored.append(entry)
+            continue
+        chunks, current, size = [], [], 0
+        for char in document:
+            width = len(char.encode("utf-8"))
+            if size + width > max_bytes:
+                chunks.append("".join(current))
+                current, size = [], 0
+            current.append(char)
+            size += width
+        if current:
+            chunks.append("".join(current))
+        ids = [f'{entry["id"]}_chunk_{i:06d}' for i in range(len(chunks))]
+        manifest = json.dumps({
+            "format": "chunked_text_v1", "chunk_ids": ids,
+            "original_length": len(document),
+            "instructions": "Fetch chunk_ids in batches, order by chunk_index, and concatenate documents without separators.",
+        }, ensure_ascii=False)
+        stored.append({**entry, "document": manifest, "metadata": {
+            **entry["metadata"], "chunked": True, "chunk_count": len(chunks),
+            "original_length": len(document), "truncated": False,
+        }})
+        for index, (chunk_id, text) in enumerate(zip(ids, chunks)):
+            stored.append({"id": chunk_id, "document": text, "metadata": {
+                **entry["metadata"], "section": "text_chunk", "parent_id": entry["id"],
+                "source_section": entry["metadata"]["section"],
+                "chunk_index": index, "chunk_count": len(chunks), "truncated": False,
+            }})
+    return stored
 
 
 def save_output_to_chroma(phase_result: Dict, phase_num: int, task: Any, analysis_dir: str, logger: logging.Logger = None, collection_name = "") -> None:
@@ -175,11 +212,11 @@ def save_output_to_chroma(phase_result: Dict, phase_num: int, task: Any, analysi
         # Extract specific sections based on phase
         sections_to_store = []
         
-        if phase_num == 1:
-            # For Phase 1, extract sources, sinks, sanitizers
+        if phase_num == 2:
+            # For Phase 2, extract sources, sinks, sanitizers
             # Extract and combine both summary sections
             research_summary = extract_section(phase_output, "## Vulnerability Research Summary", "## CVE Information")
-            vulnerability_summary = extract_section(phase_output, "## Vulnerability Summary", "[PHASE_1_COMPLETE]")
+            vulnerability_summary = extract_section(phase_output, "## Vulnerability Summary", "[PHASE_2_COMPLETE]")
             
             combined_summary = ""
             if research_summary and vulnerability_summary:
@@ -214,7 +251,7 @@ def save_output_to_chroma(phase_result: Dict, phase_num: int, task: Any, analysi
 
             # Save extracted sections as JSON files
             json_output_dir = getattr(task, "working_dir", None) or analysis_dir or os.getcwd()
-            json_filename = f"phase1_extracted_sections_{rule_id}.json"
+            json_filename = f"phase2_extracted_sections_{rule_id}.json"
             json_path = os.path.join(json_output_dir, json_filename)
 
             try:
@@ -234,7 +271,7 @@ def save_output_to_chroma(phase_result: Dict, phase_num: int, task: Any, analysi
                         "metadata": {**metadata, "section": section_name}
                     })
 
-        elif phase_num == 2:
+        elif phase_num == 1:
             sections = {
                 "ast_query": extract_codeql_from_text(phase_output),
                 "vulnerable_ast": extract_section(
@@ -335,16 +372,16 @@ def save_output_to_chroma(phase_result: Dict, phase_num: int, task: Any, analysi
                 }
             })
         
-        # Keep the legacy entry for compatibility and explicitly mark truncation.
-        # Full Phase 1 text is passed directly to Phase 3 and Retry by the workflow.
-        cache_limit = 10000
+        # Store all text; oversized entries become a manifest plus ordered chunks.
+        # Full Phase 2 text still goes directly to Phase 3 and Retry.
         sections_to_store.append({
             "id": doc_id,
-            "document": phase_output[:cache_limit],
+            "document": phase_output,
             "metadata": {**metadata, "section": "complete_output",
-                         "truncated": len(phase_output) > cache_limit,
+                         "truncated": False,
                          "original_length": len(phase_output)}
         })
+        sections_to_store = chunk_cache_documents(sections_to_store)
         
         # Store in ChromaDB
         ids = [s["id"] for s in sections_to_store]

@@ -59,7 +59,7 @@ def _parse_json_maybe(line) -> Optional[dict]:
 class CodexBackend(AgentBackend):
 
     def __init__(self, model: str, logger, ablation_mode: str = "full",
-                 model_reasoning_effort: Optional[str] = None):
+                 model_reasoning_effort: Optional[str] = None, use_codeql_compile_mcp: bool = False):
         super().__init__(model, logger, ablation_mode=ablation_mode)
         self.cli_path = os.environ.get(
             "CODEX_PATH", shutil.which("codex") or "codex"
@@ -70,6 +70,7 @@ class CodexBackend(AgentBackend):
                 "**/bin/codex.exe"))
             if candidates:
                 self.cli_path = str(candidates[0])
+        self.use_codeql_compile_mcp = use_codeql_compile_mcp
         self.model_reasoning_effort = model_reasoning_effort
         self.config_args = []
 
@@ -166,6 +167,7 @@ class CodexBackend(AgentBackend):
         phase_name: str,
     ) -> Dict:
         """Execute a single Codex context window via JSONL streaming."""
+        self._configure_phase_tools(phase_name)
         model_id = MODELS.get(self.model, self.model)
 
         cmd = [
@@ -352,13 +354,13 @@ class CodexBackend(AgentBackend):
             )
         return settings
 
-    def create_phase1_prompt(self, task) -> str:
+    def create_phase2_prompt(self, task) -> str:
         mode = self._prompt_mode()
         settings = self._prompt_settings(task)
         if mode == "no_rag":
-            return prompts.phase1_no_rag(task)
+            return prompts.phase2_no_rag(task)
         if mode == "rag_whole":
-            return prompts.phase1_with_rag_whole(
+            return prompts.phase2_with_rag_whole(
                 task,
                 guides_collection=settings["guides_collection"],
                 reference_collection=settings["reference_collection"],
@@ -366,7 +368,7 @@ class CodexBackend(AgentBackend):
                 metaop_collection=settings["metaop_collection"],
                 include_metaops=self._include_metaops(),
             )
-        return prompts.phase1_with_rag_atomic(
+        return prompts.phase2_with_rag_atomic(
             task,
             guides_collection=settings["guides_collection"],
             reference_collection=settings["reference_collection"],
@@ -375,7 +377,7 @@ class CodexBackend(AgentBackend):
         )
 
     def create_phase3_initial_prompt(self, task, use_cache: bool,
-                                     collection_name: str, phase1_output: str = "",
+                                     collection_name: str, phase2_output: str = "",
                                      ast_output: str = "",
                                      include_dataflow_skeleton: bool = False) -> str:
         mode = self._prompt_mode()
@@ -383,12 +385,14 @@ class CodexBackend(AgentBackend):
         if mode == "no_rag":
             ast_context = "" if self.ablation_mode == "no_rag_no_feedback" else ast_output
             return prompts.phase3_no_rag(
-                task, phase1_output=phase1_output, ast_output=ast_context,
+                task, phase2_output=phase2_output, ast_output=ast_context,
                 include_dataflow_skeleton=include_dataflow_skeleton,
-                include_ast=self.ablation_mode != "no_rag_no_feedback")
+                include_ast=self.ablation_mode != "no_rag_no_feedback",
+                use_codeql_compile_mcp=self.use_codeql_compile_mcp)
         common = dict(
             use_codeql_mcp=self._use_codeql_mcp(),
-            phase1_output=phase1_output,
+            use_codeql_compile_mcp=self.use_codeql_compile_mcp,
+            phase2_output=phase2_output,
             ast_output=ast_output,
             include_dataflow_skeleton=include_dataflow_skeleton,
             qll_collection=settings["qll_collection"],
@@ -401,31 +405,35 @@ class CodexBackend(AgentBackend):
         )
         if mode == "rag_whole":
             return prompts.phase3_with_rag_whole(task, **common)
-        # Phase 3 uses the Phase 1 selections, not the complete catalog.
+        # Phase 3 uses the Phase 2 selections, not the complete catalog.
         return prompts.phase3_with_rag_atomic(task, **common)
 
     def create_refinement_prompt(self, task, previous_feedback: str,
                                  iteration: int, collection_name: str,
-                                 previous_query: str = "", phase1_output: str = "",
+                                 previous_query: str = "", phase2_output: str = "",
                                  ast_output: str = "",
-                                 enable_catalog_rematch: bool = False) -> str:
+                                 enable_catalog_rematch: bool = False,
+                                 history_context: str = "") -> str:
         mode = self._prompt_mode()
         settings = self._prompt_settings(task)
         if self.ablation_mode == "no_rag_no_feedback":
             return prompts.refinement_no_rag_no_feedback(
                 task, iteration, previous_query=previous_query,
-                phase1_output=phase1_output)
+                phase2_output=phase2_output, use_codeql_compile_mcp=self.use_codeql_compile_mcp)
         if mode == "no_rag":
             return prompts.refinement_no_rag(
                 task, previous_feedback, iteration,
-                previous_query=previous_query, phase1_output=phase1_output,
-                ast_output=ast_output)
+                previous_query=previous_query, phase2_output=phase2_output,
+                ast_output=ast_output, history_context=history_context,
+                use_codeql_compile_mcp=self.use_codeql_compile_mcp)
         common = dict(
             use_codeql_mcp=self._use_codeql_mcp(),
+            use_codeql_compile_mcp=self.use_codeql_compile_mcp,
             previous_query=previous_query,
-            phase1_output=phase1_output,
+            phase2_output=phase2_output,
             ast_output=ast_output,
             collection_name=collection_name or "",
+            history_context=history_context,
             qll_collection=settings["qll_collection"],
             local_queries_collection=settings["local_queries_collection"],
             metaop_collection=settings["metaop_collection"],
@@ -447,7 +455,14 @@ class CodexBackend(AgentBackend):
 
     # Workspace helpers
 
-    def _write_codex_config(self, include_chroma: bool, include_codeql: bool):
+    def _configure_phase_tools(self, phase_name: str):
+        if self.use_codeql_compile_mcp:
+            self._write_codex_config(
+                include_chroma=self.ablation_mode not in _NO_CHROMA_MODES,
+                include_codeql=self.ablation_mode not in _NO_LSP_MODES,
+                include_compile=phase_name.startswith("phase3_iter_"))
+
+    def _write_codex_config(self, include_chroma: bool, include_codeql: bool, include_compile: bool = False):
         """Build per-process overrides without writing the global Codex config."""
         servers = {}
         if include_chroma:
@@ -473,6 +488,15 @@ class CodexBackend(AgentBackend):
                 "command": "node",
                 "args": [str(Path(CODEQL_LSP_MCP_PATH).resolve() / "dist" / "index.js")],
                 "env": {"CODEQL_PATH": os.path.abspath(CODEQL_PATH)},
+                "default_tools_approval_mode": "approve",
+            }
+        if include_compile:
+            servers["codeql_compile"] = {
+                "command": sys.executable,
+                "args": [str(Path(__file__).resolve().parents[2] / "scripts/codeql_compile_mcp.py"),
+                         "--query-dir", str(Path(self.output_dir).resolve())],
+                "env": {"CODEQL_PATH": os.path.abspath(CODEQL_PATH)},
+                "tool_timeout_sec": 120,
                 "default_tools_approval_mode": "approve",
             }
         runtime_path = str(Path(CODEQL_PATH).resolve().parent.parent)

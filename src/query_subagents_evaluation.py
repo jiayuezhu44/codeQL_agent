@@ -4,6 +4,7 @@ import asyncio
 import os
 import json
 import logging
+import signal
 from pathlib import Path
 from typing import Dict, Optional
 from dataclasses import dataclass
@@ -229,7 +230,7 @@ class CompilationSubagent:
         self.logger = logger or logging.getLogger(__name__)
         self.codeql_path = CODEQL_PATH
     
-    async def compile_query(self, query_path: str) -> Dict:
+    async def compile_query(self, query_path: str, timeout_seconds: Optional[float] = None) -> Dict:
         """Compile a CodeQL query and return compilation results"""
         try:
             self.logger.info(f"Compiling query: {query_path}")
@@ -242,10 +243,28 @@ class CompilationSubagent:
             process = await asyncio.create_subprocess_exec(
                 *cmd,
                 stdout=asyncio.subprocess.PIPE,
-                stderr=asyncio.subprocess.PIPE
+                stderr=asyncio.subprocess.PIPE,
+                start_new_session=timeout_seconds is not None and os.name != "nt",
             )
             
-            stdout, stderr = await process.communicate()
+            communication = asyncio.create_task(process.communicate())
+            try:
+                stdout, stderr = await asyncio.wait_for(
+                    asyncio.shield(communication), timeout=timeout_seconds)
+            except asyncio.TimeoutError:
+                if os.name == "nt":
+                    killer = await asyncio.create_subprocess_exec(
+                        "taskkill", "/PID", str(process.pid), "/T", "/F",
+                        stdout=asyncio.subprocess.DEVNULL, stderr=asyncio.subprocess.DEVNULL)
+                    await killer.wait()
+                else:
+                    try:
+                        os.killpg(process.pid, signal.SIGKILL)
+                    except ProcessLookupError:
+                        pass
+                await communication
+                return {"query_path": query_path, "success": False,
+                        "timed_out": True, "return_code": process.returncode}
             
             result = {
                 "query_path": query_path,

@@ -14,31 +14,35 @@ import argparse
 from datetime import datetime 
 os.environ["ANONYMIZED_TELEMETRY"] = "false"
 try:
-    from .utils import save_output_to_chroma, extract_phase1_sections
+    from .utils import save_output_to_chroma
     from .data_types import IterationResult
-    from .ast_extraction import run_phase2
+    from .ast_extraction import run_phase1
+    from .task_context import build_planning_context
+    from .iteration_history import extract_initial_plan, extract_iteration_plan, build_history
     from .agent_backends import ABLATION_MODES, create_backend
     from .config import CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
     from .query_subagents_evaluation import run_query_with_evaluation_results, compile_query_once
 except ImportError:
-    from utils import save_output_to_chroma, extract_phase1_sections
+    from utils import save_output_to_chroma
     from data_types import IterationResult
-    from ast_extraction import run_phase2
+    from ast_extraction import run_phase1
+    from task_context import build_planning_context
+    from iteration_history import extract_initial_plan, extract_iteration_plan, build_history
     from agent_backends import ABLATION_MODES, create_backend
     from config import CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
     from query_subagents_evaluation import run_query_with_evaluation_results, compile_query_once
 
 
-def phase1_requires_path_query(phase1_output: str) -> bool:
-    """Read the explicit query-structure decision from the Phase 1 output."""
+def phase2_requires_path_query(phase2_output: str) -> bool:
+    """Read the explicit query-structure decision from the Phase 2 output."""
     match = re.search(
         r"(?im)^\s*-\s*(?:\*\*)?Query structure(?:\*\*)?\s*:\s*"
         r"`?(problem|path-problem)`?\s*$",
-        phase1_output or "",
+        phase2_output or "",
     )
     if not match:
         raise ValueError(
-            "Phase 1 output is missing the required '- Query structure: "
+            "Phase 2 output is missing the required '- Query structure: "
             "problem | path-problem' decision"
         )
     return match.group(1).lower() == "path-problem"
@@ -46,7 +50,7 @@ def phase1_requires_path_query(phase1_output: str) -> bool:
 class QLAgentIterative:
 
     def __init__(self, working_dir: str = None, agent_type: str = "codex", model: str = "sonnet-4",
-                 ablation_mode: str = "full"):
+                 ablation_mode: str = "full", use_codeql_compile_mcp: bool = False):
         if working_dir:
             self.working_dir = working_dir
         else:
@@ -56,7 +60,8 @@ class QLAgentIterative:
         self.temp_dir = None
         self.chroma_db_path = CHROMA_DB_PATH
         self.logger = logging.getLogger(__name__)
-        self.backend = create_backend(agent_type, model, self.logger, ablation_mode=ablation_mode)
+        self.backend = create_backend(agent_type, model, self.logger, ablation_mode=ablation_mode,
+                                      use_codeql_compile_mcp=use_codeql_compile_mcp)
         self.iteration_results = []
 
     def setup_logging(self, output_dir: str):
@@ -131,8 +136,8 @@ class QLAgentIterative:
             self.logger.info(f"Created Python qlpack.yml at {qlpack_dest}")
             # agent backend specific workspace setup (MCP config, project scoped servers) 
             config_path = self.backend.setup_workspace(output_dir, task)
-            # Phase 1 & 2: Run once (context setup)
-            self.logger.info("Running Phase 1 & 2 (one-time setup)")
+            # Phase 1 (AST) & Phase 2 (planning): Run once (context setup)
+            self.logger.info("Running Phase 1 (AST) & Phase 2 (planning) (one-time setup)")
             phase1_result, phase2_result = await self._run_setup_phases(
                 task, config_path, output_dir, use_cache, collection_name
             )
@@ -142,29 +147,21 @@ class QLAgentIterative:
             
             # Phase 3: Iterative query refinement
             self.logger.info("Starting iterative Phase 3")
-            phase1_text = self.backend.extract_text_output(phase1_result.get("output", "")) \
-                if hasattr(self.backend, "extract_text_output") else phase1_result.get("output", "")
+            phase2_text = extract_initial_plan(phase2_result.get("output", ""))
             if self.backend.ablation_mode in ("no_rag", "no_rag_no_feedback"):
                 include_dataflow_skeleton = False
             else:
-                include_dataflow_skeleton = phase1_requires_path_query(phase1_text)
+                include_dataflow_skeleton = phase2_requires_path_query(phase2_text)
                 self.logger.info(
-                    "Phase 1 query structure: %s",
+                    "Phase 2 query structure: %s",
                     "path-problem" if include_dataflow_skeleton else "problem",
                 )
 
-            if self.backend.ablation_mode == "no_tools":
-                sections = extract_phase1_sections(phase1_text)
-                phase1_output = "\n\n".join(v for v in sections.values() if v)
-                json_path = os.path.join(output_dir, f"phase1_extracted_sections_{task.rule_id}.json")
-                with open(json_path, "w", encoding="utf-8") as f:
-                    json.dump(sections, f, indent=2)
-                self.logger.info(f"Saved extracted sections to: {json_path}")
-            else:
-                phase1_output = phase1_text
+            phase2_output = phase2_text
+            Path(output_dir, "analysis_plan.txt").write_text(phase2_output, encoding="utf-8")
 
             ast_context = ""
-            ast_csv_path = phase2_result.get("output_files", {}).get("ast_csv")
+            ast_csv_path = phase1_result.get("output_files", {}).get("ast_csv")
             if ast_csv_path:
                 with open(ast_csv_path, "r", encoding="utf-8") as ast_file:
                     ast_context = (
@@ -177,7 +174,7 @@ class QLAgentIterative:
 
             final_result = await self._run_iterative_phase3(
                 task, config_path, output_dir, use_cache, collection_name,
-                phase1_output=phase1_output, ast_context=ast_context,
+                phase2_output=phase2_output, ast_context=ast_context,
                 include_dataflow_skeleton=include_dataflow_skeleton,
             )
             
@@ -211,47 +208,52 @@ class QLAgentIterative:
     
     async def _run_setup_phases(self, task, config_path: str,
                                output_dir: str, use_cache: bool, collection_name: str) -> tuple:
-        """Run Phase 1 and 2 once to establish context"""
+        """Run Phase 1 (AST) and Phase 2 (planning) once to establish context"""
         ablation = self.backend.ablation_mode
 
-        # Phase 1: Identify security components
-        phase1_prompt = self.backend.create_phase1_prompt(task)
-        phase1_result = await self._execute_single_context_window(
-            config_path, phase1_prompt, output_dir, task, 1, "phase1"
-        )
-        if not phase1_result["success"]:
-            raise RuntimeError("Phase 1 failed; see phase1_output.txt and phase1_stderr.txt")
-
-        if ablation not in ("no_tools", "no_rag", "no_rag_no_feedback") and use_cache and phase1_result["success"]:
-            phase1_cache_result = dict(phase1_result)
-            if hasattr(self.backend, "extract_text_output"):
-                extracted_text = self.backend.extract_text_output(
-                    phase1_result.get("output", "")
-                )
-                if extracted_text:
-                    phase1_cache_result["output"] = extracted_text
-                else:
-                    self.logger.warning(
-                        "Phase 1 text extraction returned empty output; "
-                        "caching the original output"
-                    )
-            save_output_to_chroma(
-                phase1_cache_result, 1, task, self.temp_dir,
-                self.logger, collection_name
-            )
-
         if ablation in ("no_tools", "no_ast", "no_rag_no_feedback"):
-            self.logger.info(f"Ablation mode '{ablation}': skipping Phase 2 (AST extraction)")
-            phase2_result = {"success": True, "output": ""}
+            self.logger.info(f"Ablation mode '{ablation}': skipping Phase 1 (AST extraction)")
+            phase1_result = {"success": True, "output": ""}
         else:
-            phase2_result = await run_phase2(self, task, output_dir)
+            phase1_result = await run_phase1(self, task, output_dir)
+            if not phase1_result["success"]:
+                raise RuntimeError(f"Phase 1 AST extraction failed: {phase1_result.get('error', 'unknown error')}")
 
         if (
             use_cache and ablation not in ("no_tools", "no_rag", "no_rag_no_feedback")
-            and phase2_result["success"] and phase2_result.get("output")
+            and phase1_result["success"] and phase1_result.get("output")
         ):
             save_output_to_chroma(
-                phase2_result, 2, task, self.temp_dir,
+                phase1_result, 1, task, self.temp_dir,
+                self.logger, collection_name
+            )
+
+        # Phase 2: Identify security components
+        planning_context = build_planning_context(task, phase1_result)
+        Path(output_dir, "planning_context.txt").write_text(planning_context, encoding="utf-8")
+        phase2_prompt = self.backend.create_phase2_prompt(task)
+        phase2_prompt += "\n\n# Task Evidence\n" + planning_context
+        phase2_result = await self._execute_single_context_window(
+            config_path, phase2_prompt, output_dir, task, 2, "phase2"
+        )
+        if not phase2_result["success"]:
+            raise RuntimeError("Phase 2 failed; see phase2_output.txt and phase2_stderr.txt")
+
+        if ablation not in ("no_tools", "no_rag", "no_rag_no_feedback") and use_cache and phase2_result["success"]:
+            phase2_cache_result = dict(phase2_result)
+            if hasattr(self.backend, "extract_text_output"):
+                extracted_text = extract_initial_plan(
+                    phase2_result.get("output", "")
+                )
+                if extracted_text:
+                    phase2_cache_result["output"] = extracted_text
+                else:
+                    self.logger.warning(
+                        "Phase 2 text extraction returned empty output; "
+                        "caching the original output"
+                    )
+            save_output_to_chroma(
+                phase2_cache_result, 2, task, self.temp_dir,
                 self.logger, collection_name
             )
 
@@ -259,11 +261,13 @@ class QLAgentIterative:
     
     async def _run_iterative_phase3(self, task, config_path: str,
                                    output_dir: str, use_cache: bool, collection_name: str,
-                                   phase1_output: str = "", ast_context: str = "",
+                                   phase2_output: str = "", ast_context: str = "",
                                    include_dataflow_skeleton: bool = False) -> Dict:
         """Run Phase 3 with iterative context windows"""
 
         previous_feedback = None
+        feedback_history = []
+        current_plan = phase2_output
 
         for iteration in range(1, task.max_iteration + 1):
             self.logger.info(f"Starting iteration {iteration}/{task.max_iteration}")
@@ -272,7 +276,7 @@ class QLAgentIterative:
             if iteration == 1:
                 prompt = self.backend.create_phase3_initial_prompt(
                     task, use_cache=use_cache, collection_name=collection_name,
-                    phase1_output=phase1_output, ast_output=ast_context,
+                    phase2_output=phase2_output, ast_output=ast_context,
                     include_dataflow_skeleton=include_dataflow_skeleton,
                 )
             else:
@@ -291,8 +295,12 @@ class QLAgentIterative:
                         if self.backend.ablation_mode == "no_rag_no_feedback"
                         else ""
                     ),
-                    phase1_output=phase1_output,
-                    ast_output=ast_context)
+                    phase2_output=current_plan,
+                    ast_output=ast_context,
+                    history_context=(
+                        build_history(phase2_output, feedback_history)
+                        if self.backend.ablation_mode != "no_rag_no_feedback" else ""
+                    ))
 
 
             # AST is passed through the Backend once, not appended again.
@@ -326,11 +334,18 @@ class QLAgentIterative:
             iteration_result = await self._test_iteration_query(
                 result, task, output_dir, iteration
             )
+            revised_plan = extract_iteration_plan(result.get("output", ""))
+            if revised_plan:
+                current_plan = revised_plan
+            iteration_result.plan = current_plan
+            iteration_result.plan_status = "provided" if revised_plan else "inherited"
+            Path(output_dir, f"plan_iter_{iteration}.txt").write_text(current_plan, encoding="utf-8")
             
             self.iteration_results.append(iteration_result)
             
             # Save feedback for every iteration, including the successful one.
             previous_feedback = self._generate_feedback(iteration_result, task)
+            feedback_history.append(previous_feedback)
             self.logger.info(f"Generated feedback for iteration {iteration}: {len(previous_feedback) if previous_feedback else 0} chars")
             
             # Save iteration feedback to results directory (output_dir is already results)
@@ -528,6 +543,12 @@ class QLAgentIterative:
         """Generate detailed, actionable feedback for next iteration"""
 
         feedback = [f"## Iteration {iteration_result.iteration_number} Results"]
+        feedback.append("\n### Plan")
+        if iteration_result.plan_status == "inherited":
+            feedback.append("No valid new plan was provided; the previous plan is retained.")
+        elif iteration_result.plan_status != "provided":
+            feedback.append("No plan was recorded for this iteration.")
+        feedback.append(iteration_result.plan or "Not available")
 
         # Always include the previous query contents for reference
         if iteration_result.query_path and os.path.exists(iteration_result.query_path):
@@ -843,16 +864,9 @@ class QLAgentIterative:
             summary_path = os.path.join(output_dir, "token_usage_summary.txt")
             
             # Collect all API usage data from metrics files
-            phase1_usage = None
             phase2_usage = None
+            phase1_usage = None
             phase3_iterations = []
-            
-            # Parse Phase 1 metrics
-            phase1_metrics_path = os.path.join(output_dir, "phase1_metrics.json")
-            if os.path.exists(phase1_metrics_path):
-                with open(phase1_metrics_path, 'r', encoding="utf-8") as f:
-                    phase1_metrics = json.load(f)
-                    phase1_usage = phase1_metrics.get("api_usage", {})
             
             # Parse Phase 2 metrics
             phase2_metrics_path = os.path.join(output_dir, "phase2_metrics.json")
@@ -861,6 +875,13 @@ class QLAgentIterative:
                     phase2_metrics = json.load(f)
                     phase2_usage = phase2_metrics.get("api_usage", {})
             
+            # Parse Phase 1 metrics
+            phase1_metrics_path = os.path.join(output_dir, "phase1_metrics.json")
+            if os.path.exists(phase1_metrics_path):
+                with open(phase1_metrics_path, 'r', encoding="utf-8") as f:
+                    phase1_metrics = json.load(f)
+                    phase1_usage = phase1_metrics.get("api_usage", {})
+
             # Parse all Phase 3 iteration metrics
             for i in range(1, 31):  # Max 30 iterations
                 iter_metrics_path = os.path.join(output_dir, f"phase3_iter_{i}_metrics.json")
@@ -878,7 +899,7 @@ class QLAgentIterative:
             total_cache_read = 0
             total_output_tokens = 0
             
-            for usage in [phase1_usage, phase2_usage] + [iter_data[1] for iter_data in phase3_iterations]:
+            for usage in [phase2_usage, phase1_usage] + [iter_data[1] for iter_data in phase3_iterations]:
                 if usage:
                     total_cost += usage.get("total_cost_usd", 0)
                     total_input_tokens += usage.get("total_input_tokens", 0)
@@ -898,10 +919,10 @@ class QLAgentIterative:
                 
                 # Phase breakdown
                 f.write("## Breakdown by Phase:\n")
-                if phase1_usage:
-                    f.write(f"- **Phase 1**: ${phase1_usage.get('total_cost_usd', 0):.6f} ({phase1_usage.get('total_input_tokens', 0) + phase1_usage.get('total_cache_read_tokens', 0) + phase1_usage.get('total_output_tokens', 0):,} tokens)\n")
                 if phase2_usage:
                     f.write(f"- **Phase 2**: ${phase2_usage.get('total_cost_usd', 0):.6f} ({phase2_usage.get('total_input_tokens', 0) + phase2_usage.get('total_cache_read_tokens', 0) + phase2_usage.get('total_output_tokens', 0):,} tokens)\n")
+                if phase1_usage:
+                    f.write(f"- **Phase 1**: ${phase1_usage.get('total_cost_usd', 0):.6f} ({phase1_usage.get('total_input_tokens', 0) + phase1_usage.get('total_cache_read_tokens', 0) + phase1_usage.get('total_output_tokens', 0):,} tokens)\n")
                 
                 f.write(f"- **Phase 3 Iterations ({len(phase3_iterations)} iterations)**:\n")
                 for iter_num, iter_usage in phase3_iterations:
@@ -909,27 +930,27 @@ class QLAgentIterative:
                     f.write(f"  - Iteration {iter_num}: ${iter_usage.get('total_cost_usd', 0):.6f} ({iter_total_tokens:,} tokens)\n")
                 
                 f.write(f"\n## Summary Statistics:\n")
-                f.write(f"- Total phases completed: {1 + (1 if phase2_usage else 0) + len(phase3_iterations)}\n")
+                f.write(f"- Total phases completed: {1 + (1 if phase1_usage else 0) + len(phase3_iterations)}\n")
                 f.write(f"- Phase 3 iterations: {len(phase3_iterations)}\n")
                 avg_iter_cost = (sum(iter_usage.get('total_cost_usd', 0) for _, iter_usage in phase3_iterations) / len(phase3_iterations)) if phase3_iterations else 0
                 f.write(f"- Average cost per Phase 3 iteration: ${avg_iter_cost:.6f}\n")
 
             
             self.logger.info(f"Created comprehensive cost summary: {summary_path}")
-            self.logger.info(f"Total actual cost: ${total_cost:.6f} across {1 + (1 if phase2_usage else 0) + len(phase3_iterations)} phases")
+            self.logger.info(f"Total actual cost: ${total_cost:.6f} across {1 + (1 if phase1_usage else 0) + len(phase3_iterations)} phases")
             
         except Exception as e:
             self.logger.error(f"Failed to create cost usage summary: {e}")
      
     def _create_refinement_prompt(self, task, previous_feedback: str,
                                  iteration: int, collection_name: str,
-                                 previous_query: str = "", phase1_output: str = "",
-                                 ast_output: str = "") -> str:
+                                 previous_query: str = "", phase2_output: str = "",
+                                 ast_output: str = "", history_context: str = "") -> str:
         """Create refinement prompt with the available iteration context."""
         return self.backend.create_refinement_prompt(
             task, previous_feedback, iteration, collection_name,
-            previous_query=previous_query, phase1_output=phase1_output,
-            ast_output=ast_output)
+            previous_query=previous_query, phase2_output=phase2_output,
+            ast_output=ast_output, history_context=history_context)
     
     def _save_metadata(self, task, result: Dict, start_time: datetime,
                       end_time: datetime, use_cache: bool, collection_name: str):
@@ -990,7 +1011,12 @@ class QLAgentIterative:
         total_effective_tokens = total_input_tokens + total_cache_creation_tokens + total_cache_read_tokens + total_output_tokens
         
         metadata = {
+            "use_codeql_compile_mcp": getattr(self.backend, "use_codeql_compile_mcp", False),
+            "compile_mcp_max_calls": 5,
+            "compile_mcp_timeout_seconds": 90,
             "analysis_metadata": {
+                "workflow_schema_version": 2,
+                "phase_roles": {"1": "ast_extraction", "2": "query_planning", "3": "query_refinement"},
                 "approach": "iterative_context_windows",
                 "rule_id": task.rule_id,
                 "total_iterations": result["total_iterations"],
@@ -1016,6 +1042,8 @@ class QLAgentIterative:
                         "vulnerable_results": ir.vulnerable_results,
                         "compilation_successful": ir.compilation_successful,
                         "context_length": ir.context_length,
+                        "plan": ir.plan,
+                        "plan_status": ir.plan_status,
                         "compilation_summary": ir.compilation_summary,
                         "execution_summary": ir.execution_summary,
                         "error": ir.error
@@ -1044,9 +1072,9 @@ class QLAgentIterative:
 
 class QLAgentIterativeCLI:
     def __init__(self, working_dir: str = None, agent_type: str = "codex", model: str = "sonnet-4",
-                 ablation_mode: str = "full"):
+                 ablation_mode: str = "full", use_codeql_compile_mcp: bool = False):
         self.agent = QLAgentIterative(working_dir, agent_type=agent_type, model=model,
-                                      ablation_mode=ablation_mode)
+                                      ablation_mode=ablation_mode, use_codeql_compile_mcp=use_codeql_compile_mcp)
     
     async def analyze_task(self, task_path: str, output_dir: str = None,
                            max_iteration: int = 5,
@@ -1128,10 +1156,12 @@ async def main():
                         choices=ABLATION_MODES,
                         help="Ablation mode (default: full)")
 
+    parser.add_argument("--use-codeql-compile-mcp", action="store_true")
     args = parser.parse_args()
 
     cli = QLAgentIterativeCLI(agent_type=args.agent, model=args.model,
-                              ablation_mode=args.ablation_mode)
+                              ablation_mode=args.ablation_mode,
+                              use_codeql_compile_mcp=args.use_codeql_compile_mcp)
     success = await cli.analyze_task(
         task_path=args.task,
         output_dir=args.output_dir,

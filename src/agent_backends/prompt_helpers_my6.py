@@ -1,7 +1,7 @@
 """Shared output formats, optional data-flow skeleton, and prompt examples."""
 
 
-def phase1_no_rag_expected_output() -> str:
+def phase2_no_rag_expected_output() -> str:
     return """## Expected Output
 
 ### Rule Understanding
@@ -10,11 +10,11 @@ Briefly describe the detection objective.
 ### Implementation Plan
 Describe your proposed implementation approach concisely.
 
-End with: [PHASE_1_COMPLETE]
+End with: [PHASE_2_COMPLETE]
 """
 
 
-def phase1_rag_expected_output(atomic: bool = False, include_metaops: bool = True) -> str:
+def phase2_rag_expected_output(atomic: bool = False, include_metaops: bool = True) -> str:
     reusable_knowledge = (
         """### Atomic Capability Mapping
 Repeat the following block for every decomposed capability:
@@ -72,7 +72,7 @@ Replace the bracketed instruction with exactly one value. Do not output both alt
 
 {reusable_knowledge}
 
-End with: [PHASE_1_COMPLETE]
+End with: [PHASE_2_COMPLETE]
 """
 
 
@@ -193,10 +193,10 @@ versioned APIs and use only the techniques required by the rule.
 
 
 def query_skeleton() -> str:
-    """Let the model choose one query structure from the Phase 1 plan."""
+    """Let the model choose one query structure from the Phase 2 plan."""
     return """### Choose One QL Query Structure
 
-Choose the query structure from the Phase 1 analysis:
+Choose the query structure from the Phase 2 analysis:
 
 - For AST, syntax, control-flow or other structural matching, write an
   ordinary `@kind problem` query.
@@ -225,12 +225,31 @@ when reporting flow paths. Never copy placeholders as executable QL.
 """
 
 
+def iteration_plan_output_format() -> str:
+    """Reuse the supplied Phase 2 plan's structure for every implementation round."""
+    return """Revise the latest supplied analysis plan using the available evidence.
+For the first implementation round, use the initial Phase 2 plan as the baseline.
+Preserve the Phase 2 plan's section headings and structure, including its
+mode-specific knowledge mappings when present. Update their contents to reflect
+the plan actually used for this query; distinguish hypotheses from verified facts.
+Return the complete updated plan, even if unchanged. Do not return only a change
+summary or refer to earlier sections instead of reproducing them.
+Do not claim this iteration passed the outer workflow's tests before they run.
+Wrap only the plan in these markers, replacing the placeholder with its full text:
+[ITERATION_PLAN]
+<Complete plan in the same format as the supplied Phase 2 plan>
+[/ITERATION_PLAN]
+Do not include the Phase 2 completion marker in this iteration's response.
+"""
+
+
 def phase3_expected_output(file_path: str) -> str:
     return f"""## Expected Output
 Write the complete `.ql` file to `{file_path}` using an available file-writing tool.
 Do not run the outer workflow's compilation, query execution, SARIF generation
-or evaluation yourself. When CodeQL MCP instructions are present, complete the
+or evaluation yourself. When CodeQL LSP instructions are present, complete the
 requested LSP diagnostics and formatting before returning.
+{iteration_plan_output_format()}
 End with exactly:
 QUERY_FILE_PATH: {file_path}
 """
@@ -239,6 +258,7 @@ QUERY_FILE_PATH: {file_path}
 def refinement_expected_output(file_path: str) -> str:
     return f"""## Expected Output
 Write the revised complete `.ql` file to `{file_path}` using an available file-writing tool.
+{iteration_plan_output_format()}
 End with exactly:
 QUERY_FILE_PATH: {file_path}
 """
@@ -288,7 +308,7 @@ module MyConfiguration implements DataFlow::ConfigSig {
   }
 }
 
-// Choose exactly one flow semantics according to the Phase 1 analysis.
+// Choose exactly one flow semantics according to the Phase 2 analysis.
 // Uncomment one declaration and delete the other before saving the query:
 // module MyFlow = DataFlow::Global<MyConfiguration>;
 // module MyFlow = TaintTracking::Global<MyConfiguration>;
@@ -304,4 +324,19 @@ Official structure: https://github.com/github/codeql/blob/main/docs/codeql/codeq
 Do not copy empty predicates into a final query. Replace placeholders with
 implementations justified by evidence available in the current mode.
 This template is for Python, not Java.
+"""
+
+
+def codeql_compile_guidance() -> str:
+    return """
+#### Compile the Candidate Query
+Call the codeql_compile MCP tool with the complete QL text as query_text;
+no candidate file needs to be saved first. Each iteration permits at most
+5 compilation calls, including failures and timeouts; each compile has a
+90-second timeout. Revise using the returned errors and remaining call count.
+After success, save exactly the validated text to the required final query file.
+If all calls fail, save the latest candidate and explicitly report that it
+has not passed compilation. Do not claim compilation proves semantic correctness.
+Only this compile MCP is authorized for in-iteration compilation; do not run
+CodeQL through the shell or perform the outer workflow's execution/evaluation.
 """

@@ -199,9 +199,11 @@ class Builder:
                         'summary_id': summary_id, 'process': [], 'rounds': [], 'context': []}
                 for name in ('iterative_metadata.json', 'ast_nodes.csv'):
                     case['context'].append(self.register(res/name, kind='context', mode=mode, rule=rule))
-                for name in ('phase1_prompt.txt', 'phase1_output.txt'):
-                    fid = self.register(res/name, kind='process', mode=mode, rule=rule, phase=1, iteration=0)
-                    case['process'].append({'id': fid, 'name': name, 'phase': 1, 'iteration': 0})
+                # New runs plan in Phase 2; historical runs plan in Phase 1.
+                planning_phase = 2 if 'phase2_prompt.txt' in names else 1
+                for name in (f'phase{planning_phase}_prompt.txt', f'phase{planning_phase}_output.txt'):
+                    fid = self.register(res/name, kind='process', mode=mode, rule=rule, phase=planning_phase, iteration=0)
+                    case['process'].append({'id': fid, 'name': name, 'phase': planning_phase, 'iteration': 0})
                 for i in sorted(actual):
                     round_ = {'iteration': i, 'ql': [], 'feedback': None, 'evidence': []}
                     for name in (f'phase3_iter_{i}_prompt.txt', f'phase3_iter_{i}_output.txt'):
@@ -400,7 +402,7 @@ class Builder:
                 doc.p('按最多5轮的实际记录填写变化分析：');doc.p();doc.p()
         doc.h('4. 总的分析和结论（留空）',2);doc.p()
         doc.h('第二部分：实验结果分析')
-        doc.h('1. Phase 1 / Phase 3 原始文件索引',2)
+        doc.h('1. 分析规划 / Phase 3 原始文件索引',2)
         doc.link('过程原件（中文版）',self.out/'过程原件_中文版.docx')
         doc.link('Process originals (English headings)',self.out/'Process_originals_EN.docx')
         doc.h('2. 具体实验分析框架（留空）',2)
@@ -410,7 +412,7 @@ class Builder:
             for case in [c for c in self.cases if c['mode']==mode]:
                 doc.h(case['rule'],4)
                 doc.p('可追溯轮次：'+', '.join(str(r['iteration']) for r in case['rounds']))
-                for field in ('Phase 1 Prompt / Output 证据位置：','Phase 3 轮次、Prompt / Output 证据位置：','QL / Feedback 对应文件及位置：','语义偏差：','误报、漏报与偏差的关系：','跨轮变化：'):
+                for field in ('分析规划 Prompt / Output 证据位置：','Phase 3 轮次、Prompt / Output 证据位置：','QL / Feedback 对应文件及位置：','语义偏差：','误报、漏报与偏差的关系：','跨轮变化：'):
                     doc.p(field);doc.p()
         doc.h('3. 总结（留空）',2);doc.p()
         doc.h('附录：缺失文件登记')

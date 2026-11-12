@@ -30,6 +30,7 @@ def main():
     parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES))
     parser.add_argument("--output-dir", type=Path)
     parser.add_argument("--dry-run", action="store_true")
+    parser.add_argument("--use-codeql-compile-mcp", action="store_true")
     args = parser.parse_args()
     if args.max_iteration < 1:
         parser.error("--max-iteration must be positive")
@@ -72,6 +73,8 @@ def run_example(args, index, rule_id, task, output, env):
                    "--agent", "codex", "--model", args.model, "--ablation-mode", mode,
                    "--max-iteration", str(args.max_iteration), "--no-cache-phase-output",
                    "--output-dir", str(output / mode)]
+        if args.use_codeql_compile_mcp:
+            command.append("--use-codeql-compile-mcp")
         if args.dry_run:
             print(subprocess.list2cmdline(command))
             continue

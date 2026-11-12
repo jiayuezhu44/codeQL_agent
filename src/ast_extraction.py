@@ -124,7 +124,7 @@ async def run_codeql_query_with_bqrs(
             os.remove(bqrs_file)
 
 
-async def run_phase2(ql_agent, task, output_dir: str) -> Dict:
+async def run_phase1(ql_agent, task, output_dir: str) -> Dict:
     """Extract CodeQL Python AST nodes from one source file and one database."""
     try:
         rule_id = task.rule_id
@@ -195,7 +195,7 @@ Total AST nodes: {len(nodes)}
 
 Output file: {ast_csv_path}
 """
-        summary_path = os.path.join(output_dir, "phase2_output.txt")
+        summary_path = os.path.join(output_dir, "phase1_output.txt")
         with open(summary_path, "w", encoding="utf-8") as summary_file:
             summary_file.write(summary)
 
@@ -207,13 +207,13 @@ Output file: {ast_csv_path}
             "node_count": len(nodes),
             "output_files": {
                 "ast_csv": ast_csv_path,
-                "phase2_output": summary_path,
+                "phase1_output": summary_path,
             },
-            "phase": 2,
+            "phase": 1,
         }
     except Exception as exc:
-        ql_agent.logger.error("Phase 2 failed: %s", exc)
-        return {"success": False, "error": str(exc), "phase": 2}
+        ql_agent.logger.error("Phase 1 failed: %s", exc)
+        return {"success": False, "error": str(exc), "phase": 1}
 
 
 def load_rule_task(task_path: Path, codeql_path: str = CODEQL_PATH):
@@ -244,7 +244,7 @@ def main() -> int:
         task = load_rule_task(args.task, args.codeql)
         output_dir = (args.output_dir or args.task.resolve().parent / "ast_output").resolve()
         result = asyncio.run(
-            run_phase2(SimpleNamespace(logger=logger), task, str(output_dir))
+            run_phase1(SimpleNamespace(logger=logger), task, str(output_dir))
         )
     except (OSError, ValueError, KeyError, json.JSONDecodeError) as exc:
         logger.error("AST extraction failed: %s", exc)
