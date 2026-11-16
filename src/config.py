@@ -5,7 +5,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 QL_CODER_ROOT_DIR = os.path.join(os.path.dirname(__file__), "..")
-# Python query pack root; the fetcher excludes Security directories.
+# Python query pack root; the fetcher includes Security directories.
 _CODEQL_HOME = os.environ.get("CODEQL_HOME", os.path.join(QL_CODER_ROOT_DIR, "codeql_runtime", "codeql"))
 QUERY_QLPACK_PATH = os.environ.get(
     "QUERY_QLPACK_PATH",

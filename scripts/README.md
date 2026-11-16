@@ -39,6 +39,45 @@ python scripts/build_codeql_dbs.py --prepared-dir datasets/ha_selected_30/prepar
 
 ## MetaOp 和目录
 
+### Python Security 补录与 Java 全量抓取
+
+`codeql_docs_fetcher.py` 默认包含所有 `Security` 目录。`--security-only`
+只读取查询包中此前被排除的同名目录（含嵌套目录），不抓网页、不重读独立库目录。
+正文解析、源码包装、文档 ID、embedding 和 upsert 流程沿用原实现。
+抓取脚本使用 `--data-dir` 指定的本地 PersistentClient，不使用 HTTP Chroma。
+Java 保留 Python 的集合名称，原文及报告分别保存到 `raw_documents_java`、
+`reports_java`；不导入 Python MetaOp。
+
+在项目根目录的 PowerShell 中依次执行；每一步确认 `$LASTEXITCODE` 为 0 后继续。
+下面使用项目已有的 Python 环境，不需要激活 conda。
+
+```powershell
+$env:PYTHONIOENCODING = 'utf-8'
+$env:PYTHONUTF8 = '1'
+$env:CHROMA_HOST = ''
+$env:CHROMA_DB_PATH = Join-Path $PWD 'knowledge_base/chroma_db'
+
+# 1. 补录 Python Security，显式使用原 Python 查询包。
+.\.runtime\pilot\Scripts\python.exe scripts/codeql_docs_fetcher.py --language python --security-only --data-dir knowledge_base/chroma_db --local-codeql-query-pack-path codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12
+
+# 2. 更新 Python 目录，保留已有 MetaOp。
+.\.runtime\pilot\Scripts\python.exe scripts/build_knowledge_catalog.py --include-metaops --output-dir knowledge_base/catalog
+
+# 3. Java 全量抓取，包括 Security；使用独立数据库。
+.\.runtime\pilot\Scripts\python.exe scripts/codeql_docs_fetcher.py --language java --data-dir knowledge_base/chroma_db_java --local-codeql-library-path codeql_runtime/codeql/qlpacks/codeql/java-all/9.3.2/semmle --local-codeql-query-pack-path codeql_runtime/codeql/qlpacks/codeql/java-queries/1.11.12
+
+# 4. 构建 Java 查询目录，不添加 --include-metaops。
+$env:CHROMA_DB_PATH = Join-Path $PWD 'knowledge_base/chroma_db_java'
+.\.runtime\pilot\Scripts\python.exe scripts/build_knowledge_catalog.py --output-dir knowledge_base/catalog_java
+
+# 完成后将当前终端默认库恢复为 Python。
+$env:CHROMA_DB_PATH = Join-Path $PWD 'knowledge_base/chroma_db'
+```
+
+检查抓取打印的报告目录中的 `summary.json` 和 `failures.jsonl`。
+`failed_events` 应为 0；`needs_review_events` 表示需要人工检查的提取结果。
+网页暂时失败时可以重跑相同命令，继续使用原有 upsert 行为。
+
 只转换原始 JSONL，不访问 Chroma：
 
 ```powershell

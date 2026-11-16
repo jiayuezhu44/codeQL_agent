@@ -8448,6 +8448,506 @@
       "category": "general"
     },
     {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CVE-2018-1281\\BindToAllInterfaces_ql",
+      "kind": "ql",
+      "name": "Binding a socket to all network interfaces",
+      "description": "Binding a socket to all interfaces opens it up to traffic from any IPv4 address",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CVE-2018-1281\\BindToAllInterfaces_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CVE-2018-1281\\BindToAllInterfaces.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-020-ExternalAPIs\\ExternalAPIsUsedWithUntrustedData_ql",
+      "kind": "ql",
+      "name": "Frequency counts for external APIs that are used with untrusted data",
+      "description": "This reports the external APIs that are used with untrusted data, along with how",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-020-ExternalAPIs\\ExternalAPIsUsedWithUntrustedData_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-020-ExternalAPIs\\ExternalAPIsUsedWithUntrustedData.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-020-ExternalAPIs\\UntrustedDataToExternalAPI_ql",
+      "kind": "ql",
+      "name": "Untrusted data passed to external API",
+      "description": "Data provided remotely is used in this external API without sanitization, which could be a security risk.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-020-ExternalAPIs\\UntrustedDataToExternalAPI_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-020-ExternalAPIs\\UntrustedDataToExternalAPI.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-020\\CookieInjection_ql",
+      "kind": "ql",
+      "name": "Construction of a cookie using user-supplied input",
+      "description": "Constructing cookies from user input may allow an attacker to perform a Cookie Poisoning attack.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-020\\CookieInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-020\\CookieInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-020\\IncompleteHostnameRegExp_ql",
+      "kind": "ql",
+      "name": "Incomplete regular expression for hostnames",
+      "description": "Matching a URL or hostname against a regular expression that contains an unescaped dot as part of the hostname might match more hostnames than expected.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-020\\IncompleteHostnameRegExp_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-020\\IncompleteHostnameRegExp.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-020\\IncompleteUrlSubstringSanitization_ql",
+      "kind": "ql",
+      "name": "Incomplete URL substring sanitization",
+      "description": "Security checks on the substrings of an unparsed URL are often vulnerable to bypassing.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-020\\IncompleteUrlSubstringSanitization_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-020\\IncompleteUrlSubstringSanitization.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-020\\OverlyLargeRange_ql",
+      "kind": "ql",
+      "name": "Overly permissive regular expression range",
+      "description": "Overly permissive regular expression ranges match a wider range of characters than intended.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-020\\OverlyLargeRange_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-020\\OverlyLargeRange.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-022\\PathInjection_ql",
+      "kind": "ql",
+      "name": "Uncontrolled data used in path expression",
+      "description": "Accessing paths influenced by users can allow an attacker to access unexpected resources.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-022\\PathInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-022\\PathInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-022\\TarSlip_ql",
+      "kind": "ql",
+      "name": "Arbitrary file write during tarfile extraction",
+      "description": "Extracting files from a malicious tar archive without validating that the",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-022\\TarSlip_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-022\\TarSlip.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-074\\TemplateInjection_ql",
+      "kind": "ql",
+      "name": "Server Side Template Injection",
+      "description": "Using user-controlled data to create a template can lead to remote code execution or cross site scripting.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-074\\TemplateInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-074\\TemplateInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-078\\CommandInjection_ql",
+      "kind": "ql",
+      "name": "Uncontrolled command line",
+      "description": "Using externally controlled strings in a command line may allow a malicious",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-078\\CommandInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-078\\CommandInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-078\\UnsafeShellCommandConstruction_ql",
+      "kind": "ql",
+      "name": "Unsafe shell command constructed from library input",
+      "description": "Using externally controlled strings in a command line may allow a malicious",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-078\\UnsafeShellCommandConstruction_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-078\\UnsafeShellCommandConstruction.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-079\\Jinja2WithoutEscaping_ql",
+      "kind": "ql",
+      "name": "Jinja2 templating with autoescape=False",
+      "description": "Using jinja2 templates with 'autoescape=False' can",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-079\\Jinja2WithoutEscaping_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-079\\Jinja2WithoutEscaping.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-079\\ReflectedXss_ql",
+      "kind": "ql",
+      "name": "Reflected server-side cross-site scripting",
+      "description": "Writing user input directly to a web page",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-079\\ReflectedXss_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-079\\ReflectedXss.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-089\\SqlInjection_ql",
+      "kind": "ql",
+      "name": "SQL query built from user-controlled sources",
+      "description": "Building a SQL query from user-controlled sources is vulnerable to insertion of",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-089\\SqlInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-089\\SqlInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-090\\LdapInjection_ql",
+      "kind": "ql",
+      "name": "LDAP query built from user-controlled sources",
+      "description": "Building an LDAP query from user-controlled sources is vulnerable to insertion of",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-090\\LdapInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-090\\LdapInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-094\\CodeInjection_ql",
+      "kind": "ql",
+      "name": "Code injection",
+      "description": "Interpreting unsanitized user input as code allows a malicious user to perform arbitrary",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-094\\CodeInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-094\\CodeInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-1004\\NonHttpOnlyCookie_ql",
+      "kind": "ql",
+      "name": "Sensitive cookie missing `HttpOnly` attribute",
+      "description": "Cookies without the `HttpOnly` attribute set can be accessed by JS scripts, making them more vulnerable to XSS attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-1004\\NonHttpOnlyCookie_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-1004\\NonHttpOnlyCookie.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-113\\HeaderInjection_ql",
+      "kind": "ql",
+      "name": "HTTP Response Splitting",
+      "description": "Writing user input directly to an HTTP header",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-113\\HeaderInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-113\\HeaderInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-116\\BadTagFilter_ql",
+      "kind": "ql",
+      "name": "Bad HTML filtering regexp",
+      "description": "Matching HTML tags using regular expressions is hard to do right, and can easily lead to security issues.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-116\\BadTagFilter_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-116\\BadTagFilter.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-117\\LogInjection_ql",
+      "kind": "ql",
+      "name": "Log Injection",
+      "description": "Building log entries from user-controlled data is vulnerable to",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-117\\LogInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-117\\LogInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-1275\\SameSiteNoneCookie_ql",
+      "kind": "ql",
+      "name": "Sensitive cookie with `SameSite` attribute set to `None`",
+      "description": "Cookies with `SameSite` set to `None` can allow for Cross-Site Request Forgery (CSRF) attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-1275\\SameSiteNoneCookie_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-1275\\SameSiteNoneCookie.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-209\\StackTraceExposure_ql",
+      "kind": "ql",
+      "name": "Information exposure through an exception",
+      "description": "Leaking information about an exception, such as messages and stack traces, to an",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-209\\StackTraceExposure_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-209\\StackTraceExposure.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-215\\FlaskDebug_ql",
+      "kind": "ql",
+      "name": "Flask app is run in debug mode",
+      "description": "Running a Flask app in debug mode may allow an attacker to run arbitrary code through the Werkzeug debugger.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-215\\FlaskDebug_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-215\\FlaskDebug.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-285\\PamAuthorization_ql",
+      "kind": "ql",
+      "name": "PAM authorization bypass due to incorrect usage",
+      "description": "Not using `pam_acct_mgmt` after `pam_authenticate` to check the validity of a login can lead to authorization bypass.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-285\\PamAuthorization_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-285\\PamAuthorization.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-295\\MissingHostKeyValidation_ql",
+      "kind": "ql",
+      "name": "Accepting unknown SSH host keys when using Paramiko",
+      "description": "Accepting unknown host keys can allow man-in-the-middle attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-295\\MissingHostKeyValidation_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-295\\MissingHostKeyValidation.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-295\\RequestWithoutValidation_ql",
+      "kind": "ql",
+      "name": "Request without certificate validation",
+      "description": "Making a request without certificate validation can allow man-in-the-middle attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-295\\RequestWithoutValidation_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-295\\RequestWithoutValidation.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-312\\CleartextLogging_ql",
+      "kind": "ql",
+      "name": "Clear-text logging of sensitive information",
+      "description": "Logging sensitive information without encryption or hashing can",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-312\\CleartextLogging_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-312\\CleartextLogging.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-312\\CleartextStorage_ql",
+      "kind": "ql",
+      "name": "Clear-text storage of sensitive information",
+      "description": "Sensitive information stored without encryption or hashing can expose it to an",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-312\\CleartextStorage_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-312\\CleartextStorage.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-326\\WeakCryptoKey_ql",
+      "kind": "ql",
+      "name": "Use of weak cryptographic key",
+      "description": "Use of a cryptographic key that is too small may allow the encryption to be broken.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-326\\WeakCryptoKey_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-326\\WeakCryptoKey.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-327\\BrokenCryptoAlgorithm_ql",
+      "kind": "ql",
+      "name": "Use of a broken or weak cryptographic algorithm",
+      "description": "Using broken or weak cryptographic algorithms can compromise security.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-327\\BrokenCryptoAlgorithm_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-327\\BrokenCryptoAlgorithm.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-327\\InsecureDefaultProtocol_ql",
+      "kind": "ql",
+      "name": "Default version of SSL/TLS may be insecure",
+      "description": "Leaving the SSL/TLS version unspecified may result in an insecure",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-327\\InsecureDefaultProtocol_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-327\\InsecureDefaultProtocol.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-327\\InsecureProtocol_ql",
+      "kind": "ql",
+      "name": "Use of insecure SSL/TLS version",
+      "description": "Using an insecure SSL/TLS version may leave the connection vulnerable to attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-327\\InsecureProtocol_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-327\\InsecureProtocol.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-327\\WeakSensitiveDataHashing_ql",
+      "kind": "ql",
+      "name": "Use of a broken or weak cryptographic hashing algorithm on sensitive data",
+      "description": "Using broken or weak cryptographic hashing algorithms can compromise security.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-327\\WeakSensitiveDataHashing_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-327\\WeakSensitiveDataHashing.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-352\\CSRFProtectionDisabled_ql",
+      "kind": "ql",
+      "name": "CSRF protection weakened or disabled",
+      "description": "Disabling or weakening CSRF protection may make the application",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-352\\CSRFProtectionDisabled_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-352\\CSRFProtectionDisabled.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-377\\InsecureTemporaryFile_ql",
+      "kind": "ql",
+      "name": "Insecure temporary file",
+      "description": "Creating a temporary file using this method may be insecure.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-377\\InsecureTemporaryFile_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-377\\InsecureTemporaryFile.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-502\\UnsafeDeserialization_ql",
+      "kind": "ql",
+      "name": "Deserialization of user-controlled data",
+      "description": "Deserializing user-controlled data may allow attackers to execute arbitrary code.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-502\\UnsafeDeserialization_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-502\\UnsafeDeserialization.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-601\\UrlRedirect_ql",
+      "kind": "ql",
+      "name": "URL redirection from remote source",
+      "description": "URL redirection based on unvalidated user input",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-601\\UrlRedirect_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-601\\UrlRedirect.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-611\\Xxe_ql",
+      "kind": "ql",
+      "name": "XML external entity expansion",
+      "description": "Parsing user input as an XML document with external",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-611\\Xxe_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-611\\Xxe.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-614\\InsecureCookie_ql",
+      "kind": "ql",
+      "name": "Failure to use secure cookies",
+      "description": "Insecure cookies may be sent in cleartext, which makes them vulnerable to",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-614\\InsecureCookie_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-614\\InsecureCookie.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-643\\XpathInjection_ql",
+      "kind": "ql",
+      "name": "XPath query built from user-controlled sources",
+      "description": "Building a XPath query from user-controlled sources is vulnerable to insertion of",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-643\\XpathInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-643\\XpathInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-730\\PolynomialReDoS_ql",
+      "kind": "ql",
+      "name": "Polynomial regular expression used on uncontrolled data",
+      "description": "A regular expression that can require polynomial time",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-730\\PolynomialReDoS_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-730\\PolynomialReDoS.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-730\\ReDoS_ql",
+      "kind": "ql",
+      "name": "Inefficient regular expression",
+      "description": "A regular expression that requires exponential time to match certain inputs",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-730\\ReDoS_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-730\\ReDoS.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-730\\RegexInjection_ql",
+      "kind": "ql",
+      "name": "Regular expression injection",
+      "description": "User input should not be used in regular expressions without first being escaped,",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-730\\RegexInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-730\\RegexInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-732\\WeakFilePermissions_ql",
+      "kind": "ql",
+      "name": "Overly permissive file permissions",
+      "description": "Allowing files to be readable or writable by users other than the owner may allow sensitive information to be accessed.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-732\\WeakFilePermissions_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-732\\WeakFilePermissions.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-776\\XmlBomb_ql",
+      "kind": "ql",
+      "name": "XML internal entity expansion",
+      "description": "Parsing user input as an XML document with arbitrary internal",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-776\\XmlBomb_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-776\\XmlBomb.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-798\\HardcodedCredentials_ql",
+      "kind": "ql",
+      "name": "Hard-coded credentials",
+      "description": "Credentials are hard coded in the source code of the application.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-798\\HardcodedCredentials_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-798\\HardcodedCredentials.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-918\\FullServerSideRequestForgery_ql",
+      "kind": "ql",
+      "name": "Full server-side request forgery",
+      "description": "Making a network request to a URL that is fully user-controlled allows for request forgery attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-918\\FullServerSideRequestForgery_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-918\\FullServerSideRequestForgery.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-918\\PartialServerSideRequestForgery_ql",
+      "kind": "ql",
+      "name": "Partial server-side request forgery",
+      "description": "Making a network request to a URL that is partially user-controlled allows for request forgery attacks.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-918\\PartialServerSideRequestForgery_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-918\\PartialServerSideRequestForgery.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_Security\\CWE-943\\NoSqlInjection_ql",
+      "kind": "ql",
+      "name": "NoSQL Injection",
+      "description": "Building a NoSQL query from user-controlled sources is vulnerable to insertion of",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_Security\\CWE-943\\NoSqlInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\Security\\CWE-943\\NoSqlInjection.ql",
+      "category": "general"
+    },
+    {
       "catalog_id": "ql:codeql_local_queries:local_query_Statements\\AssertLiteralConstant_ql",
       "kind": "ql",
       "name": "Assert statement tests the truth value of a literal constant",
@@ -9165,6 +9665,296 @@
       "collection_name": "codeql_local_queries",
       "document_id": "local_query_experimental\\Functions\\NamingConventionsFunctions_ql",
       "source_path": "D:\\study\\inclass\\groupreport\\chenwei\\code_my\\src\\..\\codeql_runtime\\codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Functions\\NamingConventionsFunctions.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-022\\ZipSlip_ql",
+      "kind": "ql",
+      "name": "Arbitrary file access during archive extraction (\"Zip Slip\")",
+      "description": "Extracting files from a malicious ZIP file, or similar type of archive, without",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-022\\ZipSlip_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-022\\ZipSlip.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-022bis\\TarSlipImprov_ql",
+      "kind": "ql",
+      "name": "Arbitrary file write during tarfile extraction",
+      "description": "Extracting files from a malicious tar archive without validating that the",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-022bis\\TarSlipImprov_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-022bis\\TarSlipImprov.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-022bis\\UnsafeUnpack_ql",
+      "kind": "ql",
+      "name": "Arbitrary file write during a tarball extraction from a user controlled source",
+      "description": "Extracting files from a potentially malicious tarball using `shutil.unpack_archive()` without validating",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-022bis\\UnsafeUnpack_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-022bis\\UnsafeUnpack.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-074\\remoteCommandExecution\\RemoteCommandExecution_ql",
+      "kind": "ql",
+      "name": "Command execution on a secondary remote server",
+      "description": "user provided command can lead to execute code on a external server that can be belong to other users or admins",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-074\\remoteCommandExecution\\RemoteCommandExecution_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-074\\remoteCommandExecution\\RemoteCommandExecution.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-079\\EmailXss_ql",
+      "kind": "ql",
+      "name": "Reflected server-side cross-site scripting",
+      "description": "Writing user input directly to a web page",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-079\\EmailXss_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-079\\EmailXss.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-091\\XsltInjection_ql",
+      "kind": "ql",
+      "name": "XSLT query built from user-controlled sources",
+      "description": "Building a XSLT query from user-controlled sources is vulnerable to insertion of",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-091\\XsltInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-091\\XsltInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-094\\Js2Py_ql",
+      "kind": "ql",
+      "name": "JavaScript code execution",
+      "description": "Passing user supplied arguments to a Javascript to Python translation engine such as Js2Py can lead to remote code execution.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-094\\Js2Py_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-094\\Js2Py.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-1236\\CsvInjection_ql",
+      "kind": "ql",
+      "name": "Csv Injection",
+      "description": "From user-controlled data saved in CSV files, it is easy to attempt information disclosure",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-1236\\CsvInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-1236\\CsvInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-1427\\PromptInjection_ql",
+      "kind": "ql",
+      "name": "Prompt injection",
+      "description": "",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-1427\\PromptInjection_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-1427\\PromptInjection.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-176\\UnicodeBypassValidation_ql",
+      "kind": "ql",
+      "name": "Bypass Logical Validation Using Unicode Characters",
+      "description": "A Unicode transformation is using a remote user-controlled data. The transformation is a Unicode normalization using the algorithms \"NFC\" or \"NFKC\". In all cases, the security measures implemented or the logical validation performed to escape any injection characters, to validate using regex patterns or to perform string-based checks, before the Unicode transformation are **bypassable** by special Unicode characters.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-176\\UnicodeBypassValidation_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-176\\UnicodeBypassValidation.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstHash\\PossibleTimingAttackAgainstHash_ql",
+      "kind": "ql",
+      "name": "Timing attack against Hash",
+      "description": "When checking a Hash over a message, a constant-time algorithm should be used.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstHash\\PossibleTimingAttackAgainstHash_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-208\\TimingAttackAgainstHash\\PossibleTimingAttackAgainstHash.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstHash\\TimingAttackAgainstHash_ql",
+      "kind": "ql",
+      "name": "Timing attack against Hash",
+      "description": "When checking a Hash over a message, a constant-time algorithm should be used.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstHash\\TimingAttackAgainstHash_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-208\\TimingAttackAgainstHash\\TimingAttackAgainstHash.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstHeaderValue\\TimingAttackAgainstHeaderValue_ql",
+      "kind": "ql",
+      "name": "Timing attack against header value",
+      "description": "Use of a non-constant-time verification routine to check the value of an HTTP header,",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstHeaderValue\\TimingAttackAgainstHeaderValue_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-208\\TimingAttackAgainstHeaderValue\\TimingAttackAgainstHeaderValue.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstSensitiveInfo\\PossibleTimingAttackAgainstSensitiveInfo_ql",
+      "kind": "ql",
+      "name": "Timing attack against secret",
+      "description": "Use of a non-constant-time verification routine to check the value of an secret,",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstSensitiveInfo\\PossibleTimingAttackAgainstSensitiveInfo_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-208\\TimingAttackAgainstSensitiveInfo\\PossibleTimingAttackAgainstSensitiveInfo.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstSensitiveInfo\\TimingAttackAgainstSensitiveInfo_ql",
+      "kind": "ql",
+      "name": "Timing attack against secret",
+      "description": "Use of a non-constant-time verification routine to check the value of an secret,",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-208\\TimingAttackAgainstSensitiveInfo\\TimingAttackAgainstSensitiveInfo_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-208\\TimingAttackAgainstSensitiveInfo\\TimingAttackAgainstSensitiveInfo.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-287-ConstantSecretKey\\WebAppConstantSecretKey_ql",
+      "kind": "ql",
+      "name": "Initializing SECRET_KEY of Flask application with Constant value",
+      "description": "Initializing SECRET_KEY of Flask application with Constant value",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-287-ConstantSecretKey\\WebAppConstantSecretKey_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-287-ConstantSecretKey\\WebAppConstantSecretKey.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-287\\ImproperLdapAuth_ql",
+      "kind": "ql",
+      "name": "Improper LDAP Authentication",
+      "description": "A user-controlled query carries no authentication",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-287\\ImproperLdapAuth_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-287\\ImproperLdapAuth.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-327\\Azure\\UnsafeUsageOfClientSideEncryptionVersion_ql",
+      "kind": "ql",
+      "name": "Unsafe usage of v1 version of Azure Storage client-side encryption",
+      "description": "Using version v1 of Azure Storage client-side encryption is insecure, and may enable an attacker to decrypt encrypted data",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-327\\Azure\\UnsafeUsageOfClientSideEncryptionVersion_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-327\\Azure\\UnsafeUsageOfClientSideEncryptionVersion.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-338\\InsecureRandomness_ql",
+      "kind": "ql",
+      "name": "Insecure randomness",
+      "description": "Using a cryptographically weak pseudo-random number generator to generate a",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-338\\InsecureRandomness_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-338\\InsecureRandomness.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-340\\TokenBuiltFromUUID_ql",
+      "kind": "ql",
+      "name": "Predictable token",
+      "description": "Tokens used for sensitive tasks, such as, password recovery,",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-340\\TokenBuiltFromUUID_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-340\\TokenBuiltFromUUID.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-346\\CorsBypass_ql",
+      "kind": "ql",
+      "name": "Cross Origin Resource Sharing(CORS) Policy Bypass",
+      "description": "Checking user supplied origin headers using weak comparators like 'string.startswith' may lead to CORS policy bypass.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-346\\CorsBypass_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-346\\CorsBypass.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-347\\JWTEmptyKeyOrAlgorithm_ql",
+      "kind": "ql",
+      "name": "JWT encoding using empty key or algorithm",
+      "description": "The application uses an empty secret or algorithm while encoding a JWT Token.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-347\\JWTEmptyKeyOrAlgorithm_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-347\\JWTEmptyKeyOrAlgorithm.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-347\\JWTMissingSecretOrPublicKeyVerification_ql",
+      "kind": "ql",
+      "name": "JWT missing secret or public key verification",
+      "description": "The application does not verify the JWT payload with a cryptographic secret or public key.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-347\\JWTMissingSecretOrPublicKeyVerification_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-347\\JWTMissingSecretOrPublicKeyVerification.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-348\\ClientSuppliedIpUsedInSecurityCheck_ql",
+      "kind": "ql",
+      "name": "IP address spoofing",
+      "description": "A remote endpoint identifier is read from an HTTP header. Attackers can modify the value",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-348\\ClientSuppliedIpUsedInSecurityCheck_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-348\\ClientSuppliedIpUsedInSecurityCheck.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-409\\DecompressionBombs_ql",
+      "kind": "ql",
+      "name": "Decompression Bomb",
+      "description": "Uncontrolled data that flows into decompression library APIs without checking the compression rate is dangerous",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-409\\DecompressionBombs_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-409\\DecompressionBombs.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-522\\LdapInsecureAuth_ql",
+      "kind": "ql",
+      "name": "Python Insecure LDAP Authentication",
+      "description": "Python LDAP Insecure LDAP Authentication",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-522\\LdapInsecureAuth_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-522\\LdapInsecureAuth.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-611\\SimpleXmlRpcServer_ql",
+      "kind": "ql",
+      "name": "SimpleXMLRPCServer denial of service",
+      "description": "SimpleXMLRPCServer is vulnerable to denial of service attacks from untrusted user input",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-611\\SimpleXmlRpcServer_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-611\\SimpleXmlRpcServer.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-770\\UnicodeDoS_ql",
+      "kind": "ql",
+      "name": "Denial of Service using Unicode Characters",
+      "description": "A remote user-controlled data can reach a costly Unicode normalization with either form NFKC or NFKD. On Windows OS, with an attack such as the One Million Unicode Characters, this could lead to a denial of service. And, with the use of special Unicode characters, like U+2100 (℀) or U+2105 (℅), the payload size could be tripled.",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-770\\UnicodeDoS_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-770\\UnicodeDoS.ql",
+      "category": "general"
+    },
+    {
+      "catalog_id": "ql:codeql_local_queries:local_query_experimental\\Security\\CWE-942\\CorsMisconfigurationMiddleware_ql",
+      "kind": "ql",
+      "name": "Cors misconfiguration with credentials",
+      "description": "Disabling or weakening SOP protection may make the application",
+      "collection_name": "codeql_local_queries",
+      "document_id": "local_query_experimental\\Security\\CWE-942\\CorsMisconfigurationMiddleware_ql",
+      "source_path": "codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12\\experimental\\Security\\CWE-942\\CorsMisconfigurationMiddleware.ql",
       "category": "general"
     },
     {

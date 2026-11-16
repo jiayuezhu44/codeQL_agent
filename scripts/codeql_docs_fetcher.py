@@ -22,7 +22,7 @@ import os
 import json
 import ast
 import tempfile
-from src.config import CHROMA_DB_PATH, LIBRARY_QLPACK_PATH, QUERY_QLPACK_PATH, get_chroma_client
+from src.config import CHROMA_DB_PATH, LIBRARY_QLPACK_PATH, QUERY_QLPACK_PATH
 
 logging.basicConfig(
     level=logging.INFO,
@@ -33,15 +33,18 @@ logger = logging.getLogger(__name__)
 
 class CodeQLDocsFetcher:
     
-    def __init__(self, data_dir: str = None, max_workers: int = 8): 
+    def __init__(self, data_dir: str = None, max_workers: int = 8, language: str = "python", security_only: bool = False):
         if data_dir is None:
-            data_dir = CHROMA_DB_PATH 
+            data_dir = (Path(__file__).resolve().parent.parent / 'knowledge_base' / 'chroma_db_java'
+                        if language == 'java' else CHROMA_DB_PATH)
         
+        self.language = language
+        self.security_only = security_only
         self.data_dir = Path(data_dir)
         self.data_dir.mkdir(parents=True, exist_ok=True)
-        self.raw_documents_dir = Path(__file__).resolve().parent.parent / 'knowledge_base' / 'raw_documents'
+        self.raw_documents_dir = Path(__file__).resolve().parent.parent / 'knowledge_base' / ('raw_documents_java' if language == 'java' else 'raw_documents')
         
-        self.report_dir = self.raw_documents_dir.parent / 'reports' / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
+        self.report_dir = self.raw_documents_dir.parent / ('reports_java' if language == 'java' else 'reports') / datetime.now().strftime('%Y%m%d_%H%M%S_%f')
         self.report_dir.mkdir(parents=True, exist_ok=False)
         self.report_lock = threading.Lock()
         self.report_counts = {}
@@ -112,6 +115,24 @@ class CodeQLDocsFetcher:
             }
         }
     
+        if language == 'java':
+            packs = Path(__file__).resolve().parent.parent / 'codeql_runtime' / 'codeql' / 'qlpacks' / 'codeql'
+            self.doc_sources['local_codeql_queries']['local_path'] = str(packs / 'java-all' / '9.3.2' / 'semmle')
+            self.doc_sources['local_codeql_pack_queries']['local_path'] = str(packs / 'java-queries' / '1.11.12')
+            self.doc_sources['python_stdlib']['base_url'] = 'https://codeql.github.com/codeql-standard-libraries/java/index.html'
+            self.doc_sources['language_guides']['urls'] = [
+                'https://codeql.github.com/docs/codeql-language-guides/' + page + '/'
+                for page in (
+                    'basic-query-for-java-code', 'codeql-library-for-java',
+                    'analyzing-data-flow-in-java',
+                    'abstract-syntax-tree-classes-for-working-with-java-programs',
+                    'annotations-in-java', 'customizing-library-models-for-java-and-kotlin',
+                    'javadoc', 'navigating-the-call-graph',
+                    'overflow-prone-comparisons-in-java', 'types-in-java',
+                    'working-with-source-locations',
+                )
+            ]
+
     def record_result(self, source, stage, status, error=None, message='', raw_path='', document_id=''):
         record = {'source': str(source), 'stage': stage, 'status': status,
                   'error_type': type(error).__name__ if error else '',
@@ -155,10 +176,10 @@ class CodeQLDocsFetcher:
         collections = {}
         
         collection_configs = [
-            ('codeql_python_stdlib', 'CodeQL Python Standard Library Documentation'),
+            ('codeql_python_stdlib', f'CodeQL {self.language} Standard Library Documentation'),
             ('codeql_ql_reference', 'CodeQL QL Language Reference'),
             ('codeql_language_guides', 'CodeQL Language Guides'),
-            ('codeql_local_queries', 'Local CodeQL Python Queries and Libraries'),
+            ('codeql_local_queries', f'Local CodeQL {self.language} Queries and Libraries'),
         ]
         
         for name, description in collection_configs:
@@ -205,7 +226,7 @@ class CodeQLDocsFetcher:
                 title_text = title_tag.get_text().strip() if title_tag else url.split('/')[-1]
             
             # Extract main content
-            is_python_stdlib = urlparse(url).path.startswith('/codeql-standard-libraries/python/')
+            is_python_stdlib = urlparse(url).path.startswith(f'/codeql-standard-libraries/{self.language}/')
             content_div = soup.find('div', id='content') if is_python_stdlib else (soup.find('main') or 
                           soup.find('div', class_='content') or 
                           soup.find('article') or
@@ -344,14 +365,14 @@ class CodeQLDocsFetcher:
         }
         
         # Determine document type from URL
-        if '/codeql-standard-libraries/python/' in url:
-            metadata['doc_type'] = 'python_stdlib'
-            metadata['language'] = 'python'
+        if f'/codeql-standard-libraries/{self.language}/' in url:
+            metadata['doc_type'] = f'{self.language}_stdlib'
+            metadata['language'] = self.language
         elif '/ql-language-reference/' in url:
             metadata['doc_type'] = 'ql_reference'
         elif '/codeql-language-guides/' in url:
             metadata['doc_type'] = 'language_guide'
-            metadata['language'] = 'python'
+            metadata['language'] = self.language
         
         return metadata
     
@@ -444,7 +465,7 @@ class CodeQLDocsFetcher:
         finally:
             self.return_session(session)
     
-    def load_local_codeql_queries(self, local_path: str, exclude_security: bool = False) -> List[Dict[str, Any]]:
+    def load_local_codeql_queries(self, local_path: str, security_only: bool = False) -> List[Dict[str, Any]]:
         logger.info(f"Loading local CodeQL queries from: {local_path}")
         
         if not os.path.exists(local_path):
@@ -458,12 +479,8 @@ class CodeQLDocsFetcher:
             self.record_result(error.filename, 'read_file', 'failed', error=error)
 
         for root, dirs, files in os.walk(local_path, onerror=walk_error):
-            if exclude_security:
-                for directory in dirs:
-                    if directory == 'Security':
-                        self.record_result(os.path.join(root, directory), 'scan', 'excluded',
-                                           message='Security directory excluded by configuration')
-                dirs[:] = [directory for directory in dirs if directory != 'Security']
+            if security_only and 'Security' not in Path(root).relative_to(local_path).parts:
+                continue
             for file in files:
                 if file.endswith(('.ql', '.qll')):
                     file_path = os.path.join(root, file)
@@ -672,7 +689,7 @@ class CodeQLDocsFetcher:
     
     def fetch_all_documentation(self) -> None:
         try:
-            self.chroma_client = get_chroma_client()
+            self.chroma_client = chromadb.PersistentClient(path=str(self.data_dir))
             self._fetch_all_documentation()
         except Exception as e:
             self.record_result('run', 'run', 'failed', error=e)
@@ -693,24 +710,25 @@ class CodeQLDocsFetcher:
         # 1. Collect all URLs first
         all_url_batches = []
         
-        # Python Standard Library
-        logger.info("Collecting Python Standard Library URLs...")
-        stdlib_links = self.get_all_links(
-            self.doc_sources['python_stdlib']['base_url']
-        )
-        all_url_batches.append((stdlib_links, 'codeql_python_stdlib'))
-        
-        # QL Language Reference
-        logger.info("Collecting QL Language Reference URLs...")
-        ql_ref_links = self.get_all_links(
-            self.doc_sources['ql_reference']['base_url'],
-            url_pattern='/docs/ql-language-reference/'
-        )
-        all_url_batches.append((ql_ref_links, 'codeql_ql_reference'))
-        
-        # Language Guides
-        guide_urls = self.doc_sources['language_guides']['urls']
-        all_url_batches.append((guide_urls, 'codeql_language_guides'))
+        if not self.security_only:
+            # Target-language Standard Library
+            logger.info("Collecting %s Standard Library URLs...", self.language)
+            stdlib_links = self.get_all_links(
+                self.doc_sources['python_stdlib']['base_url']
+            )
+            all_url_batches.append((stdlib_links, 'codeql_python_stdlib'))
+
+            # QL Language Reference
+            logger.info("Collecting QL Language Reference URLs...")
+            ql_ref_links = self.get_all_links(
+                self.doc_sources['ql_reference']['base_url'],
+                url_pattern='/docs/ql-language-reference/'
+            )
+            all_url_batches.append((ql_ref_links, 'codeql_ql_reference'))
+
+            # Language Guides
+            guide_urls = self.doc_sources['language_guides']['urls']
+            all_url_batches.append((guide_urls, 'codeql_language_guides'))
         
         # Calculate total URLs
         total_urls = sum(len(urls) for urls, _ in all_url_batches)
@@ -730,11 +748,11 @@ class CodeQLDocsFetcher:
         # 3. Load local CodeQL queries
         logger.info("Loading local library CodeQL queries...")
         local_path = self.doc_sources['local_codeql_queries']['local_path']
-        local_queries = self.load_local_codeql_queries(local_path)
+        local_queries = [] if self.security_only else self.load_local_codeql_queries(local_path)
 
-        logger.info("Loading local Python queries (excluding Security directories)...")
+        logger.info("Loading local %s queries (including Security directories)...", self.language)
         query_path = self.doc_sources['local_codeql_pack_queries']['local_path']
-        pack_queries = self.load_local_codeql_queries(query_path, exclude_security=True)
+        pack_queries = self.load_local_codeql_queries(query_path, security_only=self.security_only)
  
         all_local_queries = local_queries + pack_queries 
 
@@ -799,20 +817,37 @@ def main():
     
     parser = argparse.ArgumentParser(description="fetch of comprehensive CodeQL documentation")
     parser.add_argument("--data-dir", help="ChromaDB data directory", 
-                       default=CHROMA_DB_PATH)
+                       default=None)
+    parser.add_argument("--language", choices=("python", "java"), default="python")
+    parser.add_argument("--security-only", action="store_true",
+                       help="Only supplement query-pack Security directories; skip web and library scan")
     parser.add_argument("--workers", type=int, default=8,
                        help="Number of parallel workers")
     parser.add_argument("--local-codeql-library-path", help="Path to local CodeQL queries and libraries", 
-                       default=LIBRARY_QLPACK_PATH)
-    parser.add_argument("--local-codeql-query-pack-path", help="Path to local Python queries (Security directories excluded)", 
-                       default=QUERY_QLPACK_PATH)
+                       default=None)
+    parser.add_argument("--local-codeql-query-pack-path", help="Path to local queries (Security directories included)",
+                       default=None)
     
     args = parser.parse_args()
+    root = Path(__file__).resolve().parent.parent
+    if args.data_dir is None:
+        args.data_dir = str(root / 'knowledge_base' / 'chroma_db_java') if args.language == 'java' else CHROMA_DB_PATH
+    if args.language == 'java':
+        packs = root / 'codeql_runtime' / 'codeql' / 'qlpacks' / 'codeql'
+        args.local_codeql_library_path = args.local_codeql_library_path or str(packs / 'java-all' / '9.3.2' / 'semmle')
+        args.local_codeql_query_pack_path = args.local_codeql_query_pack_path or str(packs / 'java-queries' / '1.11.12')
+        if Path(args.data_dir).resolve() == (root / 'knowledge_base' / 'chroma_db').resolve():
+            parser.error('Java data directory must differ from the existing Python Chroma directory')
+    else:
+        args.local_codeql_library_path = args.local_codeql_library_path or LIBRARY_QLPACK_PATH
+        args.local_codeql_query_pack_path = args.local_codeql_query_pack_path or QUERY_QLPACK_PATH
     
     try:
         fetcher = CodeQLDocsFetcher(
             data_dir=args.data_dir,
-            max_workers=args.workers
+            max_workers=args.workers,
+            language=args.language,
+            security_only=args.security_only
         )
         
         fetcher.doc_sources['local_codeql_queries']['local_path'] = args.local_codeql_library_path
