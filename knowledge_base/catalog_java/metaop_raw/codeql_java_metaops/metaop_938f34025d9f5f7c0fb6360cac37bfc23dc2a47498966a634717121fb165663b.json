@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_938f34025d9f5f7c0fb6360cac37bfc23dc2a47498966a634717121fb165663b",
+  "raw_text": "/**\n * @name Access target is a field\n * @description Identifies accesses to the field named target.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-192\n */\n\nimport java\n\nfrom FieldWrite access\nselect access, \"This expression writes a field.\"\n",
+  "text": "# 判断被访问变量为a 字段\n\n判断被访问变量为a 字段\nCheck whether the accessed variable is a field\nTARGET=access target\n\n/**\n * @name Access target is a field\n * @description Identifies accesses to the field named target.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-192\n */\n\nimport java\n\nfrom FieldWrite access\nselect access, \"This expression writes a field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_192",
+    "name": "判断被访问变量为a 字段",
+    "description": "判断被访问变量为a 字段\nCheck whether the accessed variable is a field\nTARGET=access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_192.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_938f34025d9f5f7c0fb6360cac37bfc23dc2a47498966a634717121fb165663b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_192",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "39b15bb874b6f12ab123872dac78ce207033deecee036edadb8c415ad12dffe6"
+  },
+  "collection": "codeql_java_metaops"
+}

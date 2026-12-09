@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7eebc62b74fd271b4b6992f129e0d5744a90fc55bce0e279a1619c7ff61fedb3",
+  "raw_text": "/**\n * @name Get exit CFG node of callable\n * @description Reports the exit control-flow node for each callable.\n * @kind problem\n * @id java_metaop_395\n */\nimport java\n\nfrom Callable c, ControlFlow::ExitNode exit\nwhere exit.getEnclosingCallable() = c and\n  not c instanceof Constructor\nselect exit, \"Exit CFG node of callable.\"\n\n",
+  "text": "# 获取一个 callable 的退出控制流节点\n\n获取一个 callable 的退出控制流节点\nGet exit CFG node of a callable\nTARGET=exit CFG node of callable m\n\n/**\n * @name Get exit CFG node of callable\n * @description Reports the exit control-flow node for each callable.\n * @kind problem\n * @id java_metaop_395\n */\nimport java\n\nfrom Callable c, ControlFlow::ExitNode exit\nwhere exit.getEnclosingCallable() = c and\n  not c instanceof Constructor\nselect exit, \"Exit CFG node of callable.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_395",
+    "name": "获取一个 callable 的退出控制流节点",
+    "description": "获取一个 callable 的退出控制流节点\nGet exit CFG node of a callable\nTARGET=exit CFG node of callable m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_395.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7eebc62b74fd271b4b6992f129e0d5744a90fc55bce0e279a1619c7ff61fedb3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_395",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8d4e289c4ffdd9b315ee630f940bdb0dfb8df82aee9732d60e2419ebd25a9d45"
+  },
+  "collection": "codeql_java_metaops"
+}

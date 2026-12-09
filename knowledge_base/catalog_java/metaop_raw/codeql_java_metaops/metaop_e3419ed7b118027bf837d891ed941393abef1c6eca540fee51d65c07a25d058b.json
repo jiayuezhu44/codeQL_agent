@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e3419ed7b118027bf837d891ed941393abef1c6eca540fee51d65c07a25d058b",
+  "raw_text": "/**\n * @name Get operand of unary minus expression\n * @description Selects the direct operand reference named a of a unary minus expression.\n * @kind problem\n * @problem.severity recommendation\n * @id java/unary-minus-operand\n */\nimport java\n\nfrom MinusExpr minus, VarRead operand\nwhere minus.getOperand() = operand and operand.getVariable().getName() = \"a\"\nselect operand, \"Operand of unary minus expression\"\n",
+  "text": "# 获取操作数：一元表达式\n\n获取操作数：一元表达式\nGet the operand of unary expression\nTARGET=一元负号操作数引用; 断言返回值/关系=a\n\n/**\n * @name Get operand of unary minus expression\n * @description Selects the direct operand reference named a of a unary minus expression.\n * @kind problem\n * @problem.severity recommendation\n * @id java/unary-minus-operand\n */\nimport java\n\nfrom MinusExpr minus, VarRead operand\nwhere minus.getOperand() = operand and operand.getVariable().getName() = \"a\"\nselect operand, \"Operand of unary minus expression\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_285",
+    "name": "获取操作数：一元表达式",
+    "description": "获取操作数：一元表达式\nGet the operand of unary expression\nTARGET=一元负号操作数引用; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_285.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e3419ed7b118027bf837d891ed941393abef1c6eca540fee51d65c07a25d058b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_285",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2d2b2902172bfaff0b423de839eb5b2dd0dce5e555e285a3e54d5624a3b24a7d"
+  },
+  "collection": "codeql_java_metaops"
+}

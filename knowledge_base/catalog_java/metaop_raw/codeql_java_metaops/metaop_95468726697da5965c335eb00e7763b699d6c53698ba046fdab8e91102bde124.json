@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_95468726697da5965c335eb00e7763b699d6c53698ba046fdab8e91102bde124",
+  "raw_text": "/**\n * @name Callable declares IOException\n * @description Finds callable declarations whose throws clause includes java.io.IOException.\n * @kind problem\n * @id java_metaop_099\n */\nimport java\n\nfrom Callable c\nwhere exists(RefType t |\n  t = c.getAThrownExceptionType() and\n  t.hasQualifiedName(\"java.io\", \"IOException\")\n)\nselect c, \"Callable declares IOException\"\n\n",
+  "text": "# 获取一个throw 异常中的constructor signature\n\n获取一个throw 异常中的constructor signature\nGet a throw exception in constructor signature\nTARGET=callable throws IOException\n\n/**\n * @name Callable declares IOException\n * @description Finds callable declarations whose throws clause includes java.io.IOException.\n * @kind problem\n * @id java_metaop_099\n */\nimport java\n\nfrom Callable c\nwhere exists(RefType t |\n  t = c.getAThrownExceptionType() and\n  t.hasQualifiedName(\"java.io\", \"IOException\")\n)\nselect c, \"Callable declares IOException\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_099",
+    "name": "获取一个throw 异常中的constructor signature",
+    "description": "获取一个throw 异常中的constructor signature\nGet a throw exception in constructor signature\nTARGET=callable throws IOException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_099.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_95468726697da5965c335eb00e7763b699d6c53698ba046fdab8e91102bde124",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_099",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "72b529d60c49c0eb93bf6e739dc4889e424b806d3faa34078617d7d0941f1b86"
+  },
+  "collection": "codeql_java_metaops"
+}

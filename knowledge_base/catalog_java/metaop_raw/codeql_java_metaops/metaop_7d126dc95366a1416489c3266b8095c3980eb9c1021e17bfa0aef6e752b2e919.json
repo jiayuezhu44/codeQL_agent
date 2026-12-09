@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7d126dc95366a1416489c3266b8095c3980eb9c1021e17bfa0aef6e752b2e919",
+  "raw_text": "/**\n * @name Optional propagation\n * @description Detect parameter flow to sink.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_502\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nmodule Config implements DataFlow::ConfigSig {\n predicate isSource(DataFlow::Node n) { exists(Parameter p | n.asParameter() = p) }\n predicate isSink(DataFlow::Node n) { exists(MethodCall c | c.getMethod().hasName(\"sink\") and n.asExpr() = c.getArgument(0)) }\n}\nmodule Flow = TaintTracking::Global<Config>;\nfrom DataFlow::Node s, DataFlow::Node t\nwhere Flow::flow(s,t)\nselect t, \"Parameter reaches sink through Optional flow.\"\n\n",
+  "text": "# 判断 Optional 包装/解包传播\n\n判断 Optional 包装/解包传播\nCheck Optional wrapping/unwrapping flow\nTARGET=input -> Optional.of -> get -> sink\n\n/**\n * @name Optional propagation\n * @description Detect parameter flow to sink.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_502\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nmodule Config implements DataFlow::ConfigSig {\n predicate isSource(DataFlow::Node n) { exists(Parameter p | n.asParameter() = p) }\n predicate isSink(DataFlow::Node n) { exists(MethodCall c | c.getMethod().hasName(\"sink\") and n.asExpr() = c.getArgument(0)) }\n}\nmodule Flow = TaintTracking::Global<Config>;\nfrom DataFlow::Node s, DataFlow::Node t\nwhere Flow::flow(s,t)\nselect t, \"Parameter reaches sink through Optional flow.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_502",
+    "name": "判断 Optional 包装/解包传播",
+    "description": "判断 Optional 包装/解包传播\nCheck Optional wrapping/unwrapping flow\nTARGET=input -> Optional.of -> get -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_502.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7d126dc95366a1416489c3266b8095c3980eb9c1021e17bfa0aef6e752b2e919",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_502",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d7dd6518a574dd79490c14a6d923f84d61cd8195e3dde4392bab4bfaa7bd15d0"
+  },
+  "collection": "codeql_java_metaops"
+}

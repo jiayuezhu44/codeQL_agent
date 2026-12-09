@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_28231939ed1720fb44a41dd18a71f7034de189998962ae983c5c82fe63d86a46",
+  "raw_text": "/**\n * @name Get block body of lambda\n * @description Reports the block body of each lambda expression with a block body.\n * @kind problem\n * @problem.severity recommendation\n * @id java/lambda-block-body\n */\n\nimport java\n\nfrom LambdaExpr lambda, BlockStmt body\nwhere body = lambda.getStmtBody()\nselect body, \"Block body of this lambda.\"\n",
+  "text": "# 获取主体：lambda if it为a block\n\n获取主体：lambda if it为a block\nGet the body of lambda if it is a block\nTARGET=lambda\n\n/**\n * @name Get block body of lambda\n * @description Reports the block body of each lambda expression with a block body.\n * @kind problem\n * @problem.severity recommendation\n * @id java/lambda-block-body\n */\n\nimport java\n\nfrom LambdaExpr lambda, BlockStmt body\nwhere body = lambda.getStmtBody()\nselect body, \"Block body of this lambda.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_294",
+    "name": "获取主体：lambda if it为a block",
+    "description": "获取主体：lambda if it为a block\nGet the body of lambda if it is a block\nTARGET=lambda",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_294.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_28231939ed1720fb44a41dd18a71f7034de189998962ae983c5c82fe63d86a46",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_294",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0b745d922a1477e9d525b7f11283454be7943f437006f324dd89b9d69477da1c"
+  },
+  "collection": "codeql_java_metaops"
+}

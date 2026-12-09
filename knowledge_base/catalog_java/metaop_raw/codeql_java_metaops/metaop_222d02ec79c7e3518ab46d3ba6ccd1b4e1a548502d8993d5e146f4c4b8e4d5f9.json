@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_222d02ec79c7e3518ab46d3ba6ccd1b4e1a548502d8993d5e146f4c4b8e4d5f9",
+  "raw_text": "/**\n * @name Get the type after casting in cast expression\n * @description Identifies cast expressions whose target type is java.lang.String.\n * @kind problem\n * @id java_metaop_284\n */\nimport java\n\nfrom CastExpr cast, RefType target\nwhere cast.getTypeExpr().getType() = target and\n  target.hasQualifiedName(\"java.lang\", \"String\")\nselect cast, \"Cast expression has target type java.lang.String.\"\n\n",
+  "text": "# 获取type after casting中的类型转换表达式\n\n获取type after casting中的类型转换表达式\nGet the type after casting in cast expression\nTARGET=cast 的目标类型; 断言返回值/关系=java.lang.String\n\n/**\n * @name Get the type after casting in cast expression\n * @description Identifies cast expressions whose target type is java.lang.String.\n * @kind problem\n * @id java_metaop_284\n */\nimport java\n\nfrom CastExpr cast, RefType target\nwhere cast.getTypeExpr().getType() = target and\n  target.hasQualifiedName(\"java.lang\", \"String\")\nselect cast, \"Cast expression has target type java.lang.String.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_284",
+    "name": "获取type after casting中的类型转换表达式",
+    "description": "获取type after casting中的类型转换表达式\nGet the type after casting in cast expression\nTARGET=cast 的目标类型; 断言返回值/关系=java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_284.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_222d02ec79c7e3518ab46d3ba6ccd1b4e1a548502d8993d5e146f4c4b8e4d5f9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_284",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2a4af8a7eaa4fdc07a26d8aac752dbefc4c37a617fb39ac65195dd7cc501aa7d"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e5df9975c05de197b02a5843c24d6c3781c1abc8dfa16af4309bd93da2516f8c",
+  "raw_text": "/**\n * @name Get field Javadoc comment\n * @description Identifies fields and retrieves their attached Javadoc comment.\n * @kind problem\n * @id java_metaop_115\n */\n\nimport java\n\nfrom Documentable d\nwhere d instanceof Field and exists(d.getJavadoc())\nselect d, \"Field Javadoc: \" + d.getJavadoc().toString()\n",
+  "text": "# 获取字段\n\n获取字段\nGet the javadoc comment of field\nTARGET=field f\n\n/**\n * @name Get field Javadoc comment\n * @description Identifies fields and retrieves their attached Javadoc comment.\n * @kind problem\n * @id java_metaop_115\n */\n\nimport java\n\nfrom Documentable d\nwhere d instanceof Field and exists(d.getJavadoc())\nselect d, \"Field Javadoc: \" + d.getJavadoc().toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_115",
+    "name": "获取字段",
+    "description": "获取字段\nGet the javadoc comment of field\nTARGET=field f",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_115.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e5df9975c05de197b02a5843c24d6c3781c1abc8dfa16af4309bd93da2516f8c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_115",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "01147e8b93c0e2244adbfb670a64106a323980ff6e641c2a9ce756aacc433e47"
+  },
+  "collection": "codeql_java_metaops"
+}

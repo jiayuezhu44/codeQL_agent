@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b6b9f0272f6d0fb54e037e3ac03479dceaa3f3d9508a3deb2208c71c6efe7eea",
+  "raw_text": "/**\n * @name Get the dimension of array\n * @description Identifies fields whose declared array type has exactly two dimensions.\n * @kind problem\n * @id java_metaop_324\n */\nimport java\n\nfrom Field f, Array a\nwhere f.getType() = a and a.getDimension() = 2\nselect f, \"This field has a two-dimensional array type.\"\n",
+  "text": "# 获取dimension的数组\n\n获取dimension的数组\nGet the dimension of array\nTARGET=字段 a 的数组维数; 断言返回值/关系=2\n\n/**\n * @name Get the dimension of array\n * @description Identifies fields whose declared array type has exactly two dimensions.\n * @kind problem\n * @id java_metaop_324\n */\nimport java\n\nfrom Field f, Array a\nwhere f.getType() = a and a.getDimension() = 2\nselect f, \"This field has a two-dimensional array type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_324",
+    "name": "获取dimension的数组",
+    "description": "获取dimension的数组\nGet the dimension of array\nTARGET=字段 a 的数组维数; 断言返回值/关系=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_324.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b6b9f0272f6d0fb54e037e3ac03479dceaa3f3d9508a3deb2208c71c6efe7eea",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_324",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c16311d2cd78a59ece301f15a052dd64699f9cc364dfd1adcb3cfaef8a17438c"
+  },
+  "collection": "codeql_java_metaops"
+}

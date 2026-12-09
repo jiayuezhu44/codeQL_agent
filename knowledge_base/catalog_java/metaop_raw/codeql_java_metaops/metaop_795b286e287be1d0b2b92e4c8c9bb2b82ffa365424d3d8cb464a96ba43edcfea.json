@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_795b286e287be1d0b2b92e4c8c9bb2b82ffa365424d3d8cb464a96ba43edcfea",
+  "raw_text": "import java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isSink(DataFlow::Node node, string state) {\n  state = \"raw\" and exists(MethodCall c | c.getMethod().hasName(\"sink\") and c.getMethod().getDeclaringType().hasName(\"C\") and node.asExpr() = c.getArgument(0))\n}\n\nfrom DataFlow::Node node, string state\nwhere isSink(node, state)\nselect node, state\n",
+  "text": "# 定义带状态的污点 sink\n\n定义带状态的污点 sink\nDefine stateful taint sink\n配置契约：isSink(node,state) 只接受 C.sink 第 0 个实参 且 state=raw；TARGET=(C.sink 第 0 个实参,raw)\n同一配置；TARGET=(C.sink 第 0 个实参,encoded)\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isSink(DataFlow::Node node, string state) {\n  state = \"raw\" and exists(MethodCall c | c.getMethod().hasName(\"sink\") and c.getMethod().getDeclaringType().hasName(\"C\") and node.asExpr() = c.getArgument(0))\n}\n\nfrom DataFlow::Node node, string state\nwhere isSink(node, state)\nselect node, state\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_537",
+    "name": "定义带状态的污点 sink",
+    "description": "定义带状态的污点 sink\nDefine stateful taint sink\n配置契约：isSink(node,state) 只接受 C.sink 第 0 个实参 且 state=raw；TARGET=(C.sink 第 0 个实参,raw)\n同一配置；TARGET=(C.sink 第 0 个实参,encoded)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_537.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_795b286e287be1d0b2b92e4c8c9bb2b82ffa365424d3d8cb464a96ba43edcfea",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_537",
+    "validation_claim": "manual_relation_review",
+    "source_sha256": "e7d4db87835cb08b8d957ec164ca5fe82c3107a05ae500b19346422b5b37b339"
+  },
+  "collection": "codeql_java_metaops"
+}

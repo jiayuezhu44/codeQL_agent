@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3741657bffb09f84c0cb68f4f0fafe3ec0d14ecf2b6341390654923c8cb2ca2f",
+  "raw_text": "/**\n * @name Interface package\n * @description Gets the name of the package where an interface is declared.\n * @kind problem\n * @id java_metaop_035\n */\nimport java\n\nfrom Interface i\nwhere i.getPackage().getName() = \"demo\"\nselect i, i.getPackage().getName()\n",
+  "text": "# 获取包 where 接口为located\n\n获取包 where 接口为located\nGet the name of the package where the interface is located\nTARGET=Target 所属包名; 断言返回值/关系=demo\n\n/**\n * @name Interface package\n * @description Gets the name of the package where an interface is declared.\n * @kind problem\n * @id java_metaop_035\n */\nimport java\n\nfrom Interface i\nwhere i.getPackage().getName() = \"demo\"\nselect i, i.getPackage().getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_035",
+    "name": "获取包 where 接口为located",
+    "description": "获取包 where 接口为located\nGet the name of the package where the interface is located\nTARGET=Target 所属包名; 断言返回值/关系=demo",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_035.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3741657bffb09f84c0cb68f4f0fafe3ec0d14ecf2b6341390654923c8cb2ca2f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_035",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9e6beb4f6fed47de5d6b2e737013cacd6cb9d942cd2690a98324123af31dfd74"
+  },
+  "collection": "codeql_java_metaops"
+}

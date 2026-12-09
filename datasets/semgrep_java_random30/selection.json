@@ -1,0 +1,623 @@
+{
+  "repository": "https://github.com/semgrep/semgrep-rules",
+  "commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "seed": 20261129,
+  "java_file_count": 253,
+  "candidate_count": 112,
+  "selected_count": 30,
+  "selection_scope": "All rules declaring java under java/; no test-quality filtering",
+  "records": [
+    {
+      "rule_id": "java-jwt-decode-without-verify",
+      "rule_file": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+      "test_files": [
+        "java/java-jwt/security/audit/jwt-decode-without-verify.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+          "sha256": "8417c762c147b09e73e9a0f21ada4d629bf6ab8f3aea0de2deabcdcaa7dfabbe",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/audit/jwt-decode-without-verify.yaml"
+        },
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.java",
+          "sha256": "347490d886f3e213f5cf316b575e96801c1673191df21c3d64c02cdb2e9470a5",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/audit/jwt-decode-without-verify.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "jdbc-sql-formatted-string",
+      "rule_file": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+      "test_files": [
+        "java/lang/security/audit/jdbc-sql-formatted-string.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+          "sha256": "ade5c43c741513addddbc6f1d4a53834d08720393a9ceb627f50fcec3e93be17",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/jdbc-sql-formatted-string.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.java",
+          "sha256": "998b2f4dc17ba1c2151c47852a8304ff174bbc0e5abfffea7c54894d846dcaa7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/jdbc-sql-formatted-string.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "saxparserfactory-disallow-doctype-decl-missing",
+      "rule_file": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+      "test_files": [
+        "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+          "sha256": "80b430caa16f223d4bf7471a6232328dfd55c67265da6e6078670c90aa45dad5",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java",
+          "sha256": "1123c1864f7d29f26db107cf4e0b2238559a9af90badde3de6184b15865ef25e",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "use-of-aes-ecb",
+      "rule_file": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+      "test_files": [
+        "java/lang/security/audit/crypto/use-of-aes-ecb.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+          "sha256": "8091f196ba58f485a7ce050f94ef3ec019e1a4cf5943a1044bdeef0b35d5f4cf",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/use-of-aes-ecb.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.java",
+          "sha256": "7f6a1ad97254216337c2d90adaccd23d03ef028c9514a0b59cebbbb071b8a18e",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/use-of-aes-ecb.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "command-injection-process-builder",
+      "rule_file": "java/lang/security/audit/command-injection-process-builder.yaml",
+      "test_files": [
+        "java/lang/security/audit/command-injection-process-builder.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.yaml",
+          "sha256": "a8d032fb81b8bea99be7927b5a41036673ed3e04a501358d32d91d2d551e899a",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/command-injection-process-builder.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.java",
+          "sha256": "ed616b25a0097e36091e48e69f4ee47e0b37e3040f5c375859669338c037515b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/command-injection-process-builder.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "default-resteasy-provider-abuse",
+      "rule_file": "java/jax-rs/security/insecure-resteasy.yaml",
+      "test_files": [
+        "java/jax-rs/security/insecure-resteasy.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.yaml",
+          "sha256": "23801260b7dc47ca70791fe7fc95a5afb16b9ed9c2aa69b5fc4027683d365c94",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jax-rs/security/insecure-resteasy.yaml"
+        },
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.java",
+          "sha256": "bb6d30122df7fa2e700ef13592653c1e59e0c0901748b31bd00e0a4f272dc667",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jax-rs/security/insecure-resteasy.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "formatted-sql-string",
+      "rule_file": "java/lang/security/audit/formatted-sql-string.yaml",
+      "test_files": [
+        "java/lang/security/audit/formatted-sql-string.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.yaml",
+          "sha256": "da30652df4857c6058e9acea6403a2bcd8789f5373d0089792c1e97ebb3e7bda",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/formatted-sql-string.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.java",
+          "sha256": "fa6d2376b62c30080c4b8bc88d7fe81a61337d98681672e0db435ee65bc298b7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/formatted-sql-string.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "use-of-default-aes",
+      "rule_file": "java/lang/security/audit/crypto/use-of-default-aes.yaml",
+      "test_files": [
+        "java/lang/security/audit/crypto/use-of-default-aes.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/crypto/use-of-default-aes.yaml",
+          "sha256": "a41ff205d28f54769353ec563efaf4bdbdeb7bd1354d8dfb9c089b73c7ebe03f",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/use-of-default-aes.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-default-aes.java",
+          "sha256": "9b0da55e5ff0b8d9685fd988a6581284296116ef2c60014116d658e8ef4e3467",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/use-of-default-aes.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "java-pattern-from-string-parameter",
+      "rule_file": "java/lang/security/java-pattern-from-string-parameter.yaml",
+      "test_files": [
+        "java/lang/security/java-pattern-from-string-parameter.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.yaml",
+          "sha256": "1d9ca2d2c8f48f8e8178c0541f75d77cb38367fa7fe27def93883a8bc7c04495",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/java-pattern-from-string-parameter.yaml"
+        },
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.java",
+          "sha256": "87cca32a84ed00d24e494a5a3cc1bb494478958ec2e266d64a578de1b7672af1",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/java-pattern-from-string-parameter.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "server-dangerous-class-deserialization",
+      "rule_file": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+      "test_files": [
+        "java/rmi/security/server-dangerous-class-deserialization.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+          "sha256": "31a3938e9a47df4428c208ec110cd2eb02ce3cf8dc3502b44045ab1c58068b6c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/rmi/security/server-dangerous-class-deserialization.yaml"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.java",
+          "sha256": "5a8ee0a3723bbeb039f8d5853cbba949a94a74d0dbdb5e2a38952d71bf4b0c80",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/rmi/security/server-dangerous-class-deserialization.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-html-string",
+      "rule_file": "java/spring/security/injection/tainted-html-string.yaml",
+      "test_files": [
+        "java/spring/security/injection/tainted-html-string.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/spring/security/injection/tainted-html-string.yaml",
+          "sha256": "a67e870fcd909505422fcb543d9a37616834b55a0ae9c64a9996d16a90a2dfb4",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-html-string.yaml"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-html-string.java",
+          "sha256": "7f549097c36b0c0a084295e678de35eb35bd355b1df30ca58e73ad630c78eb42",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-html-string.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "des-is-deprecated",
+      "rule_file": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+      "test_files": [
+        "java/lang/security/audit/crypto/des-is-deprecated.fixed.java",
+        "java/lang/security/audit/crypto/des-is-deprecated.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/crypto/des-is-deprecated.yaml",
+          "sha256": "90c12737cdbd1308d37474b3456839a7572f86ae41f8d050716d7d76643aa072",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/des-is-deprecated.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/des-is-deprecated.fixed.java",
+          "sha256": "0c52357429229e36eb035aff471fbc3ae42cc4a96d32bc6c59b1db46d5d9f04b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/des-is-deprecated.fixed.java"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/des-is-deprecated.java",
+          "sha256": "449e56b4e0e286045fd7f3c7bf3b4b6ac2c91d8dac204254b9bafed3f536c929",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/des-is-deprecated.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "no-direct-response-writer",
+      "rule_file": "java/lang/security/audit/xss/no-direct-response-writer.yaml",
+      "test_files": [
+        "java/lang/security/audit/xss/no-direct-response-writer.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xss/no-direct-response-writer.yaml",
+          "sha256": "5bdfe01cbd0d4e5baee7ddd53aee5e6f4a58c88f1a2fc82ab5ce8dd15491c059",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xss/no-direct-response-writer.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xss/no-direct-response-writer.java",
+          "sha256": "b48457da2a863b3e93f7e1838736a37056f3e7185149df02c52d4f8ce4d68fae",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xss/no-direct-response-writer.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "java-jwt-hardcoded-secret",
+      "rule_file": "java/java-jwt/security/jwt-hardcode.yaml",
+      "test_files": [
+        "java/java-jwt/security/jwt-hardcode.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.yaml",
+          "sha256": "04b4bf16bffa56ec57279bf48637ebe01818d6f2aa22bf93673703008d5928e7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/jwt-hardcode.yaml"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.java",
+          "sha256": "e494eae4cfc631d26aa8e27c1934704822d224902542f6066ba275990114ab6d",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/jwt-hardcode.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "jjwt-none-alg",
+      "rule_file": "java/jjwt/security/jwt-none-alg.yaml",
+      "test_files": [
+        "java/jjwt/security/jwt-none-alg.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/jjwt/security/jwt-none-alg.yaml",
+          "sha256": "3c30712c3dd81c56a1f4b3612b5926ec96a8b9a35b7676062ea2d712b1befb85",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jjwt/security/jwt-none-alg.yaml"
+        },
+        {
+          "path": "java/jjwt/security/jwt-none-alg.java",
+          "sha256": "d2557093c29ebb5647e1a95291169a2b562cab1ec10c25074fac2a1b6d0ef373",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jjwt/security/jwt-none-alg.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "permissive-cors",
+      "rule_file": "java/lang/security/audit/permissive-cors.yaml",
+      "test_files": [
+        "java/lang/security/audit/permissive-cors.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/permissive-cors.yaml",
+          "sha256": "0d94df280577537b9b4fcc5588bf523a7336101613deede2dc1897794bbe62c3",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/permissive-cors.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/permissive-cors.java",
+          "sha256": "f0d3fb2be2aca848e7a40264094bf086dde3bf141b781b340a47aa5baa8328f7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/permissive-cors.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "cbc-padding-oracle",
+      "rule_file": "java/lang/security/audit/cbc-padding-oracle.yaml",
+      "test_files": [
+        "java/lang/security/audit/cbc-padding-oracle.fixed.java",
+        "java/lang/security/audit/cbc-padding-oracle.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.yaml",
+          "sha256": "c598231903a7089e29e4e3a78dc54aa84f00dd8565011cce9535402c5e149526",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cbc-padding-oracle.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.fixed.java",
+          "sha256": "d9563fa9f12216cf7832dc4e5a734e4a9f3555be8ed0451b116abffa5c24dcde",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cbc-padding-oracle.fixed.java"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.java",
+          "sha256": "11970dfa64d1fe6a8f9e0394df37e32773ce9c96beb17c407d66f58845e7a32c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cbc-padding-oracle.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "insecure-resteasy-deserialization",
+      "rule_file": "java/jax-rs/security/insecure-resteasy.yaml",
+      "test_files": [
+        "java/jax-rs/security/insecure-resteasy.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.yaml",
+          "sha256": "23801260b7dc47ca70791fe7fc95a5afb16b9ed9c2aa69b5fc4027683d365c94",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jax-rs/security/insecure-resteasy.yaml"
+        },
+        {
+          "path": "java/jax-rs/security/insecure-resteasy.java",
+          "sha256": "bb6d30122df7fa2e700ef13592653c1e59e0c0901748b31bd00e0a4f272dc667",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jax-rs/security/insecure-resteasy.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "no-static-initialization-vector",
+      "rule_file": "java/lang/security/audit/crypto/no-static-initialization-vector.yaml",
+      "test_files": [
+        "java/lang/security/audit/crypto/no-static-initialization-vector.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/crypto/no-static-initialization-vector.yaml",
+          "sha256": "3e17b7d3b4e2c9bc682d2c1c59f21e542bd0c0911e8e26026598516c642f4a08",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/no-static-initialization-vector.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/no-static-initialization-vector.java",
+          "sha256": "a229998869ab8d390342cc82abfb8ff813e6864367f1e1888a34c88da7a32e90",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/no-static-initialization-vector.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "dangerous-groovy-shell",
+      "rule_file": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+      "test_files": [
+        "java/lang/security/audit/dangerous-groovy-shell.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+          "sha256": "4a31803a1ebe4cc02377d4243db045fe24b364220ddf370781fb0c8653fa6956",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/dangerous-groovy-shell.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.java",
+          "sha256": "660723a967eba41dc909568fabc59185582a742b50434520a177ac2f4f2723bc",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/dangerous-groovy-shell.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-sql-from-http-request",
+      "rule_file": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+      "test_files": [
+        "java/lang/security/audit/sqli/tainted-sql-from-http-request.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+          "sha256": "29e9de156fe5a3e04c574b8dc3f25c309d1da53f8dc7af11bc636675c03e76a8",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.java",
+          "sha256": "79f319b6dd811547d3e6132abaae17a014b635663d00a2ba1676700b87e0ab55",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/tainted-sql-from-http-request.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "jdo-sqli",
+      "rule_file": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+      "test_files": [
+        "java/lang/security/audit/sqli/jdo-sqli.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+          "sha256": "cfef58cd0396519fe7738e75ef997516087a86f2c34d269ff1d49bdfc9570817",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/jdo-sqli.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.java",
+          "sha256": "32b47c8ee9fa84f6ba09b5fce7f795dbceb922b4817497b9bd79c83b5e612186",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/jdo-sqli.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "assignment-comparison",
+      "rule_file": "java/lang/correctness/assignment-comparison.yaml",
+      "test_files": [
+        "java/lang/correctness/assignment-comparison.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/correctness/assignment-comparison.yaml",
+          "sha256": "c368be6c075695083ec80dc766faea6d30df6c6f17cc73ab0a32e80131beb983",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/correctness/assignment-comparison.yaml"
+        },
+        {
+          "path": "java/lang/correctness/assignment-comparison.java",
+          "sha256": "5776419cfb90e25989e47e4bead24310e7155fdc6e86737e7d0eeb0f96d03d37",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/correctness/assignment-comparison.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "documentbuilderfactory-disallow-doctype-decl-false",
+      "rule_file": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+      "test_files": [
+        "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+          "sha256": "7f28db830a5c215e5f4a89c522640a06b320a423bd4f4306491b183c09bf338b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.java",
+          "sha256": "9203475c1d910296d5fb9569604f6e43497d679f20ac9ec22dbcb1b28c37d37d",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-url-host",
+      "rule_file": "java/spring/security/injection/tainted-url-host.yaml",
+      "test_files": [
+        "java/spring/security/injection/tainted-url-host.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/spring/security/injection/tainted-url-host.yaml",
+          "sha256": "56e7b17126fd37b46930ca896a3bae6237c9efb3f0fd819ab851579897b4f348",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-url-host.yaml"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-url-host.java",
+          "sha256": "c7f6996bd58599589e7da5647085cca2bc181a2b342fa4e29e87cbe3450a9306",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-url-host.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "weak-ssl-context",
+      "rule_file": "java/lang/security/audit/weak-ssl-context.yaml",
+      "test_files": [
+        "java/lang/security/audit/weak-ssl-context.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.yaml",
+          "sha256": "3f04555daac9b4df611798b568f5a743f1579d3e5ea2cc0680af8b2df90cd4f6",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/weak-ssl-context.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.java",
+          "sha256": "959de5c65bce8e3bbf10c3cb728710812c929f10c8fcbef5525d6c2b5ff99d5c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/weak-ssl-context.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-sql-string",
+      "rule_file": "java/aws-lambda/security/tainted-sql-string.yaml",
+      "test_files": [
+        "java/aws-lambda/security/tainted-sql-string.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.yaml",
+          "sha256": "2e1487f0a22bcc15aeb14cb19cd711a13c1c7284cfe29eec73f65133b61c7ba1",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/aws-lambda/security/tainted-sql-string.yaml"
+        },
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.java",
+          "sha256": "1789d9a8569f0d2fd89cd779d8d84a28fb182373dfd771088c6e3efcb19198c3",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/aws-lambda/security/tainted-sql-string.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-system-command",
+      "rule_file": "java/spring/security/injection/tainted-system-command.yaml",
+      "test_files": [
+        "java/spring/security/injection/tainted-system-command.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/spring/security/injection/tainted-system-command.yaml",
+          "sha256": "de12d7ac6167039ca2acce0ed860694fbeb3c4904112170cfb9f1644d6200d98",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-system-command.yaml"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-system-command.java",
+          "sha256": "e8c70a43898ded44f69a5c0d8ccd2bdc3a9c78b01bd2cff645e9a1ccbf104e0a",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-system-command.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "tainted-ldapi-from-http-request",
+      "rule_file": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+      "test_files": [
+        "java/lang/security/audit/tainted-ldapi-from-http-request.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+          "sha256": "330d2111dbe0a32a1c66bf64e9fd77675bdfc1e38da6acd2d596e57c30aaf2df",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/tainted-ldapi-from-http-request.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.java",
+          "sha256": "2d7e8dd9b1e2dd28351c52b75376737d709a4ec4aa21b11cfe35a5b2df40c088",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/tainted-ldapi-from-http-request.java"
+        }
+      ]
+    },
+    {
+      "rule_id": "xml-decoder",
+      "rule_file": "java/lang/security/audit/xml-decoder.yaml",
+      "test_files": [
+        "java/lang/security/audit/xml-decoder.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xml-decoder.yaml",
+          "sha256": "70a198756d67ba9455a7aa1d9bbbfc0feb0e8468ffb63f08e0a7c3677e2e7952",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xml-decoder.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xml-decoder.java",
+          "sha256": "358e9106f9c40179f4508138c3cf799f8f377832512a1e8b39555eba0c095a2b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xml-decoder.java"
+        }
+      ]
+    }
+  ]
+}

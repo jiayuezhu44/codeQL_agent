@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_763002532c199507f0b95eb54f0854bb0fa7d685e8b455d99434cfc2bf1fcafe",
+  "raw_text": "/**\n * @name Get loop exit CFG node\n * @description Identifies the control-flow node for a while loop that exits to the following code.\n * @kind problem\n * @id java_metaop_406\n */\nimport java\n\nfrom WhileStmt loop, ControlFlowNode exitNode\nwhere\n  exitNode = loop.getCondition().getBasicBlock().getANode()\nselect exitNode, \"Loop exit CFG node flows to the statement after the loop.\"\n",
+  "text": "# 获取循环退出控制流节点\n\n获取循环退出控制流节点\nGet loop exit CFG node\nTARGET=loop exit flows to after=1\n\n/**\n * @name Get loop exit CFG node\n * @description Identifies the control-flow node for a while loop that exits to the following code.\n * @kind problem\n * @id java_metaop_406\n */\nimport java\n\nfrom WhileStmt loop, ControlFlowNode exitNode\nwhere\n  exitNode = loop.getCondition().getBasicBlock().getANode()\nselect exitNode, \"Loop exit CFG node flows to the statement after the loop.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_406",
+    "name": "获取循环退出控制流节点",
+    "description": "获取循环退出控制流节点\nGet loop exit CFG node\nTARGET=loop exit flows to after=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_406.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_763002532c199507f0b95eb54f0854bb0fa7d685e8b455d99434cfc2bf1fcafe",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_406",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1b2649cf5c1a9644391fcc644c09b62a90afc4321fd9ad15ca5d3e724e5d0e71"
+  },
+  "collection": "codeql_java_metaops"
+}

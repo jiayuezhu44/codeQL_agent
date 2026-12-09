@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1704a2dc5c2adda495c91490dd5216b2ea612750073f82c68d21faf537937656",
+  "raw_text": "/**\n * @name If condition references a callable parameter\n * @description Reports a parameter reference used in an if condition.\n * @kind problem\n * @id java_metaop_251\n */\nimport java\n\nfrom IfStmt stmt, VarAccess ref, Parameter param\nwhere\n  ref = stmt.getCondition().getAChildExpr*() and\n  ref = param.getAnAccess() and\n  ref.getVariable() = param and\n  param.getName() = \"a\" and\n  param.getCallable() = stmt.getEnclosingCallable()\nselect ref, \"If condition references parameter \" + param.getName()\n",
+  "text": "# 获取条件：if 语句\n\n获取条件：if 语句\nGet the condition of if statement\nTARGET=if 条件表达式引用的参数; 断言返回值/关系=a\n\n/**\n * @name If condition references a callable parameter\n * @description Reports a parameter reference used in an if condition.\n * @kind problem\n * @id java_metaop_251\n */\nimport java\n\nfrom IfStmt stmt, VarAccess ref, Parameter param\nwhere\n  ref = stmt.getCondition().getAChildExpr*() and\n  ref = param.getAnAccess() and\n  ref.getVariable() = param and\n  param.getName() = \"a\" and\n  param.getCallable() = stmt.getEnclosingCallable()\nselect ref, \"If condition references parameter \" + param.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_251",
+    "name": "获取条件：if 语句",
+    "description": "获取条件：if 语句\nGet the condition of if statement\nTARGET=if 条件表达式引用的参数; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_251.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1704a2dc5c2adda495c91490dd5216b2ea612750073f82c68d21faf537937656",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_251",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8016d7e02c2bc93a28d9ff00b2ef9ef4c1f143b4955f6f2cb0f755616e8df1bf"
+  },
+  "collection": "codeql_java_metaops"
+}

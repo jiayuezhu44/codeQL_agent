@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6d569768d88fd940ac5bcbee4340b8461580a339b8f0d4fd7d8eb59b93e6bde0",
+  "raw_text": "/**\n * @name Additional bridge flow\n * @description Defines an additional global flow step from argument 0 to the result of C.bridge calls in m.\n * @kind problem\n * @id java_metaop_490\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule BridgeConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { none() }\n\n  predicate isSink(DataFlow::Node sink) { none() }\n\n  predicate isAdditionalFlowStep(DataFlow::Node node1, DataFlow::Node node2) {\n    exists(MethodCall call |\n      call.getMethod().hasQualifiedName(\"\", \"C\", \"bridge\") and\n      call.getEnclosingCallable().getName() = \"m\" and\n      node1 = DataFlow::exprNode(call.getArgument(0)) and\n      node2 = DataFlow::exprNode(call)\n    )\n  }\n}\n\nmodule BridgeFlow = DataFlow::Global<BridgeConfig>;\n\nfrom MethodCall call\nwhere\n  call.getMethod().hasQualifiedName(\"\", \"C\", \"bridge\") and\n  call.getEnclosingCallable().getName() = \"m\"\nselect call, \"Additional flow step.\"\n",
+  "text": "# 定义额外数据流边\n\n定义额外数据流边\nDefine an additional global flow step\n配置契约：额外边仅连接 C.bridge 调用的第 0 个实参节点到该调用结果节点；TARGET=m 内调用的上述节点对\n\n/**\n * @name Additional bridge flow\n * @description Defines an additional global flow step from argument 0 to the result of C.bridge calls in m.\n * @kind problem\n * @id java_metaop_490\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule BridgeConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { none() }\n\n  predicate isSink(DataFlow::Node sink) { none() }\n\n  predicate isAdditionalFlowStep(DataFlow::Node node1, DataFlow::Node node2) {\n    exists(MethodCall call |\n      call.getMethod().hasQualifiedName(\"\", \"C\", \"bridge\") and\n      call.getEnclosingCallable().getName() = \"m\" and\n      node1 = DataFlow::exprNode(call.getArgument(0)) and\n      node2 = DataFlow::exprNode(call)\n    )\n  }\n}\n\nmodule BridgeFlow = DataFlow::Global<BridgeConfig>;\n\nfrom MethodCall call\nwhere\n  call.getMethod().hasQualifiedName(\"\", \"C\", \"bridge\") and\n  call.getEnclosingCallable().getName() = \"m\"\nselect call, \"Additional flow step.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_490",
+    "name": "定义额外数据流边",
+    "description": "定义额外数据流边\nDefine an additional global flow step\n配置契约：额外边仅连接 C.bridge 调用的第 0 个实参节点到该调用结果节点；TARGET=m 内调用的上述节点对",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_490.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6d569768d88fd940ac5bcbee4340b8461580a339b8f0d4fd7d8eb59b93e6bde0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_490",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8d40212356fa07bfbc3b43c2b8a2b9510f3dbe5f649a763df8d6fd5b64cb07a7"
+  },
+  "collection": "codeql_java_metaops"
+}

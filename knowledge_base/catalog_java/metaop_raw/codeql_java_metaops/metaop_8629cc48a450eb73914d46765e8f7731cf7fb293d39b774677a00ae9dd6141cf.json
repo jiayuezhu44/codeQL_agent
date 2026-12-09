@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8629cc48a450eb73914d46765e8f7731cf7fb293d39b774677a00ae9dd6141cf",
+  "raw_text": "/**\n * @name Final field\n * @description Check whether the field is final.\n * @kind problem\n * @id java_metaop_121\n * @problem.severity recommendation\n */\nimport java\n\nfrom FieldDeclaration decl\nwhere decl.getAField().hasModifier(\"final\")\nselect decl, \"This field is final.\"\n",
+  "text": "# 判断字段是否为 final\n\n判断字段是否为 final\nCheck whether the field is final\nTARGET=field target\n\n/**\n * @name Final field\n * @description Check whether the field is final.\n * @kind problem\n * @id java_metaop_121\n * @problem.severity recommendation\n */\nimport java\n\nfrom FieldDeclaration decl\nwhere decl.getAField().hasModifier(\"final\")\nselect decl, \"This field is final.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_121",
+    "name": "判断字段是否为 final",
+    "description": "判断字段是否为 final\nCheck whether the field is final\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_121.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8629cc48a450eb73914d46765e8f7731cf7fb293d39b774677a00ae9dd6141cf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_121",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "86b8cbd6ab47427170071c7257f326e27c50fa915afe1aea2fa263f5406e077f"
+  },
+  "collection": "codeql_java_metaops"
+}

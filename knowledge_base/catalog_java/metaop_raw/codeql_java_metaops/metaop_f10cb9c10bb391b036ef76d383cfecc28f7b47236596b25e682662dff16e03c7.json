@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f10cb9c10bb391b036ef76d383cfecc28f7b47236596b25e682662dff16e03c7",
+  "raw_text": "/**\n * @name Get qualifier of a method call\n * @description Selects the explicit qualifier expression of an instance method call.\n * @kind problem\n * @id java_metaop_359\n */\nimport java\n\nfrom MethodCall call\nwhere call.hasQualifier() and not call.getMethod().isStatic()\nselect call.getQualifier(), \"Method call qualifier\"\n",
+  "text": "# 获取调用点限定表达式\n\n获取调用点限定表达式\nGet qualifier of a method call\nTARGET=qualifier of invocation = expression a\n\n/**\n * @name Get qualifier of a method call\n * @description Selects the explicit qualifier expression of an instance method call.\n * @kind problem\n * @id java_metaop_359\n */\nimport java\n\nfrom MethodCall call\nwhere call.hasQualifier() and not call.getMethod().isStatic()\nselect call.getQualifier(), \"Method call qualifier\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_359",
+    "name": "获取调用点限定表达式",
+    "description": "获取调用点限定表达式\nGet qualifier of a method call\nTARGET=qualifier of invocation = expression a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_359.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f10cb9c10bb391b036ef76d383cfecc28f7b47236596b25e682662dff16e03c7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_359",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c4cc0abceffc232eaaa951cea12e2cb27ecbdb24c8183c371d08e460b27f4f8c"
+  },
+  "collection": "codeql_java_metaops"
+}

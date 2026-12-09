@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ccd97291856e5da644a19fc01a4c36a9730d7b69499b1312ffecfe396b60084c",
+  "raw_text": "/**\n * @name Fields declared as short\n * @description Check whether a field is declared with primitive type short.\n * @kind problem\n * @id java/metaop-129\n * @severity recommendation\n */\nimport java\n\nfrom FieldDeclaration field, TypeAccess type\nwhere field.getTypeAccess() = type and\n  type.getType() instanceof PrimitiveType and\n  type.getType().(PrimitiveType).hasName(\"short\")\nselect field, \"Field is declared with type short.\"\n",
+  "text": "# 判断字段为short 类型\n\n判断字段为short 类型\nCheck whether the field is short type\nTARGET=field target\n\n/**\n * @name Fields declared as short\n * @description Check whether a field is declared with primitive type short.\n * @kind problem\n * @id java/metaop-129\n * @severity recommendation\n */\nimport java\n\nfrom FieldDeclaration field, TypeAccess type\nwhere field.getTypeAccess() = type and\n  type.getType() instanceof PrimitiveType and\n  type.getType().(PrimitiveType).hasName(\"short\")\nselect field, \"Field is declared with type short.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_129",
+    "name": "判断字段为short 类型",
+    "description": "判断字段为short 类型\nCheck whether the field is short type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_129.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ccd97291856e5da644a19fc01a4c36a9730d7b69499b1312ffecfe396b60084c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_129",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e4fe23392834a2ed26a26f3db3a2ef8efd6529d699f0a9d74e6db48c0d8a2eaa"
+  },
+  "collection": "codeql_java_metaops"
+}

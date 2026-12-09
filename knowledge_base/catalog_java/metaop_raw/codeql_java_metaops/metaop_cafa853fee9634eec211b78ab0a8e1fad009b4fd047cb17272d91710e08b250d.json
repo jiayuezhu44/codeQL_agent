@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cafa853fee9634eec211b78ab0a8e1fad009b4fd047cb17272d91710e08b250d",
+  "raw_text": "/**\n * @id java_metaop_110\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Method child, Method original\nwhere child.overrides(original)\nselect child, \"Overrides \" + original.getName()\n",
+  "text": "# 获取original 方法的this overridden 方法\n\n获取original 方法的this overridden 方法\nGet the original method of this overridden method\nTARGET=Child.target / Base.target\n\n/**\n * @id java_metaop_110\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Method child, Method original\nwhere child.overrides(original)\nselect child, \"Overrides \" + original.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_110",
+    "name": "获取original 方法的this overridden 方法",
+    "description": "获取original 方法的this overridden 方法\nGet the original method of this overridden method\nTARGET=Child.target / Base.target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_110.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cafa853fee9634eec211b78ab0a8e1fad009b4fd047cb17272d91710e08b250d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_110",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ae6cfc3e884f1aef83a907cc2e5f30037c46f5a564cab75b4cc4c648d92065c8"
+  },
+  "collection": "codeql_java_metaops"
+}

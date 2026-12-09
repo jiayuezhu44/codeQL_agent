@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6bde63077749fea67a0a3b9f2b9b1ef2421159c3ce3b3f5554131c65b4bb7cb9",
+  "raw_text": "/**\n * @name Constructor declares IOException\n * @description Finds constructors whose throws clause includes java.io.IOException.\n * @kind problem\n * @id java_metaop_100\n */\n\nimport java\n\nfrom Constructor c, Exception e\nwhere e = c.getAnException() and e.getType().hasQualifiedName(\"java.io\", \"IOException\")\nselect c, \"Constructor declares IOException.\"\n",
+  "text": "# 判断constructor signature throws x Exception\n\n判断constructor signature throws x Exception\nCheck whether the constructor signature throws x Exception\nTARGET=callable throws IOException\n\n/**\n * @name Constructor declares IOException\n * @description Finds constructors whose throws clause includes java.io.IOException.\n * @kind problem\n * @id java_metaop_100\n */\n\nimport java\n\nfrom Constructor c, Exception e\nwhere e = c.getAnException() and e.getType().hasQualifiedName(\"java.io\", \"IOException\")\nselect c, \"Constructor declares IOException.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_100",
+    "name": "判断constructor signature throws x Exception",
+    "description": "判断constructor signature throws x Exception\nCheck whether the constructor signature throws x Exception\nTARGET=callable throws IOException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_100.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6bde63077749fea67a0a3b9f2b9b1ef2421159c3ce3b3f5554131c65b4bb7cb9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_100",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d6250037199019fc79748a9b882d1ce2801af1a1055553e844d014f257ae3f25"
+  },
+  "collection": "codeql_java_metaops"
+}

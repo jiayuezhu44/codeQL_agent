@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_33e18e72bc2d5510751b152dc3ba2ca6655e3ac7285b592d5d9e6f02e0bb3b46",
+  "raw_text": "/**\n * @name Get declared Mark annotation on formal parameters\n * @description Reports formal parameters with a declared Mark annotation.\n * @kind problem\n * @id java/declared-mark-parameter\n * @problem.severity warning\n */\n\nimport java\n\nfrom Parameter p, DeclAnnotation ann\nwhere\n  p.getADeclaredAnnotation() = ann and\n  ann.getType().hasName(\"Mark\")\nselect p, \"Formal parameter has a declared Mark annotation.\"\n",
+  "text": "# 获取一个声明在形式参数\n\n获取一个声明在形式参数\nGet a declared annotation of formal parameter\nTARGET=方法 m 的形式参数 p；返回注解 Mark\n\n/**\n * @name Get declared Mark annotation on formal parameters\n * @description Reports formal parameters with a declared Mark annotation.\n * @kind problem\n * @id java/declared-mark-parameter\n * @problem.severity warning\n */\n\nimport java\n\nfrom Parameter p, DeclAnnotation ann\nwhere\n  p.getADeclaredAnnotation() = ann and\n  ann.getType().hasName(\"Mark\")\nselect p, \"Formal parameter has a declared Mark annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_065",
+    "name": "获取一个声明在形式参数",
+    "description": "获取一个声明在形式参数\nGet a declared annotation of formal parameter\nTARGET=方法 m 的形式参数 p；返回注解 Mark",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_065.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_33e18e72bc2d5510751b152dc3ba2ca6655e3ac7285b592d5d9e6f02e0bb3b46",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_065",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cef00f005ffcf5686153ba0c654cd855ce3925f4a72065177244b56305015127"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_98d43663fd0a325b6b83edeff8a88d943014a64ee880d53787900173f4c5c183",
+  "raw_text": "/**\n * @name Get an overridden source method\n * @description Reports a source method overridden by another source method.\n * @kind problem\n * @id java/metaop/368\n * @problem.severity recommendation\n */\nimport java\n\nfrom SrcMethod overriding, SrcMethod overridden\nwhere overriding.getASourceOverriddenMethod() = overridden\nselect overridden, \"This method is overridden by $@.\", overriding, \"the overriding method\"\n",
+  "text": "# 获取方法重写的源方法\n\n获取方法重写的源方法\nGet an overridden source method\nTARGET=source overridden method for B.m = A.m\n\n/**\n * @name Get an overridden source method\n * @description Reports a source method overridden by another source method.\n * @kind problem\n * @id java/metaop/368\n * @problem.severity recommendation\n */\nimport java\n\nfrom SrcMethod overriding, SrcMethod overridden\nwhere overriding.getASourceOverriddenMethod() = overridden\nselect overridden, \"This method is overridden by $@.\", overriding, \"the overriding method\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_368",
+    "name": "获取方法重写的源方法",
+    "description": "获取方法重写的源方法\nGet an overridden source method\nTARGET=source overridden method for B.m = A.m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_368.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_98d43663fd0a325b6b83edeff8a88d943014a64ee880d53787900173f4c5c183",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_368",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cc0d6f3edc8fa266f9d4b01df601a5ddc44866aeb4dd5696c39a2c6327f4432c"
+  },
+  "collection": "codeql_java_metaops"
+}

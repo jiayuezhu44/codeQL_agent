@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cf00fbf814d769dedee184d2e084fa58f30ce41bbe0c2a5eb05bc2d056a744d8",
+  "raw_text": "/**\n * @name Access to a protected field\n * @description Reports accesses to fields declared protected.\n * @kind problem\n * @id java_metaop_202\n */\nimport java\n\nfrom FieldRead access, Field field\nwhere\n  field = access.getField() and\n  field.isProtected()\nselect access, \"Access to protected field.\"\n",
+  "text": "# 判断被访问变量为protected\n\n判断被访问变量为protected\nCheck whether the accessed variable is protected\nTARGET=field access target\n\n/**\n * @name Access to a protected field\n * @description Reports accesses to fields declared protected.\n * @kind problem\n * @id java_metaop_202\n */\nimport java\n\nfrom FieldRead access, Field field\nwhere\n  field = access.getField() and\n  field.isProtected()\nselect access, \"Access to protected field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_202",
+    "name": "判断被访问变量为protected",
+    "description": "判断被访问变量为protected\nCheck whether the accessed variable is protected\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_202.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cf00fbf814d769dedee184d2e084fa58f30ce41bbe0c2a5eb05bc2d056a744d8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_202",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4ec7be8eee47880f9fe33ccc6d6cc3e6b3a1aae6bb34d6d60bbf5b4657488525"
+  },
+  "collection": "codeql_java_metaops"
+}

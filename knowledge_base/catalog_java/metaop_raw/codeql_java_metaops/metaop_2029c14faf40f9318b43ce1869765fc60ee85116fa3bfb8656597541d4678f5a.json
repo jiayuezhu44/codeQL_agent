@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2029c14faf40f9318b43ce1869765fc60ee85116fa3bfb8656597541d4678f5a",
+  "raw_text": "/**\n * @name StringBuilder content reaches a sink\n * @description Detect input parameter taint flowing through StringBuilder to a sink.\n * @kind problem\n * @id java_metaop_504\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink.asExpr(), \"StringBuilder content derived from input reaches this sink.\"\n\n",
+  "text": "# 判断 StringBuilder 追加值传播到 toString\n\n判断 StringBuilder 追加值传播到 toString\nCheck StringBuilder content flow to string result\nTARGET=参数 input 的内容 -> append -> toString -> sink；使用 TaintTracking::Global 内容/污点模型，不声明对象值保持。\n\n/**\n * @name StringBuilder content reaches a sink\n * @description Detect input parameter taint flowing through StringBuilder to a sink.\n * @kind problem\n * @id java_metaop_504\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink.asExpr(), \"StringBuilder content derived from input reaches this sink.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_504",
+    "name": "判断 StringBuilder 追加值传播到 toString",
+    "description": "判断 StringBuilder 追加值传播到 toString\nCheck StringBuilder content flow to string result\nTARGET=参数 input 的内容 -> append -> toString -> sink；使用 TaintTracking::Global 内容/污点模型，不声明对象值保持。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_504.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2029c14faf40f9318b43ce1869765fc60ee85116fa3bfb8656597541d4678f5a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_504",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b6a7a0576f6e871d2d1f1ab76d7a8eaf09c0a8d76531cc180f1c01e71c60999d"
+  },
+  "collection": "codeql_java_metaops"
+}

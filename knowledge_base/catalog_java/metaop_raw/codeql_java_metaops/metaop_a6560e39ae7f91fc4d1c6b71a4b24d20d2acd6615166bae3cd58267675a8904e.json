@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a6560e39ae7f91fc4d1c6b71a4b24d20d2acd6615166bae3cd58267675a8904e",
+  "raw_text": "/**\n * @name Get returned expression of return statement\n * @description Reports the expression returned by each return statement that has one.\n * @kind problem\n * @id java_metaop_401\n */\n\nimport java\n\nfrom ReturnStmt ret, Expr expr\nwhere expr = ret.getExpr()\nselect expr, \"Returned expression.\"\n",
+  "text": "# 获取 return 的返回表达式\n\n获取 return 的返回表达式\nGet returned expression of return statement\nTARGET=return expression = 1+2\n\n/**\n * @name Get returned expression of return statement\n * @description Reports the expression returned by each return statement that has one.\n * @kind problem\n * @id java_metaop_401\n */\n\nimport java\n\nfrom ReturnStmt ret, Expr expr\nwhere expr = ret.getExpr()\nselect expr, \"Returned expression.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_401",
+    "name": "获取 return 的返回表达式",
+    "description": "获取 return 的返回表达式\nGet returned expression of return statement\nTARGET=return expression = 1+2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_401.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a6560e39ae7f91fc4d1c6b71a4b24d20d2acd6615166bae3cd58267675a8904e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_401",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "98f33d492543e14ca7dd9b0376cb82b76d995a175b59965839307fc308b7e1aa"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_260ebb97e2a90676ad7ccff3a5f08b7413d844a20ff13f26cc93d8951aa1dd76",
+  "raw_text": "/**\n * @name Get ultimate captured definition\n * @description Reports the ultimate definition of a variable captured by a nested executable context.\n * @kind problem\n * @id java_metaop_446\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaCapturedDefinition captured, SsaDefinition ultimate\nwhere\n  ultimate = captured.getAnUltimateCapturedDefinition()\nselect ultimate.getLocation(), \"Ultimate captured definition\"\n",
+  "text": "# 获取 captured 变量的最终定义\n\n获取 captured 变量的最终定义\nGet ultimate captured definition\nTARGET=final definition of captured variable x\n\n/**\n * @name Get ultimate captured definition\n * @description Reports the ultimate definition of a variable captured by a nested executable context.\n * @kind problem\n * @id java_metaop_446\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaCapturedDefinition captured, SsaDefinition ultimate\nwhere\n  ultimate = captured.getAnUltimateCapturedDefinition()\nselect ultimate.getLocation(), \"Ultimate captured definition\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_446",
+    "name": "获取 captured 变量的最终定义",
+    "description": "获取 captured 变量的最终定义\nGet ultimate captured definition\nTARGET=final definition of captured variable x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_446.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_260ebb97e2a90676ad7ccff3a5f08b7413d844a20ff13f26cc93d8951aa1dd76",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_446",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c742ecedf96e23cd76870b6c255310558821e4cee107959cb7af7c92871589a9"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6271df0d2787746e94cdc45fd50886f195fb38c805c4337ed814b742c8c184e0",
+  "raw_text": "/**\n * @id java_metaop_340\n * @kind problem\n * @problem.severity warning\n * @title Empty string literal initializes a field\n */\nimport java\n\nfrom StringLiteral lit, Field f\nwhere lit.getValue() = \"\" and f.getInitializer() = lit\nselect lit, \"Empty string literal initializes a field.\"\n",
+  "text": "# 判断string为empty\n\n判断string为empty\nCheck whether the string is empty\nTARGET=string literal\n\n/**\n * @id java_metaop_340\n * @kind problem\n * @problem.severity warning\n * @title Empty string literal initializes a field\n */\nimport java\n\nfrom StringLiteral lit, Field f\nwhere lit.getValue() = \"\" and f.getInitializer() = lit\nselect lit, \"Empty string literal initializes a field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_340",
+    "name": "判断string为empty",
+    "description": "判断string为empty\nCheck whether the string is empty\nTARGET=string literal",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_340.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6271df0d2787746e94cdc45fd50886f195fb38c805c4337ed814b742c8c184e0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_340",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4fa539b7892725b2da27f86c1311a0a8965f8f87e01aece9381756d22d44d4b7"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a4e482144080d909ac1c87aea17fee65ed9d262a8485110ae050aa70d239063c",
+  "raw_text": "/**\n * @name Check whether exception is checked\n * @description Identifies checked exception types thrown by a throw statement.\n * @kind problem\n * @id java/metaop556\n * @problem.severity warning\n */\n\nimport java\n\nfrom ThrowStmt throwStmt, Expr thrownExpr, RefType thrownType\nwhere\n  thrownExpr = throwStmt.getExpr() and\n  thrownType = thrownExpr.getType() and\n  thrownType.getASupertype*().hasQualifiedName(\"java.lang\", \"Exception\") and\n  not thrownType.getASupertype*().hasQualifiedName(\"java.lang\", \"RuntimeException\") and\n  not thrownType.getASupertype*().hasQualifiedName(\"java.lang\", \"Error\")\nselect thrownExpr, \"Checked exception type.\"\n",
+  "text": "# 判断异常是否为 checked exception\n\n判断异常是否为 checked exception\nCheck whether exception is checked\nTARGET=thrown exception type\n\n/**\n * @name Check whether exception is checked\n * @description Identifies checked exception types thrown by a throw statement.\n * @kind problem\n * @id java/metaop556\n * @problem.severity warning\n */\n\nimport java\n\nfrom ThrowStmt throwStmt, Expr thrownExpr, RefType thrownType\nwhere\n  thrownExpr = throwStmt.getExpr() and\n  thrownType = thrownExpr.getType() and\n  thrownType.getASupertype*().hasQualifiedName(\"java.lang\", \"Exception\") and\n  not thrownType.getASupertype*().hasQualifiedName(\"java.lang\", \"RuntimeException\") and\n  not thrownType.getASupertype*().hasQualifiedName(\"java.lang\", \"Error\")\nselect thrownExpr, \"Checked exception type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_556",
+    "name": "判断异常是否为 checked exception",
+    "description": "判断异常是否为 checked exception\nCheck whether exception is checked\nTARGET=thrown exception type",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_556.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a4e482144080d909ac1c87aea17fee65ed9d262a8485110ae050aa70d239063c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_556",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "62d1c969174cb41302672d13f3800f6d2d206f68d6e5009c7e049e4cc67d74e4"
+  },
+  "collection": "codeql_java_metaops"
+}

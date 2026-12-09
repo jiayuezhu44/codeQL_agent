@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_56184cb24466ed1a184d34f57d9bd4e09e7c255897d5c1f1da3957f80b3d8f09",
+  "raw_text": "/**\n * @name Static field access\n * @description Reports accesses to the field named target when it is declared static.\n * @kind problem\n * @id java_metaop_195\n */\nimport java\n\nfrom FieldRead access\nwhere access.getField().isStatic() and access.getField().getName() = \"target\"\nselect access, \"Access to a static field.\"\n\n",
+  "text": "# 判断access variable为static\n\n判断access variable为static\nCheck whether the access variable is static\nTARGET=field access target\n\n/**\n * @name Static field access\n * @description Reports accesses to the field named target when it is declared static.\n * @kind problem\n * @id java_metaop_195\n */\nimport java\n\nfrom FieldRead access\nwhere access.getField().isStatic() and access.getField().getName() = \"target\"\nselect access, \"Access to a static field.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_195",
+    "name": "判断access variable为static",
+    "description": "判断access variable为static\nCheck whether the access variable is static\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_195.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_56184cb24466ed1a184d34f57d9bd4e09e7c255897d5c1f1da3957f80b3d8f09",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_195",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b69de285ba5a0d7a572f054f12001c2e8a90b324c18a60664425488061da5490"
+  },
+  "collection": "codeql_java_metaops"
+}

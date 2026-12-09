@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8808c0b106324137a57f8b3aed06d52a69f06a276afb2ea9f6cbc9f582870c67",
+  "raw_text": "/**\n * @id java_metaop_277\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom AssignExpr assignment, VarRead right\nwhere right = assignment.getRightOperand() and right.toString() = \"b\"\nselect right, \"Right operand of assignment: \" + assignment.toString()\n",
+  "text": "# 获取right 操作数：赋值表达式\n\n获取right 操作数：赋值表达式\nGet the right operand of assignment expression\nTARGET=赋值右侧引用; 断言返回值/关系=b\n\n/**\n * @id java_metaop_277\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom AssignExpr assignment, VarRead right\nwhere right = assignment.getRightOperand() and right.toString() = \"b\"\nselect right, \"Right operand of assignment: \" + assignment.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_277",
+    "name": "获取right 操作数：赋值表达式",
+    "description": "获取right 操作数：赋值表达式\nGet the right operand of assignment expression\nTARGET=赋值右侧引用; 断言返回值/关系=b",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_277.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8808c0b106324137a57f8b3aed06d52a69f06a276afb2ea9f6cbc9f582870c67",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_277",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4bc178ed4eff20162f8377f85dfa42e198c6cf9a62e33da73e244fc728f0d48e"
+  },
+  "collection": "codeql_java_metaops"
+}

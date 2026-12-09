@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_710bdcc9174367f2598a353f974c6ada609a0027a1a1ddf0b14397ca2d37005f",
+  "raw_text": "/**\n * @name Condition controls statement execution\n * @description Identifies a condition that determines whether a statement executes.\n * @kind problem\n * @id java_metaop_411\n */\nimport java\n\nfrom IfStmt ifStmt, Expr condition, LocalVariableDeclStmt statement\nwhere\n  condition = ifStmt.getCondition() and\n  statement.getParent*() = ifStmt.getThen()\nselect condition, \"This condition controls execution of a statement.\"\n",
+  "text": "# 判断条件表达式是否控制某语句执行\n\n判断条件表达式是否控制某语句执行\nCheck whether a condition controls statement execution\nTARGET=condition c controls execution of x=1\n\n/**\n * @name Condition controls statement execution\n * @description Identifies a condition that determines whether a statement executes.\n * @kind problem\n * @id java_metaop_411\n */\nimport java\n\nfrom IfStmt ifStmt, Expr condition, LocalVariableDeclStmt statement\nwhere\n  condition = ifStmt.getCondition() and\n  statement.getParent*() = ifStmt.getThen()\nselect condition, \"This condition controls execution of a statement.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_411",
+    "name": "判断条件表达式是否控制某语句执行",
+    "description": "判断条件表达式是否控制某语句执行\nCheck whether a condition controls statement execution\nTARGET=condition c controls execution of x=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_411.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_710bdcc9174367f2598a353f974c6ada609a0027a1a1ddf0b14397ca2d37005f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_411",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7df135d2cec9273fcc489f76459d26bebdbcefd9bcb492bbb07aae760bd9ec5d"
+  },
+  "collection": "codeql_java_metaops"
+}

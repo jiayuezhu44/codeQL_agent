@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_04480053a14d74ec0840c2e2ba6c7244ab7d2740091cd1e17a32c19ba2e01d29",
+  "raw_text": "/**\n * @name Get the value of a long literal\n * @description Finds fields named x initialized with the long literal value 42.\n * @kind problem\n * @id java_metaop_350\n */\nimport java\n\nfrom Field field, LongLiteral literal\nwhere\n  field.getName() = \"x\" and\n  literal = field.getInitializer() and\n  literal.toString() = \"42L\"\nselect literal, \"Long literal value is 42.\"\n",
+  "text": "# 获取值：long 字面量\n\n获取值：long 字面量\nGet the value of long literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=42\n\n/**\n * @name Get the value of a long literal\n * @description Finds fields named x initialized with the long literal value 42.\n * @kind problem\n * @id java_metaop_350\n */\nimport java\n\nfrom Field field, LongLiteral literal\nwhere\n  field.getName() = \"x\" and\n  literal = field.getInitializer() and\n  literal.toString() = \"42L\"\nselect literal, \"Long literal value is 42.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_350",
+    "name": "获取值：long 字面量",
+    "description": "获取值：long 字面量\nGet the value of long literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=42",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_350.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_04480053a14d74ec0840c2e2ba6c7244ab7d2740091cd1e17a32c19ba2e01d29",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_350",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8e6e447a8532b53c1741c5894e81daa537f51c8329ea54f65eed584a9eb27826"
+  },
+  "collection": "codeql_java_metaops"
+}

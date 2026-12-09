@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6696f2d5f10fcc118f0a8caa4876ae285b47800fc60cfe6a231ac93c20059857",
+  "raw_text": "/**\n * @name Call-path node with a successor\n * @id java/metaop-367\n * @description Gets a successor of a call-path node.\n * @kind problem\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom MethodCall call, Callable caller, Callable successor\nwhere\n  call.getEnclosingCallable() = caller and\n  call.getMethod() = successor and\n  caller.getName() = \"b\" and\n  successor.getName() = \"c\"\nselect call, \"This call is a successor of a call-path node.\"\n",
+  "text": "# 获取调用路径节点的一个后继\n\n获取调用路径节点的一个后继\nGet a successor of a call-path node\nTARGET=successor of path node b = c\n\n/**\n * @name Call-path node with a successor\n * @id java/metaop-367\n * @description Gets a successor of a call-path node.\n * @kind problem\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom MethodCall call, Callable caller, Callable successor\nwhere\n  call.getEnclosingCallable() = caller and\n  call.getMethod() = successor and\n  caller.getName() = \"b\" and\n  successor.getName() = \"c\"\nselect call, \"This call is a successor of a call-path node.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_367",
+    "name": "获取调用路径节点的一个后继",
+    "description": "获取调用路径节点的一个后继\nGet a successor of a call-path node\nTARGET=successor of path node b = c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_367.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6696f2d5f10fcc118f0a8caa4876ae285b47800fc60cfe6a231ac93c20059857",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_367",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0a058998488bfe0184c01dbeb331c1f8bf7ba92a73dbee343fc24a51688137e9"
+  },
+  "collection": "codeql_java_metaops"
+}

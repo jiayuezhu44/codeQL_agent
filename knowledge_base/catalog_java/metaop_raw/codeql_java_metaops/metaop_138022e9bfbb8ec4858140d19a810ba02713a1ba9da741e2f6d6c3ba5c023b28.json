@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_138022e9bfbb8ec4858140d19a810ba02713a1ba9da741e2f6d6c3ba5c023b28",
+  "raw_text": "/**\n * @name Enum-typed argument\n * @description Finds call arguments whose expression type is an enum.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-238\n */\n\nimport java\n\nfrom Argument arg, EnumType enumType\nwhere arg.getType() = enumType\nselect arg, \"This argument has enum type.\"\n\n",
+  "text": "# 判断argument为enum 类型\n\n判断argument为enum 类型\nCheck whether the argument is enum type\nTARGET=argument\n\n/**\n * @name Enum-typed argument\n * @description Finds call arguments whose expression type is an enum.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-238\n */\n\nimport java\n\nfrom Argument arg, EnumType enumType\nwhere arg.getType() = enumType\nselect arg, \"This argument has enum type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_238",
+    "name": "判断argument为enum 类型",
+    "description": "判断argument为enum 类型\nCheck whether the argument is enum type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_238.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_138022e9bfbb8ec4858140d19a810ba02713a1ba9da741e2f6d6c3ba5c023b28",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_238",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b7bd848269040a48caac843db14ac60fb1c403e0c3d85b3a15fc373265788568"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f6f17087b7c53b2f577ee7542a917c76abe8d23e27d4691156e27fb5fc0c3181",
+  "raw_text": "/**\n * @id java_metaop_511\n * @kind problem\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isBarrierIn(DataFlow::Node node) {\n  exists(MethodCall call |\n    call.getMethod().hasQualifiedName(\"\", \"C\", \"sanitize\") and\n    node = DataFlow::exprNode(call)\n  )\n}\n\nfrom DataFlow::Node node\nwhere isBarrierIn(node)\nselect node, \"Barrier-in: result of C.sanitize\"\n\n",
+  "text": "# 定义只阻止流入的 barrier\n\n定义只阻止流入的 barrier\nDefine barrier-in\n配置契约：isBarrierIn(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @id java_metaop_511\n * @kind problem\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isBarrierIn(DataFlow::Node node) {\n  exists(MethodCall call |\n    call.getMethod().hasQualifiedName(\"\", \"C\", \"sanitize\") and\n    node = DataFlow::exprNode(call)\n  )\n}\n\nfrom DataFlow::Node node\nwhere isBarrierIn(node)\nselect node, \"Barrier-in: result of C.sanitize\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_511",
+    "name": "定义只阻止流入的 barrier",
+    "description": "定义只阻止流入的 barrier\nDefine barrier-in\n配置契约：isBarrierIn(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_511.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f6f17087b7c53b2f577ee7542a917c76abe8d23e27d4691156e27fb5fc0c3181",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_511",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "28f0cd76e88bbdb74b7b2c7c583a29757fb90fc2de4caec1038b3a084512d0a6"
+  },
+  "collection": "codeql_java_metaops"
+}

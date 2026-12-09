@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1ee87e23247eb58a0cc0366deddad5c51b35ece393727b3ede073ee937bd0826",
+  "raw_text": "/**\n * @name Get SSA definition created by a variable write\n * @description Identifies explicit variable writes that create SSA definitions.\n * @kind problem\n * @id java_metaop_441\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaExplicitUpdate definition\nselect definition.getDefiningExpr(), \"This variable write creates an SSA definition.\"\n",
+  "text": "# 获取变量写入形成的 SSA 定义\n\n获取变量写入形成的 SSA 定义\nGet SSA definition created by a variable write\nTARGET=write x=1 creates SSA definition\n\n/**\n * @name Get SSA definition created by a variable write\n * @description Identifies explicit variable writes that create SSA definitions.\n * @kind problem\n * @id java_metaop_441\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaExplicitUpdate definition\nselect definition.getDefiningExpr(), \"This variable write creates an SSA definition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_441",
+    "name": "获取变量写入形成的 SSA 定义",
+    "description": "获取变量写入形成的 SSA 定义\nGet SSA definition created by a variable write\nTARGET=write x=1 creates SSA definition",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_441.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1ee87e23247eb58a0cc0366deddad5c51b35ece393727b3ede073ee937bd0826",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_441",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bd82e764c555c1de58fefce02c93f589a2398dc8ff5834a47ea4c3c42be7d442"
+  },
+  "collection": "codeql_java_metaops"
+}

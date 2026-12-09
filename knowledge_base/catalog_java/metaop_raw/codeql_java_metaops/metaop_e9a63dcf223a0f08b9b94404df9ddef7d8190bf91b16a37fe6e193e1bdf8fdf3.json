@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e9a63dcf223a0f08b9b94404df9ddef7d8190bf91b16a37fe6e193e1bdf8fdf3",
+  "raw_text": "/**\n * @name Get the method caller\n * @description Reports calls to work() on the parameter w of the enclosing method.\n * @kind problem\n * @id java_metaop_240\n */\nimport java\n\nfrom VirtualMethodCall call, Method m, Parameter w, VarRead receiver\nwhere\n  call.getMethod().getName() = \"work\" and\n  call.getQualifier() = receiver and\n  receiver.getVariable() = w and\n  w.getCallable() = m and\n  call.getEnclosingCallable() = m\nselect receiver, \"Call to work() is made on parameter w.\"\n",
+  "text": "# 获取方法 caller\n\n获取方法 caller\nGet the method caller\nTARGET=m 内 work() 调用的接收者表达式；断言为参数 w 的访问\n\n/**\n * @name Get the method caller\n * @description Reports calls to work() on the parameter w of the enclosing method.\n * @kind problem\n * @id java_metaop_240\n */\nimport java\n\nfrom VirtualMethodCall call, Method m, Parameter w, VarRead receiver\nwhere\n  call.getMethod().getName() = \"work\" and\n  call.getQualifier() = receiver and\n  receiver.getVariable() = w and\n  w.getCallable() = m and\n  call.getEnclosingCallable() = m\nselect receiver, \"Call to work() is made on parameter w.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_240",
+    "name": "获取方法 caller",
+    "description": "获取方法 caller\nGet the method caller\nTARGET=m 内 work() 调用的接收者表达式；断言为参数 w 的访问",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_240.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e9a63dcf223a0f08b9b94404df9ddef7d8190bf91b16a37fe6e193e1bdf8fdf3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_240",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "76d67d02410021a05807e0dbfa5e11b0216afcb992d8fd7303b7020368f2706f"
+  },
+  "collection": "codeql_java_metaops"
+}

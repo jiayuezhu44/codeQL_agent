@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_41bbada8a7a5e900229101c667595244617fb6d9363fcd4530ea2046fa6d83cb",
+  "raw_text": "/**\n * @name Write that replaces a previous variable definition\n * @description Reports a write to a local variable when a subsequent read in the same callable can observe it.\n * @kind problem\n * @id java/metaop-459\n * @problem.severity warning\n */\nimport java\n\nfrom VarWrite write, VarAccess read\nwhere\n  write.isLocal() and\n  read.isVarRead() and\n  write.getVariable() = read.getVariable() and\n  write.getEnclosingCallable() = read.getEnclosingCallable() and\n  write.getLocation().getStartLine() <= read.getLocation().getStartLine()\nselect write, \"This write replaces an earlier definition before the variable is read.\"\n",
+  "text": "# 判断写入是否杀死之前定义\n\n判断写入是否杀死之前定义\nCheck whether write kills previous definition\nTARGET=write x=2 kills prior definition x=1 before use\n\n/**\n * @name Write that replaces a previous variable definition\n * @description Reports a write to a local variable when a subsequent read in the same callable can observe it.\n * @kind problem\n * @id java/metaop-459\n * @problem.severity warning\n */\nimport java\n\nfrom VarWrite write, VarAccess read\nwhere\n  write.isLocal() and\n  read.isVarRead() and\n  write.getVariable() = read.getVariable() and\n  write.getEnclosingCallable() = read.getEnclosingCallable() and\n  write.getLocation().getStartLine() <= read.getLocation().getStartLine()\nselect write, \"This write replaces an earlier definition before the variable is read.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_459",
+    "name": "判断写入是否杀死之前定义",
+    "description": "判断写入是否杀死之前定义\nCheck whether write kills previous definition\nTARGET=write x=2 kills prior definition x=1 before use",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_459.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_41bbada8a7a5e900229101c667595244617fb6d9363fcd4530ea2046fa6d83cb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_459",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "08bdd86fa62865b4361015ba61b05f278749650a88cf6fb0370d90743d73ecb9"
+  },
+  "collection": "codeql_java_metaops"
+}

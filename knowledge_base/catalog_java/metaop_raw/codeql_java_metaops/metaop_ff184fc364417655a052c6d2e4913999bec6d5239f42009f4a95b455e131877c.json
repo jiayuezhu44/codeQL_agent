@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ff184fc364417655a052c6d2e4913999bec6d5239f42009f4a95b455e131877c",
+  "raw_text": "/**\n * @name Locally propagated field value\n * @description Detects a field value written and read within the same callable.\n * @kind problem\n * @id java_metaop_477\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom FieldWrite write, FieldRead read, Callable callable, Expr source\nwhere\n  write.getEnclosingCallable() = callable and\n  read.getEnclosingCallable() = callable and\n  write.getField() = read.getField() and\n  source = write.getASource() and\n  DataFlow::localExprFlow(source, read)\nselect read, \"Field value written here is locally propagated to this read.\"\n\n",
+  "text": "# 判断字段值是否局部传播\n\n判断字段值是否局部传播\nCheck local flow through field access\nTARGET=field write f=7 -> read f within callable\n\n/**\n * @name Locally propagated field value\n * @description Detects a field value written and read within the same callable.\n * @kind problem\n * @id java_metaop_477\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom FieldWrite write, FieldRead read, Callable callable, Expr source\nwhere\n  write.getEnclosingCallable() = callable and\n  read.getEnclosingCallable() = callable and\n  write.getField() = read.getField() and\n  source = write.getASource() and\n  DataFlow::localExprFlow(source, read)\nselect read, \"Field value written here is locally propagated to this read.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_477",
+    "name": "判断字段值是否局部传播",
+    "description": "判断字段值是否局部传播\nCheck local flow through field access\nTARGET=field write f=7 -> read f within callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_477.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ff184fc364417655a052c6d2e4913999bec6d5239f42009f4a95b455e131877c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_477",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fd30ee745dc249ea15f93f2f71c2cf55ad705a32c9e4c3580d0b9a1f143ab231"
+  },
+  "collection": "codeql_java_metaops"
+}

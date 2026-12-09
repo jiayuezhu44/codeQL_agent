@@ -1,0 +1,31 @@
+{
+  "model": "gpt-5.6-luna",
+  "max_rounds": 15,
+  "checkpoints": [5, 10, 15],
+  "python_exclude": ["filter-with-is-safe"],
+  "python_expected_rules": 29,
+  "python_expected_samples": 222,
+  "java_cves": [
+    "CVE-2025-52520", "CVE-2025-22227", "CVE-2025-49656", "CVE-2025-53622",
+    "CVE-2025-1584", "CVE-2025-1391", "CVE-2025-48734", "CVE-2025-0604",
+    "CVE-2025-22223", "CVE-2025-53103", "CVE-2025-53506", "CVE-2025-47771",
+    "CVE-2025-48955", "CVE-2025-49009", "CVE-2025-4641", "CVE-2025-52888",
+    "CVE-2025-53621", "CVE-2025-48976", "CVE-2025-48988", "CVE-2025-46558"
+  ],
+  "python_methods": ["autochecker_metaop", "ours_metaop"],
+  "java_methods": ["qlcoder", "ours_no_metaop", "ours_metaop"],
+  "images": {
+    "ours_python": "codeql_agent-app:latest",
+    "ours_java": "codeql_agent-qlcoder:latest",
+    "qlcoder": "qlcoder-app:latest",
+    "autochecker": "autochecker-python:metaop-ready"
+  },
+  "ours_chroma_container": "codeql_qlcoder-chroma-1",
+  "qlcoder_chroma_container": "qlcoder-chroma-1",
+  "autochecker_validate_result_format": true,
+  "round_semantics": {
+    "ours": "outer attempts including the initial generation",
+    "qlcoder": "outer attempts including the initial generation",
+    "autochecker": "native max_round per sample repair loop; NOT a global 15-attempt cap"
+  }
+}

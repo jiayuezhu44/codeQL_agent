@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0908e4b0baefd42eaca3b295592ab6506d593befc09c8865ba7a693b352c2e12",
+  "raw_text": "/**\n * @name Tainted data reaches sink\n * @description Extract source and sink locations from a taint path.\n * @kind path-problem\n * @problem.severity warning\n * @id java/tainted-data-reaches-sink\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(ArrayAccess access, Parameter parameter |\n      parameter.getName() = \"args\" and\n      access.getArray() = parameter.getAnAccess() and\n      access.getIndex() = 0 and\n      source.asExpr() = access\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\nmodule Flow = TaintTracking::Global<Config>;\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Tainted data reaches this sink.\"\n",
+  "text": "# 从污点路径中提取报告位置\n\n从污点路径中提取报告位置\nExtract source/sink locations from taint path\nTARGET=report location; args[0] -> x -> y -> sink\n\n/**\n * @name Tainted data reaches sink\n * @description Extract source and sink locations from a taint path.\n * @kind path-problem\n * @problem.severity warning\n * @id java/tainted-data-reaches-sink\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(ArrayAccess access, Parameter parameter |\n      parameter.getName() = \"args\" and\n      access.getArray() = parameter.getAnAccess() and\n      access.getIndex() = 0 and\n      source.asExpr() = access\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\nmodule Flow = TaintTracking::Global<Config>;\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Tainted data reaches this sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_542",
+    "name": "从污点路径中提取报告位置",
+    "description": "从污点路径中提取报告位置\nExtract source/sink locations from taint path\nTARGET=report location; args[0] -> x -> y -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_542.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0908e4b0baefd42eaca3b295592ab6506d593befc09c8865ba7a693b352c2e12",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_542",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0c0cbe1ac29bb77f2dd25d78fc8b4d4795b2754ca8ca00406a7b42aa6b8c5355"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5a43d51b75944fc7ff4e8415e5a2b41d98d21bcf9b65b997225480e8463a0a99",
+  "raw_text": "/**\n * @name Get while statement condition\n * @description Gets the condition of each while statement.\n * @kind problem\n * @id java/while-condition\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom WhileStmt w\nselect w.getCondition(), \"While statement condition\"\n\n",
+  "text": "# 获取条件：while 语句\n\n获取条件：while 语句\nGet the condition of while statement\nTARGET=while condition c\n\n/**\n * @name Get while statement condition\n * @description Gets the condition of each while statement.\n * @kind problem\n * @id java/while-condition\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom WhileStmt w\nselect w.getCondition(), \"While statement condition\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_263",
+    "name": "获取条件：while 语句",
+    "description": "获取条件：while 语句\nGet the condition of while statement\nTARGET=while condition c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_263.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5a43d51b75944fc7ff4e8415e5a2b41d98d21bcf9b65b997225480e8463a0a99",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_263",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d83809f21147ddcfa820ccb09daec6d3dcc5e6116a0b040833a3d5bdfc766eeb"
+  },
+  "collection": "codeql_java_metaops"
+}

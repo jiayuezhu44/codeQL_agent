@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_26e890dfb911d29737f38208cacc427572d09780f02e1e697fc6284202026a30",
+  "raw_text": "/**\n * @name Boxed return type\n * @description Methods whose declared return type is a boxed primitive type.\n * @kind problem\n * @id java_metaop_080\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof BoxedType\nselect m, \"Method returns a boxed primitive type.\"\n",
+  "text": "# 判断返回类型的方法为装箱类型\n\n判断返回类型的方法为装箱类型\nCheck whether the return type of method is boxed type\nTARGET=method target\n\n/**\n * @name Boxed return type\n * @description Methods whose declared return type is a boxed primitive type.\n * @kind problem\n * @id java_metaop_080\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof BoxedType\nselect m, \"Method returns a boxed primitive type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_080",
+    "name": "判断返回类型的方法为装箱类型",
+    "description": "判断返回类型的方法为装箱类型\nCheck whether the return type of method is boxed type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_080.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_26e890dfb911d29737f38208cacc427572d09780f02e1e697fc6284202026a30",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_080",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "91901f49b344df9a9a1079d45bac0ea829222fd50c1a9b5e667115115730a43f"
+  },
+  "collection": "codeql_java_metaops"
+}

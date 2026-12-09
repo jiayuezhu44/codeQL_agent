@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_46deb4042d285400f2182b8441f4f27042706faac53b0e6eba12c4b1c08d2785",
+  "raw_text": "/**\n * @name Calls to methods returning long\n * @description Reports calls whose resolved target method returns primitive long.\n * @kind problem\n * @id java_metaop_211\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof PrimitiveType and\n  call.getMethod().getReturnType().(PrimitiveType).hasName(\"long\")\nselect call, \"This call targets a method that returns long.\"\n",
+  "text": "# 判断返回类型的被调用方法为long 类型\n\n判断返回类型的被调用方法为long 类型\nCheck whether the return type of called method is long type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning long\n * @description Reports calls whose resolved target method returns primitive long.\n * @kind problem\n * @id java_metaop_211\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof PrimitiveType and\n  call.getMethod().getReturnType().(PrimitiveType).hasName(\"long\")\nselect call, \"This call targets a method that returns long.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_211",
+    "name": "判断返回类型的被调用方法为long 类型",
+    "description": "判断返回类型的被调用方法为long 类型\nCheck whether the return type of called method is long type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_211.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_46deb4042d285400f2182b8441f4f27042706faac53b0e6eba12c4b1c08d2785",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_211",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e93dfd9a929359c9283f89ba36fc70d9620cbf7d9ae959a239e9fbeae97671bf"
+  },
+  "collection": "codeql_java_metaops"
+}

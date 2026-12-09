@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_38589a2c44001407ff8cc52a61435b4729b71a09ffa27ae3fac84182c95a6a14",
+  "raw_text": "/**\n * @name Interfaces annotated with Mark\n * @description Reports interface declarations annotated with Mark.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-024\n */\nimport java\n\nfrom Interface i, Annotation a\nwhere\n  a = i.getADeclaredAnnotation() and\n  a.getType().hasName(\"Mark\")\nselect i, \"This interface is annotated with Mark.\"\n",
+  "text": "# 判断接口具有x 注解\n\n判断接口具有x 注解\nCheck whether the interface has x annotation\nTARGET=interface Target\n\n/**\n * @name Interfaces annotated with Mark\n * @description Reports interface declarations annotated with Mark.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-024\n */\nimport java\n\nfrom Interface i, Annotation a\nwhere\n  a = i.getADeclaredAnnotation() and\n  a.getType().hasName(\"Mark\")\nselect i, \"This interface is annotated with Mark.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_024",
+    "name": "判断接口具有x 注解",
+    "description": "判断接口具有x 注解\nCheck whether the interface has x annotation\nTARGET=interface Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_024.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_38589a2c44001407ff8cc52a61435b4729b71a09ffa27ae3fac84182c95a6a14",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_024",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "28e24d8c736e7e513cdfc5141aa127efe3e00a8b7b00dfbd6350baf4e8bc1e4f"
+  },
+  "collection": "codeql_java_metaops"
+}

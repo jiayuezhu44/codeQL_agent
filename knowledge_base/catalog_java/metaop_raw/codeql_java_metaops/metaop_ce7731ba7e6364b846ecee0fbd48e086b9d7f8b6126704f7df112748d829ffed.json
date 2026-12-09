@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ce7731ba7e6364b846ecee0fbd48e086b9d7f8b6126704f7df112748d829ffed",
+  "raw_text": "/**\n * @name Private annotation declaration\n * @description Finds annotation type declarations with an explicit private modifier.\n * @kind problem\n * @id java_metaop_301\n */\n\nimport java\n\nfrom AnnotationType annotation\nwhere annotation.hasModifier(\"private\")\nselect annotation, \"Annotation declaration is private.\"\n\n",
+  "text": "# 判断注解 declaration为private\n\n判断注解 declaration为private\nCheck whether the annotation declaration is private\nTARGET=@interface Mark\n\n/**\n * @name Private annotation declaration\n * @description Finds annotation type declarations with an explicit private modifier.\n * @kind problem\n * @id java_metaop_301\n */\n\nimport java\n\nfrom AnnotationType annotation\nwhere annotation.hasModifier(\"private\")\nselect annotation, \"Annotation declaration is private.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_301",
+    "name": "判断注解 declaration为private",
+    "description": "判断注解 declaration为private\nCheck whether the annotation declaration is private\nTARGET=@interface Mark",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_301.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ce7731ba7e6364b846ecee0fbd48e086b9d7f8b6126704f7df112748d829ffed",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_301",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3631ebd8ef3a27b56b9e360d89c8f85f93b73169cbe848ee5b489e3f9e472b7b"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f424e0b4f9a2effed60559d34289cdddc8f7264fa49a074366913f05d4aad0df",
+  "raw_text": "/**\n * @name Method returns byte\n * @description Finds methods whose declared return type is the primitive byte type.\n * @kind problem\n * @id java_metaop_074\n */\n\nimport java\n\nfrom Method m\nwhere m.getReturnType().getName() = \"byte\"\nselect m, \"Method returns byte\"\n\n",
+  "text": "# 判断返回类型的方法为byte 类型\n\n判断返回类型的方法为byte 类型\nCheck whether the return type of method is byte type\nTARGET=method target\n\n/**\n * @name Method returns byte\n * @description Finds methods whose declared return type is the primitive byte type.\n * @kind problem\n * @id java_metaop_074\n */\n\nimport java\n\nfrom Method m\nwhere m.getReturnType().getName() = \"byte\"\nselect m, \"Method returns byte\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_074",
+    "name": "判断返回类型的方法为byte 类型",
+    "description": "判断返回类型的方法为byte 类型\nCheck whether the return type of method is byte type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_074.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f424e0b4f9a2effed60559d34289cdddc8f7264fa49a074366913f05d4aad0df",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_074",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9b6f2a0de8eac3a9f2af75d8d0d0f13a3f4c18b3741e935f433e6a50ca994492"
+  },
+  "collection": "codeql_java_metaops"
+}

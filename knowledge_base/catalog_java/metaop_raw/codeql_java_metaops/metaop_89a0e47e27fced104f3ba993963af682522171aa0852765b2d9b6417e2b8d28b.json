@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_89a0e47e27fced104f3ba993963af682522171aa0852765b2d9b6417e2b8d28b",
+  "raw_text": "/**\n * @name Map value content flow to sink\n * @description Detects a method parameter stored as a Map value and later retrieved and passed to a sink.\n * @kind problem\n * @id java_metaop_501\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule MapValueConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call, Expr arg |\n      call.getMethod().getName() = \"sink\" and\n      arg = call.getArgument(_) and\n      sink.asExpr() = arg\n    )\n  }\n\n  predicate isAdditionalTaintStep(DataFlow::Node node1, DataFlow::Node node2) {\n    exists(MethodCall put, MethodCall get |\n      put.getMethod().getName() = \"put\" and\n      put.getNumArgument() = 2 and\n      get.getMethod().getName() = \"get\" and\n      get.getNumArgument() = 1 and\n      put.getQualifier() = get.getQualifier() and\n      node1.asExpr() = put.getArgument(1) and\n      node2.asExpr() = get\n    )\n  }\n}\n\nmodule MapValueFlow = TaintTracking::Global<MapValueConfig>;\n\nfrom MapValueFlow::PathNode source, MapValueFlow::PathNode sink\nwhere MapValueFlow::flowPath(source, sink)\nselect sink.getNode().asExpr(), \"Map value from parameter input reaches this sink.\"\n\n",
+  "text": "# 判断 Map key/value 内容传播\n\n判断 Map key/value 内容传播\nCheck map content flow\nTARGET=input -> Map value put/get -> sink\n\n/**\n * @name Map value content flow to sink\n * @description Detects a method parameter stored as a Map value and later retrieved and passed to a sink.\n * @kind problem\n * @id java_metaop_501\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule MapValueConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call, Expr arg |\n      call.getMethod().getName() = \"sink\" and\n      arg = call.getArgument(_) and\n      sink.asExpr() = arg\n    )\n  }\n\n  predicate isAdditionalTaintStep(DataFlow::Node node1, DataFlow::Node node2) {\n    exists(MethodCall put, MethodCall get |\n      put.getMethod().getName() = \"put\" and\n      put.getNumArgument() = 2 and\n      get.getMethod().getName() = \"get\" and\n      get.getNumArgument() = 1 and\n      put.getQualifier() = get.getQualifier() and\n      node1.asExpr() = put.getArgument(1) and\n      node2.asExpr() = get\n    )\n  }\n}\n\nmodule MapValueFlow = TaintTracking::Global<MapValueConfig>;\n\nfrom MapValueFlow::PathNode source, MapValueFlow::PathNode sink\nwhere MapValueFlow::flowPath(source, sink)\nselect sink.getNode().asExpr(), \"Map value from parameter input reaches this sink.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_501",
+    "name": "判断 Map key/value 内容传播",
+    "description": "判断 Map key/value 内容传播\nCheck map content flow\nTARGET=input -> Map value put/get -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_501.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_89a0e47e27fced104f3ba993963af682522171aa0852765b2d9b6417e2b8d28b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_501",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d0d5dc95007929b47b6f942930a1f8d685b2d2bb6228056cbb57b8da9cad172f"
+  },
+  "collection": "codeql_java_metaops"
+}

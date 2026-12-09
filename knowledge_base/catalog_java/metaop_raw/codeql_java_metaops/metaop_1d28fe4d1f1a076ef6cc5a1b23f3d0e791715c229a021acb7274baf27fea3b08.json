@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1d28fe4d1f1a076ef6cc5a1b23f3d0e791715c229a021acb7274baf27fea3b08",
+  "raw_text": "/**\n * @name Called method is public\n * @description Check whether the called method is public.\n * @kind problem\n * @id java/called-method-public\n * @problem.severity recommendation\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().isPublic()\nselect call, \"The called method is public.\"\n",
+  "text": "# 判断called 方法是否为 public\n\n判断called 方法是否为 public\nCheck whether the called method is public\nTARGET=called method target\n\n/**\n * @name Called method is public\n * @description Check whether the called method is public.\n * @kind problem\n * @id java/called-method-public\n * @problem.severity recommendation\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().isPublic()\nselect call, \"The called method is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_220",
+    "name": "判断called 方法是否为 public",
+    "description": "判断called 方法是否为 public\nCheck whether the called method is public\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_220.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1d28fe4d1f1a076ef6cc5a1b23f3d0e791715c229a021acb7274baf27fea3b08",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_220",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "aaa5f68a0f536c13849c163b06260679774673e6312fed3664d107027daa39ec"
+  },
+  "collection": "codeql_java_metaops"
+}

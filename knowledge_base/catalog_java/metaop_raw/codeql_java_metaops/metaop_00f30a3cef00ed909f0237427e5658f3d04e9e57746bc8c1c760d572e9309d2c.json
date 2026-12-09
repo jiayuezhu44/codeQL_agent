@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_00f30a3cef00ed909f0237427e5658f3d04e9e57746bc8c1c760d572e9309d2c",
+  "raw_text": "/**\n * @name Array fields of type Widget\n * @description Finds fields declared as arrays whose element type is Widget.\n * @kind problem\n * @id java_metaop_336\n */\nimport java\n\nfrom FieldDeclaration field, ArrayTypeAccess arrayAccess, RefType elementType\nwhere\n  field.getTypeAccess() = arrayAccess and\n  arrayAccess.getType().(Array).getComponentType() = elementType and\n  elementType.hasQualifiedName(\"\", \"Widget\")\nselect field, \"This field is an array whose element type is Widget.\"\n\n",
+  "text": "# 判断数组为x 类 type\n\n判断数组为x 类 type\nCheck whether the array is x class type\nTARGET=target array element type Widget\n\n/**\n * @name Array fields of type Widget\n * @description Finds fields declared as arrays whose element type is Widget.\n * @kind problem\n * @id java_metaop_336\n */\nimport java\n\nfrom FieldDeclaration field, ArrayTypeAccess arrayAccess, RefType elementType\nwhere\n  field.getTypeAccess() = arrayAccess and\n  arrayAccess.getType().(Array).getComponentType() = elementType and\n  elementType.hasQualifiedName(\"\", \"Widget\")\nselect field, \"This field is an array whose element type is Widget.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_336",
+    "name": "判断数组为x 类 type",
+    "description": "判断数组为x 类 type\nCheck whether the array is x class type\nTARGET=target array element type Widget",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_336.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_00f30a3cef00ed909f0237427e5658f3d04e9e57746bc8c1c760d572e9309d2c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_336",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "553c576f822e66f1b046c297bd498e86887ba48f0f8c19fffca9f39435d3739c"
+  },
+  "collection": "codeql_java_metaops"
+}

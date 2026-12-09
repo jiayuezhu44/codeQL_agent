@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_89d804cc5992fc890839a254ad1284529975b9fa1e26bb06f8402b16367233ba",
+  "raw_text": "/**\n * @name Calls to methods returning records\n * @description Finds calls whose resolved target declares a record return type.\n * @kind problem\n * @id java_metaop_218\n */\nimport java\n\nfrom MethodCall call, Method target\nwhere target = call.getMethod() and target.getReturnType() instanceof Record\nselect call, \"Call to a method returning a record type.\"\n",
+  "text": "# 判断返回类型的被调用方法为record 类型\n\n判断返回类型的被调用方法为record 类型\nCheck whether the return type of called method is record type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning records\n * @description Finds calls whose resolved target declares a record return type.\n * @kind problem\n * @id java_metaop_218\n */\nimport java\n\nfrom MethodCall call, Method target\nwhere target = call.getMethod() and target.getReturnType() instanceof Record\nselect call, \"Call to a method returning a record type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_218",
+    "name": "判断返回类型的被调用方法为record 类型",
+    "description": "判断返回类型的被调用方法为record 类型\nCheck whether the return type of called method is record type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_218.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_89d804cc5992fc890839a254ad1284529975b9fa1e26bb06f8402b16367233ba",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_218",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1d069ed2eddae43c0763eec4f553e3dddae0bf476459d4668183fef712f9e9f3"
+  },
+  "collection": "codeql_java_metaops"
+}

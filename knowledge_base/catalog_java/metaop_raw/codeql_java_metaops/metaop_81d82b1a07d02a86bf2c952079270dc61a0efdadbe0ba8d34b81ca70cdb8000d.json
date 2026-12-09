@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_81d82b1a07d02a86bf2c952079270dc61a0efdadbe0ba8d34b81ca70cdb8000d",
+  "raw_text": "/**\n * @name Virtual dispatch candidate\n * @description Identifies method calls whose resolved target is an instance method and may be dynamically dispatched.\n * @kind problem\n * @problem.severity recommendation\n * @id java/virtual-dispatch-candidate\n */\n\nimport java\n\nfrom MethodCall call, Method method\nwhere\n  method = call.getMethod() and\n  not method.isStatic()\nselect call, \"This call may be dispatched to an overriding instance method.\"\n",
+  "text": "# 判断调用是否为虚调用候选\n\n判断调用是否为虚调用候选\nCheck whether a call is virtual-dispatch candidate\nTARGET=invocation a.m() is virtual-dispatch candidate\n\n/**\n * @name Virtual dispatch candidate\n * @description Identifies method calls whose resolved target is an instance method and may be dynamically dispatched.\n * @kind problem\n * @problem.severity recommendation\n * @id java/virtual-dispatch-candidate\n */\n\nimport java\n\nfrom MethodCall call, Method method\nwhere\n  method = call.getMethod() and\n  not method.isStatic()\nselect call, \"This call may be dispatched to an overriding instance method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_375",
+    "name": "判断调用是否为虚调用候选",
+    "description": "判断调用是否为虚调用候选\nCheck whether a call is virtual-dispatch candidate\nTARGET=invocation a.m() is virtual-dispatch candidate",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_375.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_81d82b1a07d02a86bf2c952079270dc61a0efdadbe0ba8d34b81ca70cdb8000d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_375",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c8e639e41b04ac8676c1f20fadd96fbdc84881987617d1542c8833000053381a"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_370de2ba6a378963ac83cc9de8c880ca9bdb5332942e702656c5532d02ac7441",
+  "raw_text": "/**\n * @name Continue targets a for loop\n * @description Detects continue statements whose target is a for loop.\n * @kind problem\n * @id java_metaop_400\n */\nimport java\n\nfrom ContinueStmt c, ForStmt f\nwhere\n  (\n    not exists (LabeledStmt label |\n      label = c.getTargetLabel()\n    ) and\n    f = c.getParent*() and\n    not exists (LoopStmt inner |\n      inner = c.getParent*() and\n      inner != f and\n      f = inner.getParent*()\n    )\n  )\n  or\n  exists (LabeledStmt label |\n    label = c.getTargetLabel() and\n    f = label.getStmt()\n  )\nselect c, \"This continue targets a for loop.\"\n",
+  "text": "# 判断 continue 是否回到指定循环\n\n判断 continue 是否回到指定循环\nResolve continue target\nTARGET=continue returns to specified for-loop\n\n/**\n * @name Continue targets a for loop\n * @description Detects continue statements whose target is a for loop.\n * @kind problem\n * @id java_metaop_400\n */\nimport java\n\nfrom ContinueStmt c, ForStmt f\nwhere\n  (\n    not exists (LabeledStmt label |\n      label = c.getTargetLabel()\n    ) and\n    f = c.getParent*() and\n    not exists (LoopStmt inner |\n      inner = c.getParent*() and\n      inner != f and\n      f = inner.getParent*()\n    )\n  )\n  or\n  exists (LabeledStmt label |\n    label = c.getTargetLabel() and\n    f = label.getStmt()\n  )\nselect c, \"This continue targets a for loop.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_400",
+    "name": "判断 continue 是否回到指定循环",
+    "description": "判断 continue 是否回到指定循环\nResolve continue target\nTARGET=continue returns to specified for-loop",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_400.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_370de2ba6a378963ac83cc9de8c880ca9bdb5332942e702656c5532d02ac7441",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_400",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4bb9adbd076ec287f87ec13d9cd824a9133fec1b1929e3c3368ea3537fd4eb81"
+  },
+  "collection": "codeql_java_metaops"
+}

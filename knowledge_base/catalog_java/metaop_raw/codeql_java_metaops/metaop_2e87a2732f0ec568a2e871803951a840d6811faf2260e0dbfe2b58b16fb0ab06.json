@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2e87a2732f0ec568a2e871803951a840d6811faf2260e0dbfe2b58b16fb0ab06",
+  "raw_text": "/**\n * @name Additional taint step from bridge argument\n * @kind problem\n * @problem.severity recommendation\n * @id java/additional-bridge-taint-step\n */\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().hasName(\"bridge\") and\n  call.getMethod().getDeclaringType().hasName(\"C\") and\n  call.getEnclosingCallable().hasName(\"m\")\nselect call, \"Argument 0 of this C.bridge call inside m has an additional taint step to its result.\"\n",
+  "text": "# 定义额外污点传播边\n\n定义额外污点传播边\nDefine additional taint step\n配置契约：额外边仅连接 C.bridge 调用的第 0 个实参节点到该调用结果节点；TARGET=m 内调用的上述节点对\n\n/**\n * @name Additional taint step from bridge argument\n * @kind problem\n * @problem.severity recommendation\n * @id java/additional-bridge-taint-step\n */\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().hasName(\"bridge\") and\n  call.getMethod().getDeclaringType().hasName(\"C\") and\n  call.getEnclosingCallable().hasName(\"m\")\nselect call, \"Argument 0 of this C.bridge call inside m has an additional taint step to its result.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_518",
+    "name": "定义额外污点传播边",
+    "description": "定义额外污点传播边\nDefine additional taint step\n配置契约：额外边仅连接 C.bridge 调用的第 0 个实参节点到该调用结果节点；TARGET=m 内调用的上述节点对",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_518.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2e87a2732f0ec568a2e871803951a840d6811faf2260e0dbfe2b58b16fb0ab06",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_518",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "24df67f891de4bd59ec731025f88563a5226c8b205372a8454f602ebcbafd384"
+  },
+  "collection": "codeql_java_metaops"
+}

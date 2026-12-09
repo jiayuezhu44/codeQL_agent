@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca45d7f49c77b641ba529f845f0754cc825c59ba5c6454e97fd5e7a9c1a90892",
+  "raw_text": "/** @name Get exceptional CFG successor\n * @description Reports a throw statement and its in-method catch handler.\n * @kind problem\n * @id java_metaop_410\n */\nimport java\n\nfrom ThrowStmt t, CatchClause c\nwhere c = t.getLexicalCatchIfAny()\nselect t, \"Exceptional successor catch: \" + c.toString()\n",
+  "text": "# 获取异常控制流后继\n\n获取异常控制流后继\nGet exceptional CFG successor\nTARGET=exceptional CFG successor from throw to catch\n\n/** @name Get exceptional CFG successor\n * @description Reports a throw statement and its in-method catch handler.\n * @kind problem\n * @id java_metaop_410\n */\nimport java\n\nfrom ThrowStmt t, CatchClause c\nwhere c = t.getLexicalCatchIfAny()\nselect t, \"Exceptional successor catch: \" + c.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_410",
+    "name": "获取异常控制流后继",
+    "description": "获取异常控制流后继\nGet exceptional CFG successor\nTARGET=exceptional CFG successor from throw to catch",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_410.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca45d7f49c77b641ba529f845f0754cc825c59ba5c6454e97fd5e7a9c1a90892",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_410",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "274e34e6e27873b96bb41bbada394ffea9b7d6d148d97e6f6eb52e2584c6a95d"
+  },
+  "collection": "codeql_java_metaops"
+}

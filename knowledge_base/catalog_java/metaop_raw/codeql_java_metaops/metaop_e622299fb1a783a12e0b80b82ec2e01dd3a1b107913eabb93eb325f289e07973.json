@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e622299fb1a783a12e0b80b82ec2e01dd3a1b107913eabb93eb325f289e07973",
+  "raw_text": "/**\n * @name Fields with declared annotations\n * @description Finds fields with at least one annotation declared directly on the field.\n * @kind problem\n * @id java_metaop_139\n * @problem.severity warning\n */\n\nimport java\n\nfrom Field f\nwhere f.hasDeclaredAnnotation()\nselect f, \"Field has a declared annotation.\"\n\n",
+  "text": "# 判断字段具有declared 注解s\n\n判断字段具有declared 注解s\nCheck whether field has declared annotations\nTARGET=field f\n\n/**\n * @name Fields with declared annotations\n * @description Finds fields with at least one annotation declared directly on the field.\n * @kind problem\n * @id java_metaop_139\n * @problem.severity warning\n */\n\nimport java\n\nfrom Field f\nwhere f.hasDeclaredAnnotation()\nselect f, \"Field has a declared annotation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_139",
+    "name": "判断字段具有declared 注解s",
+    "description": "判断字段具有declared 注解s\nCheck whether field has declared annotations\nTARGET=field f",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_139.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e622299fb1a783a12e0b80b82ec2e01dd3a1b107913eabb93eb325f289e07973",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_139",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "929724e5ef18c9b13bbc779044bc670272e5884d94a332efe59dd23e88420efa"
+  },
+  "collection": "codeql_java_metaops"
+}

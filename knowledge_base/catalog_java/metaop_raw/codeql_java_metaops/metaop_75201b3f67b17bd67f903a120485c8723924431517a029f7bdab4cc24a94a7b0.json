@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_75201b3f67b17bd67f903a120485c8723924431517a029f7bdab4cc24a94a7b0",
+  "raw_text": "/**\n * @name Get the left operand of an assignment expression\n * @description Reports the left-side reference `a` of a simple assignment expression.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-276\n */\n\nimport java\n\nfrom AssignExpr assignment, VarWrite destination\nwhere destination = assignment.getDest() and destination.toString() = \"a\"\nselect destination, \"Assignment left operand.\"\n",
+  "text": "# 获取left 操作数：赋值表达式\n\n获取left 操作数：赋值表达式\nGet the left operand of assignment expression\nTARGET=赋值左侧引用; 断言返回值/关系=a\n\n/**\n * @name Get the left operand of an assignment expression\n * @description Reports the left-side reference `a` of a simple assignment expression.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-276\n */\n\nimport java\n\nfrom AssignExpr assignment, VarWrite destination\nwhere destination = assignment.getDest() and destination.toString() = \"a\"\nselect destination, \"Assignment left operand.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_276",
+    "name": "获取left 操作数：赋值表达式",
+    "description": "获取left 操作数：赋值表达式\nGet the left operand of assignment expression\nTARGET=赋值左侧引用; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_276.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_75201b3f67b17bd67f903a120485c8723924431517a029f7bdab4cc24a94a7b0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_276",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "91b69eb3078660cd75c17080c0d9675732d9f2444129b921aac9432729eb9d6d"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3f3b9f505c1509a734bb8d012eeef33aab10bc20bc724bfb7ec17d869cdd728e",
+  "raw_text": "/**\n * @name Float formal parameter\n * @description Identifies formal parameters declared with primitive float type.\n * @kind problem\n * @id java_metaop_057\n */\nimport java\n\nfrom Parameter p\nwhere\n  p.getType() instanceof PrimitiveType and\n  p.getType().(PrimitiveType).getName() = \"float\"\nselect p, \"Formal parameter has type float.\"\n\n",
+  "text": "# 判断形式参数为float 类型\n\n判断形式参数为float 类型\nCheck whether the formal parameter is float type\nTARGET=parameter p\n\n/**\n * @name Float formal parameter\n * @description Identifies formal parameters declared with primitive float type.\n * @kind problem\n * @id java_metaop_057\n */\nimport java\n\nfrom Parameter p\nwhere\n  p.getType() instanceof PrimitiveType and\n  p.getType().(PrimitiveType).getName() = \"float\"\nselect p, \"Formal parameter has type float.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_057",
+    "name": "判断形式参数为float 类型",
+    "description": "判断形式参数为float 类型\nCheck whether the formal parameter is float type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_057.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3f3b9f505c1509a734bb8d012eeef33aab10bc20bc724bfb7ec17d869cdd728e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_057",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0780e683c22728a87683fb2494ec2f4f89b42c1c2d5fa27bb2c2dbd168c577b7"
+  },
+  "collection": "codeql_java_metaops"
+}

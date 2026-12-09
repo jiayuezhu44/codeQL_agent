@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b361db459cf8be4b5cbdb9dfad3aafeacdc2b2a7ce3182a6be1b5e8592dd1a3b",
+  "raw_text": "/**\n * @name Method reference target declaration\n * @description Gets the declaration referenced by a Java method reference.\n * @kind problem\n * @id java/metaop-250\n */\nimport java\n\nfrom MemberRefExpr ref, Callable target\nwhere target = ref.getReferencedCallable()\nselect target, \"Method declaration referenced here.\"\n",
+  "text": "# Get 方法 declaration from 方法 reference\n\nGet 方法 declaration from 方法 reference\nGet method declaration from method reference\nTARGET=this::target\n\n/**\n * @name Method reference target declaration\n * @description Gets the declaration referenced by a Java method reference.\n * @kind problem\n * @id java/metaop-250\n */\nimport java\n\nfrom MemberRefExpr ref, Callable target\nwhere target = ref.getReferencedCallable()\nselect target, \"Method declaration referenced here.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_250",
+    "name": "Get 方法 declaration from 方法 reference",
+    "description": "Get 方法 declaration from 方法 reference\nGet method declaration from method reference\nTARGET=this::target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_250.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b361db459cf8be4b5cbdb9dfad3aafeacdc2b2a7ce3182a6be1b5e8592dd1a3b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_250",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b91fa2ddd5ab4b659c7a173cdd98de0e176c7d1edee76ccc81956ca17c1e58c2"
+  },
+  "collection": "codeql_java_metaops"
+}

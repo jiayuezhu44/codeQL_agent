@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9e36ac2e09f60353a7ac664cdc170fcf108e09f294a58346626c64723aa0c21b",
+  "raw_text": "/**\n * @name Return of an int field\n * @description Finds returns of field accesses that refer to int fields.\n * @kind problem\n * @id java/metaop-174\n * @problem.severity warning\n */\nimport java\n\nfrom ReturnStmt ret, FieldRead access, Field f\nwhere\n  ret.getExpr() = access and\n  access.getField() = f and\n  f.getType() instanceof PrimitiveType and\n  f.getType().(PrimitiveType).hasName(\"int\")\nselect access, \"Returned field access refers to an int field.\"\n",
+  "text": "# 获取类型：被访问变量\n\n获取类型：被访问变量\nGet the type of accessed variable\nTARGET=return 中字段访问所引用的字段类型; 断言返回值/关系=int\n\n/**\n * @name Return of an int field\n * @description Finds returns of field accesses that refer to int fields.\n * @kind problem\n * @id java/metaop-174\n * @problem.severity warning\n */\nimport java\n\nfrom ReturnStmt ret, FieldRead access, Field f\nwhere\n  ret.getExpr() = access and\n  access.getField() = f and\n  f.getType() instanceof PrimitiveType and\n  f.getType().(PrimitiveType).hasName(\"int\")\nselect access, \"Returned field access refers to an int field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_174",
+    "name": "获取类型：被访问变量",
+    "description": "获取类型：被访问变量\nGet the type of accessed variable\nTARGET=return 中字段访问所引用的字段类型; 断言返回值/关系=int",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_174.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9e36ac2e09f60353a7ac664cdc170fcf108e09f294a58346626c64723aa0c21b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_174",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2b03ba4501aebcf5817f392b837b203d9469e6a495da4c882b83b94dfb54abea"
+  },
+  "collection": "codeql_java_metaops"
+}

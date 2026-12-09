@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_14ff893cf484182d95d09a7efac770a06eb9fc146193c0dd8153b2bda40531c5",
+  "raw_text": "/**\n * @name Synchronization on this\n * @description Identifies synchronized blocks that use this as their monitor.\n * @kind problem\n * @problem.severity warning\n * @id java/synchronization-on-this\n */\nimport java\n\nfrom SynchronizedStmt stmt, ThisAccess access\nwhere stmt.getExpr() = access\nselect stmt, \"This synchronized block uses the instance as its lock.\"\n",
+  "text": "# 判断代码位置是否同步于 this\n\n判断代码位置是否同步于 this\nCheck synchronization on this\nTARGET=synchronized lock\n\n/**\n * @name Synchronization on this\n * @description Identifies synchronized blocks that use this as their monitor.\n * @kind problem\n * @problem.severity warning\n * @id java/synchronization-on-this\n */\nimport java\n\nfrom SynchronizedStmt stmt, ThisAccess access\nwhere stmt.getExpr() = access\nselect stmt, \"This synchronized block uses the instance as its lock.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_562",
+    "name": "判断代码位置是否同步于 this",
+    "description": "判断代码位置是否同步于 this\nCheck synchronization on this\nTARGET=synchronized lock",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_562.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_14ff893cf484182d95d09a7efac770a06eb9fc146193c0dd8153b2bda40531c5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_562",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "997bbbeb94802878cde96a93573505366b9d2c671a56613563acfda480dcfc02"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cd19c954c4b6cd2b4fb8aa9b93d6c5deca702bf9437d575f6ae6e294dfe3c4ec",
+  "raw_text": "/**\n * @name Get a loop variable of for loop\n * @description Identifies variables declared in the initializer of a traditional for loop.\n * @kind problem\n * @id java_metaop_261\n */\n\nimport java\n\nfrom ForStmt loop, LocalVariableDeclExpr declaration, LocalVariableDecl variable\nwhere\n  declaration.getParent*() = loop and\n  declaration.getVariable() = variable\nselect variable, \"Loop variable declared in this for-loop initializer.\"\n",
+  "text": "# 获取一个loop variable的for 循环\n\n获取一个loop variable的for 循环\nGet a loop variable of for loop\nTARGET=for 初始化段声明的变量 i\n\n/**\n * @name Get a loop variable of for loop\n * @description Identifies variables declared in the initializer of a traditional for loop.\n * @kind problem\n * @id java_metaop_261\n */\n\nimport java\n\nfrom ForStmt loop, LocalVariableDeclExpr declaration, LocalVariableDecl variable\nwhere\n  declaration.getParent*() = loop and\n  declaration.getVariable() = variable\nselect variable, \"Loop variable declared in this for-loop initializer.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_261",
+    "name": "获取一个loop variable的for 循环",
+    "description": "获取一个loop variable的for 循环\nGet a loop variable of for loop\nTARGET=for 初始化段声明的变量 i",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_261.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cd19c954c4b6cd2b4fb8aa9b93d6c5deca702bf9437d575f6ae6e294dfe3c4ec",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_261",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "edc41853a4a87bc67e0b4f4464513fac02fdef08a21257c25d0838fc32c612a0"
+  },
+  "collection": "codeql_java_metaops"
+}

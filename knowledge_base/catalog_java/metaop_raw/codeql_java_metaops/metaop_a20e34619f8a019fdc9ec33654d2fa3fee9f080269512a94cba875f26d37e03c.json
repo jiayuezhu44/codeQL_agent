@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a20e34619f8a019fdc9ec33654d2fa3fee9f080269512a94cba875f26d37e03c",
+  "raw_text": "/**\n * @name Private enum declaration\n * @description Checks whether an enum declaration is private.\n * @kind problem\n * @id java_metaop_317\n */\nimport java\n\nfrom EnumType e\nwhere e.isPrivate()\nselect e, \"This enum is declared private.\"\n",
+  "text": "# 判断enum为private\n\n判断enum为private\nCheck whether the enum is private\nTARGET=enum Target\n\n/**\n * @name Private enum declaration\n * @description Checks whether an enum declaration is private.\n * @kind problem\n * @id java_metaop_317\n */\nimport java\n\nfrom EnumType e\nwhere e.isPrivate()\nselect e, \"This enum is declared private.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_317",
+    "name": "判断enum为private",
+    "description": "判断enum为private\nCheck whether the enum is private\nTARGET=enum Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_317.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a20e34619f8a019fdc9ec33654d2fa3fee9f080269512a94cba875f26d37e03c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_317",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "80b1dfb190d7f5f10808246d2481833daa4f2725e9eb681e6706104ca55f4788"
+  },
+  "collection": "codeql_java_metaops"
+}

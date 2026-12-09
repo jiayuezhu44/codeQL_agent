@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build one Python CodeQL database per prepared task (no commit checkout)."""
+"""Build Python or Java CodeQL databases from prepared task metadata."""
 
 import argparse
 from concurrent.futures import ThreadPoolExecutor
@@ -9,7 +9,7 @@ import os
 from pathlib import Path
 import subprocess
 
-import yaml
+import re
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_PREPARED = PROJECT_ROOT / "datasets/ha_pilot_5/prepared"
@@ -25,20 +25,20 @@ def source_digest(source):
     return digest.hexdigest()
 
 
-def database_complete(database):
+def database_complete(database, language="python"):
     metadata = database / "codeql-database.yml"
-    if not metadata.is_file() or not (database / "db-python").is_dir():
+    if not metadata.is_file() or not (database / ("db-" + language)).is_dir():
         return False
-    data = yaml.safe_load(metadata.read_text(encoding="utf-8")) or {}
-    return data.get("finalised") is True
+    return bool(re.search(r"(?m)^finalised:\s*true\s*$", metadata.read_text(encoding="utf-8")))
 
 
 def process_task(task_path, codeql, overwrite=False, dry_run=False):
     try:
         task_path = task_path.resolve()
         task = json.loads(task_path.read_text(encoding="utf-8"))
-        if task.get("schema_version") != 1 or task.get("language") != "python":
-            raise ValueError("Expected schema_version=1 and language=python")
+        language = task.get("language")
+        if task.get("schema_version") != 1 or language not in ("python", "java"):
+            raise ValueError("Expected schema_version=1 and language=python/java")
         root = task_path.parent
         source = (root / task["source_dir"]).resolve()
         database = (root / task["database_dir"]).resolve()
@@ -46,17 +46,18 @@ def process_task(task_path, codeql, overwrite=False, dry_run=False):
             raise ValueError("Source and database must be inside the task directory")
         if source == root or database == root or source.is_relative_to(database) or database.is_relative_to(source):
             raise ValueError("Source and database must be separate subdirectories")
-        if not source.is_dir() or not any(source.rglob("*.py")):
-            raise ValueError(f"No Python source found: {source}")
+        extension = "*.java" if language == "java" else "*.py"
+        if not source.is_dir() or not any(source.rglob(extension)):
+            raise ValueError(f"No {language} source found: {source}")
         digest = source_digest(source)
         stamp = root / "database_build.json"
         if database.exists() and not overwrite:
             previous = json.loads(stamp.read_text(encoding="utf-8")) if stamp.exists() else {}
-            if database_complete(database) and previous.get("source_sha256") == digest:
+            if database_complete(database, language) and previous.get("source_sha256") == digest:
                 return "skipped", f"{task['rule_id']}: completed database exists"
             raise ValueError("Database is incomplete or source changed; use --overwrite")
         command = [codeql, "database", "create", str(database),
-                   "--source-root", str(source), "--language", "python",
+                   "--source-root", str(source), "--language", language,
                    "--build-mode=none"]
         if overwrite:
             command.append("--overwrite")
@@ -67,14 +68,14 @@ def process_task(task_path, codeql, overwrite=False, dry_run=False):
             log.write(subprocess.list2cmdline(command) + "\n")
             log.flush()
             result = subprocess.run(command, stdout=log, stderr=subprocess.STDOUT, timeout=600)
-        if result.returncode != 0 or not database_complete(database):
+        if result.returncode != 0 or not database_complete(database, language):
             raise ValueError(f"Build failed or database not finalised; see {log_path}")
         if source_digest(source) != digest:
             raise ValueError("Source changed during build; rebuild required")
         stamp.write_text(json.dumps({"rule_id": task["rule_id"],
                                     "source_sha256": digest}, indent=2) + "\n", encoding="utf-8")
         return "success", f"{task['rule_id']}: {database}"
-    except (OSError, ValueError, KeyError, yaml.YAMLError, subprocess.SubprocessError) as exc:
+    except (OSError, ValueError, KeyError, subprocess.SubprocessError) as exc:
         return "failed", f"{task_path}: {exc}"
 
 
@@ -92,7 +93,18 @@ def main():
     args = parser.parse_args()
     if args.max_workers < 1:
         parser.error("--max-workers must be positive")
-    tasks = [args.task] if args.task else sorted(args.prepared_dir.glob("*/task.json"))
+    roots = [args.task] if args.task else sorted(args.prepared_dir.glob("*/task.json"))
+    tasks = []
+    for task_path in roots:
+        task = json.loads(task_path.read_text(encoding="utf-8-sig"))
+        if task.get("cases"):
+            for case in task["cases"]:
+                case_task = (task_path.parent / case["source_dir"]).parent / "task.json"
+                if not case_task.resolve().is_relative_to(task_path.parent.resolve()):
+                    parser.error(f"Case task outside task directory: {case_task}")
+                tasks.append(case_task)
+        else:
+            tasks.append(task_path)
     if not tasks:
         print(f"No tasks found: {args.prepared_dir}")
         return 1

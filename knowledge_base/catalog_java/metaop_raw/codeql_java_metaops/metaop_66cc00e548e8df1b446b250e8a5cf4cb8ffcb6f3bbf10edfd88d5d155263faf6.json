@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_66cc00e548e8df1b446b250e8a5cf4cb8ffcb6f3bbf10edfd88d5d155263faf6",
+  "raw_text": "/**\n * @id java_metaop_470.local_flow_predecessor\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom VarAccess use, Expr predecessor\nwhere\n  DataFlow::localExprFlow(predecessor, use) and\n  predecessor != use and\n  predecessor.getEnclosingCallable() = use.getEnclosingCallable()\nselect use, \"This variable use has a local data-flow predecessor.\"\n",
+  "text": "# 获取一个局部数据流前驱\n\n获取一个局部数据流前驱\nGet one local data-flow predecessor\nTARGET=local-flow predecessor of x use = initializer 1\n\n/**\n * @id java_metaop_470.local_flow_predecessor\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom VarAccess use, Expr predecessor\nwhere\n  DataFlow::localExprFlow(predecessor, use) and\n  predecessor != use and\n  predecessor.getEnclosingCallable() = use.getEnclosingCallable()\nselect use, \"This variable use has a local data-flow predecessor.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_470",
+    "name": "获取一个局部数据流前驱",
+    "description": "获取一个局部数据流前驱\nGet one local data-flow predecessor\nTARGET=local-flow predecessor of x use = initializer 1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_470.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_66cc00e548e8df1b446b250e8a5cf4cb8ffcb6f3bbf10edfd88d5d155263faf6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_470",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e0ba1888db887686a6794e64b507223af62dc655d64da9267d7c408b0941fc7a"
+  },
+  "collection": "codeql_java_metaops"
+}

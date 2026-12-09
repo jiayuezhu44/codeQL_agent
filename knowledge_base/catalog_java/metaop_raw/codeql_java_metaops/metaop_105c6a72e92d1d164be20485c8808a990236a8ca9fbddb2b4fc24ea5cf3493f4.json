@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_105c6a72e92d1d164be20485c8808a990236a8ca9fbddb2b4fc24ea5cf3493f4",
+  "raw_text": "/**\n * @name Abstract class declaration\n * @description Reports class declarations that are abstract.\n * @kind problem\n * @problem.severity warning\n * @id java/abstract-class-declaration\n */\nimport java\n\nfrom Class c\nwhere c.isAbstract()\nselect c, \"This class is abstract.\"\n\n",
+  "text": "# 判断类是否为 abstract\n\n判断类是否为 abstract\nCheck whether the class is abstract\nTARGET=Target\n\n/**\n * @name Abstract class declaration\n * @description Reports class declarations that are abstract.\n * @kind problem\n * @problem.severity warning\n * @id java/abstract-class-declaration\n */\nimport java\n\nfrom Class c\nwhere c.isAbstract()\nselect c, \"This class is abstract.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_006",
+    "name": "判断类是否为 abstract",
+    "description": "判断类是否为 abstract\nCheck whether the class is abstract\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_006.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_105c6a72e92d1d164be20485c8808a990236a8ca9fbddb2b4fc24ea5cf3493f4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_006",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fbd0496bdb7ebfbd747219b78979189d8948e7a96b0ab2bf089ada01ad6b0510"
+  },
+  "collection": "codeql_java_metaops"
+}

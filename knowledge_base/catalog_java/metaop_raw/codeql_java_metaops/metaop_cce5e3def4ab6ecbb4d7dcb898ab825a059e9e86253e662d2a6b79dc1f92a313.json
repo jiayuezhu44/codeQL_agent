@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cce5e3def4ab6ecbb4d7dcb898ab825a059e9e86253e662d2a6b79dc1f92a313",
+  "raw_text": "/**\n * @name Get the base of numeric literal\n * @description Identifies integer literals written in hexadecimal notation.\n * @kind problem\n * @problem.severity warning\n * @id java/hex-integer-literal\n */\n\nimport java\n\nfrom IntegerLiteral lit\nwhere lit.toString().matches(\"0x%\") or lit.toString().matches(\"0X%\")\nselect lit, \"Integer literal is written in base 16.\"\n",
+  "text": "# 获取base的numeric 字面量\n\n获取base的numeric 字面量\nGet the base of numeric literal\nTARGET=整数字面量的书写进制; 断言返回值/关系=16\n\n/**\n * @name Get the base of numeric literal\n * @description Identifies integer literals written in hexadecimal notation.\n * @kind problem\n * @problem.severity warning\n * @id java/hex-integer-literal\n */\n\nimport java\n\nfrom IntegerLiteral lit\nwhere lit.toString().matches(\"0x%\") or lit.toString().matches(\"0X%\")\nselect lit, \"Integer literal is written in base 16.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_348",
+    "name": "获取base的numeric 字面量",
+    "description": "获取base的numeric 字面量\nGet the base of numeric literal\nTARGET=整数字面量的书写进制; 断言返回值/关系=16",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_348.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cce5e3def4ab6ecbb4d7dcb898ab825a059e9e86253e662d2a6b79dc1f92a313",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_348",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "72823f82949ccbdfa8458b5e1e1d23b52f4369d0482ea5ae1b919d81c8ff9837"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1ad88b09d1095e22c684c6cf55f37a48d219d8978e5252747ba37068b66ffc3a",
+  "raw_text": "/**\n * @name Local variable initialized to a literal\n * @description Reports the literal expression used to initialize the target local variable.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop_168\n */\nimport java\n\nfrom LocalVariableDecl v, Expr init\nwhere\n  v.getName() = \"target\" and\n  init = v.getInitializer() and\n  init instanceof Literal\nselect init, \"Local variable is initialized to this literal value.\"\n",
+  "text": "# 获取字面量 value that 局部变量为initialized to\n\n获取字面量 value that 局部变量为initialized to\nGet the literal value that the local variable is initialized to\nTARGET=local target\n\n/**\n * @name Local variable initialized to a literal\n * @description Reports the literal expression used to initialize the target local variable.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop_168\n */\nimport java\n\nfrom LocalVariableDecl v, Expr init\nwhere\n  v.getName() = \"target\" and\n  init = v.getInitializer() and\n  init instanceof Literal\nselect init, \"Local variable is initialized to this literal value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_168",
+    "name": "获取字面量 value that 局部变量为initialized to",
+    "description": "获取字面量 value that 局部变量为initialized to\nGet the literal value that the local variable is initialized to\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_168.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1ad88b09d1095e22c684c6cf55f37a48d219d8978e5252747ba37068b66ffc3a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_168",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4a5da88f46122631baeb64afa730cf85010eb710609fb7cc51be1111ca8cc978"
+  },
+  "collection": "codeql_java_metaops"
+}

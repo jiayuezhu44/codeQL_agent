@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_791668098c2faffad206d1104a93e27b0a3c6ad7360528f5c794edcfe602ccd4",
+  "raw_text": "/**\n * @name Get enclosing callable of constructor call\n * @description Identifies the callable containing each class instance creation expression.\n * @kind problem\n * @id java/enclosing-callable-of-constructor-call\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom ClassInstanceExpr creation, Callable callable\nwhere callable = creation.getEnclosingCallable()\nselect creation, \"Constructor call is enclosed by callable \" + callable.getName()\n",
+  "text": "# 获取构造器调用所在 callable\n\n获取构造器调用所在 callable\nGet enclosing callable of constructor call\nTARGET=constructor call new A() is inside callable C.make\n\n/**\n * @name Get enclosing callable of constructor call\n * @description Identifies the callable containing each class instance creation expression.\n * @kind problem\n * @id java/enclosing-callable-of-constructor-call\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom ClassInstanceExpr creation, Callable callable\nwhere callable = creation.getEnclosingCallable()\nselect creation, \"Constructor call is enclosed by callable \" + callable.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_379",
+    "name": "获取构造器调用所在 callable",
+    "description": "获取构造器调用所在 callable\nGet enclosing callable of constructor call\nTARGET=constructor call new A() is inside callable C.make",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_379.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_791668098c2faffad206d1104a93e27b0a3c6ad7360528f5c794edcfe602ccd4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_379",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "01ed5a16b3a5e26b11e1bda81ddfa38efcf9784d0ae041f295f9b56fd98764ae"
+  },
+  "collection": "codeql_java_metaops"
+}

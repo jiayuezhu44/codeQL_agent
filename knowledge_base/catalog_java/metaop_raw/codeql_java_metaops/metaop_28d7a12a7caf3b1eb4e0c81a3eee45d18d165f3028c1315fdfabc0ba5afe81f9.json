@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_28d7a12a7caf3b1eb4e0c81a3eee45d18d165f3028c1315fdfabc0ba5afe81f9",
+  "raw_text": "/**\n * @id java_metaop_439\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaSourceVariable source, SsaDefinition def, Expr read\nwhere\n  def = source.getAnSsaVariable() and\n  read = def.getARead()\nselect read, \"SSA variable read.\"\n",
+  "text": "# 获取一个 SSA 变量\n\n获取一个 SSA 变量\nGet one SSA variable\nTARGET=SSA variable for local x\n\n/**\n * @id java_metaop_439\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaSourceVariable source, SsaDefinition def, Expr read\nwhere\n  def = source.getAnSsaVariable() and\n  read = def.getARead()\nselect read, \"SSA variable read.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_439",
+    "name": "获取一个 SSA 变量",
+    "description": "获取一个 SSA 变量\nGet one SSA variable\nTARGET=SSA variable for local x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_439.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_28d7a12a7caf3b1eb4e0c81a3eee45d18d165f3028c1315fdfabc0ba5afe81f9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_439",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2ebe21fd2d13a750bb64bf3a8a1822a68f41841b8430a879259786cedbf08b32"
+  },
+  "collection": "codeql_java_metaops"
+}

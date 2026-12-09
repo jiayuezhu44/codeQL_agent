@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a5c37083bf2124d54175d8f1c2db053ab6c0a6bedf1a992770c2b673f8d1f5db",
+  "raw_text": "/**\n * @name Check whether the method is a main method\n * @description Reports Java main methods.\n * @kind problem\n * @id java_metaop_045\n */\n\nimport java\n\nfrom MainMethod m\nselect m, \"This is a main method.\"\n",
+  "text": "# 判断方法是否为 main 方法\n\n判断方法是否为 main 方法\nCheck whether the method is main method\nTARGET=main\n\n/**\n * @name Check whether the method is a main method\n * @description Reports Java main methods.\n * @kind problem\n * @id java_metaop_045\n */\n\nimport java\n\nfrom MainMethod m\nselect m, \"This is a main method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_045",
+    "name": "判断方法是否为 main 方法",
+    "description": "判断方法是否为 main 方法\nCheck whether the method is main method\nTARGET=main",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_045.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a5c37083bf2124d54175d8f1c2db053ab6c0a6bedf1a992770c2b673f8d1f5db",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_045",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "df2a1f35b14e01092a0f48d33237a4152c9ecf90d21cafa1d0a00e772243b5f1"
+  },
+  "collection": "codeql_java_metaops"
+}

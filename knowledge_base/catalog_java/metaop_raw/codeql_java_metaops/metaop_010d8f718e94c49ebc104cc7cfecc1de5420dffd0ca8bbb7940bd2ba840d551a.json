@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_010d8f718e94c49ebc104cc7cfecc1de5420dffd0ca8bbb7940bd2ba840d551a",
+  "raw_text": "/**\n * @name Control-flow node post-dominance\n * @description A local variable declaration is strictly post-dominated by another declaration.\n * @id java-metaop-429\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b\nwhere\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  a != b and\n  strictlyPostDominates(b.getControlFlowNode(), a.getControlFlowNode())\nselect b, \"This declaration post-dominates \" + a.toString()\n",
+  "text": "# 判断控制流节点 A 是否后支配 B\n\n判断控制流节点 A 是否后支配 B\nCheck node post-dominance\nTARGET=node b post-dominates node a\n\n/**\n * @name Control-flow node post-dominance\n * @description A local variable declaration is strictly post-dominated by another declaration.\n * @id java-metaop-429\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b\nwhere\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  a != b and\n  strictlyPostDominates(b.getControlFlowNode(), a.getControlFlowNode())\nselect b, \"This declaration post-dominates \" + a.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_429",
+    "name": "判断控制流节点 A 是否后支配 B",
+    "description": "判断控制流节点 A 是否后支配 B\nCheck node post-dominance\nTARGET=node b post-dominates node a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_429.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_010d8f718e94c49ebc104cc7cfecc1de5420dffd0ca8bbb7940bd2ba840d551a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_429",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "627a2968aaf01ef26ab31edf0a6c497d20f75a752cf414bcb2de226540a2a83b"
+  },
+  "collection": "codeql_java_metaops"
+}

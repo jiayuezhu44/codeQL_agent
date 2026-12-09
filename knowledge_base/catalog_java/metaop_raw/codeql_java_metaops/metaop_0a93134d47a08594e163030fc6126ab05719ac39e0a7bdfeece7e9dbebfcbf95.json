@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0a93134d47a08594e163030fc6126ab05719ac39e0a7bdfeece7e9dbebfcbf95",
+  "raw_text": "/**\n * @name Get the name of field\n * @description Reports fields named target.\n * @kind problem\n * @id java_metaop_114\n */\nimport java\n\nfrom Field f\nwhere f.getName() = \"target\"\nselect f, \"Field name is target.\"\n",
+  "text": "# 获取字段名称\n\n获取字段名称\nGet the name of field\nTARGET=唯一字段名称; 断言返回值/关系=target\n\n/**\n * @name Get the name of field\n * @description Reports fields named target.\n * @kind problem\n * @id java_metaop_114\n */\nimport java\n\nfrom Field f\nwhere f.getName() = \"target\"\nselect f, \"Field name is target.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_114",
+    "name": "获取字段名称",
+    "description": "获取字段名称\nGet the name of field\nTARGET=唯一字段名称; 断言返回值/关系=target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_114.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0a93134d47a08594e163030fc6126ab05719ac39e0a7bdfeece7e9dbebfcbf95",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_114",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "06ddad1e0eb4fa1f48dc2fb892f39a9cf570f932aba779ef8cc193ec041580da"
+  },
+  "collection": "codeql_java_metaops"
+}

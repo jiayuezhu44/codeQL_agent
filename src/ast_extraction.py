@@ -126,6 +126,12 @@ async def run_codeql_query_with_bqrs(
 
 async def run_phase1(ql_agent, task, output_dir: str) -> Dict:
     """Extract CodeQL Python AST nodes from one source file and one database."""
+    if getattr(task, "cases", None):
+        try:
+            from .java_autochecker import extract_ast
+        except ImportError:
+            from java_autochecker import extract_ast
+        return await extract_ast(ql_agent, task, output_dir)
     try:
         rule_id = task.rule_id
         source_dir = Path(task.source_dir).resolve()

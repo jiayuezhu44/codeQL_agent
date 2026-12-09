@@ -1,0 +1,33 @@
+{
+  "source_dataset": "/datasets/semgrep_java_random30_v3",
+  "target_mix": {
+    "AST": 16,
+    "DataFlow": 11,
+    "CFG": 3
+  },
+  "actual_mix": {
+    "AST": 16,
+    "DataFlow": 11,
+    "CFG": 3
+  },
+  "unchanged_rules": 28,
+  "replacements": [
+    {
+      "old": "use-of-default-aes",
+      "new": "cookie-missing-secure-flag"
+    },
+    {
+      "old": "des-is-deprecated",
+      "new": "insecure-smtp-connection"
+    }
+  ],
+  "dataflow_search_rules": [
+    "command-injection-process-builder",
+    "servletresponse-writer-xss"
+  ],
+  "cfg_rules": [
+    "cookie-missing-secure-flag",
+    "insecure-smtp-connection",
+    "java-jwt-decode-without-verify"
+  ]
+}

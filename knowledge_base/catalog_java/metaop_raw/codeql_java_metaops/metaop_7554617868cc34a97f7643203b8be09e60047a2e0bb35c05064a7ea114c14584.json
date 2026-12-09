@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7554617868cc34a97f7643203b8be09e60047a2e0bb35c05064a7ea114c14584",
+  "raw_text": "/**\n * @name Local variable declared as float\n * @description Reports local variable declarations whose declared type is primitive float.\n * @kind problem\n * @id java_metaop_156\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType() instanceof PrimitiveType and v.getType().(PrimitiveType).getName() = \"float\"\nselect v, \"Local variable is declared as float.\"\n\n",
+  "text": "# 判断局部变量为float 类型\n\n判断局部变量为float 类型\nCheck whether the local variable is float type\nTARGET=local target\n\n/**\n * @name Local variable declared as float\n * @description Reports local variable declarations whose declared type is primitive float.\n * @kind problem\n * @id java_metaop_156\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType() instanceof PrimitiveType and v.getType().(PrimitiveType).getName() = \"float\"\nselect v, \"Local variable is declared as float.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_156",
+    "name": "判断局部变量为float 类型",
+    "description": "判断局部变量为float 类型\nCheck whether the local variable is float type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_156.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7554617868cc34a97f7643203b8be09e60047a2e0bb35c05064a7ea114c14584",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_156",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "16876a6e7b5aa7038a55dee2c374dca7e40ad84ba9237480276d8a092b3fb0b8"
+  },
+  "collection": "codeql_java_metaops"
+}

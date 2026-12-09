@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0786c8aa3bb8132a9116eeafcab4fbfc1b94d40a2130a3f4c5e5442d8f450bab",
+  "raw_text": "/**\n * @name Default package-private method\n * @description Detects methods with no explicit public, protected, or private modifier.\n * @kind problem\n * @id java_metaop_043\n * @severity recommendation\n */\n\nimport java\n\nfrom Method method\nwhere not method.isPublic() and not method.isProtected() and not method.isPrivate()\nselect method, \"This method has package-private visibility.\"\n",
+  "text": "# 判断方法是否为包级可见\n\n判断方法是否为包级可见\nCheck whether the method is default package-private\nTARGET=method target\n\n/**\n * @name Default package-private method\n * @description Detects methods with no explicit public, protected, or private modifier.\n * @kind problem\n * @id java_metaop_043\n * @severity recommendation\n */\n\nimport java\n\nfrom Method method\nwhere not method.isPublic() and not method.isProtected() and not method.isPrivate()\nselect method, \"This method has package-private visibility.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_043",
+    "name": "判断方法是否为包级可见",
+    "description": "判断方法是否为包级可见\nCheck whether the method is default package-private\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_043.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0786c8aa3bb8132a9116eeafcab4fbfc1b94d40a2130a3f4c5e5442d8f450bab",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_043",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a32dcd645978593dd690bd268b49d7456b877b6bd861e5e8c16bfe8f6b732674"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e5913f190d076ed8955b38d57996a025146b4f1021967a78c0db6ac4ce21d2fc",
+  "raw_text": "/**\n * @name Long array declaration\n * @description Checks whether an array declaration has primitive long component type.\n * @kind problem\n * @id java_metaop_332\n */\n\nimport java\n\nfrom FieldDeclaration f, ArrayTypeAccess a, TypeAccess t\nwhere\n  f.getTypeAccess() = a and\n  a.getComponentName() = t and\n  t.getType().hasName(\"long\")\nselect f, \"Array component type is long.\"\n\n",
+  "text": "# 判断数组为long 类型\n\n判断数组为long 类型\nCheck whether the array is long type\nTARGET=array target\n\n/**\n * @name Long array declaration\n * @description Checks whether an array declaration has primitive long component type.\n * @kind problem\n * @id java_metaop_332\n */\n\nimport java\n\nfrom FieldDeclaration f, ArrayTypeAccess a, TypeAccess t\nwhere\n  f.getTypeAccess() = a and\n  a.getComponentName() = t and\n  t.getType().hasName(\"long\")\nselect f, \"Array component type is long.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_332",
+    "name": "判断数组为long 类型",
+    "description": "判断数组为long 类型\nCheck whether the array is long type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_332.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e5913f190d076ed8955b38d57996a025146b4f1021967a78c0db6ac4ce21d2fc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_332",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0605896d99dbce63e900f04830e7ea10f91424e574f3fb42569037e60020d760"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_875fe7cc59363cd9f63491e461a3106b17e0c62a500270af3101bd25fdfa1c10",
+  "raw_text": "/**\n * @name Get SSA definition for implicit initialization\n * @description Reports the implicit entry SSA definition of a selected field in a callable.\n * @kind problem\n * @id java_metaop_442\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaImplicitEntryDefinition def, SsaSourceField sourceField, InstanceField field\nwhere\n  def.getSourceVariable() = sourceField and\n  sourceField.getField() = field\nselect def, \"Implicit SSA definition of field \" + field.getName() + \" at callable entry.\"\n",
+  "text": "# 获取隐式初始化形成的 SSA 定义\n\n获取隐式初始化形成的 SSA 定义\nGet SSA definition for implicit initialization\nTARGET=选定字段在 callable 入口的隐式 SSA 定义\n\n/**\n * @name Get SSA definition for implicit initialization\n * @description Reports the implicit entry SSA definition of a selected field in a callable.\n * @kind problem\n * @id java_metaop_442\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaImplicitEntryDefinition def, SsaSourceField sourceField, InstanceField field\nwhere\n  def.getSourceVariable() = sourceField and\n  sourceField.getField() = field\nselect def, \"Implicit SSA definition of field \" + field.getName() + \" at callable entry.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_442",
+    "name": "获取隐式初始化形成的 SSA 定义",
+    "description": "获取隐式初始化形成的 SSA 定义\nGet SSA definition for implicit initialization\nTARGET=选定字段在 callable 入口的隐式 SSA 定义",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_442.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_875fe7cc59363cd9f63491e461a3106b17e0c62a500270af3101bd25fdfa1c10",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_442",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b511ef577e4e8973312fe6d8a7205b37ea0248435b7d41f47c6d3bbc0054c806"
+  },
+  "collection": "codeql_java_metaops"
+}

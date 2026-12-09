@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0d3082316a53b649ee62f0b1aa643a9d70655087e64e565692118d3065c26146",
+  "raw_text": "/**\n * @name Lambda expression with a block body\n * @description Identifies lambda expressions whose body is a block.\n * @kind problem\n * @id java_metaop_293\n */\n\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.hasStmtBody()\nselect lambda, \"Lambda expression has a block body.\"\n",
+  "text": "# 判断lambda 表达式具有a block for body\n\n判断lambda 表达式具有a block for body\nCheck whether lambda expression has a block for body\nTARGET=lambda\n\n/**\n * @name Lambda expression with a block body\n * @description Identifies lambda expressions whose body is a block.\n * @kind problem\n * @id java_metaop_293\n */\n\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.hasStmtBody()\nselect lambda, \"Lambda expression has a block body.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_293",
+    "name": "判断lambda 表达式具有a block for body",
+    "description": "判断lambda 表达式具有a block for body\nCheck whether lambda expression has a block for body\nTARGET=lambda",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_293.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0d3082316a53b649ee62f0b1aa643a9d70655087e64e565692118d3065c26146",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_293",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0a41b24ef9b1d15f907df3ee9a92e0370a6c1db2123bc1497141c3ac9f9ee95b"
+  },
+  "collection": "codeql_java_metaops"
+}

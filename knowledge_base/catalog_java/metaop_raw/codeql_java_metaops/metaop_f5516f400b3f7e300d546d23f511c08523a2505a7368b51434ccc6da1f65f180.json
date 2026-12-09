@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f5516f400b3f7e300d546d23f511c08523a2505a7368b51434ccc6da1f65f180",
+  "raw_text": "/**\n * @name Get definition reaching a variable use\n * @description Reports a local variable definition that reaches a read with no intervening write.\n * @kind problem\n * @id java/metaop_448\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom LocalVariableDeclExpr definition, VarRead read\nwhere\n  definition.getVariable() = read.getVariable() and\n  definition.getLocation().getStartLine() <= read.getLocation().getStartLine() and\n  not exists(VarWrite write |\n    write.getVariable() = read.getVariable() and\n    definition.getLocation().getStartLine() <= write.getLocation().getStartLine() and\n    definition.getLocation().getStartColumn() < write.getLocation().getStartColumn() and\n    write.getLocation().getStartLine() <= read.getLocation().getStartLine() and\n    write.getLocation().getStartColumn() < read.getLocation().getStartColumn()\n  )\nselect definition, \"This definition reaches the variable read.\"\n",
+  "text": "# 获取某次使用对应的定义\n\n获取某次使用对应的定义\nGet definition reaching a variable use\nTARGET=y=x 中的读取 x；返回到达该读取的定义，要求返回 x=1 的定义（反例实际到达的是 x=2）。\n\n/**\n * @name Get definition reaching a variable use\n * @description Reports a local variable definition that reaches a read with no intervening write.\n * @kind problem\n * @id java/metaop_448\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom LocalVariableDeclExpr definition, VarRead read\nwhere\n  definition.getVariable() = read.getVariable() and\n  definition.getLocation().getStartLine() <= read.getLocation().getStartLine() and\n  not exists(VarWrite write |\n    write.getVariable() = read.getVariable() and\n    definition.getLocation().getStartLine() <= write.getLocation().getStartLine() and\n    definition.getLocation().getStartColumn() < write.getLocation().getStartColumn() and\n    write.getLocation().getStartLine() <= read.getLocation().getStartLine() and\n    write.getLocation().getStartColumn() < read.getLocation().getStartColumn()\n  )\nselect definition, \"This definition reaches the variable read.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_448",
+    "name": "获取某次使用对应的定义",
+    "description": "获取某次使用对应的定义\nGet definition reaching a variable use\nTARGET=y=x 中的读取 x；返回到达该读取的定义，要求返回 x=1 的定义（反例实际到达的是 x=2）。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_448.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f5516f400b3f7e300d546d23f511c08523a2505a7368b51434ccc6da1f65f180",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_448",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "597ba38620ce583bdf5d2bb857185ab262b26ccea2aab5137fe8040f6f6c8538"
+  },
+  "collection": "codeql_java_metaops"
+}

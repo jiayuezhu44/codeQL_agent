@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_50bb17018169ec0a5bf5df7dbe2ea249c621d13bd3e5264c0539e6f24aec0e78",
+  "raw_text": "/**\n * @name Check one-step local taint flow to returned concatenation\n * @description Reports a returned string concatenation when a read of parameter input locally taints it in one step.\n * @kind problem\n * @id java_metaop_521\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nfrom Method m, Parameter p, ReturnStmt r, AddExpr a, VarAccess read\nwhere\n  p = m.getAParameter() and p.getName() = \"input\" and\n  r.getEnclosingCallable() = m and a = r.getExpr() and\n  read = p.getAnAccess() and\n  TaintTracking::localTaintStep(DataFlow::exprNode(read), DataFlow::exprNode(a))\nselect a, \"Parameter input locally taints this returned concatenation in one step.\"\n",
+  "text": "# 判断两个节点是否存在一步局部污点传播\n\n判断两个节点是否存在一步局部污点传播\nCheck one-step local taint flow\nTARGET=return 的拼接表达式内对参数 input 的读取节点 -> 该拼接表达式节点；只验证一个 localTaintStep。\n\n/**\n * @name Check one-step local taint flow to returned concatenation\n * @description Reports a returned string concatenation when a read of parameter input locally taints it in one step.\n * @kind problem\n * @id java_metaop_521\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nfrom Method m, Parameter p, ReturnStmt r, AddExpr a, VarAccess read\nwhere\n  p = m.getAParameter() and p.getName() = \"input\" and\n  r.getEnclosingCallable() = m and a = r.getExpr() and\n  read = p.getAnAccess() and\n  TaintTracking::localTaintStep(DataFlow::exprNode(read), DataFlow::exprNode(a))\nselect a, \"Parameter input locally taints this returned concatenation in one step.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_521",
+    "name": "判断两个节点是否存在一步局部污点传播",
+    "description": "判断两个节点是否存在一步局部污点传播\nCheck one-step local taint flow\nTARGET=return 的拼接表达式内对参数 input 的读取节点 -> 该拼接表达式节点；只验证一个 localTaintStep。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_521.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_50bb17018169ec0a5bf5df7dbe2ea249c621d13bd3e5264c0539e6f24aec0e78",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_521",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "77cf08718dec419c0a45af030e1e68eb673589226f297b73479f067504941499"
+  },
+  "collection": "codeql_java_metaops"
+}

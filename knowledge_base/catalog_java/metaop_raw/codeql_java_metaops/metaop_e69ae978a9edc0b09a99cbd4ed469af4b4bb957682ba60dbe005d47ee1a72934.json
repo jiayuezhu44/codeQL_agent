@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e69ae978a9edc0b09a99cbd4ed469af4b4bb957682ba60dbe005d47ee1a72934",
+  "raw_text": "/**\n * @name Method calls on Widget receivers\n * @description Checks whether a method call has a receiver of type Widget.\n * @kind problem\n * @id java/java_metaop_245\n * @severity warning\n */\nimport java\n\nfrom MethodCall call, RefType receiverType\nwhere\n  receiverType = call.getQualifier().getType() and\n  receiverType.hasName(\"Widget\")\nselect call, \"Method call has a receiver of type Widget.\"\n",
+  "text": "# 判断方法 caller为x 类 type\n\n判断方法 caller为x 类 type\nCheck whether the method caller is x class type\nTARGET=call receiver\n\n/**\n * @name Method calls on Widget receivers\n * @description Checks whether a method call has a receiver of type Widget.\n * @kind problem\n * @id java/java_metaop_245\n * @severity warning\n */\nimport java\n\nfrom MethodCall call, RefType receiverType\nwhere\n  receiverType = call.getQualifier().getType() and\n  receiverType.hasName(\"Widget\")\nselect call, \"Method call has a receiver of type Widget.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_245",
+    "name": "判断方法 caller为x 类 type",
+    "description": "判断方法 caller为x 类 type\nCheck whether the method caller is x class type\nTARGET=call receiver",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_245.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e69ae978a9edc0b09a99cbd4ed469af4b4bb957682ba60dbe005d47ee1a72934",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_245",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "105250cbcfbf9a96318e1d9fd2d354363596e6348c0600a409ce3e4d28546cac"
+  },
+  "collection": "codeql_java_metaops"
+}

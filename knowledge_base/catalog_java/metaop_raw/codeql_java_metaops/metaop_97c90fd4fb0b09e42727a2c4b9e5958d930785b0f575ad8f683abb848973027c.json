@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_97c90fd4fb0b09e42727a2c4b9e5958d930785b0f575ad8f683abb848973027c",
+  "raw_text": "/**\n * @name True branch edge dominates the target block\n * @description Reports the target declaration when its basic block is dominated by the true branch edge of an if statement.\n * @kind problem\n * @problem.severity warning\n * @precision high\n * @id java/metaop-437\n */\n\nimport java\nimport codeql.controlflow.SuccessorType\n\nfrom\n  IfStmt condition, LocalVariableDeclExpr target, ConditionNode conditionNode, ControlFlowNode targetNode,\n  SuccessorType trueEdge\nwhere\n  conditionNode.getAstNode() = condition.getCondition() and\n  targetNode.asExpr() = target and\n  target.getName() = \"y\" and\n  conditionNode.getASuccessor(trueEdge) = conditionNode.getATrueSuccessor() and\n  conditionNode.getBasicBlock().edgeDominates(targetNode.getBasicBlock(), trueEdge)\nselect target,\n  \"The true branch of this if statement dominates the basic block containing this target.\"\n",
+  "text": "# 判断分支边是否支配某基本块\n\n判断分支边是否支配某基本块\nCheck whether branch edge dominates a block\nTARGET=true branch edge dominates block containing y\n\n/**\n * @name True branch edge dominates the target block\n * @description Reports the target declaration when its basic block is dominated by the true branch edge of an if statement.\n * @kind problem\n * @problem.severity warning\n * @precision high\n * @id java/metaop-437\n */\n\nimport java\nimport codeql.controlflow.SuccessorType\n\nfrom\n  IfStmt condition, LocalVariableDeclExpr target, ConditionNode conditionNode, ControlFlowNode targetNode,\n  SuccessorType trueEdge\nwhere\n  conditionNode.getAstNode() = condition.getCondition() and\n  targetNode.asExpr() = target and\n  target.getName() = \"y\" and\n  conditionNode.getASuccessor(trueEdge) = conditionNode.getATrueSuccessor() and\n  conditionNode.getBasicBlock().edgeDominates(targetNode.getBasicBlock(), trueEdge)\nselect target,\n  \"The true branch of this if statement dominates the basic block containing this target.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_437",
+    "name": "判断分支边是否支配某基本块",
+    "description": "判断分支边是否支配某基本块\nCheck whether branch edge dominates a block\nTARGET=true branch edge dominates block containing y",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_437.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_97c90fd4fb0b09e42727a2c4b9e5958d930785b0f575ad8f683abb848973027c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_437",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5eddd33339680c8b39c472be050778305f5fda20df278f6c4e101e9bc93c3810"
+  },
+  "collection": "codeql_java_metaops"
+}

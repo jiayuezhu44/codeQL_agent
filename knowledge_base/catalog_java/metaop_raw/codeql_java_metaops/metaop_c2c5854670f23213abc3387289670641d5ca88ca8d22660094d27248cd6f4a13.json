@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c2c5854670f23213abc3387289670641d5ca88ca8d22660094d27248cd6f4a13",
+  "raw_text": "/**\n * @id java_metaop_111\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Method m, RefType t\nwhere\n  t = m.getDeclaringType() and\n  t.getName() = \"A\"\nselect m, t.getName()\n\n",
+  "text": "# 获取类 that 方法 located in\n\n获取类 that 方法 located in\nGet the class that method located in\nTARGET=方法 m 的声明类名称; 断言返回值/关系=A\n\n/**\n * @id java_metaop_111\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Method m, RefType t\nwhere\n  t = m.getDeclaringType() and\n  t.getName() = \"A\"\nselect m, t.getName()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_111",
+    "name": "获取类 that 方法 located in",
+    "description": "获取类 that 方法 located in\nGet the class that method located in\nTARGET=方法 m 的声明类名称; 断言返回值/关系=A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_111.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c2c5854670f23213abc3387289670641d5ca88ca8d22660094d27248cd6f4a13",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_111",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "14a51951eaa1541843a1de6c87c04348b7a80fae202a60c46951d9be4b5a1d07"
+  },
+  "collection": "codeql_java_metaops"
+}

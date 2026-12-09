@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_327bf3ee663ae15713340467bb15424a12f0dc97feae0b424d1b466b9f2c7942",
+  "raw_text": "/**\n * @name Check whether the class is an interface\n * @description Reports interface declarations.\n * @kind problem\n * @id java/interface-declaration\n * @severity recommendation\n */\n\nimport java\n\nfrom Interface i\nselect i, \"This type declaration is an interface.\"\n",
+  "text": "# 判断类为接口\n\n判断类为接口\nCheck whether the class is interface\nTARGET=Target\n\n/**\n * @name Check whether the class is an interface\n * @description Reports interface declarations.\n * @kind problem\n * @id java/interface-declaration\n * @severity recommendation\n */\n\nimport java\n\nfrom Interface i\nselect i, \"This type declaration is an interface.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_018",
+    "name": "判断类为接口",
+    "description": "判断类为接口\nCheck whether the class is interface\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_018.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_327bf3ee663ae15713340467bb15424a12f0dc97feae0b424d1b466b9f2c7942",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_018",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b2b795e27c83971e026c4726ecfdf9c316369b5c2b8ad24e771823551a9d2a33"
+  },
+  "collection": "codeql_java_metaops"
+}

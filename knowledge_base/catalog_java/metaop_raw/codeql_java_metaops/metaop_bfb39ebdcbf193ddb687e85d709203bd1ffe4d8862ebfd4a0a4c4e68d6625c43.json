@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bfb39ebdcbf193ddb687e85d709203bd1ffe4d8862ebfd4a0a4c4e68d6625c43",
+  "raw_text": "/**\n * @name Get a usage of a formal parameter\n * @description Finds a variable access that reads a formal parameter.\n * @kind problem\n * @problem.severity recommendation\n * @id java/parameter-usage\n */\n\nimport java\n\nfrom Parameter p, VarAccess access\nwhere access.getVariable() = p\nselect access, \"Formal parameter $@ is used here.\", p, p.getName()\n",
+  "text": "# 获取一个usage的形式参数\n\n获取一个usage的形式参数\nGet an usage of formal parameter\nTARGET=parameter p\n\n/**\n * @name Get a usage of a formal parameter\n * @description Finds a variable access that reads a formal parameter.\n * @kind problem\n * @problem.severity recommendation\n * @id java/parameter-usage\n */\n\nimport java\n\nfrom Parameter p, VarAccess access\nwhere access.getVariable() = p\nselect access, \"Formal parameter $@ is used here.\", p, p.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_067",
+    "name": "获取一个usage的形式参数",
+    "description": "获取一个usage的形式参数\nGet an usage of formal parameter\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_067.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bfb39ebdcbf193ddb687e85d709203bd1ffe4d8862ebfd4a0a4c4e68d6625c43",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_067",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "31106ab7fa6057c2e977fbb6d93a7864f1757f57e6b5a2dc32563372c5aaa8de"
+  },
+  "collection": "codeql_java_metaops"
+}

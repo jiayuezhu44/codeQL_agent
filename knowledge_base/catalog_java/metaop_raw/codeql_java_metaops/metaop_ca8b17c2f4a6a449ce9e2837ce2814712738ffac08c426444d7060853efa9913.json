@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca8b17c2f4a6a449ce9e2837ce2814712738ffac08c426444d7060853efa9913",
+  "raw_text": "/**\n * @name Get the value of a true boolean literal\n * @description Identifies boolean literal expressions whose value is true.\n * @kind problem\n * @problem.severity recommendation\n * @id java/boolean-literal-true\n */\n\nimport java\n\nfrom BooleanLiteral literal\nwhere literal.getBooleanValue() = true\nselect literal, \"Boolean literal has value true.\"\n",
+  "text": "# 获取值：boolean 字面量\n\n获取值：boolean 字面量\nGet the value of boolean literal\nTARGET=布尔字面量 x 的值; 断言返回值/关系=true\n\n/**\n * @name Get the value of a true boolean literal\n * @description Identifies boolean literal expressions whose value is true.\n * @kind problem\n * @problem.severity recommendation\n * @id java/boolean-literal-true\n */\n\nimport java\n\nfrom BooleanLiteral literal\nwhere literal.getBooleanValue() = true\nselect literal, \"Boolean literal has value true.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_343",
+    "name": "获取值：boolean 字面量",
+    "description": "获取值：boolean 字面量\nGet the value of boolean literal\nTARGET=布尔字面量 x 的值; 断言返回值/关系=true",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_343.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca8b17c2f4a6a449ce9e2837ce2814712738ffac08c426444d7060853efa9913",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_343",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f4069d316858c17a6c1c4296f8f38ffc68165d475a9c976c8407274e7b7cad31"
+  },
+  "collection": "codeql_java_metaops"
+}

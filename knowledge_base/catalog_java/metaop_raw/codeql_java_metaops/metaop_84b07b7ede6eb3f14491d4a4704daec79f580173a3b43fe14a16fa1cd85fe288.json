@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_84b07b7ede6eb3f14491d4a4704daec79f580173a3b43fe14a16fa1cd85fe288",
+  "raw_text": "/**\n * @name Enum-typed field\n * @description Identifies fields whose declared type is an enum.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-137\n */\nimport java\n\nfrom Field f\nwhere f.getType() instanceof EnumType and not f instanceof EnumConstant\nselect f, \"This field has an enum type.\"\n",
+  "text": "# 判断字段为enum 类型\n\n判断字段为enum 类型\nCheck whether the field is enum type\nTARGET=field target\n\n/**\n * @name Enum-typed field\n * @description Identifies fields whose declared type is an enum.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-137\n */\nimport java\n\nfrom Field f\nwhere f.getType() instanceof EnumType and not f instanceof EnumConstant\nselect f, \"This field has an enum type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_137",
+    "name": "判断字段为enum 类型",
+    "description": "判断字段为enum 类型\nCheck whether the field is enum type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_137.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_84b07b7ede6eb3f14491d4a4704daec79f580173a3b43fe14a16fa1cd85fe288",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_137",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "27abcb7835d17d13a1d6ba9186a75b0babe2062ad2c6eb541fcbc14f8300b929"
+  },
+  "collection": "codeql_java_metaops"
+}

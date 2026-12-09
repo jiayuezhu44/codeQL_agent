@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_767ac4dccf13edc3bd6470f38bb6fa5dd9fa6642dd6dc8569636a2e9edb002fd",
+  "raw_text": "/**\n * @name Value-preserving parameter-to-return method\n * @description Finds methods that return a value derived from one of their parameters.\n * @kind problem\n * @id java/value-preserving-parameter-to-return\n * @problem.severity recommendation\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom Method m, Parameter p, ReturnStmt r\nwhere\n  p.getCallable() = m and\n  r.getEnclosingCallable() = m and\n  DataFlow::localFlow(DataFlow::parameterNode(p), DataFlow::exprNode(r.getExpr()))\nselect m, \"This method returns a value derived from parameter \" + p.getName()\n",
+  "text": "# 判断参数到返回值的 value-preserving 方法传播\n\n判断参数到返回值的 value-preserving 方法传播\nCheck parameter-to-return flow in value-preserving method\nTARGET=parameter-to-return value-preserving method id\n\n/**\n * @name Value-preserving parameter-to-return method\n * @description Finds methods that return a value derived from one of their parameters.\n * @kind problem\n * @id java/value-preserving-parameter-to-return\n * @problem.severity recommendation\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom Method m, Parameter p, ReturnStmt r\nwhere\n  p.getCallable() = m and\n  r.getEnclosingCallable() = m and\n  DataFlow::localFlow(DataFlow::parameterNode(p), DataFlow::exprNode(r.getExpr()))\nselect m, \"This method returns a value derived from parameter \" + p.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_507",
+    "name": "判断参数到返回值的 value-preserving 方法传播",
+    "description": "判断参数到返回值的 value-preserving 方法传播\nCheck parameter-to-return flow in value-preserving method\nTARGET=parameter-to-return value-preserving method id",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_507.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_767ac4dccf13edc3bd6470f38bb6fa5dd9fa6642dd6dc8569636a2e9edb002fd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_507",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "68d18d477d1fbd8186a2881a6697bce90f31d18ace29627255cc26d9066d43eb"
+  },
+  "collection": "codeql_java_metaops"
+}

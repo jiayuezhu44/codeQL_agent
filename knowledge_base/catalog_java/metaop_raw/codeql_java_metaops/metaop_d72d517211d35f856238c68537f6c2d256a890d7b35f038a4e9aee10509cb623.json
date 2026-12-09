@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d72d517211d35f856238c68537f6c2d256a890d7b35f038a4e9aee10509cb623",
+  "raw_text": "/**\n * @name Get intermediate node on local flow path\n * @description Reports a node between two nodes connected by local data flow in one callable.\n * @kind problem\n * @id java/metaop_483\n * @problem.severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::Node source, DataFlow::Node intermediate, DataFlow::Node sink\nwhere\n  source != intermediate and\n  intermediate != sink and\n  source != sink and\n  source.getEnclosingCallable() = intermediate.getEnclosingCallable() and\n  intermediate.getEnclosingCallable() = sink.getEnclosingCallable() and\n  DataFlow::localFlow(source, intermediate) and\n  DataFlow::localFlow(intermediate, sink)\nselect intermediate, \"This node is an intermediate node on a local data-flow path.\"\n",
+  "text": "# 获取局部数据流路径上的中间节点\n\n获取局部数据流路径上的中间节点\nGet intermediate node on local flow path\nTARGET=intermediate node y on local path x -> z\n\n/**\n * @name Get intermediate node on local flow path\n * @description Reports a node between two nodes connected by local data flow in one callable.\n * @kind problem\n * @id java/metaop_483\n * @problem.severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::Node source, DataFlow::Node intermediate, DataFlow::Node sink\nwhere\n  source != intermediate and\n  intermediate != sink and\n  source != sink and\n  source.getEnclosingCallable() = intermediate.getEnclosingCallable() and\n  intermediate.getEnclosingCallable() = sink.getEnclosingCallable() and\n  DataFlow::localFlow(source, intermediate) and\n  DataFlow::localFlow(intermediate, sink)\nselect intermediate, \"This node is an intermediate node on a local data-flow path.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_483",
+    "name": "获取局部数据流路径上的中间节点",
+    "description": "获取局部数据流路径上的中间节点\nGet intermediate node on local flow path\nTARGET=intermediate node y on local path x -> z",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_483.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d72d517211d35f856238c68537f6c2d256a890d7b35f038a4e9aee10509cb623",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_483",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "32a482bdd88baf2f2236d30ec5a2ab4e6b8a3519d14fca6d85110bb0f79b26a0"
+  },
+  "collection": "codeql_java_metaops"
+}

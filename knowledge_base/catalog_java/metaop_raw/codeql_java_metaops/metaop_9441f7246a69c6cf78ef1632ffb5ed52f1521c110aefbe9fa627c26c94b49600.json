@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9441f7246a69c6cf78ef1632ffb5ed52f1521c110aefbe9fa627c26c94b49600",
+  "raw_text": "import java\nimport semmle.code.java.dataflow.SSA\n\n/**\n * @id java_metaop_444\n * @kind problem\n * @problem.severity recommendation\n */\nfrom SsaVariable ssa\nselect ssa.getBasicBlock(), \"Basic block containing this SSA variable.\"\n",
+  "text": "# 获取 SSA 变量所在基本块\n\n获取 SSA 变量所在基本块\nGet basic block of an SSA variable\nTARGET=SSA version x=2 located in true-branch basic block\n\nimport java\nimport semmle.code.java.dataflow.SSA\n\n/**\n * @id java_metaop_444\n * @kind problem\n * @problem.severity recommendation\n */\nfrom SsaVariable ssa\nselect ssa.getBasicBlock(), \"Basic block containing this SSA variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_444",
+    "name": "获取 SSA 变量所在基本块",
+    "description": "获取 SSA 变量所在基本块\nGet basic block of an SSA variable\nTARGET=SSA version x=2 located in true-branch basic block",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_444.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9441f7246a69c6cf78ef1632ffb5ed52f1521c110aefbe9fa627c26c94b49600",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_444",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0137d3bf63201e17d0d6c20c71cf8916a66ee52d55118edd605b4ea9fe7763fa"
+  },
+  "collection": "codeql_java_metaops"
+}

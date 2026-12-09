@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cb21e8692407849dc88be0d236e533b6f36056c350ca9395284d1b78613efe02",
+  "raw_text": "/**\n * @id java_metaop_572\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldRead read, InstanceField field\nwhere\n  read.getField() = field and\n  not exists(SynchronizedStmt sync |\n    sync.getLocation().getStartLine() <= read.getLocation().getStartLine() and\n    sync.getLocation().getEndLine() >= read.getLocation().getEndLine()\n  )\nselect read, \"Read of shared instance field outside synchronization.\"\n",
+  "text": "# 判断共享字段在同步块外被读取\n\n判断共享字段在同步块外被读取\nCheck shared-field read outside synchronization\nTARGET=read shared\n\n/**\n * @id java_metaop_572\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldRead read, InstanceField field\nwhere\n  read.getField() = field and\n  not exists(SynchronizedStmt sync |\n    sync.getLocation().getStartLine() <= read.getLocation().getStartLine() and\n    sync.getLocation().getEndLine() >= read.getLocation().getEndLine()\n  )\nselect read, \"Read of shared instance field outside synchronization.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_572",
+    "name": "判断共享字段在同步块外被读取",
+    "description": "判断共享字段在同步块外被读取\nCheck shared-field read outside synchronization\nTARGET=read shared",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_572.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cb21e8692407849dc88be0d236e533b6f36056c350ca9395284d1b78613efe02",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_572",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "455f63e56e7c8148922933e11d0214028492e6f0276c94087ca8d6d2b30150d1"
+  },
+  "collection": "codeql_java_metaops"
+}

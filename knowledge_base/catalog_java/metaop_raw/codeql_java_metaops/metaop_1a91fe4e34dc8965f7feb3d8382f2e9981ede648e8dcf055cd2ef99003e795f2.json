@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1a91fe4e34dc8965f7feb3d8382f2e9981ede648e8dcf055cd2ef99003e795f2",
+  "raw_text": "/**\n * @name Argument-to-parameter flow\n * @description Checks whether a caller parameter is passed to the corresponding callee parameter.\n * @kind problem\n * @id java/argument-to-parameter-flow\n * @problem.severity recommendation\n * @precision high\n * @tags maintainability\n */\nimport java\n\nfrom MethodCall call, int i, Expr arg, Parameter param, VarAccess read, Parameter source\nwhere\n  arg = call.getArgument(i) and\n  param = call.getMethod().getParameter(i) and\n  read = arg and\n  read.getVariable() = source\nselect arg, \"Argument value flows to this parameter.\"\n",
+  "text": "# 判断实参值是否流向形参\n\n判断实参值是否流向形参\nCheck argument-to-parameter flow\nTARGET=argument x -> parameter p at call\n\n/**\n * @name Argument-to-parameter flow\n * @description Checks whether a caller parameter is passed to the corresponding callee parameter.\n * @kind problem\n * @id java/argument-to-parameter-flow\n * @problem.severity recommendation\n * @precision high\n * @tags maintainability\n */\nimport java\n\nfrom MethodCall call, int i, Expr arg, Parameter param, VarAccess read, Parameter source\nwhere\n  arg = call.getArgument(i) and\n  param = call.getMethod().getParameter(i) and\n  read = arg and\n  read.getVariable() = source\nselect arg, \"Argument value flows to this parameter.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_472",
+    "name": "判断实参值是否流向形参",
+    "description": "判断实参值是否流向形参\nCheck argument-to-parameter flow\nTARGET=argument x -> parameter p at call",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_472.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1a91fe4e34dc8965f7feb3d8382f2e9981ede648e8dcf055cd2ef99003e795f2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_472",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a4ea477d4c19b0883f3a05ddb1c85c5b0825ff4eec3c9bcf42c3b1a6b24e03a1"
+  },
+  "collection": "codeql_java_metaops"
+}

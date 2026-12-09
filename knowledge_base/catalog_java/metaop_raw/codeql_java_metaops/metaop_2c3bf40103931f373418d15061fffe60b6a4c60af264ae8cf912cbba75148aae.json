@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2c3bf40103931f373418d15061fffe60b6a4c60af264ae8cf912cbba75148aae",
+  "raw_text": "/**\n * @id java_metaop_557\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom Field f, NewClassExpr n, RefType t, RefType parent\nwhere\n  f.getName() = \"e\" and\n  n = f.getInitializer() and\n  t = n.getConstructedType() and\n  parent = t.getASupertype() and\n  parent.hasQualifiedName(\"java.lang\", \"Exception\")\nselect f, \"Field e is initialized with a type whose direct superclass is java.lang.Exception.\"\n",
+  "text": "# 获取异常类型的一个父类型\n\n获取异常类型的一个父类型\nGet exception supertype\nTARGET=字段 e 初始化 new 表达式的具体类型；断言直接父类型为 java.lang.Exception\n\n/**\n * @id java_metaop_557\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom Field f, NewClassExpr n, RefType t, RefType parent\nwhere\n  f.getName() = \"e\" and\n  n = f.getInitializer() and\n  t = n.getConstructedType() and\n  parent = t.getASupertype() and\n  parent.hasQualifiedName(\"java.lang\", \"Exception\")\nselect f, \"Field e is initialized with a type whose direct superclass is java.lang.Exception.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_557",
+    "name": "获取异常类型的一个父类型",
+    "description": "获取异常类型的一个父类型\nGet exception supertype\nTARGET=字段 e 初始化 new 表达式的具体类型；断言直接父类型为 java.lang.Exception",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_557.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2c3bf40103931f373418d15061fffe60b6a4c60af264ae8cf912cbba75148aae",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_557",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "914d13d1fe74d1dd7858d3eaf7e6c5accf11e6f3f735880a53f4a6ed0eff224c"
+  },
+  "collection": "codeql_java_metaops"
+}

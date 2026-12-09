@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c64aeed90c70c46410227e5a7ec8b51986b189c935b530f0c9babafa3182be0f",
+  "raw_text": "/**\n * @name Get one direct call site of a method\n * @description Select a method invocation expression and its directly enclosing callable.\n * @kind problem\n * @id java_metaop_355\n */\nimport java\n\nfrom MethodCall call\nselect call, \"Direct call site\"\n\n",
+  "text": "# 获取方法的一个直接调用点\n\n获取方法的一个直接调用点\nGet one direct call site of a method\nTARGET=call site b() inside a\n\n/**\n * @name Get one direct call site of a method\n * @description Select a method invocation expression and its directly enclosing callable.\n * @kind problem\n * @id java_metaop_355\n */\nimport java\n\nfrom MethodCall call\nselect call, \"Direct call site\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_355",
+    "name": "获取方法的一个直接调用点",
+    "description": "获取方法的一个直接调用点\nGet one direct call site of a method\nTARGET=call site b() inside a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_355.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c64aeed90c70c46410227e5a7ec8b51986b189c935b530f0c9babafa3182be0f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_355",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5e8966b84e07667fc9fb6679a7a4b914d0ff62a29a4915834edab04b3da65300"
+  },
+  "collection": "codeql_java_metaops"
+}

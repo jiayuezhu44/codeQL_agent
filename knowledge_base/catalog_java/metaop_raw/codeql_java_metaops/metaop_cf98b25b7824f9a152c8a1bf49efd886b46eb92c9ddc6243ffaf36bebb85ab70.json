@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cf98b25b7824f9a152c8a1bf49efd886b46eb92c9ddc6243ffaf36bebb85ab70",
+  "raw_text": "/**\n * @name Check immediate dominance\n * @description Reports when the block containing an if condition on parameter c immediately dominates a join declaration.\n * @kind problem\n * @id java_metaop_423\n */\nimport java\n\nfrom IfStmt branch, LocalVariableDeclExpr joinDecl, Parameter parameter, VarRead conditionRead, BasicBlock conditionBlock, BasicBlock joinBlock\nwhere\n  parameter.getName() = \"c\" and\n  conditionRead.getVariable() = parameter and\n  conditionRead.getParent*() = branch.getCondition() and\n  branch.getCondition().getBasicBlock() = conditionBlock and\n  joinDecl.getName() = \"join\" and\n  joinDecl.getBasicBlock() = joinBlock and\n  conditionBlock.getEnclosingCallable() = joinBlock.getEnclosingCallable() and\n  conditionBlock.immediatelyDominates(joinBlock)\nselect joinDecl, \"The block containing this condition immediately dominates this block.\"\n",
+  "text": "# 判断基本块 A 是否立即支配 B\n\n判断基本块 A 是否立即支配 B\nCheck immediate dominance\nTARGET=条件 c 所在块 A 与 join 所在块 B；immediatelyDominates(A,B)\n\n/**\n * @name Check immediate dominance\n * @description Reports when the block containing an if condition on parameter c immediately dominates a join declaration.\n * @kind problem\n * @id java_metaop_423\n */\nimport java\n\nfrom IfStmt branch, LocalVariableDeclExpr joinDecl, Parameter parameter, VarRead conditionRead, BasicBlock conditionBlock, BasicBlock joinBlock\nwhere\n  parameter.getName() = \"c\" and\n  conditionRead.getVariable() = parameter and\n  conditionRead.getParent*() = branch.getCondition() and\n  branch.getCondition().getBasicBlock() = conditionBlock and\n  joinDecl.getName() = \"join\" and\n  joinDecl.getBasicBlock() = joinBlock and\n  conditionBlock.getEnclosingCallable() = joinBlock.getEnclosingCallable() and\n  conditionBlock.immediatelyDominates(joinBlock)\nselect joinDecl, \"The block containing this condition immediately dominates this block.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_423",
+    "name": "判断基本块 A 是否立即支配 B",
+    "description": "判断基本块 A 是否立即支配 B\nCheck immediate dominance\nTARGET=条件 c 所在块 A 与 join 所在块 B；immediatelyDominates(A,B)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_423.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cf98b25b7824f9a152c8a1bf49efd886b46eb92c9ddc6243ffaf36bebb85ab70",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_423",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f2bcc327fcc52ae8f866355da707230b1a2c3a73b09b1eb99dd1217356ff35c1"
+  },
+  "collection": "codeql_java_metaops"
+}

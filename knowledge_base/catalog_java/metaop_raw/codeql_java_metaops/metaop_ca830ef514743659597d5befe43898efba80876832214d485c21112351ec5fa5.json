@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca830ef514743659597d5befe43898efba80876832214d485c21112351ec5fa5",
+  "raw_text": "/**\n * @name Access to a field\n * @description Gets an access to a field.\n * @kind problem\n * @id java/access-to-field\n * @severity recommendation\n * @language java\n */\n\nimport java\n\nfrom FieldRead access\nwhere access.getField() instanceof InstanceField\nselect access, \"Access to field \" + access.getField().getName()\n",
+  "text": "# 获取一个access的字段\n\n获取一个access的字段\nGet an access of field\nTARGET=access to field target\n\n/**\n * @name Access to a field\n * @description Gets an access to a field.\n * @kind problem\n * @id java/access-to-field\n * @severity recommendation\n * @language java\n */\n\nimport java\n\nfrom FieldRead access\nwhere access.getField() instanceof InstanceField\nselect access, \"Access to field \" + access.getField().getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_146",
+    "name": "获取一个access的字段",
+    "description": "获取一个access的字段\nGet an access of field\nTARGET=access to field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_146.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca830ef514743659597d5befe43898efba80876832214d485c21112351ec5fa5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_146",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "84d15bd84cd92fabeba91cbff00bf3b7f6127055960eea1244e86d0d8fb84f15"
+  },
+  "collection": "codeql_java_metaops"
+}

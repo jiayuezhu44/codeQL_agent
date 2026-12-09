@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3d2624b3f88916268097b38b1c7f26d6a0e8ef079c58b3a7070ab62364ca4336",
+  "raw_text": "/**\n * @name Get transitive callees of a method\n * @description Reports a method that has a transitive callee.\n * @kind problem\n * @id java_metaop_363\n */\n\nimport java\n\npredicate reaches(Callable source, Callable target) {\n  source.polyCalls(target)\n}\n\npredicate hasIntermediateCall(Callable source, Callable target) {\n  exists(Callable middle |\n    reaches(source, middle) and\n    reaches+(middle, target)\n  )\n}\n\nfrom Callable source, Callable target\nwhere hasIntermediateCall(source, target)\nselect source, \"This method has transitive callee \" + target.getName() + \".\"\n",
+  "text": "# 获取方法的所有传递 callee\n\n获取方法的所有传递 callee\nGet transitive callees of a method\nTARGET=transitive callee of a includes c\n\n/**\n * @name Get transitive callees of a method\n * @description Reports a method that has a transitive callee.\n * @kind problem\n * @id java_metaop_363\n */\n\nimport java\n\npredicate reaches(Callable source, Callable target) {\n  source.polyCalls(target)\n}\n\npredicate hasIntermediateCall(Callable source, Callable target) {\n  exists(Callable middle |\n    reaches(source, middle) and\n    reaches+(middle, target)\n  )\n}\n\nfrom Callable source, Callable target\nwhere hasIntermediateCall(source, target)\nselect source, \"This method has transitive callee \" + target.getName() + \".\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_363",
+    "name": "获取方法的所有传递 callee",
+    "description": "获取方法的所有传递 callee\nGet transitive callees of a method\nTARGET=transitive callee of a includes c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_363.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3d2624b3f88916268097b38b1c7f26d6a0e8ef079c58b3a7070ab62364ca4336",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_363",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "71af1c2d0263fca9d410de08867c9df566977c81aa3050989549c2ce8043fbbe"
+  },
+  "collection": "codeql_java_metaops"
+}

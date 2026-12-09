@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b5ea8cb0c6a4be948246e873bf304b0c69dcb61397ebef39570400e8a8467e51",
+  "raw_text": "/**\n * @name Fields with class type\n * @description Identifies fields whose declared type is Widget.\n * @kind problem\n * @id java_metaop_135\n */\nimport java\n\nfrom Field f\nwhere f.getType().hasName(\"Widget\")\nselect f, \"Field has class type.\"\n",
+  "text": "# 判断字段为x 类 type\n\n判断字段为x 类 type\nCheck whether the field is x class type\nTARGET=field target\n\n/**\n * @name Fields with class type\n * @description Identifies fields whose declared type is Widget.\n * @kind problem\n * @id java_metaop_135\n */\nimport java\n\nfrom Field f\nwhere f.getType().hasName(\"Widget\")\nselect f, \"Field has class type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_135",
+    "name": "判断字段为x 类 type",
+    "description": "判断字段为x 类 type\nCheck whether the field is x class type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_135.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b5ea8cb0c6a4be948246e873bf304b0c69dcb61397ebef39570400e8a8467e51",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_135",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "64649be9cf269c90cde7f2dd40f2c8261eae734f70552cce10fa0668d49b652a"
+  },
+  "collection": "codeql_java_metaops"
+}

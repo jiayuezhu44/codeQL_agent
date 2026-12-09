@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a5fc6722daf0f7113c383e13bc4a0d9b6af41ff1722b6f7402d622ea67ced7d6",
+  "raw_text": "/**\n * @name Synchronized method\n * @description Checks whether a method declaration has the synchronized modifier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/synchronized-method\n */\n\nimport java\n\nfrom Method m\nwhere m.isSynchronized()\nselect m, \"Method is synchronized.\"\n",
+  "text": "# 判断方法是否为 synchronized\n\n判断方法是否为 synchronized\nCheck whether method is synchronized\nTARGET=method target modifier\n\n/**\n * @name Synchronized method\n * @description Checks whether a method declaration has the synchronized modifier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/synchronized-method\n */\n\nimport java\n\nfrom Method m\nwhere m.isSynchronized()\nselect m, \"Method is synchronized.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_560",
+    "name": "判断方法是否为 synchronized",
+    "description": "判断方法是否为 synchronized\nCheck whether method is synchronized\nTARGET=method target modifier",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_560.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a5fc6722daf0f7113c383e13bc4a0d9b6af41ff1722b6f7402d622ea67ced7d6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_560",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "be71881e2fa5ec98ce034f8910a510d4b5af47af5a3d2204f63cf7cfe8c26bf4"
+  },
+  "collection": "codeql_java_metaops"
+}

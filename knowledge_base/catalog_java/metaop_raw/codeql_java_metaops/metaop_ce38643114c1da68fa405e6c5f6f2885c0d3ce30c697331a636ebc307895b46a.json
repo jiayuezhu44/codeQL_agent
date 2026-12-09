@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ce38643114c1da68fa405e6c5f6f2885c0d3ce30c697331a636ebc307895b46a",
+  "raw_text": "/**\n * @name Short parameter declarations\n * @description Identifies method and constructor parameters declared as primitive short.\n * @kind problem\n * @id java_metaop_230\n */\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"short\")\nselect p, \"Parameter is declared as short.\"\n",
+  "text": "# 判断argument为short 类型\n\n判断argument为short 类型\nCheck whether the argument is short type\nTARGET=argument\n\n/**\n * @name Short parameter declarations\n * @description Identifies method and constructor parameters declared as primitive short.\n * @kind problem\n * @id java_metaop_230\n */\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"short\")\nselect p, \"Parameter is declared as short.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_230",
+    "name": "判断argument为short 类型",
+    "description": "判断argument为short 类型\nCheck whether the argument is short type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_230.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ce38643114c1da68fa405e6c5f6f2885c0d3ce30c697331a636ebc307895b46a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_230",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2e65e3df3657a9962804ae63fb9c394b0cff3a016bea8d9f569d3905e6c3deb7"
+  },
+  "collection": "codeql_java_metaops"
+}

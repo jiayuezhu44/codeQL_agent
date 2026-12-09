@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8bbc38675ce333943cbbdfd4efdc686232233497c00eecd006c5d77f88de462c",
+  "raw_text": "/**\n * @name Called method returns String\n * @description Checks whether a called method declares String as its return type.\n * @kind problem\n * @problem.severity recommendation\n * @id custom/java_metaop_205\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof TypeString\nselect call, \"The called method returns String.\"\n",
+  "text": "# 判断返回类型的被调用方法为string\n\n判断返回类型的被调用方法为string\nCheck whether the return type of called method is string\nTARGET=called method target\n\n/**\n * @name Called method returns String\n * @description Checks whether a called method declares String as its return type.\n * @kind problem\n * @problem.severity recommendation\n * @id custom/java_metaop_205\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof TypeString\nselect call, \"The called method returns String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_205",
+    "name": "判断返回类型的被调用方法为string",
+    "description": "判断返回类型的被调用方法为string\nCheck whether the return type of called method is string\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_205.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8bbc38675ce333943cbbdfd4efdc686232233497c00eecd006c5d77f88de462c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_205",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2b89b7ae17361e2713543ba62a19d51a6be9785d817460c13331034a1ff1e8fb"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_07113233a70bf4e9f11ab40ef7e10b5d0bb7deae14076a455f175bf84f36c7cd",
+  "raw_text": "/**\n * @name Methods returning void\n * @description Identifies methods whose declared return type is void.\n * @kind problem\n * @id java_metaop_070\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof VoidType\nselect m, \"This method returns void.\"\n",
+  "text": "# 判断返回类型的方法为void\n\n判断返回类型的方法为void\nCheck whether the return type of method is void\nTARGET=method target\n\n/**\n * @name Methods returning void\n * @description Identifies methods whose declared return type is void.\n * @kind problem\n * @id java_metaop_070\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof VoidType\nselect m, \"This method returns void.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_070",
+    "name": "判断返回类型的方法为void",
+    "description": "判断返回类型的方法为void\nCheck whether the return type of method is void\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_070.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_07113233a70bf4e9f11ab40ef7e10b5d0bb7deae14076a455f175bf84f36c7cd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_070",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8f559c23f717f0b30cd2a68991e4d5a5c48c2b05dd795761e53a63e73916b97d"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b76a1a840e9c1da3ef9e5673da40ae8c482d967796d3f78713ae20caf8004ab3",
+  "raw_text": "/**\n * @name Private record\n * @description Checks whether the record is private.\n * @kind problem\n * @problem.severity warning\n * @id java/private-record\n */\n\nimport java\n\nfrom Record record\nwhere record.isPrivate()\nselect record, \"This record is private.\"\n",
+  "text": "# 判断record为private\n\n判断record为private\nCheck whether the record is private\nTARGET=record Target\n\n/**\n * @name Private record\n * @description Checks whether the record is private.\n * @kind problem\n * @problem.severity warning\n * @id java/private-record\n */\n\nimport java\n\nfrom Record record\nwhere record.isPrivate()\nselect record, \"This record is private.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_308",
+    "name": "判断record为private",
+    "description": "判断record为private\nCheck whether the record is private\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_308.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b76a1a840e9c1da3ef9e5673da40ae8c482d967796d3f78713ae20caf8004ab3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_308",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "980c5e562e8159260957c44687515c8836fadfa91ab43738242a49a8353a6b93"
+  },
+  "collection": "codeql_java_metaops"
+}

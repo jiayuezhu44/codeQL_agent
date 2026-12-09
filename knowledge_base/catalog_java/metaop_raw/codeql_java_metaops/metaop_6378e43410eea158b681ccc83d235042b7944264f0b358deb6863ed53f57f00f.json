@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6378e43410eea158b681ccc83d235042b7944264f0b358deb6863ed53f57f00f",
+  "raw_text": "/**\n * @name Check whether a method is final\n * @description Identifies method declarations with the final modifier.\n * @kind problem\n * @id java/metaop-106\n * @problem.severity recommendation\n */\nimport java\n\nfrom Method m\nwhere m.isFinal()\nselect m, \"This method is final.\"\n",
+  "text": "# 判断方法为final\n\n判断方法为final\nCheck whether the method is final\nTARGET=method target\n\n/**\n * @name Check whether a method is final\n * @description Identifies method declarations with the final modifier.\n * @kind problem\n * @id java/metaop-106\n * @problem.severity recommendation\n */\nimport java\n\nfrom Method m\nwhere m.isFinal()\nselect m, \"This method is final.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_106",
+    "name": "判断方法为final",
+    "description": "判断方法为final\nCheck whether the method is final\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_106.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6378e43410eea158b681ccc83d235042b7944264f0b358deb6863ed53f57f00f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_106",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fbf7d29e85b11bf3d451b96d41952fbe59b50b6e5077d730fdda2e5117d09973"
+  },
+  "collection": "codeql_java_metaops"
+}

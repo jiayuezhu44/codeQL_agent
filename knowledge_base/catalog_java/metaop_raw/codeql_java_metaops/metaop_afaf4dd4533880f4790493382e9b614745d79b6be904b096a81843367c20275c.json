@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_afaf4dd4533880f4790493382e9b614745d79b6be904b096a81843367c20275c",
+  "raw_text": "/**\n * @name Get a catch branch of a try statement\n * @description Identifies each catch clause and its owning try statement.\n * @kind problem\n * @id java/metaop269\n * @problem.severity warning\n */\n\nimport java\n\nfrom CatchClause catchClause, TryStmt tryStmt\nwhere tryStmt = catchClause.getTry()\nselect catchClause, \"Catch clause belongs to this try statement: \" + tryStmt.toString()\n\n",
+  "text": "# 获取一个catch branch的try 语句\n\n获取一个catch branch的try 语句\nGet a catch branch of try statement\nTARGET=catch(IOException ex)\n\n/**\n * @name Get a catch branch of a try statement\n * @description Identifies each catch clause and its owning try statement.\n * @kind problem\n * @id java/metaop269\n * @problem.severity warning\n */\n\nimport java\n\nfrom CatchClause catchClause, TryStmt tryStmt\nwhere tryStmt = catchClause.getTry()\nselect catchClause, \"Catch clause belongs to this try statement: \" + tryStmt.toString()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_269",
+    "name": "获取一个catch branch的try 语句",
+    "description": "获取一个catch branch的try 语句\nGet a catch branch of try statement\nTARGET=catch(IOException ex)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_269.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_afaf4dd4533880f4790493382e9b614745d79b6be904b096a81843367c20275c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_269",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "38ce91941fd99c20ee100e897416607960f0d885a968eee27a55e1578d7d01ca"
+  },
+  "collection": "codeql_java_metaops"
+}

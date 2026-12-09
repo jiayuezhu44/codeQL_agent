@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_da655eadd7983beadf7cab34cf5e676379e9819230cd8e51c85a13d64268ec43",
+  "raw_text": "/**\n * @name Calls to methods returning double\n * @description Checks whether the resolved target of a method call declares a primitive double return type.\n * @kind problem\n * @problem.severity recommendation\n * @id java/java_metaop_213\n */\nimport java\n\nfrom MethodCall call, Method target\nwhere call.getMethod() = target and target.getReturnType() instanceof PrimitiveType and target.getReturnType().(PrimitiveType).hasName(\"double\")\nselect call, \"Call to a method returning double.\"\n",
+  "text": "# 判断返回类型的被调用方法为double 类型\n\n判断返回类型的被调用方法为double 类型\nCheck whether the return type of called method is double type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning double\n * @description Checks whether the resolved target of a method call declares a primitive double return type.\n * @kind problem\n * @problem.severity recommendation\n * @id java/java_metaop_213\n */\nimport java\n\nfrom MethodCall call, Method target\nwhere call.getMethod() = target and target.getReturnType() instanceof PrimitiveType and target.getReturnType().(PrimitiveType).hasName(\"double\")\nselect call, \"Call to a method returning double.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_213",
+    "name": "判断返回类型的被调用方法为double 类型",
+    "description": "判断返回类型的被调用方法为double 类型\nCheck whether the return type of called method is double type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_213.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_da655eadd7983beadf7cab34cf5e676379e9819230cd8e51c85a13d64268ec43",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_213",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6080d2fbdaadb3d8e7af3efd3992ddf78137d08be238fa185e3a73ae0945f3dd"
+  },
+  "collection": "codeql_java_metaops"
+}

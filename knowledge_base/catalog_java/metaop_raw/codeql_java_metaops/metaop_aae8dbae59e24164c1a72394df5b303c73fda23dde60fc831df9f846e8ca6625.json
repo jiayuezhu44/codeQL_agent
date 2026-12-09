@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_aae8dbae59e24164c1a72394df5b303c73fda23dde60fc831df9f846e8ca6625",
+  "raw_text": "/**\n * @name Get the name of a record\n * @description Reports each Java record declaration and its declared name.\n * @kind problem\n * @id java_metaop_304\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Record r\nselect r, \"Record declaration: \" + r.getName()\n\n",
+  "text": "# 获取record\n\n获取record\nGet the name of record\nTARGET=record Target\n\n/**\n * @name Get the name of a record\n * @description Reports each Java record declaration and its declared name.\n * @kind problem\n * @id java_metaop_304\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Record r\nselect r, \"Record declaration: \" + r.getName()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_304",
+    "name": "获取record",
+    "description": "获取record\nGet the name of record\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_304.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_aae8dbae59e24164c1a72394df5b303c73fda23dde60fc831df9f846e8ca6625",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_304",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1ea1fc69b9edb86f4709f1aace1f7fe7f9914e94a5071b40af749395b0b6403f"
+  },
+  "collection": "codeql_java_metaops"
+}

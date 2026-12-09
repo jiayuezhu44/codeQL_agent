@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_dd92040c44499bffd995b781de251fb506e70fcd55b74ff676e7b7ce4e1cb235",
+  "raw_text": "/**\n * @name Tainted input through List to sink\n * @description Detects method input taint stored in a List and passed to a sink.\n * @kind problem\n * @id java_metaop_530\n */\n\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asParameter() = p)\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Tainted input reaches this sink through a collection.\"\n",
+  "text": "# 判断污点是否经集合容器传播\n\n判断污点是否经集合容器传播\nCheck taint through collection container\nTARGET=input taint -> List container -> sink\n\n/**\n * @name Tainted input through List to sink\n * @description Detects method input taint stored in a List and passed to a sink.\n * @kind problem\n * @id java_metaop_530\n */\n\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asParameter() = p)\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Tainted input reaches this sink through a collection.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_530",
+    "name": "判断污点是否经集合容器传播",
+    "description": "判断污点是否经集合容器传播\nCheck taint through collection container\nTARGET=input taint -> List container -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_530.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_dd92040c44499bffd995b781de251fb506e70fcd55b74ff676e7b7ce4e1cb235",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_530",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1c20662a85c495c44e89f4a28c16d10c74aa3bf180675fcf90b8223c80aef1fc"
+  },
+  "collection": "codeql_java_metaops"
+}

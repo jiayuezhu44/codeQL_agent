@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_26f8e7a6fea9f242a6aee8747bc93127b5b1f24bed9fca0034c7225edf1acc85",
+  "raw_text": "/**\n * @name Classes with an explicit superclass\n * @description Identifies class declarations that explicitly extend a superclass.\n * @kind problem\n * @id java_metaop_013\n */\nimport java\n\nfrom Class c, RefType supertype\nwhere c.getASourceSupertype() = supertype and supertype.getName() != \"Object\"\nselect c, \"This class explicitly extends a superclass.\"\n",
+  "text": "# 获取super 类的类\n\n获取super 类的类\nGet the super class of class\nTARGET=Target / Base\n\n/**\n * @name Classes with an explicit superclass\n * @description Identifies class declarations that explicitly extend a superclass.\n * @kind problem\n * @id java_metaop_013\n */\nimport java\n\nfrom Class c, RefType supertype\nwhere c.getASourceSupertype() = supertype and supertype.getName() != \"Object\"\nselect c, \"This class explicitly extends a superclass.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_013",
+    "name": "获取super 类的类",
+    "description": "获取super 类的类\nGet the super class of class\nTARGET=Target / Base",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_013.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_26f8e7a6fea9f242a6aee8747bc93127b5b1f24bed9fca0034c7225edf1acc85",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_013",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d5c9866ad59898834820726090ecf11b11a2fd9b5d0618112ea050326b04e49d"
+  },
+  "collection": "codeql_java_metaops"
+}

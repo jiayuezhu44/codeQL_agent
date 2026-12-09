@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_eaed47dea9258ffdedac2f5b620f2445a2ef0b08c8c9376272f9913f46e94abd",
+  "raw_text": "/**\n * @name Get a declared annotation of method\n * @description Gets a declared annotation of a callable.\n * @kind problem\n * @id java_metaop_088\n */\n\nimport java\n\nfrom Callable c\nwhere c.hasDeclaredAnnotation()\nselect c, \"This callable has a declared annotation.\"\n",
+  "text": "# 获取一个声明在方法\n\n获取一个声明在方法\nGet a declared annotation of method\nTARGET=callable\n\n/**\n * @name Get a declared annotation of method\n * @description Gets a declared annotation of a callable.\n * @kind problem\n * @id java_metaop_088\n */\n\nimport java\n\nfrom Callable c\nwhere c.hasDeclaredAnnotation()\nselect c, \"This callable has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_088",
+    "name": "获取一个声明在方法",
+    "description": "获取一个声明在方法\nGet a declared annotation of method\nTARGET=callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_088.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_eaed47dea9258ffdedac2f5b620f2445a2ef0b08c8c9376272f9913f46e94abd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_088",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8812d5e60163a58b48d0b4e02c46a5e56f55d5ef676c54f4d930c1a643225c9c"
+  },
+  "collection": "codeql_java_metaops"
+}

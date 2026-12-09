@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8ee803300f81f775f3b68e58ed78364065be97218e3942a6025df1aff97e8234",
+  "raw_text": "/**\n * @name Get global-flow sources\n * @description Identifies the input parameter used as a global-flow source.\n * @kind problem\n * @id java_metaop_508\n */\nimport java\n\nfrom Parameter input, Method method, RefType owner\nwhere\n  input.getName() = \"input\" and\n  method.getParameter(0) = input and\n  method.getName() = \"m\" and\n  owner = method.getDeclaringType() and\n  owner.getName() = \"C\" and\n  method.getNumberOfParameters() = 1\nselect input, \"Global-flow source.\"\n",
+  "text": "# 获取全局流的 source 节点集合\n\n获取全局流的 source 节点集合\nGet global-flow sources\n配置契约：isSource(node) 仅匹配 C.m 名为 input 的参数；TARGET=m 的唯一参数\n\n/**\n * @name Get global-flow sources\n * @description Identifies the input parameter used as a global-flow source.\n * @kind problem\n * @id java_metaop_508\n */\nimport java\n\nfrom Parameter input, Method method, RefType owner\nwhere\n  input.getName() = \"input\" and\n  method.getParameter(0) = input and\n  method.getName() = \"m\" and\n  owner = method.getDeclaringType() and\n  owner.getName() = \"C\" and\n  method.getNumberOfParameters() = 1\nselect input, \"Global-flow source.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_508",
+    "name": "获取全局流的 source 节点集合",
+    "description": "获取全局流的 source 节点集合\nGet global-flow sources\n配置契约：isSource(node) 仅匹配 C.m 名为 input 的参数；TARGET=m 的唯一参数",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_508.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8ee803300f81f775f3b68e58ed78364065be97218e3942a6025df1aff97e8234",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_508",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "44809cfc91e442776cc3cc63b163145015fa337adc8d37de916ade3d1a239386"
+  },
+  "collection": "codeql_java_metaops"
+}

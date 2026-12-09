@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8d61a242faf3ca85726a160bc38c72bfbacf6f9e906c32155f6adde78080ebac",
+  "raw_text": "/**\n * @name Additional local taint step in initializer\n * @description Finds transformed local initializers that propagate a read value as taint.\n * @kind problem\n * @id java_metaop_523\n */\nimport java\n\nfrom LocalVariableDecl d, Expr init, AddExpr add, VarRead read\nwhere\n  init = d.getInitializer() and\n  add = init and\n  read.getParent*() = add\nselect add, \"This transformed initializer propagates taint from a value it reads.\"\n",
+  "text": "# 获取额外局部污点传播边\n\n获取额外局部污点传播边\nGet additional local taint step\nTARGET=y 初始化表达式中读取 x 的节点 -> y 初始化表达式结果节点；检查 localAdditionalTaintStep。正例 x+\"!\" 非值保持；反例直接赋值 x 只有值流，无额外污点步。\n\n/**\n * @name Additional local taint step in initializer\n * @description Finds transformed local initializers that propagate a read value as taint.\n * @kind problem\n * @id java_metaop_523\n */\nimport java\n\nfrom LocalVariableDecl d, Expr init, AddExpr add, VarRead read\nwhere\n  init = d.getInitializer() and\n  add = init and\n  read.getParent*() = add\nselect add, \"This transformed initializer propagates taint from a value it reads.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_523",
+    "name": "获取额外局部污点传播边",
+    "description": "获取额外局部污点传播边\nGet additional local taint step\nTARGET=y 初始化表达式中读取 x 的节点 -> y 初始化表达式结果节点；检查 localAdditionalTaintStep。正例 x+\"!\" 非值保持；反例直接赋值 x 只有值流，无额外污点步。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_523.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8d61a242faf3ca85726a160bc38c72bfbacf6f9e906c32155f6adde78080ebac",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_523",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bd09835e2fd18270be9aa59578268b98ff82b7d74ae071bf2439648d0f3929e1"
+  },
+  "collection": "codeql_java_metaops"
+}

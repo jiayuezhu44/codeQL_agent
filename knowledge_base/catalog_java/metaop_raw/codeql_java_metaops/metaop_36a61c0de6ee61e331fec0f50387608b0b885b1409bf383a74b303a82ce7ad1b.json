@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_36a61c0de6ee61e331fec0f50387608b0b885b1409bf383a74b303a82ce7ad1b",
+  "raw_text": "/**\n * @name Get a component of record\n * @description Identifies each component declared by a Java record.\n * @kind problem\n * @id java_metaop_309\n */\n\nimport java\n\nfrom Field component\nwhere component.getDeclaringType() instanceof Record\nselect component, \"Record component\"\n",
+  "text": "# 获取一个component的record\n\n获取一个component的record\nGet a component of record\nTARGET=record component\n\n/**\n * @name Get a component of record\n * @description Identifies each component declared by a Java record.\n * @kind problem\n * @id java_metaop_309\n */\n\nimport java\n\nfrom Field component\nwhere component.getDeclaringType() instanceof Record\nselect component, \"Record component\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_309",
+    "name": "获取一个component的record",
+    "description": "获取一个component的record\nGet a component of record\nTARGET=record component",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_309.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_36a61c0de6ee61e331fec0f50387608b0b885b1409bf383a74b303a82ce7ad1b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_309",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6836f6846356e775921114d75c230ac994aa57722fd35ced2991dc7d8d0d372e"
+  },
+  "collection": "codeql_java_metaops"
+}

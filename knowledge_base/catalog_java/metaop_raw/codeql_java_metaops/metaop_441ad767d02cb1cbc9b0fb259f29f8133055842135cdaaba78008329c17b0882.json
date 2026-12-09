@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_441ad767d02cb1cbc9b0fb259f29f8133055842135cdaaba78008329c17b0882",
+  "raw_text": "/**\n * @name Method annotated with x\n * @description Finds methods with the Mark annotation.\n * @kind problem\n * @id java_metaop_089\n */\n\nimport java\n\nfrom Method m, Annotation a\nwhere a = m.getAnAnnotation() and a.getType().getName() = \"Mark\"\nselect m, \"This method has the Mark annotation.\"\n",
+  "text": "# 判断方法具有x 注解\n\n判断方法具有x 注解\nCheck whether the method has x annotation\nTARGET=callable\n\n/**\n * @name Method annotated with x\n * @description Finds methods with the Mark annotation.\n * @kind problem\n * @id java_metaop_089\n */\n\nimport java\n\nfrom Method m, Annotation a\nwhere a = m.getAnAnnotation() and a.getType().getName() = \"Mark\"\nselect m, \"This method has the Mark annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_089",
+    "name": "判断方法具有x 注解",
+    "description": "判断方法具有x 注解\nCheck whether the method has x annotation\nTARGET=callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_089.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_441ad767d02cb1cbc9b0fb259f29f8133055842135cdaaba78008329c17b0882",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_089",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a4f3c8161f8dbc9995cce60aa61b52b54bb21a0b28b885b106286eadec6c44ee"
+  },
+  "collection": "codeql_java_metaops"
+}

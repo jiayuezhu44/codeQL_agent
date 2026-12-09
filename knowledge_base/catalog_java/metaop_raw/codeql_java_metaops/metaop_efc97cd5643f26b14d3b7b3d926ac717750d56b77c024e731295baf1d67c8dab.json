@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_efc97cd5643f26b14d3b7b3d926ac717750d56b77c024e731295baf1d67c8dab",
+  "raw_text": "/**\n * @name Boolean arguments\n * @description Reports arguments whose expression has boolean type.\n * @kind problem\n * @id java_metaop_227\n */\n\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof BooleanType\nselect arg, \"This argument has boolean type.\"\n",
+  "text": "# 判断argument为boolean 类型\n\n判断argument为boolean 类型\nCheck whether the argument is boolean type\nTARGET=argument\n\n/**\n * @name Boolean arguments\n * @description Reports arguments whose expression has boolean type.\n * @kind problem\n * @id java_metaop_227\n */\n\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof BooleanType\nselect arg, \"This argument has boolean type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_227",
+    "name": "判断argument为boolean 类型",
+    "description": "判断argument为boolean 类型\nCheck whether the argument is boolean type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_227.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_efc97cd5643f26b14d3b7b3d926ac717750d56b77c024e731295baf1d67c8dab",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_227",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "40ae887e77da4496cd78661efc32b352283f96b0dc0163f410f308bf7fc7b93f"
+  },
+  "collection": "codeql_java_metaops"
+}

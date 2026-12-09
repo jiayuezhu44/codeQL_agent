@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4dfa6d58e7013f91ade412c919cf0c20b905c6e2e245717c61707cb4c5beb020",
+  "raw_text": "/**\n * @name Argument zero has String type\n * @description Finds calls to f whose first argument has type java.lang.String.\n * @kind problem\n * @id java_metaop_225\n */\nimport java\n\nfrom MethodCall call, Expr arg\nwhere call.getMethod().getName() = \"f\" and\n  arg = call.getArgument(0) and\n  arg.getType() instanceof Class and\n  arg.getType().(Class).hasQualifiedName(\"java.lang\", \"String\")\nselect arg, \"First argument to f has type java.lang.String.\"\n",
+  "text": "# 获取类型：argument\n\n获取类型：argument\nGet the type of argument\nTARGET=f 的第 0 个实参表达式类型; 断言返回值/关系=java.lang.String\n\n/**\n * @name Argument zero has String type\n * @description Finds calls to f whose first argument has type java.lang.String.\n * @kind problem\n * @id java_metaop_225\n */\nimport java\n\nfrom MethodCall call, Expr arg\nwhere call.getMethod().getName() = \"f\" and\n  arg = call.getArgument(0) and\n  arg.getType() instanceof Class and\n  arg.getType().(Class).hasQualifiedName(\"java.lang\", \"String\")\nselect arg, \"First argument to f has type java.lang.String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_225",
+    "name": "获取类型：argument",
+    "description": "获取类型：argument\nGet the type of argument\nTARGET=f 的第 0 个实参表达式类型; 断言返回值/关系=java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_225.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4dfa6d58e7013f91ade412c919cf0c20b905c6e2e245717c61707cb4c5beb020",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_225",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "107b3f478cd34050fa172a50919bf8af033f2369bbfc24b0755e704956d7044c"
+  },
+  "collection": "codeql_java_metaops"
+}

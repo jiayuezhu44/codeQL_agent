@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5eb29f492cf0727cd9e0d993ee0f3e1cc94ecdd4315dd85f75e5baa1bc3bf2c4",
+  "raw_text": "/**\n * @name Local taint flow from args to sink\n * @description Detects a sink argument locally tainted by args[0].\n * @kind problem\n * @id java_metaop_522\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nfrom ArrayAccess source, MethodCall sink, Expr sinkArg\nwhere\n  source.getArray() instanceof VarAccess and\n  source.getArray().(VarAccess).getVariable() = source.getEnclosingCallable().getParameter(0) and\n  source.getIndex() = 0 and\n  sink.getMethod().getName() = \"sink\" and\n  sinkArg = sink.getArgument(0) and\n  TaintTracking::localTaint(DataFlow::exprNode(source), DataFlow::exprNode(sinkArg))\nselect sinkArg, \"This sink argument is locally tainted by args[0].\"\n",
+  "text": "# 判断两个节点是否存在局部污点传播\n\n判断两个节点是否存在局部污点传播\nCheck local taint flow\nTARGET=local taint flow; args[0] -> x -> y -> sink\n\n/**\n * @name Local taint flow from args to sink\n * @description Detects a sink argument locally tainted by args[0].\n * @kind problem\n * @id java_metaop_522\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nfrom ArrayAccess source, MethodCall sink, Expr sinkArg\nwhere\n  source.getArray() instanceof VarAccess and\n  source.getArray().(VarAccess).getVariable() = source.getEnclosingCallable().getParameter(0) and\n  source.getIndex() = 0 and\n  sink.getMethod().getName() = \"sink\" and\n  sinkArg = sink.getArgument(0) and\n  TaintTracking::localTaint(DataFlow::exprNode(source), DataFlow::exprNode(sinkArg))\nselect sinkArg, \"This sink argument is locally tainted by args[0].\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_522",
+    "name": "判断两个节点是否存在局部污点传播",
+    "description": "判断两个节点是否存在局部污点传播\nCheck local taint flow\nTARGET=local taint flow; args[0] -> x -> y -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_522.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5eb29f492cf0727cd9e0d993ee0f3e1cc94ecdd4315dd85f75e5baa1bc3bf2c4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_522",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "74964d00061fe9c24a3307f9a74a54e0cca834d287cf8e01d37c8fcea0a453c9"
+  },
+  "collection": "codeql_java_metaops"
+}

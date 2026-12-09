@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_18c9d2d15a2c276360e8dfb68db12fb2f64312d449d8f6768d288c34eb3c65ce",
+  "raw_text": "/**\n * @name Get task argument submitted to executor\n * @description Reports executor submit calls whose task argument is a variable reference.\n * @kind problem\n * @id java_metaop_570\n */\n\nimport java\n\nfrom MethodCall call, Expr task\nwhere\n  call.getMethod().hasName(\"submit\") and\n  task = call.getArgument(0) and\n  task instanceof VarRead\nselect task, \"Task variable submitted to executor.\"\n\n",
+  "text": "# 获取提交给线程池的任务实参\n\n获取提交给线程池的任务实参\nGet task argument submitted to executor\nTARGET=task argument passed to submit = variable task\n\n/**\n * @name Get task argument submitted to executor\n * @description Reports executor submit calls whose task argument is a variable reference.\n * @kind problem\n * @id java_metaop_570\n */\n\nimport java\n\nfrom MethodCall call, Expr task\nwhere\n  call.getMethod().hasName(\"submit\") and\n  task = call.getArgument(0) and\n  task instanceof VarRead\nselect task, \"Task variable submitted to executor.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_570",
+    "name": "获取提交给线程池的任务实参",
+    "description": "获取提交给线程池的任务实参\nGet task argument submitted to executor\nTARGET=task argument passed to submit = variable task",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_570.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_18c9d2d15a2c276360e8dfb68db12fb2f64312d449d8f6768d288c34eb3c65ce",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_570",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "83494e85734332ee47db647668624a3dddde159e28651b67aca8cf6fc4d6e621"
+  },
+  "collection": "codeql_java_metaops"
+}

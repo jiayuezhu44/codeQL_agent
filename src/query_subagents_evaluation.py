@@ -4,6 +4,7 @@ import asyncio
 import os
 import json
 import logging
+import re
 import signal
 from pathlib import Path
 from typing import Dict, Optional
@@ -319,7 +320,18 @@ class CompilationSubagent:
         if error_lines:
             lines.append("  Specific errors:")
             for error_line in error_lines:
-                lines.append(f"    - {error_line[:100]}...")
+                match = re.fullmatch(
+                    r"(ERROR:.*?)\s+\((.+\.qll?):(\d+),(\d+)-(\d+)\)",
+                    error_line,
+                )
+                if match:
+                    message, path, line, start_col, end_col = match.groups()
+                    filename = re.split(r"[/\\]", path)[-1]
+                    lines.append(f"    - {message}")
+                    lines.append(f"      Location: {filename}:{line},{start_col}-{end_col}")
+                else:
+                    # Preserve diagnostics with unrecognized location formats in full.
+                    lines.append(f"    - {error_line}")
         
         return "\n".join(lines)
 

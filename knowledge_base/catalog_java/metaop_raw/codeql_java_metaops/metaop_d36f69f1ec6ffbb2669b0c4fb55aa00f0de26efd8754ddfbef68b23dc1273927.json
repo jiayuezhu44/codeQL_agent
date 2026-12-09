@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d36f69f1ec6ffbb2669b0c4fb55aa00f0de26efd8754ddfbef68b23dc1273927",
+  "raw_text": "/**\n * @name Boxed primitive array type\n * @description Detects array type declarations with a boxed primitive component type.\n * @kind problem\n * @id java_metaop_335\n */\nimport java\n\nfrom ArrayTypeAccess arrayType, TypeAccess component, BoxedType boxed\nwhere\n  component = arrayType.getComponentName() and\n  boxed = component.getType()\nselect arrayType, \"Array has a boxed primitive component type.\"\n",
+  "text": "# 判断数组为boxed primitive type\n\n判断数组为boxed primitive type\nCheck whether the array is boxed primitive type\nTARGET=array target\n\n/**\n * @name Boxed primitive array type\n * @description Detects array type declarations with a boxed primitive component type.\n * @kind problem\n * @id java_metaop_335\n */\nimport java\n\nfrom ArrayTypeAccess arrayType, TypeAccess component, BoxedType boxed\nwhere\n  component = arrayType.getComponentName() and\n  boxed = component.getType()\nselect arrayType, \"Array has a boxed primitive component type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_335",
+    "name": "判断数组为boxed primitive type",
+    "description": "判断数组为boxed primitive type\nCheck whether the array is boxed primitive type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_335.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d36f69f1ec6ffbb2669b0c4fb55aa00f0de26efd8754ddfbef68b23dc1273927",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_335",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "37bedebe37da084395dbbf054c2100cd72ec3b4397b83dc98d77de6c2839849c"
+  },
+  "collection": "codeql_java_metaops"
+}

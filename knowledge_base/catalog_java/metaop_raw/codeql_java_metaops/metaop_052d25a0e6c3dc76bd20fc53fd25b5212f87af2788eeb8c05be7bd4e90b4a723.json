@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_052d25a0e6c3dc76bd20fc53fd25b5212f87af2788eeb8c05be7bd4e90b4a723",
+  "raw_text": "/**\n * @name Get condition of do-while statement\n * @description Identifies the condition expression of each do-while statement.\n * @kind problem\n * @id java/metaop/264\n * @problem.severity recommendation\n */\nimport java\n\nfrom DoStmt stmt\nselect stmt.getCondition(), \"Condition of this do-while statement\"\n",
+  "text": "# 获取条件：do-while 语句\n\n获取条件：do-while 语句\nGet the condition of do-while statement\nTARGET=do-while condition c\n\n/**\n * @name Get condition of do-while statement\n * @description Identifies the condition expression of each do-while statement.\n * @kind problem\n * @id java/metaop/264\n * @problem.severity recommendation\n */\nimport java\n\nfrom DoStmt stmt\nselect stmt.getCondition(), \"Condition of this do-while statement\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_264",
+    "name": "获取条件：do-while 语句",
+    "description": "获取条件：do-while 语句\nGet the condition of do-while statement\nTARGET=do-while condition c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_264.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_052d25a0e6c3dc76bd20fc53fd25b5212f87af2788eeb8c05be7bd4e90b4a723",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_264",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "137540539bd94f24b87e42258f4eaab44748d346348be1f2c8d1271e296ebbd7"
+  },
+  "collection": "codeql_java_metaops"
+}

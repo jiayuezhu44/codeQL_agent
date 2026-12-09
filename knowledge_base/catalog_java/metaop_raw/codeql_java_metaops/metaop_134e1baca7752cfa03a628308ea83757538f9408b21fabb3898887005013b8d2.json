@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_134e1baca7752cfa03a628308ea83757538f9408b21fabb3898887005013b8d2",
+  "raw_text": "/**\n * @name Formal parameter declared as long\n * @description Identifies formal parameters whose declared type is primitive long.\n * @kind problem\n * @id java_metaop_056\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"long\")\nselect p, \"Formal parameter is declared as long.\"\n",
+  "text": "# 判断形式参数为long 类型\n\n判断形式参数为long 类型\nCheck whether the formal parameter is long type\nTARGET=parameter p\n\n/**\n * @name Formal parameter declared as long\n * @description Identifies formal parameters whose declared type is primitive long.\n * @kind problem\n * @id java_metaop_056\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"long\")\nselect p, \"Formal parameter is declared as long.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_056",
+    "name": "判断形式参数为long 类型",
+    "description": "判断形式参数为long 类型\nCheck whether the formal parameter is long type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_056.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_134e1baca7752cfa03a628308ea83757538f9408b21fabb3898887005013b8d2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_056",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8bfd9cc7e824dde5f50c26ae7a8e87f942a7f97d7fb34a9a8f6bb4c47fc1b6ec"
+  },
+  "collection": "codeql_java_metaops"
+}

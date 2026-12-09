@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_641305511ab812650fa4217baf4bda6c2828714698da947760c19ce903eae381",
+  "raw_text": "/**\n * @name Local variable has array type\n * @description Identifies local variable declarations whose declared type is an array.\n * @kind problem\n * @problem.severity warning\n * @id java/local-variable-array-type\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl\nwhere decl.getTypeAccess() instanceof ArrayTypeAccess\nselect decl, \"Local variable is declared with an array type.\"\n",
+  "text": "# 判断局部变量为数组类型\n\n判断局部变量为数组类型\nCheck whether the local variable is array type\nTARGET=local target\n\n/**\n * @name Local variable has array type\n * @description Identifies local variable declarations whose declared type is an array.\n * @kind problem\n * @problem.severity warning\n * @id java/local-variable-array-type\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl\nwhere decl.getTypeAccess() instanceof ArrayTypeAccess\nselect decl, \"Local variable is declared with an array type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_160",
+    "name": "判断局部变量为数组类型",
+    "description": "判断局部变量为数组类型\nCheck whether the local variable is array type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_160.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_641305511ab812650fa4217baf4bda6c2828714698da947760c19ce903eae381",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_160",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5621b019e3e723c21d9cd8005dba0f6f6066f9ea0764b093934ca6e615714368"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_97f7b22b4883820d874cc497e1febc8ea94965e920b0a0897d10e2bf76726351",
+  "raw_text": "/**\n * @name Exceptional control flow edge to catch\n * @description Reports exceptional control-flow edges from throw statements to catch handlers.\n * @kind problem\n * @id java_metaop_551\n */\nimport java\nimport codeql.controlflow.ControlFlowGraph\n\nfrom ThrowStmt t, CatchClause c, ControlFlowNode source, ControlFlowNode destination\nwhere\n  source.asStmt() = t and\n  destination.getAstNode() = c and\n  destination = source.getAnExceptionSuccessor()\nselect t, \"Exceptional control flow to catch handler: $@\", c, \"catch handler\"\n",
+  "text": "# 获取异常控制流到 catch 的边\n\n获取异常控制流到 catch 的边\nGet exceptional flow edge to catch\nTARGET=exceptional CFG edge from target throw to catch handler\n\n/**\n * @name Exceptional control flow edge to catch\n * @description Reports exceptional control-flow edges from throw statements to catch handlers.\n * @kind problem\n * @id java_metaop_551\n */\nimport java\nimport codeql.controlflow.ControlFlowGraph\n\nfrom ThrowStmt t, CatchClause c, ControlFlowNode source, ControlFlowNode destination\nwhere\n  source.asStmt() = t and\n  destination.getAstNode() = c and\n  destination = source.getAnExceptionSuccessor()\nselect t, \"Exceptional control flow to catch handler: $@\", c, \"catch handler\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_551",
+    "name": "获取异常控制流到 catch 的边",
+    "description": "获取异常控制流到 catch 的边\nGet exceptional flow edge to catch\nTARGET=exceptional CFG edge from target throw to catch handler",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_551.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_97f7b22b4883820d874cc497e1febc8ea94965e920b0a0897d10e2bf76726351",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_551",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "aa02518f5dd41786bab82f441e7efd41caf60fc79468662bcbe8b101941b4071"
+  },
+  "collection": "codeql_java_metaops"
+}

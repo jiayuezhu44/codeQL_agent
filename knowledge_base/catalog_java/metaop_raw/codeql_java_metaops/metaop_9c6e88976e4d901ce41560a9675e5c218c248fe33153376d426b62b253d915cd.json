@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9c6e88976e4d901ce41560a9675e5c218c248fe33153376d426b62b253d915cd",
+  "raw_text": "/**\n * @name Local must-flow\n * @description Reports a direct local must-flow from a variable read to a local initializer.\n * @kind problem\n * @id java_metaop_482\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl yDecl, VarRead xRead, DataFlow::Node x, DataFlow::Node y\nwhere\n  yDecl.getInitializer() = xRead and\n  x = DataFlow::exprNode(xRead) and\n  y = DataFlow::exprNode(yDecl.getInitializer()) and\n  DataFlow::localFlow(x, y)\nselect y, \"Local flow from $@ is guaranteed here.\", x, \"source\"\n",
+  "text": "# 判断两个节点是否满足局部 must-flow\n\n判断两个节点是否满足局部 must-flow\nCheck local must-flow\nTARGET=local must-flow x to y\n\n/**\n * @name Local must-flow\n * @description Reports a direct local must-flow from a variable read to a local initializer.\n * @kind problem\n * @id java_metaop_482\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl yDecl, VarRead xRead, DataFlow::Node x, DataFlow::Node y\nwhere\n  yDecl.getInitializer() = xRead and\n  x = DataFlow::exprNode(xRead) and\n  y = DataFlow::exprNode(yDecl.getInitializer()) and\n  DataFlow::localFlow(x, y)\nselect y, \"Local flow from $@ is guaranteed here.\", x, \"source\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_482",
+    "name": "判断两个节点是否满足局部 must-flow",
+    "description": "判断两个节点是否满足局部 must-flow\nCheck local must-flow\nTARGET=local must-flow x to y",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_482.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9c6e88976e4d901ce41560a9675e5c218c248fe33153376d426b62b253d915cd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_482",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7df89e1d0e8bcfaaf1bc98b9dec32b346f4d1c7002a661972bfe55e963b30da6"
+  },
+  "collection": "codeql_java_metaops"
+}

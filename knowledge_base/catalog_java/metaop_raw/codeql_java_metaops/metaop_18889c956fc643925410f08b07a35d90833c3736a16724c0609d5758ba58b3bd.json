@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_18889c956fc643925410f08b07a35d90833c3736a16724c0609d5758ba58b3bd",
+  "raw_text": "/**\n * @name Double array declarations\n * @description Finds declarations of arrays whose element type is primitive double.\n * @kind problem\n * @id java_metaop_334\n */\nimport java\n\nfrom Field f\nwhere f.getType() instanceof Array and\n  f.getType().(Array).getElementType() instanceof PrimitiveType and\n  f.getType().(Array).getElementType().(PrimitiveType).hasName(\"double\")\nselect f, \"Array declaration has primitive double elements.\"\n\n",
+  "text": "# 判断数组为double 类型\n\n判断数组为double 类型\nCheck whether the array is double type\nTARGET=array target\n\n/**\n * @name Double array declarations\n * @description Finds declarations of arrays whose element type is primitive double.\n * @kind problem\n * @id java_metaop_334\n */\nimport java\n\nfrom Field f\nwhere f.getType() instanceof Array and\n  f.getType().(Array).getElementType() instanceof PrimitiveType and\n  f.getType().(Array).getElementType().(PrimitiveType).hasName(\"double\")\nselect f, \"Array declaration has primitive double elements.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_334",
+    "name": "判断数组为double 类型",
+    "description": "判断数组为double 类型\nCheck whether the array is double type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_334.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_18889c956fc643925410f08b07a35d90833c3736a16724c0609d5758ba58b3bd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_334",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2f555b453ab0da68a6a9047311ec80eff1aecda9e63940c1bc17dbebcd1b6fad"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e7469776d5059ed2bf20f0720bdfaab85b4326dc88b822f516f889b0dee2d8df",
+  "raw_text": "/**\n * @name Access to a public field\n * @description Reports access to a field declared public.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-200\n */\n\nimport java\n\nfrom FieldAccess access\nwhere access.getField().isPublic()\nselect access.getField(), \"Access to public field\"\n",
+  "text": "# 判断access variable为public\n\n判断access variable为public\nCheck whether the access variable is public\nTARGET=field access target\n\n/**\n * @name Access to a public field\n * @description Reports access to a field declared public.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-200\n */\n\nimport java\n\nfrom FieldAccess access\nwhere access.getField().isPublic()\nselect access.getField(), \"Access to public field\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_200",
+    "name": "判断access variable为public",
+    "description": "判断access variable为public\nCheck whether the access variable is public\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_200.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e7469776d5059ed2bf20f0720bdfaab85b4326dc88b822f516f889b0dee2d8df",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_200",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d669024480e26eb8b92a306bc4d298fea3bee4cf8309c62acac0591c67bce73b"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_71f984c72adb67c63688e74a67d2dc7beeb6ddc6c45661287a48acbe4285fa39",
+  "raw_text": "/**\n * @name If statement with else branch\n * @description Finds if statements that have an else branch.\n * @kind problem\n * @id java_metaop_253\n */\nimport java\n\nfrom IfStmt stmt\nwhere exists(stmt.getElse())\nselect stmt, \"This if statement has an else branch.\"\n",
+  "text": "# 判断if 语句具有else branch\n\n判断if 语句具有else branch\nCheck whether the if statement has else branch\nTARGET=if statement\n\n/**\n * @name If statement with else branch\n * @description Finds if statements that have an else branch.\n * @kind problem\n * @id java_metaop_253\n */\nimport java\n\nfrom IfStmt stmt\nwhere exists(stmt.getElse())\nselect stmt, \"This if statement has an else branch.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_253",
+    "name": "判断if 语句具有else branch",
+    "description": "判断if 语句具有else branch\nCheck whether the if statement has else branch\nTARGET=if statement",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_253.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_71f984c72adb67c63688e74a67d2dc7beeb6ddc6c45661287a48acbe4285fa39",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_253",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "eefb674bab2586e57acc9ff659e8311cf082a4bd9be4a89bc95e4d8e1c55eb06"
+  },
+  "collection": "codeql_java_metaops"
+}

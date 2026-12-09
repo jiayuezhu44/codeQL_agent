@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_08ba3a245b091e002d06eec478e23fab18cfffd82b4a5581a8281251df142af4",
+  "raw_text": "/**\n * @name Target is declared in package demo\n * @description Identifies a class named Target whose containing package is demo.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-017\n */\n\nimport java\n\nfrom Class c\nwhere c.getName() = \"Target\" and c.getPackage().getName() = \"demo\"\nselect c, \"Class Target is declared in package demo.\"\n\n",
+  "text": "# 获取包 where 类为located\n\n获取包 where 类为located\nGet the name of the package where the class is located\nTARGET=Target 所属包名; 断言返回值/关系=demo\n\n/**\n * @name Target is declared in package demo\n * @description Identifies a class named Target whose containing package is demo.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-017\n */\n\nimport java\n\nfrom Class c\nwhere c.getName() = \"Target\" and c.getPackage().getName() = \"demo\"\nselect c, \"Class Target is declared in package demo.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_017",
+    "name": "获取包 where 类为located",
+    "description": "获取包 where 类为located\nGet the name of the package where the class is located\nTARGET=Target 所属包名; 断言返回值/关系=demo",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_017.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_08ba3a245b091e002d06eec478e23fab18cfffd82b4a5581a8281251df142af4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_017",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5e43e9b68027967d78f02574319735a3aa221ad091c94127225dc2b23d879556"
+  },
+  "collection": "codeql_java_metaops"
+}

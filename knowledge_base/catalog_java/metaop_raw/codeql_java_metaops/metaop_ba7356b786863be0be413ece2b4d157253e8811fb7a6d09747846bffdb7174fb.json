@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ba7356b786863be0be413ece2b4d157253e8811fb7a6d09747846bffdb7174fb",
+  "raw_text": "/**\n * @name Access to double variable\n * @description Checks whether the accessed variable is of primitive double type.\n * @kind problem\n * @id java_metaop_183\n */\nimport java\n\nfrom VarAccess access\nwhere access.getVariable().getType() instanceof PrimitiveType and access.getVariable().getType().(PrimitiveType).hasName(\"double\")\nselect access, \"Access to a variable of primitive double type.\"\n\n",
+  "text": "# 判断被访问变量为double 类型\n\n判断被访问变量为double 类型\nCheck whether the accessed variable is double type\nTARGET=variable access target\n\n/**\n * @name Access to double variable\n * @description Checks whether the accessed variable is of primitive double type.\n * @kind problem\n * @id java_metaop_183\n */\nimport java\n\nfrom VarAccess access\nwhere access.getVariable().getType() instanceof PrimitiveType and access.getVariable().getType().(PrimitiveType).hasName(\"double\")\nselect access, \"Access to a variable of primitive double type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_183",
+    "name": "判断被访问变量为double 类型",
+    "description": "判断被访问变量为double 类型\nCheck whether the accessed variable is double type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_183.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ba7356b786863be0be413ece2b4d157253e8811fb7a6d09747846bffdb7174fb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_183",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7bac72420ca2336ca5292fcdb6da64c8faa2d8f6872f1d22ce4fc1f8915d0d84"
+  },
+  "collection": "codeql_java_metaops"
+}

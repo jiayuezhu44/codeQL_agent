@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bb8de4c2818e8de166942b9fe88996c0bcba60ba05c4ac8fa3534ba13d5d45b8",
+  "raw_text": "/**\n * @name Access to volatile field\n * @description Reports accesses to fields declared volatile.\n * @kind problem\n * @id java_metaop_196\n */\nimport java\n\nfrom FieldAccess access\nwhere access.getField().isVolatile()\nselect access, \"Access to volatile field.\"\n",
+  "text": "# 判断access variable为volatile\n\n判断access variable为volatile\nCheck whether the access variable is volatile\nTARGET=field access target\n\n/**\n * @name Access to volatile field\n * @description Reports accesses to fields declared volatile.\n * @kind problem\n * @id java_metaop_196\n */\nimport java\n\nfrom FieldAccess access\nwhere access.getField().isVolatile()\nselect access, \"Access to volatile field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_196",
+    "name": "判断access variable为volatile",
+    "description": "判断access variable为volatile\nCheck whether the access variable is volatile\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_196.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bb8de4c2818e8de166942b9fe88996c0bcba60ba05c4ac8fa3534ba13d5d45b8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_196",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "640556c59a5d847916d9697dcc23bf732eae5d03227b75d8cc2b7c2349a9a47a"
+  },
+  "collection": "codeql_java_metaops"
+}

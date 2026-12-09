@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f8759d5f4ba90681875b48bcd7dbc0e7636c8c28b930855766f013805dd8d7ae",
+  "raw_text": "/**\n * @name Access to a package-private field\n * @description Accesses a field with package-private visibility.\n * @kind problem\n * @problem.severity warning\n * @id java/package-private-field-access\n */\n\nimport java\n\nfrom FieldRead read\nwhere\n  not read.getField().isPublic() and\n  not read.getField().isProtected() and\n  not read.getField().isPrivate()\nselect read, \"Access to a package-private field.\"\n",
+  "text": "# 判断被访问变量为default 包-private\n\n判断被访问变量为default 包-private\nCheck whether the accessed variable is default package-private\nTARGET=被访问字段；包级可见性（无 public/protected/private）\n\n/**\n * @name Access to a package-private field\n * @description Accesses a field with package-private visibility.\n * @kind problem\n * @problem.severity warning\n * @id java/package-private-field-access\n */\n\nimport java\n\nfrom FieldRead read\nwhere\n  not read.getField().isPublic() and\n  not read.getField().isProtected() and\n  not read.getField().isPrivate()\nselect read, \"Access to a package-private field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_201",
+    "name": "判断被访问变量为default 包-private",
+    "description": "判断被访问变量为default 包-private\nCheck whether the accessed variable is default package-private\nTARGET=被访问字段；包级可见性（无 public/protected/private）",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_201.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f8759d5f4ba90681875b48bcd7dbc0e7636c8c28b930855766f013805dd8d7ae",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_201",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9c61792b6195fece40bb1be175d983833e027d27647f5031fa064a4130e8d07f"
+  },
+  "collection": "codeql_java_metaops"
+}

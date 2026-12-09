@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d9512f5fddb91dafd5d9d5f8975a1cd97522adde29225a4d32c21d875e284c7c",
+  "raw_text": "/**\n * @name Basic block dominance\n * @description Reports when a local-variable block is immediately dominated by another local-variable block.\n * @kind problem\n * @problem.severity warning\n * @id java/java_metaop_421\n */\n\nimport java\n\nfrom BasicBlock a, BasicBlock d, LocalVariableDeclStmt da, LocalVariableDeclStmt dd\nwhere\n  a != d and\n  a.getEnclosingCallable() = d.getEnclosingCallable() and\n  a.dominates(d) and\n  da.getBasicBlock() = a and\n  dd.getBasicBlock() = d and\n  not exists(BasicBlock b |\n    b != a and b != d and\n    b.getEnclosingCallable() = d.getEnclosingCallable() and\n    a.dominates(b) and b.dominates(d)\n  )\nselect dd, \"This local-variable block is immediately dominated by another local-variable block.\"\n\n",
+  "text": "# 判断基本块 A 是否支配 B\n\n判断基本块 A 是否支配 B\nCheck whether basic block A dominates B\nTARGET=block(A) dominates block(D)\n\n/**\n * @name Basic block dominance\n * @description Reports when a local-variable block is immediately dominated by another local-variable block.\n * @kind problem\n * @problem.severity warning\n * @id java/java_metaop_421\n */\n\nimport java\n\nfrom BasicBlock a, BasicBlock d, LocalVariableDeclStmt da, LocalVariableDeclStmt dd\nwhere\n  a != d and\n  a.getEnclosingCallable() = d.getEnclosingCallable() and\n  a.dominates(d) and\n  da.getBasicBlock() = a and\n  dd.getBasicBlock() = d and\n  not exists(BasicBlock b |\n    b != a and b != d and\n    b.getEnclosingCallable() = d.getEnclosingCallable() and\n    a.dominates(b) and b.dominates(d)\n  )\nselect dd, \"This local-variable block is immediately dominated by another local-variable block.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_421",
+    "name": "判断基本块 A 是否支配 B",
+    "description": "判断基本块 A 是否支配 B\nCheck whether basic block A dominates B\nTARGET=block(A) dominates block(D)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_421.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d9512f5fddb91dafd5d9d5f8975a1cd97522adde29225a4d32c21d875e284c7c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_421",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c3da10b6cf7d315f3c2eb1a0d0db577e1f3c74623627c2c413dab287282a15f6"
+  },
+  "collection": "codeql_java_metaops"
+}

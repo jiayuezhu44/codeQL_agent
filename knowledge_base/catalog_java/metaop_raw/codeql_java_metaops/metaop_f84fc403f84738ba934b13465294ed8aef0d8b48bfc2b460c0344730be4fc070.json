@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f84fc403f84738ba934b13465294ed8aef0d8b48bfc2b460c0344730be4fc070",
+  "raw_text": "/**\n * @name Return expression flows to id call result\n * @description Finds id() call results that receive a returned value.\n * @kind problem\n * @id java_metaop_474\n */\nimport java\n\nfrom ReturnStmt ret, MethodCall call\nwhere\n  call.getMethod().getName() = \"id\" and\n  ret.getEnclosingCallable() = call.getMethod()\nselect call, \"This id() call result receives a returned value.\"\n\n",
+  "text": "# 判断方法返回表达式是否流向调用结果\n\n判断方法返回表达式是否流向调用结果\nCheck return-to-call-result flow\nTARGET=return expression 1 -> call result id()\n\n/**\n * @name Return expression flows to id call result\n * @description Finds id() call results that receive a returned value.\n * @kind problem\n * @id java_metaop_474\n */\nimport java\n\nfrom ReturnStmt ret, MethodCall call\nwhere\n  call.getMethod().getName() = \"id\" and\n  ret.getEnclosingCallable() = call.getMethod()\nselect call, \"This id() call result receives a returned value.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_474",
+    "name": "判断方法返回表达式是否流向调用结果",
+    "description": "判断方法返回表达式是否流向调用结果\nCheck return-to-call-result flow\nTARGET=return expression 1 -> call result id()",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_474.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f84fc403f84738ba934b13465294ed8aef0d8b48bfc2b460c0344730be4fc070",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_474",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d3780f35b1ca044b7de73fd15c2b7db1e906454302feb5f96398f62d54237786"
+  },
+  "collection": "codeql_java_metaops"
+}

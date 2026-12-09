@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1d14485b74a621903969c753e1d2d7eed3cb0794c4055aa06aebe2769e059948",
+  "raw_text": "/**\n * @name Get guard directly controlling a node\n * @description Reports an if-condition that directly controls execution of a local variable declaration.\n * @kind problem\n * @id java/metaop/412\n * @problem.severity warning\n */\nimport java\n\nfrom IfStmt guard, LocalVariableDeclStmt target, ConditionNode condition, ControlFlowNode targetNode\nwhere\n  condition.getCondition() = guard.getCondition() and\n  targetNode = target.getControlFlowNode() and\n  condition.getATrueSuccessor().dominates(targetNode)\nselect guard.getCondition(), \"This condition controls the declaration.\"\n",
+  "text": "# 获取直接控制某节点的 guard\n\n获取直接控制某节点的 guard\nGet guard directly controlling a node\nTARGET=direct guard of x=1 = c\n\n/**\n * @name Get guard directly controlling a node\n * @description Reports an if-condition that directly controls execution of a local variable declaration.\n * @kind problem\n * @id java/metaop/412\n * @problem.severity warning\n */\nimport java\n\nfrom IfStmt guard, LocalVariableDeclStmt target, ConditionNode condition, ControlFlowNode targetNode\nwhere\n  condition.getCondition() = guard.getCondition() and\n  targetNode = target.getControlFlowNode() and\n  condition.getATrueSuccessor().dominates(targetNode)\nselect guard.getCondition(), \"This condition controls the declaration.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_412",
+    "name": "获取直接控制某节点的 guard",
+    "description": "获取直接控制某节点的 guard\nGet guard directly controlling a node\nTARGET=direct guard of x=1 = c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_412.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1d14485b74a621903969c753e1d2d7eed3cb0794c4055aa06aebe2769e059948",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_412",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "753e5d901d953723c87b4e1a62bf7bb43413a501b756ae69e4ab225163ddf86e"
+  },
+  "collection": "codeql_java_metaops"
+}

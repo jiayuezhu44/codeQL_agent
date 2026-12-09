@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f8b7049eaafcd2698bd568323274e8d2d407c03c93273804f3ec617bbd768a00",
+  "raw_text": "/**\n * @name Throwing IllegalArgumentException\n * @description Finds throw statements whose expression has static type java.lang.IllegalArgumentException.\n * @kind problem\n * @id java_metaop_272\n */\n\nimport java\n\nfrom ThrowStmt stmt, RefType thrownType\nwhere\n  thrownType = stmt.getExpr().getType() and\n  thrownType.hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect stmt, \"Throwing an IllegalArgumentException.\"\n",
+  "text": "# 获取类型：异常 thrown中的throw 语句\n\n获取类型：异常 thrown中的throw 语句\nGet the type of exception thrown in throw statement\nTARGET=throw 表达式的静态类型精确为 java.lang.IllegalArgumentException\n\n/**\n * @name Throwing IllegalArgumentException\n * @description Finds throw statements whose expression has static type java.lang.IllegalArgumentException.\n * @kind problem\n * @id java_metaop_272\n */\n\nimport java\n\nfrom ThrowStmt stmt, RefType thrownType\nwhere\n  thrownType = stmt.getExpr().getType() and\n  thrownType.hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect stmt, \"Throwing an IllegalArgumentException.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_272",
+    "name": "获取类型：异常 thrown中的throw 语句",
+    "description": "获取类型：异常 thrown中的throw 语句\nGet the type of exception thrown in throw statement\nTARGET=throw 表达式的静态类型精确为 java.lang.IllegalArgumentException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_272.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f8b7049eaafcd2698bd568323274e8d2d407c03c93273804f3ec617bbd768a00",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_272",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "533248ef12d303853877d505d870885c9168a18379da37b2915e0f4e58b6a156"
+  },
+  "collection": "codeql_java_metaops"
+}

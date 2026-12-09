@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c0fd50507b66c48650a1084d1a25030cd810bc663f7fc8b5235a8c4ca1c21d31",
+  "raw_text": "/**\n * @name Annotation declaration name\n * @description Gets the name of an annotation declaration.\n * @kind problem\n * @id java/metaop-297\n * @problem.severity warning\n */\n\nimport java\n\nfrom AnnotationType a\nselect a, a.getName()\n",
+  "text": "# 获取注解 declaration\n\n获取注解 declaration\nGet the name of annotation declaration\nTARGET=annotation declaration\n\n/**\n * @name Annotation declaration name\n * @description Gets the name of an annotation declaration.\n * @kind problem\n * @id java/metaop-297\n * @problem.severity warning\n */\n\nimport java\n\nfrom AnnotationType a\nselect a, a.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_297",
+    "name": "获取注解 declaration",
+    "description": "获取注解 declaration\nGet the name of annotation declaration\nTARGET=annotation declaration",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_297.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c0fd50507b66c48650a1084d1a25030cd810bc663f7fc8b5235a8c4ca1c21d31",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_297",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5f53d07c99972eb86397315eb847b6c82d40ce2ca15c6f9593e4cf87f4b10e88"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2389e6377556d64fa56b0625e5d192e6f31bc96195ab0bf76d29ffcdaa5c7726",
+  "raw_text": "/**\n * @name Get one resource of try-with-resources\n * @description Identifies resource declarations in a try-with-resources statement.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-555\n */\nimport java\n\nfrom TryStmt t, LocalVariableDeclStmt d\nwhere d = t.getResourceDecl(_)\nselect d, \"Resource declaration in try-with-resources.\"\n",
+  "text": "# 获取 try-with-resources 的一个资源\n\n获取 try-with-resources 的一个资源\nGet one resource of try-with-resources\nTARGET=resource declaration in of try-with-resources\n\n/**\n * @name Get one resource of try-with-resources\n * @description Identifies resource declarations in a try-with-resources statement.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-555\n */\nimport java\n\nfrom TryStmt t, LocalVariableDeclStmt d\nwhere d = t.getResourceDecl(_)\nselect d, \"Resource declaration in try-with-resources.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_555",
+    "name": "获取 try-with-resources 的一个资源",
+    "description": "获取 try-with-resources 的一个资源\nGet one resource of try-with-resources\nTARGET=resource declaration in of try-with-resources",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_555.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2389e6377556d64fa56b0625e5d192e6f31bc96195ab0bf76d29ffcdaa5c7726",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_555",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "68d9db1ee58d90865365ebab6f2ab1fac20fdc2ab67b4e2bea41c7bb1a0cac55"
+  },
+  "collection": "codeql_java_metaops"
+}

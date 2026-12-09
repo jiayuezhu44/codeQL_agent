@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_810517c0c9d5f7c7f92b184ec3859d293780064cd708e29bdbdcad27e95c3a23",
+  "raw_text": "/**\n * @id java_metaop_117\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f\nwhere f.hasModifier(\"public\")\nselect f, \"Field is explicitly public.\"\n",
+  "text": "# 判断字段是否为 public\n\n判断字段是否为 public\nCheck whether the field is public\nTARGET=field target\n\n/**\n * @id java_metaop_117\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f\nwhere f.hasModifier(\"public\")\nselect f, \"Field is explicitly public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_117",
+    "name": "判断字段是否为 public",
+    "description": "判断字段是否为 public\nCheck whether the field is public\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_117.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_810517c0c9d5f7c7f92b184ec3859d293780064cd708e29bdbdcad27e95c3a23",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_117",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b62f4c69ad0cf07d7d84cb612b52bc340608b25add69f6e9aae28592b038c400"
+  },
+  "collection": "codeql_java_metaops"
+}

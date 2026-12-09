@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2b2212fff4a37b2626269e560a25088254f49715a306dfd6070f4f3a63989cda",
+  "raw_text": "/**\n * @name Package of Target record\n * @description Gets the name of the package where the Target record is located.\n * @kind problem\n * @id java_metaop_306\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Record r, Package p\nwhere\n  r.getName() = \"Target\" and\n  p = r.getPackage() and\n  p.getName() = \"demo\"\nselect r, p.getName()\n",
+  "text": "# 获取包 where record为located\n\n获取包 where record为located\nGet the name of the package where the record is located\nTARGET=Target 所属包名; 断言返回值/关系=demo\n\n/**\n * @name Package of Target record\n * @description Gets the name of the package where the Target record is located.\n * @kind problem\n * @id java_metaop_306\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Record r, Package p\nwhere\n  r.getName() = \"Target\" and\n  p = r.getPackage() and\n  p.getName() = \"demo\"\nselect r, p.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_306",
+    "name": "获取包 where record为located",
+    "description": "获取包 where record为located\nGet the name of the package where the record is located\nTARGET=Target 所属包名; 断言返回值/关系=demo",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_306.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2b2212fff4a37b2626269e560a25088254f49715a306dfd6070f4f3a63989cda",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_306",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a18d05c60cc5d3df28385b52d6884d639efc6e9b7b3b66b0db5dd894326bcbbc"
+  },
+  "collection": "codeql_java_metaops"
+}

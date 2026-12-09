@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_89f6547690f157f6d9b4cb4daf1697636c29ae6e41ca3988ad01e18f9ac1aee3",
+  "raw_text": "/**\n * @name Local variable annotated with Mark\n * @description Finds local variable declarations carrying the Mark annotation.\n * @kind problem\n * @id java_metaop_171\n */\nimport java\n\nfrom LocalVariableDecl d, Annotation a, AnnotationType t\nwhere\n  a = d.getADeclaredAnnotation() and\n  t = a.getType() and\n  t.getName() = \"Mark\"\nselect d, \"Local variable is annotated with Mark.\"\n",
+  "text": "# 判断局部变量具有x 注解\n\n判断局部变量具有x 注解\nCheck whether the local variable has x annotation\nTARGET=local x\n\n/**\n * @name Local variable annotated with Mark\n * @description Finds local variable declarations carrying the Mark annotation.\n * @kind problem\n * @id java_metaop_171\n */\nimport java\n\nfrom LocalVariableDecl d, Annotation a, AnnotationType t\nwhere\n  a = d.getADeclaredAnnotation() and\n  t = a.getType() and\n  t.getName() = \"Mark\"\nselect d, \"Local variable is annotated with Mark.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_171",
+    "name": "判断局部变量具有x 注解",
+    "description": "判断局部变量具有x 注解\nCheck whether the local variable has x annotation\nTARGET=local x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_171.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_89f6547690f157f6d9b4cb4daf1697636c29ae6e41ca3988ad01e18f9ac1aee3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_171",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4a696dc310d5f183dc92733624fde715d20ef7327ed77a9ad98ae7965765b134"
+  },
+  "collection": "codeql_java_metaops"
+}

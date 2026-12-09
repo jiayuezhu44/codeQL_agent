@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_73a6cfaa0826d1c1d03136655717216b390b33116c8f943339d28b1999004b65",
+  "raw_text": "/**\n * @name Get one transitive ancestor\n * @description Reports a source Java class that has a distinct source class ancestor reachable through at least two source-superclass edges.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-373\n */\n\nimport java\n\nfrom Class c, Class a\nwhere\n  c.fromSource() and\n  a.fromSource() and\n  c != a and\n  c.getASourceSupertype().getASourceSupertype+() = a\nselect c, \"This class has $@ as a transitive ancestor.\", a, a.getName()\n",
+  "text": "# 获取类层次中的一个传递祖先\n\n获取类层次中的一个传递祖先\nGet one transitive ancestor\nTARGET=transitive ancestor of C includes A\n\n/**\n * @name Get one transitive ancestor\n * @description Reports a source Java class that has a distinct source class ancestor reachable through at least two source-superclass edges.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-373\n */\n\nimport java\n\nfrom Class c, Class a\nwhere\n  c.fromSource() and\n  a.fromSource() and\n  c != a and\n  c.getASourceSupertype().getASourceSupertype+() = a\nselect c, \"This class has $@ as a transitive ancestor.\", a, a.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_373",
+    "name": "获取类层次中的一个传递祖先",
+    "description": "获取类层次中的一个传递祖先\nGet one transitive ancestor\nTARGET=transitive ancestor of C includes A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_373.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_73a6cfaa0826d1c1d03136655717216b390b33116c8f943339d28b1999004b65",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_373",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b640e49fc2495144f5a6d657177219116bff65ab0aaf7130b232502be2dcaa97"
+  },
+  "collection": "codeql_java_metaops"
+}

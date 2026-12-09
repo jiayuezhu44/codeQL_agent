@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4f1f117e33c1339f5e32ea00c207e5528f3a60d20f8bdc0d5cb1a970887d91bf",
+  "raw_text": "/**\n * @name Class directly implements an interface\n * @description Reports classes that explicitly declare an implemented interface.\n * @kind problem\n * @id java_metaop_016\n */\n\nimport java\n\nfrom Class c, TypeAccess ta\nwhere ta.getType() instanceof Interface and\n  ta.getParent*() = c\nselect c, \"This class directly implements an interface.\"\n\n",
+  "text": "# 判断类具有implemented x 接口\n\n判断类具有implemented x 接口\nCheck whether the class has implemented x interface\nTARGET=class C; implements I\n\n/**\n * @name Class directly implements an interface\n * @description Reports classes that explicitly declare an implemented interface.\n * @kind problem\n * @id java_metaop_016\n */\n\nimport java\n\nfrom Class c, TypeAccess ta\nwhere ta.getType() instanceof Interface and\n  ta.getParent*() = c\nselect c, \"This class directly implements an interface.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_016",
+    "name": "判断类具有implemented x 接口",
+    "description": "判断类具有implemented x 接口\nCheck whether the class has implemented x interface\nTARGET=class C; implements I",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_016.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4f1f117e33c1339f5e32ea00c207e5528f3a60d20f8bdc0d5cb1a970887d91bf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_016",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7223a9126234cf141d6b64f5bca2b5a064fc68bc20f156114de3392c5eca0264"
+  },
+  "collection": "codeql_java_metaops"
+}

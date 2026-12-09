@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_274c8a1a5584513de0802ff45b96da5940adf4aa5a697d6d3d42092bbfaffc11",
+  "raw_text": "/**\n * @name Lambda expression with expression body\n * @description Checks whether a lambda expression has an expression body.\n * @kind problem\n * @id java_metaop_291\n */\n\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.hasExprBody()\nselect lambda, \"Lambda expression has an expression body.\"\n",
+  "text": "# 判断lambda 表达式具有an expression for body\n\n判断lambda 表达式具有an expression for body\nCheck whether lambda expression has an expression for body\nTARGET=lambda\n\n/**\n * @name Lambda expression with expression body\n * @description Checks whether a lambda expression has an expression body.\n * @kind problem\n * @id java_metaop_291\n */\n\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.hasExprBody()\nselect lambda, \"Lambda expression has an expression body.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_291",
+    "name": "判断lambda 表达式具有an expression for body",
+    "description": "判断lambda 表达式具有an expression for body\nCheck whether lambda expression has an expression for body\nTARGET=lambda",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_291.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_274c8a1a5584513de0802ff45b96da5940adf4aa5a697d6d3d42092bbfaffc11",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_291",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "049e75d22485611af4bc89af8fd5312503e9ff171a972dc146ca3024292b557b"
+  },
+  "collection": "codeql_java_metaops"
+}

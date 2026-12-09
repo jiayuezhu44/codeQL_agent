@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d3168b693fd28f3cc785df846ccbeaf57232ddd6f37be2f7b3d577808dfae899",
+  "raw_text": "/**\n * @name Read of a final field\n * @description Reports reads of fields declared final.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-198\n */\nimport java\n\nfrom FieldRead read\nwhere read.getField().isFinal()\nselect read.getField(), \"This field is final.\"\n",
+  "text": "# 判断被访问变量为final\n\n判断被访问变量为final\nCheck whether the accessed variable is final\nTARGET=field access target\n\n/**\n * @name Read of a final field\n * @description Reports reads of fields declared final.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-198\n */\nimport java\n\nfrom FieldRead read\nwhere read.getField().isFinal()\nselect read.getField(), \"This field is final.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_198",
+    "name": "判断被访问变量为final",
+    "description": "判断被访问变量为final\nCheck whether the accessed variable is final\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_198.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d3168b693fd28f3cc785df846ccbeaf57232ddd6f37be2f7b3d577808dfae899",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_198",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f0faf7c04895a02a1d1c6184a3d1be4b84f8eec79584a75b8afb79c21b321bda"
+  },
+  "collection": "codeql_java_metaops"
+}

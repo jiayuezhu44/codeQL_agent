@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f90aa153c10729bf85876fba1e1164b30e1b477852d1e18e8c6b8db344d3568e",
+  "raw_text": "/**\n * @name Class extends Base\n * @description Reports classes that directly extend a class named Base.\n * @kind problem\n * @id java_metaop_014\n */\nimport java\n\nfrom Class c, ClassOrInterface base\nwhere c.getASupertype() = base and base.getName() = \"Base\"\nselect c, \"This class directly extends Base.\"\n\n",
+  "text": "# 判断类具有extended x 类\n\n判断类具有extended x 类\nCheck whether the class has extended x class\nTARGET=Target / Base\n\n/**\n * @name Class extends Base\n * @description Reports classes that directly extend a class named Base.\n * @kind problem\n * @id java_metaop_014\n */\nimport java\n\nfrom Class c, ClassOrInterface base\nwhere c.getASupertype() = base and base.getName() = \"Base\"\nselect c, \"This class directly extends Base.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_014",
+    "name": "判断类具有extended x 类",
+    "description": "判断类具有extended x 类\nCheck whether the class has extended x class\nTARGET=Target / Base",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_014.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f90aa153c10729bf85876fba1e1164b30e1b477852d1e18e8c6b8db344d3568e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_014",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e30361a6e41b53c6b22ed8626cfff1db744ff9e04329a80edb4282291a258677"
+  },
+  "collection": "codeql_java_metaops"
+}

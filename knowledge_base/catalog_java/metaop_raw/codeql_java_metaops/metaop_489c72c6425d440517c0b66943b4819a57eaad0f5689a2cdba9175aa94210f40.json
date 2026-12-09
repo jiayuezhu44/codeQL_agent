@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_489c72c6425d440517c0b66943b4819a57eaad0f5689a2cdba9175aa94210f40",
+  "raw_text": "/**\n * @name Field is initialized in its declaration\n * @description Reports fields that have an initializer in their declaration.\n * @kind problem\n * @id java/field-initialized\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Field f, Expr init\nwhere init = f.getInitializer()\nselect f, \"This field is initialized in its declaration.\"\n",
+  "text": "# 判断字段为initialized\n\n判断字段为initialized\nCheck whether the field is initialized\nTARGET=field target\n\n/**\n * @name Field is initialized in its declaration\n * @description Reports fields that have an initializer in their declaration.\n * @kind problem\n * @id java/field-initialized\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Field f, Expr init\nwhere init = f.getInitializer()\nselect f, \"This field is initialized in its declaration.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_142",
+    "name": "判断字段为initialized",
+    "description": "判断字段为initialized\nCheck whether the field is initialized\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_142.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_489c72c6425d440517c0b66943b4819a57eaad0f5689a2cdba9175aa94210f40",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_142",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "efd4045f45da483bbd05b1968ac3dfd0d9ac22b1063fa67320800050f3d1e819"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_faf0c37e2e96168cd5e1179f9972f0837b96a25dc37cd34aa9465bb81e506c13",
+  "raw_text": "/**\n * @name Get value definition for field read\n * @description Identifies definitions that may supply the value of a field read.\n * @kind problem\n * @id java_metaop_457\n */\nimport java\n\nfrom FieldRead read\nselect read, \"Field read; value definitions are represented by the field's explicit SSA updates.\"\n\n",
+  "text": "# 获取字段读取的值来源定义\n\n获取字段读取的值来源定义\nGet value definition for field read\nTARGET=value source definition for field read f\n\n/**\n * @name Get value definition for field read\n * @description Identifies definitions that may supply the value of a field read.\n * @kind problem\n * @id java_metaop_457\n */\nimport java\n\nfrom FieldRead read\nselect read, \"Field read; value definitions are represented by the field's explicit SSA updates.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_457",
+    "name": "获取字段读取的值来源定义",
+    "description": "获取字段读取的值来源定义\nGet value definition for field read\nTARGET=value source definition for field read f",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_457.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_faf0c37e2e96168cd5e1179f9972f0837b96a25dc37cd34aa9465bb81e506c13",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_457",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5eae969a1044673c20f52faf74982e7e9ecc55bfa5e129d883d32aeedabc3d01"
+  },
+  "collection": "codeql_java_metaops"
+}

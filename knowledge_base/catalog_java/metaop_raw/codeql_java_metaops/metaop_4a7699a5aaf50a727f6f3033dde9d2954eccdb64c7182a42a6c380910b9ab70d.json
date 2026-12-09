@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4a7699a5aaf50a727f6f3033dde9d2954eccdb64c7182a42a6c380910b9ab70d",
+  "raw_text": "/**\n * @name Get constructor name\n * @description Finds constructors declared by a class named Target.\n * @kind problem\n * @id java_metaop_090\n */\nimport java\n\nfrom Constructor c, Class cl\nwhere c.getDeclaringType() = cl and cl.getName() = \"Target\"\nselect c, \"Constructor declared by Target\"\n",
+  "text": "# 获取constructor\n\n获取constructor\nGet the name of constructor\nTARGET=源文件中类型 Target 声明的构造器；正例为 Target(int)\n\n/**\n * @name Get constructor name\n * @description Finds constructors declared by a class named Target.\n * @kind problem\n * @id java_metaop_090\n */\nimport java\n\nfrom Constructor c, Class cl\nwhere c.getDeclaringType() = cl and cl.getName() = \"Target\"\nselect c, \"Constructor declared by Target\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_090",
+    "name": "获取constructor",
+    "description": "获取constructor\nGet the name of constructor\nTARGET=源文件中类型 Target 声明的构造器；正例为 Target(int)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_090.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4a7699a5aaf50a727f6f3033dde9d2954eccdb64c7182a42a6c380910b9ab70d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_090",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4b53d4bb991808aae9dc6b01dfd6172d4346d242695a53531a974ebad7749dc7"
+  },
+  "collection": "codeql_java_metaops"
+}

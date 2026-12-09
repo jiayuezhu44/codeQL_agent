@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_639d51e03da62cd46766fd5b81c1e1e3df5afa7bf2c98f4739af8f16cca9d972",
+  "raw_text": "/**\n * @name Strict control-flow node dominance\n * @description Reports pairs where one source-level control-flow node strictly dominates another.\n * @kind problem\n * @id java_metaop_428\n */\nimport java\n\nfrom Stmt a, Stmt b\nwhere\n  a != b and\n  a.getControlFlowNode().dominates(b.getControlFlowNode()) and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  exists(Stmt predecessor | predecessor.getEnclosingCallable() = a.getEnclosingCallable() and predecessor != a and predecessor != b)\nselect b, \"This statement is strictly dominated by another statement.\", a, \"Dominator\"\n",
+  "text": "# 判断控制流节点 A 是否严格支配 B\n\n判断控制流节点 A 是否严格支配 B\nCheck strict node dominance\nTARGET=node a strictly dominates b\n\n/**\n * @name Strict control-flow node dominance\n * @description Reports pairs where one source-level control-flow node strictly dominates another.\n * @kind problem\n * @id java_metaop_428\n */\nimport java\n\nfrom Stmt a, Stmt b\nwhere\n  a != b and\n  a.getControlFlowNode().dominates(b.getControlFlowNode()) and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  exists(Stmt predecessor | predecessor.getEnclosingCallable() = a.getEnclosingCallable() and predecessor != a and predecessor != b)\nselect b, \"This statement is strictly dominated by another statement.\", a, \"Dominator\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_428",
+    "name": "判断控制流节点 A 是否严格支配 B",
+    "description": "判断控制流节点 A 是否严格支配 B\nCheck strict node dominance\nTARGET=node a strictly dominates b",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_428.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_639d51e03da62cd46766fd5b81c1e1e3df5afa7bf2c98f4739af8f16cca9d972",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_428",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d80a4dae1622065ffb95b937277396f6b6d2ff43a0a1f964cf0947181a830238"
+  },
+  "collection": "codeql_java_metaops"
+}

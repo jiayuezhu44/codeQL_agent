@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_92b8a7f0612842c8eaed858c063449810c6ff88f339ed6b31c6d0ad76912bf8f",
+  "raw_text": "/**\n * @id java/metaop/314\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom EnumType e, Javadoc j\nwhere e.getDoc().getJavadoc() = j\nselect e, \"Enum Javadoc: \" + j.toString()\n",
+  "text": "# 获取enum\n\n获取enum\nGet the javadoc comment of enum\nTARGET=enum Target\n\n/**\n * @id java/metaop/314\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom EnumType e, Javadoc j\nwhere e.getDoc().getJavadoc() = j\nselect e, \"Enum Javadoc: \" + j.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_314",
+    "name": "获取enum",
+    "description": "获取enum\nGet the javadoc comment of enum\nTARGET=enum Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_314.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_92b8a7f0612842c8eaed858c063449810c6ff88f339ed6b31c6d0ad76912bf8f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_314",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cab56b7248b607065ca9c0ca44150ebeeebb27bc3fc8390066bb25a557aedfcf"
+  },
+  "collection": "codeql_java_metaops"
+}

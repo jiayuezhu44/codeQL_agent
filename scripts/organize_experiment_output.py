@@ -52,7 +52,8 @@ def plan():
   add(g['mode'],cs,model,stamp,True,len(g['directories'])>1)
  for mode in ['rag_atomic_no_metaop_mcp','rag_whole_no_metaop_mcp']:
   cs=[c for c in old['cases'] if c['mode']==mode]
-  label='gpt-5.6-luna_13examples_and_gpt-6-luna_7examples' if mode.startswith('rag_atomic') else 'gpt-6-luna'
+  counts=Counter(c['model'] for c in cs)
+  label=next(iter(counts)) if len(counts)==1 else '_and_'.join(f'{model}_{count}examples' for model,count in sorted(counts.items()))
   stamp=max(c['batch'].rsplit('_',2)[-2]+'_'+c['batch'].rsplit('_',2)[-1] for c in cs)
   add(mode,cs,label,stamp,False,len({c['batch'] for c in cs})>1)
  moves=[]
@@ -121,8 +122,8 @@ def apply(p):
 四个实验组分别放在同名目录下，模型和批次写在下一层目录名中。
 primary=true为当前十组汇总采用的版本；其他保留版本只用于模型对比，不重复合计。
 
-Atomic无MetaOp MCP没有完整20条纯6-luna运行。历史可比较版本为前13条5.6-luna加后7条6-luna，目录名明确标为混合模型。单独7条的原始批次保存在history。
-Whole无MetaOp MCP同时保留最新完整20条5.6-luna和6-luna版本。
+历史快照的模型标签由原始记录自动统计，混合模型运行分别标注各模型的任务数量。
+历史版本保留实际模型信息，不将旧实验重新标记为当前默认模型。
 Atomic MCP、Whole MCP仅有完整5.6-luna版本。
 
 合并目录的每条规则原始文件逐字节校验一致。summary.json按选中的20条原始记录合并，记录内/app容器路径仍保留原样。整理来源.json列出原批次；原分批和中断文件都保留在history。

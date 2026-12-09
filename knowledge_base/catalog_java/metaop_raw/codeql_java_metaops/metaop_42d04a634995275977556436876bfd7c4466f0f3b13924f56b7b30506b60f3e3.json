@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_42d04a634995275977556436876bfd7c4466f0f3b13924f56b7b30506b60f3e3",
+  "raw_text": "/**\n * @name Enum constant with constructor arguments\n * @description Finds enum constants declared with one or more arguments.\n * @kind problem\n * @id java_metaop_320\n */\n\nimport java\n\nfrom EnumConstant constant, Argument argument\nwhere argument = constant.getInitializer().getAChildExpr*()\nselect constant, \"Enum constant supplies a constructor argument.\"\n",
+  "text": "# 获取一个argument的enum constant\n\n获取一个argument的enum constant\nGet an argument of enum constant\nTARGET=enum constant A\n\n/**\n * @name Enum constant with constructor arguments\n * @description Finds enum constants declared with one or more arguments.\n * @kind problem\n * @id java_metaop_320\n */\n\nimport java\n\nfrom EnumConstant constant, Argument argument\nwhere argument = constant.getInitializer().getAChildExpr*()\nselect constant, \"Enum constant supplies a constructor argument.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_320",
+    "name": "获取一个argument的enum constant",
+    "description": "获取一个argument的enum constant\nGet an argument of enum constant\nTARGET=enum constant A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_320.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_42d04a634995275977556436876bfd7c4466f0f3b13924f56b7b30506b60f3e3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_320",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d184d79bf2d8e94bab684636449a9832674d1c49874cbe118d3c271e6d965c85"
+  },
+  "collection": "codeql_java_metaops"
+}

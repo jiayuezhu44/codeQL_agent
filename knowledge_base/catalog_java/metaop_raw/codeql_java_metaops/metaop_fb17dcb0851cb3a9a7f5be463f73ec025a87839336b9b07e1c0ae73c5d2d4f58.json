@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fb17dcb0851cb3a9a7f5be463f73ec025a87839336b9b07e1c0ae73c5d2d4f58",
+  "raw_text": "/**\n * @name Boolean array declaration\n * @description Reports declarations of arrays whose component type is primitive boolean.\n * @kind problem\n * @id java_metaop_327\n */\nimport java\n\nfrom Field f, Array a\nwhere f.getType() = a and a.getComponentType() instanceof BooleanType\nselect f, \"Boolean array declaration\"\n",
+  "text": "# 判断数组为boolean 类型\n\n判断数组为boolean 类型\nCheck whether the array is boolean type\nTARGET=array target\n\n/**\n * @name Boolean array declaration\n * @description Reports declarations of arrays whose component type is primitive boolean.\n * @kind problem\n * @id java_metaop_327\n */\nimport java\n\nfrom Field f, Array a\nwhere f.getType() = a and a.getComponentType() instanceof BooleanType\nselect f, \"Boolean array declaration\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_327",
+    "name": "判断数组为boolean 类型",
+    "description": "判断数组为boolean 类型\nCheck whether the array is boolean type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_327.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fb17dcb0851cb3a9a7f5be463f73ec025a87839336b9b07e1c0ae73c5d2d4f58",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_327",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "81d730d713313e5e7bfb1d493f407b2762466bbdc709e258ff345e939d447393"
+  },
+  "collection": "codeql_java_metaops"
+}

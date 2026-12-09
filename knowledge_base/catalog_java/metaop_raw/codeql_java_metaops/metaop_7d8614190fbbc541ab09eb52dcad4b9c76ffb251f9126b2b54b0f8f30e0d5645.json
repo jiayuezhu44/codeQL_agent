@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7d8614190fbbc541ab09eb52dcad4b9c76ffb251f9126b2b54b0f8f30e0d5645",
+  "raw_text": "/**\n * @name Interprocedural return-to-call flow\n * @description Detects calls whose result may carry an argument through a callee parameter and return.\n * @kind problem\n * @id java_metaop_496\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule ReturnToCallConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asParameter() = p)\n  }\n  predicate isSink(DataFlow::Node sink) {\n    exists(ReturnStmt ret | sink.asExpr() = ret.getExpr())\n  }\n}\nmodule ReturnToCallFlow = DataFlow::Global<ReturnToCallConfig>;\n\nfrom Call call, Method m, Parameter p, DataFlow::Node source, DataFlow::Node sink\nwhere\n  call.getCallee() = m and p.getCallable() = m and\n  source.asParameter() = p and ReturnToCallFlow::flow(source, sink) and\n  exists(ReturnStmt ret |\n    sink.asExpr() = ret.getExpr() and ret.getEnclosingCallable() = m\n  )\nselect call, \"The result of this call may carry an argument through the callee's return value.\"\n",
+  "text": "# 判断返回值是否跨过程流回调用点\n\n判断返回值是否跨过程流回调用点\nCheck interprocedural return-to-call flow\nTARGET=parameter p -> return -> call result out\n\n/**\n * @name Interprocedural return-to-call flow\n * @description Detects calls whose result may carry an argument through a callee parameter and return.\n * @kind problem\n * @id java_metaop_496\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule ReturnToCallConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asParameter() = p)\n  }\n  predicate isSink(DataFlow::Node sink) {\n    exists(ReturnStmt ret | sink.asExpr() = ret.getExpr())\n  }\n}\nmodule ReturnToCallFlow = DataFlow::Global<ReturnToCallConfig>;\n\nfrom Call call, Method m, Parameter p, DataFlow::Node source, DataFlow::Node sink\nwhere\n  call.getCallee() = m and p.getCallable() = m and\n  source.asParameter() = p and ReturnToCallFlow::flow(source, sink) and\n  exists(ReturnStmt ret |\n    sink.asExpr() = ret.getExpr() and ret.getEnclosingCallable() = m\n  )\nselect call, \"The result of this call may carry an argument through the callee's return value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_496",
+    "name": "判断返回值是否跨过程流回调用点",
+    "description": "判断返回值是否跨过程流回调用点\nCheck interprocedural return-to-call flow\nTARGET=parameter p -> return -> call result out",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_496.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7d8614190fbbc541ab09eb52dcad4b9c76ffb251f9126b2b54b0f8f30e0d5645",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_496",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "74758536277cd70a933096665e6c75456443c01b94ce055f851b0d47ef3627e3"
+  },
+  "collection": "codeql_java_metaops"
+}

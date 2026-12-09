@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d712c4da8f2d13fe801746d6b8a955ca2b0f2894d117701e7e1360b7f3e52354",
+  "raw_text": "/**\n * @name Get a declared thrown exception type\n * @description Reports each exception type explicitly declared by a callable.\n * @kind problem\n * @id java_metaop_543\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Callable c, Exception exception\nwhere exception = c.getAnException()\nselect exception, \"Declared exception type of callable \" + c.getName()\n\n",
+  "text": "# 获取 callable 声明抛出的异常类型\n\n获取 callable 声明抛出的异常类型\nGet a declared thrown exception type\nTARGET=target throws IOException\n\n/**\n * @name Get a declared thrown exception type\n * @description Reports each exception type explicitly declared by a callable.\n * @kind problem\n * @id java_metaop_543\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Callable c, Exception exception\nwhere exception = c.getAnException()\nselect exception, \"Declared exception type of callable \" + c.getName()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_543",
+    "name": "获取 callable 声明抛出的异常类型",
+    "description": "获取 callable 声明抛出的异常类型\nGet a declared thrown exception type\nTARGET=target throws IOException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_543.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d712c4da8f2d13fe801746d6b8a955ca2b0f2894d117701e7e1360b7f3e52354",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_543",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9467b530a2b9397f1a958ca38b68b6611035ffe5f9a8066d2b0a8e724c0f178f"
+  },
+  "collection": "codeql_java_metaops"
+}

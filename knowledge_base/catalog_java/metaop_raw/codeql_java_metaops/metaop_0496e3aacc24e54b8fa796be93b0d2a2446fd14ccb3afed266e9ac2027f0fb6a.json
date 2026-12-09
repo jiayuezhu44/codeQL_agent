@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0496e3aacc24e54b8fa796be93b0d2a2446fd14ccb3afed266e9ac2027f0fb6a",
+  "raw_text": "/**\n * @name Array variable access\n * @description Reports variable accesses whose resolved type is an array.\n * @kind problem\n * @id java_metaop_186\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getType() instanceof Array\nselect access, \"Variable access has array type.\"\n\n",
+  "text": "# 判断被访问变量为数组类型\n\n判断被访问变量为数组类型\nCheck whether the accessed variable is array type\nTARGET=variable access target\n\n/**\n * @name Array variable access\n * @description Reports variable accesses whose resolved type is an array.\n * @kind problem\n * @id java_metaop_186\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getType() instanceof Array\nselect access, \"Variable access has array type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_186",
+    "name": "判断被访问变量为数组类型",
+    "description": "判断被访问变量为数组类型\nCheck whether the accessed variable is array type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_186.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0496e3aacc24e54b8fa796be93b0d2a2446fd14ccb3afed266e9ac2027f0fb6a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_186",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "07823ceff7ddfdb1a648c7b15f5e9153aa3099bb6321ae745835608c7a395375"
+  },
+  "collection": "codeql_java_metaops"
+}

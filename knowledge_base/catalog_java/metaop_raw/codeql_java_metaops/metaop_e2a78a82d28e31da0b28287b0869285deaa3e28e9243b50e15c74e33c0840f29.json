@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e2a78a82d28e31da0b28287b0869285deaa3e28e9243b50e15c74e33c0840f29",
+  "raw_text": "/**\n * @name Primitive value preserved through boxing and unboxing\n * @description Detects a primitive value that flows through a corresponding boxed local variable and back into a primitive local variable.\n * @kind problem\n * @problem.severity warning\n * @precision medium\n * @id java/metaop-486\n */\n\nimport java\n\nfrom\n  LocalVariableDeclExpr sourceDecl, LocalVariableDeclExpr boxedDecl,\n  LocalVariableDeclExpr destinationDecl, Expr sourceRead, Expr boxedRead\nwhere\n  sourceDecl.getType() instanceof PrimitiveType and\n  boxedDecl.getType() instanceof BoxedType and\n  destinationDecl.getType() instanceof PrimitiveType and\n  boxedDecl.getType().(BoxedType).getPrimitiveType() = sourceDecl.getType() and\n  destinationDecl.getType() = sourceDecl.getType() and\n  sourceRead = sourceDecl.getAnAccess() and\n  sourceRead instanceof VarRead and\n  boxedRead = boxedDecl.getAnAccess() and\n  boxedRead instanceof VarRead and\n  boxedDecl.getInit() = sourceRead and\n  destinationDecl.getInit() = boxedRead and\n  sourceRead.getType() = sourceDecl.getType() and\n  boxedRead.getType() = boxedDecl.getType() and\n  destinationDecl.getInit().getType() = boxedDecl.getType()\nselect destinationDecl,\n  \"Primitive value flows through boxing in '\" + boxedDecl.getName() +\n    \"' and unboxing into this destination.\"\n",
+  "text": "# 判断值是否通过装箱/拆箱传播\n\n判断值是否通过装箱/拆箱传播\nCheck value flow through boxing/unboxing\nTARGET=value x preserved through boxing/unboxing\n\n/**\n * @name Primitive value preserved through boxing and unboxing\n * @description Detects a primitive value that flows through a corresponding boxed local variable and back into a primitive local variable.\n * @kind problem\n * @problem.severity warning\n * @precision medium\n * @id java/metaop-486\n */\n\nimport java\n\nfrom\n  LocalVariableDeclExpr sourceDecl, LocalVariableDeclExpr boxedDecl,\n  LocalVariableDeclExpr destinationDecl, Expr sourceRead, Expr boxedRead\nwhere\n  sourceDecl.getType() instanceof PrimitiveType and\n  boxedDecl.getType() instanceof BoxedType and\n  destinationDecl.getType() instanceof PrimitiveType and\n  boxedDecl.getType().(BoxedType).getPrimitiveType() = sourceDecl.getType() and\n  destinationDecl.getType() = sourceDecl.getType() and\n  sourceRead = sourceDecl.getAnAccess() and\n  sourceRead instanceof VarRead and\n  boxedRead = boxedDecl.getAnAccess() and\n  boxedRead instanceof VarRead and\n  boxedDecl.getInit() = sourceRead and\n  destinationDecl.getInit() = boxedRead and\n  sourceRead.getType() = sourceDecl.getType() and\n  boxedRead.getType() = boxedDecl.getType() and\n  destinationDecl.getInit().getType() = boxedDecl.getType()\nselect destinationDecl,\n  \"Primitive value flows through boxing in '\" + boxedDecl.getName() +\n    \"' and unboxing into this destination.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_486",
+    "name": "判断值是否通过装箱/拆箱传播",
+    "description": "判断值是否通过装箱/拆箱传播\nCheck value flow through boxing/unboxing\nTARGET=value x preserved through boxing/unboxing",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_486.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e2a78a82d28e31da0b28287b0869285deaa3e28e9243b50e15c74e33c0840f29",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_486",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a306ba8f21d41c7313ad38852a22f5bfa5cf970c3b7917cc64b35aaba24933e0"
+  },
+  "collection": "codeql_java_metaops"
+}

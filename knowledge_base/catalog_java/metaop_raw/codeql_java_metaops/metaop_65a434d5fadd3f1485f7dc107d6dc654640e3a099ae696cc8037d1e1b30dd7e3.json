@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_65a434d5fadd3f1485f7dc107d6dc654640e3a099ae696cc8037d1e1b30dd7e3",
+  "raw_text": "/**\n * @name Check one-step local flow\n * @description Reports a read reached in one local flow step from a local initializer.\n * @kind problem\n * @id java_metaop_467\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDeclExpr sourceDecl, LocalVariableDeclExpr sinkDecl,\n     Expr initializer, VarAccess read, DataFlow::Node source, DataFlow::Node sink\nwhere\n  sourceDecl != sinkDecl and\n  initializer = sourceDecl.getInit() and\n  sinkDecl.getInit() = read and\n  read instanceof VarRead and\n  source = DataFlow::exprNode(initializer) and\n  sink = DataFlow::exprNode(read) and\n  DataFlow::localFlowStep(source, sink)\nselect read, \"This value flows here in one local step.\"\n",
+  "text": "# 判断两个节点是否存在一步局部数据流\n\n判断两个节点是否存在一步局部数据流\nCheck one-step local data flow\nTARGET=one-step local flow x initializer -> x read in y=x\n\n/**\n * @name Check one-step local flow\n * @description Reports a read reached in one local flow step from a local initializer.\n * @kind problem\n * @id java_metaop_467\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDeclExpr sourceDecl, LocalVariableDeclExpr sinkDecl,\n     Expr initializer, VarAccess read, DataFlow::Node source, DataFlow::Node sink\nwhere\n  sourceDecl != sinkDecl and\n  initializer = sourceDecl.getInit() and\n  sinkDecl.getInit() = read and\n  read instanceof VarRead and\n  source = DataFlow::exprNode(initializer) and\n  sink = DataFlow::exprNode(read) and\n  DataFlow::localFlowStep(source, sink)\nselect read, \"This value flows here in one local step.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_467",
+    "name": "判断两个节点是否存在一步局部数据流",
+    "description": "判断两个节点是否存在一步局部数据流\nCheck one-step local data flow\nTARGET=one-step local flow x initializer -> x read in y=x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_467.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_65a434d5fadd3f1485f7dc107d6dc654640e3a099ae696cc8037d1e1b30dd7e3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_467",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e9b9f5bafa05b64b205c4d2454f279e7be4567ec82763ef489eeb8d36c9ef0fd"
+  },
+  "collection": "codeql_java_metaops"
+}

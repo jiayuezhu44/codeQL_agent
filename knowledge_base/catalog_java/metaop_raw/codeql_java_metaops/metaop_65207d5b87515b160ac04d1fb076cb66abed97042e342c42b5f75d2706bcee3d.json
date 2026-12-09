@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_65207d5b87515b160ac04d1fb076cb66abed97042e342c42b5f75d2706bcee3d",
+  "raw_text": "/**\n * @id java_metaop_274\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom LocalVariableDecl v, ClassInstanceExpr e\nwhere\n  e = v.getInitializer() and\n  e.getTypeName().getType() instanceof RefType and\n  e.getTypeName().getType().(RefType).hasQualifiedName(\"java.lang\", \"String\")\nselect e, \"Object of type java.lang.String is created here.\"\n",
+  "text": "# 获取类型：object created被constructor call\n\n获取类型：object created被constructor call\nGet the type of object created by constructor call\nTARGET=局部变量 x 初始化中的 new 表达式；构造类型为 java.lang.String\n\n/**\n * @id java_metaop_274\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom LocalVariableDecl v, ClassInstanceExpr e\nwhere\n  e = v.getInitializer() and\n  e.getTypeName().getType() instanceof RefType and\n  e.getTypeName().getType().(RefType).hasQualifiedName(\"java.lang\", \"String\")\nselect e, \"Object of type java.lang.String is created here.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_274",
+    "name": "获取类型：object created被constructor call",
+    "description": "获取类型：object created被constructor call\nGet the type of object created by constructor call\nTARGET=局部变量 x 初始化中的 new 表达式；构造类型为 java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_274.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_65207d5b87515b160ac04d1fb076cb66abed97042e342c42b5f75d2706bcee3d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_274",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "65bdd22bdb1777845942dfe665ff1fc107897ee0ad3010879316842932968262"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_79679dd8fe6192aaa44701f21e6bc7b3d1f07c90f786f5d41ab1485b7ac8f1ab",
+  "raw_text": "/**\n * @name Get condition of ternary expression\n * @description Reports the reference to a in the condition of a ternary expression.\n * @kind problem\n * @id java/metaop-286\n * @problem.severity recommendation\n */\nimport java\n\nfrom ConditionalExpr ternary, VarRead condition\nwhere condition = ternary.getCondition() and condition.getVariable().getName() = \"a\"\nselect condition, \"Ternary condition reference a\"\n",
+  "text": "# 获取条件：三元表达式\n\n获取条件：三元表达式\nGet the condition of ternary expression\nTARGET=三元条件引用; 断言返回值/关系=a\n\n/**\n * @name Get condition of ternary expression\n * @description Reports the reference to a in the condition of a ternary expression.\n * @kind problem\n * @id java/metaop-286\n * @problem.severity recommendation\n */\nimport java\n\nfrom ConditionalExpr ternary, VarRead condition\nwhere condition = ternary.getCondition() and condition.getVariable().getName() = \"a\"\nselect condition, \"Ternary condition reference a\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_286",
+    "name": "获取条件：三元表达式",
+    "description": "获取条件：三元表达式\nGet the condition of ternary expression\nTARGET=三元条件引用; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_286.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_79679dd8fe6192aaa44701f21e6bc7b3d1f07c90f786f5d41ab1485b7ac8f1ab",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_286",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7edac30b53af5f1fda78c9b72e1abfa858a33e0f41795c8624a5625751f8495b"
+  },
+  "collection": "codeql_java_metaops"
+}

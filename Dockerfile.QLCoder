@@ -1,0 +1,5 @@
+# Reuse the current project image; QLCoder's original evaluator requires pandas.
+FROM codeql_agent-app:latest
+USER root
+RUN /opt/venv/bin/pip install --no-cache-dir pandas==2.2.3
+USER appuser

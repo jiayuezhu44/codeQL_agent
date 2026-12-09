@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6400f4d6fb3894b08301217cd094aca3352e014c6a93eafcb3d488e6087ecc4a",
+  "raw_text": "/**\n * @name Get one direct callee of a method\n * @description Reports each resolved method called directly from a method body.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-361\n */\n\nimport java\n\nfrom MethodCall call, Method callee\nwhere callee = call.getMethod()\nselect callee, \"Direct callee of a method.\"\n\n",
+  "text": "# 获取方法的一个直接 callee\n\n获取方法的一个直接 callee\nGet one direct callee of a method\nTARGET=direct callee of a = b\n\n/**\n * @name Get one direct callee of a method\n * @description Reports each resolved method called directly from a method body.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-361\n */\n\nimport java\n\nfrom MethodCall call, Method callee\nwhere callee = call.getMethod()\nselect callee, \"Direct callee of a method.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_361",
+    "name": "获取方法的一个直接 callee",
+    "description": "获取方法的一个直接 callee\nGet one direct callee of a method\nTARGET=direct callee of a = b",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_361.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6400f4d6fb3894b08301217cd094aca3352e014c6a93eafcb3d488e6087ecc4a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_361",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "941de650305208f86394d49b25c572a6a858cc04c7003f713d92aeab303b7f45"
+  },
+  "collection": "codeql_java_metaops"
+}

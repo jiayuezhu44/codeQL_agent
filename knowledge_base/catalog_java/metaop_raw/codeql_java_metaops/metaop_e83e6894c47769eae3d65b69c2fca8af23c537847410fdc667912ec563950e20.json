@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e83e6894c47769eae3d65b69c2fca8af23c537847410fdc667912ec563950e20",
+  "raw_text": "/**\n * @name Access to short variables\n * @description Reports accesses to variables declared with primitive type short.\n * @kind problem\n * @id java_metaop_179\n */\nimport java\n\nfrom VarAccess access\nwhere access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).hasName(\"short\")\nselect access, \"Access to a short variable.\"\n",
+  "text": "# 判断被访问变量为short 类型\n\n判断被访问变量为short 类型\nCheck whether the accessed variable is short type\nTARGET=variable access target\n\n/**\n * @name Access to short variables\n * @description Reports accesses to variables declared with primitive type short.\n * @kind problem\n * @id java_metaop_179\n */\nimport java\n\nfrom VarAccess access\nwhere access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).hasName(\"short\")\nselect access, \"Access to a short variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_179",
+    "name": "判断被访问变量为short 类型",
+    "description": "判断被访问变量为short 类型\nCheck whether the accessed variable is short type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_179.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e83e6894c47769eae3d65b69c2fca8af23c537847410fdc667912ec563950e20",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_179",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f82358a8bdc63f3cdd82a0a06693212df523467622f203cdedefd0df8873f1ba"
+  },
+  "collection": "codeql_java_metaops"
+}

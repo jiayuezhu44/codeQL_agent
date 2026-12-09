@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a126d39401917638304cc167c2d3d10dc3f10eba4c0d3c40339b9a758b10b488",
+  "raw_text": "/**\n * @id java_metaop_281\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom AddExpr expr\nselect expr, \"Binary expression using the + operator.\"\n",
+  "text": "# 判断operator中的二元表达式为x\n\n判断operator中的二元表达式为x\nCheck whether the operator in infix expression is x\nTARGET=二元运算符; 断言返回值/关系=+\n\n/**\n * @id java_metaop_281\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom AddExpr expr\nselect expr, \"Binary expression using the + operator.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_281",
+    "name": "判断operator中的二元表达式为x",
+    "description": "判断operator中的二元表达式为x\nCheck whether the operator in infix expression is x\nTARGET=二元运算符; 断言返回值/关系=+",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_281.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a126d39401917638304cc167c2d3d10dc3f10eba4c0d3c40339b9a758b10b488",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_281",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "00942a62e86f920037d3c174b7c155d1677e54068bef67847f63b4833ce7a4b0"
+  },
+  "collection": "codeql_java_metaops"
+}

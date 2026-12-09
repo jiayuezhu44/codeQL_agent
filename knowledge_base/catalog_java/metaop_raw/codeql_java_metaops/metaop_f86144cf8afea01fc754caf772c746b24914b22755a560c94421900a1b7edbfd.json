@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f86144cf8afea01fc754caf772c746b24914b22755a560c94421900a1b7edbfd",
+  "raw_text": "/**\n * @id java_metaop_409\n * @name Finally executes on exceptional path\n * @description Check finally execution on a path\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom TryStmt t, BlockStmt f, ThrowStmt th\nwhere\n  f = t.getFinally() and\n  th.getEnclosingStmt*() = t\nselect f, \"Finally block executes when this try statement throws.\"\n",
+  "text": "# 判断 finally 是否位于给定控制流路径上\n\n判断 finally 是否位于给定控制流路径上\nCheck finally execution on a path\nTARGET=finally node f=1 on exceptional path\n\n/**\n * @id java_metaop_409\n * @name Finally executes on exceptional path\n * @description Check finally execution on a path\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom TryStmt t, BlockStmt f, ThrowStmt th\nwhere\n  f = t.getFinally() and\n  th.getEnclosingStmt*() = t\nselect f, \"Finally block executes when this try statement throws.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_409",
+    "name": "判断 finally 是否位于给定控制流路径上",
+    "description": "判断 finally 是否位于给定控制流路径上\nCheck finally execution on a path\nTARGET=finally node f=1 on exceptional path",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_409.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f86144cf8afea01fc754caf772c746b24914b22755a560c94421900a1b7edbfd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_409",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6f3c9d6cc268583fb376ed3a513f8ae5b617533530122daf2c7e78a2c0aa5be8"
+  },
+  "collection": "codeql_java_metaops"
+}

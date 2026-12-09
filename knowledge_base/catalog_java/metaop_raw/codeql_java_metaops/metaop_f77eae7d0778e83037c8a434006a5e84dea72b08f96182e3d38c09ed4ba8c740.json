@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f77eae7d0778e83037c8a434006a5e84dea72b08f96182e3d38c09ed4ba8c740",
+  "raw_text": "/**\n * @name Field initialized to literal\n * @description Checks whether the field is initialized to a literal value.\n * @kind problem\n * @id java/field-initialized-to-literal\n * @problem.severity recommendation\n */\nimport java\n\nfrom Field f\nwhere f.getName() = \"target\" and f.getInitializer() instanceof Literal\nselect f, \"Field is initialized to a literal value.\"\n",
+  "text": "# 判断字段为initialized到字面量 value\n\n判断字段为initialized到字面量 value\nCheck whether the field is initialized to literal value\nTARGET=field target\n\n/**\n * @name Field initialized to literal\n * @description Checks whether the field is initialized to a literal value.\n * @kind problem\n * @id java/field-initialized-to-literal\n * @problem.severity recommendation\n */\nimport java\n\nfrom Field f\nwhere f.getName() = \"target\" and f.getInitializer() instanceof Literal\nselect f, \"Field is initialized to a literal value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_143",
+    "name": "判断字段为initialized到字面量 value",
+    "description": "判断字段为initialized到字面量 value\nCheck whether the field is initialized to literal value\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_143.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f77eae7d0778e83037c8a434006a5e84dea72b08f96182e3d38c09ed4ba8c740",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_143",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "926002451a9c39b7e1fccae1cabcf803e0289f801f3b7e7de25d130ec25f6fe7"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1f65873b329cef6aecbbadaa3c8c51533d0d44ea7c7055b77068d35cf198b0a6",
+  "raw_text": "/**\n * @name Argument has target class type\n * @description Checks whether an invocation argument has class type Widget.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_236\n */\n\nimport java\n\nfrom Argument arg, RefType t\nwhere\n  arg.getType() = t and\n  t.hasQualifiedName(\"\", \"Widget\")\nselect arg, \"Argument has type Widget.\"\n",
+  "text": "# 判断argument为x 类 type\n\n判断argument为x 类 type\nCheck whether the argument is x class type\nTARGET=argument\n\n/**\n * @name Argument has target class type\n * @description Checks whether an invocation argument has class type Widget.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_236\n */\n\nimport java\n\nfrom Argument arg, RefType t\nwhere\n  arg.getType() = t and\n  t.hasQualifiedName(\"\", \"Widget\")\nselect arg, \"Argument has type Widget.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_236",
+    "name": "判断argument为x 类 type",
+    "description": "判断argument为x 类 type\nCheck whether the argument is x class type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_236.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1f65873b329cef6aecbbadaa3c8c51533d0d44ea7c7055b77068d35cf198b0a6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_236",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "85baf1843ae0362662fbaf8c4bca0aaac1b6a33aae2ff189b4c36d6046820c9b"
+  },
+  "collection": "codeql_java_metaops"
+}

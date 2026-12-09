@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7af618f217e85c028385cadb5650335bba6b0e564fc1b35823d4eff25f2f48e9",
+  "raw_text": "/**\n * @name Protected method\n * @description Check whether the method is protected.\n * @kind problem\n * @problem.severity recommendation\n * @id java/protected-method\n */\n\nimport java\n\nfrom Method method\nwhere method.isProtected()\nselect method, \"This method is protected.\"\n\n",
+  "text": "# 判断方法是否为 protected\n\n判断方法是否为 protected\nCheck whether the method is protected\nTARGET=method target\n\n/**\n * @name Protected method\n * @description Check whether the method is protected.\n * @kind problem\n * @problem.severity recommendation\n * @id java/protected-method\n */\n\nimport java\n\nfrom Method method\nwhere method.isProtected()\nselect method, \"This method is protected.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_044",
+    "name": "判断方法是否为 protected",
+    "description": "判断方法是否为 protected\nCheck whether the method is protected\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_044.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7af618f217e85c028385cadb5650335bba6b0e564fc1b35823d4eff25f2f48e9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_044",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cf3587ed3f51b9386246fc3fcfe531f2be4c45f44400734a5a241531ad06c1e7"
+  },
+  "collection": "codeql_java_metaops"
+}

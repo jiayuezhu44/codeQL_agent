@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e2ca2314dcc8dca9fe5d740396a5fb33723bc478b11045ef5fd9feb66985804c",
+  "raw_text": "/**\n * @name Double argument\n * @description Checks whether an argument has primitive double type.\n * @kind problem\n * @id java/double-argument\n * @problem.severity warning\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof PrimitiveType and\n  arg.getType().(PrimitiveType).getName() = \"double\"\nselect arg, \"Argument has primitive double type.\"\n",
+  "text": "# 判断argument为double 类型\n\n判断argument为double 类型\nCheck whether the argument is double type\nTARGET=argument\n\n/**\n * @name Double argument\n * @description Checks whether an argument has primitive double type.\n * @kind problem\n * @id java/double-argument\n * @problem.severity warning\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof PrimitiveType and\n  arg.getType().(PrimitiveType).getName() = \"double\"\nselect arg, \"Argument has primitive double type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_234",
+    "name": "判断argument为double 类型",
+    "description": "判断argument为double 类型\nCheck whether the argument is double type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_234.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e2ca2314dcc8dca9fe5d740396a5fb33723bc478b11045ef5fd9feb66985804c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_234",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "51d20abbd3c77fc827573fdff193f8123d69015baf19ca13e777f8002c373bad"
+  },
+  "collection": "codeql_java_metaops"
+}

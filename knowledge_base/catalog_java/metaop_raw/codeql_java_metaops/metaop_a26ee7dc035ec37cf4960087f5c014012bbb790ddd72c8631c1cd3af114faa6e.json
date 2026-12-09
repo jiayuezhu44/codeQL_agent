@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a26ee7dc035ec37cf4960087f5c014012bbb790ddd72c8631c1cd3af114faa6e",
+  "raw_text": "/**\n * @name Local variable named target\n * @description Reports local variable declarations whose name is exactly target.\n * @kind problem\n * @id java_metaop_147\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl\nwhere decl.getName() = \"target\"\nselect decl, decl.getName()\n",
+  "text": "# 获取局部变量名称\n\n获取局部变量名称\nGet the name of local variable\nTARGET=唯一局部变量名称; 断言返回值/关系=target\n\n/**\n * @name Local variable named target\n * @description Reports local variable declarations whose name is exactly target.\n * @kind problem\n * @id java_metaop_147\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl\nwhere decl.getName() = \"target\"\nselect decl, decl.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_147",
+    "name": "获取局部变量名称",
+    "description": "获取局部变量名称\nGet the name of local variable\nTARGET=唯一局部变量名称; 断言返回值/关系=target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_147.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a26ee7dc035ec37cf4960087f5c014012bbb790ddd72c8631c1cd3af114faa6e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_147",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "30cd47035219e06157b22b081ea57126969b186dfcefe2f1f6f852a94e20c3f0"
+  },
+  "collection": "codeql_java_metaops"
+}

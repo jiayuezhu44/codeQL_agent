@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a3cc56d7dd48cecb49845a3a66e2c6c98f531fc1ece75ed1738ca96db68d7329",
+  "raw_text": "/**\n * @name Access to a local variable\n * @description Reports accesses that resolve to local variables.\n * @kind problem\n * @id java/metaop-193\n * @problem.severity recommendation\n */\nimport java\n\nfrom VarAccess access, LocalVariableDecl variable\nwhere access.getVariable() = variable\nselect access, \"Access to local variable\"\n",
+  "text": "# 判断被访问变量为a 局部变量\n\n判断被访问变量为a 局部变量\nCheck whether the accessed variable is a local variable\nTARGET=access target\n\n/**\n * @name Access to a local variable\n * @description Reports accesses that resolve to local variables.\n * @kind problem\n * @id java/metaop-193\n * @problem.severity recommendation\n */\nimport java\n\nfrom VarAccess access, LocalVariableDecl variable\nwhere access.getVariable() = variable\nselect access, \"Access to local variable\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_193",
+    "name": "判断被访问变量为a 局部变量",
+    "description": "判断被访问变量为a 局部变量\nCheck whether the accessed variable is a local variable\nTARGET=access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_193.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a3cc56d7dd48cecb49845a3a66e2c6c98f531fc1ece75ed1738ca96db68d7329",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_193",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2ad966a9e94b4a1b53700d933c149ef0b516a757100c33ba3ac035e3f58be077"
+  },
+  "collection": "codeql_java_metaops"
+}

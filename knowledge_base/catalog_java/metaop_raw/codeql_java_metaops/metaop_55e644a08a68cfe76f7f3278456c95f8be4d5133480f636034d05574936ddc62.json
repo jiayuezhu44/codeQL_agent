@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_55e644a08a68cfe76f7f3278456c95f8be4d5133480f636034d05574936ddc62",
+  "raw_text": "/**\n * @name Define taint barrier-out\n * @description Matches the result of C.sanitize as a taint barrier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop/541\n */\n\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\npredicate isBarrierOut(Expr node) {\n  exists(MethodCall call |\n    node = call and\n    call.getMethod().hasName(\"sanitize\") and\n    call.getMethod().getDeclaringType().hasName(\"C\")\n  )\n}\n\nfrom Expr node\nwhere isBarrierOut(node)\nselect node, \"Taint barrier-out.\"\n",
+  "text": "# 定义只阻止污点流出的 barrier\n\n定义只阻止污点流出的 barrier\nDefine taint barrier-out\n配置契约：isBarrierOut(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @name Define taint barrier-out\n * @description Matches the result of C.sanitize as a taint barrier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop/541\n */\n\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\npredicate isBarrierOut(Expr node) {\n  exists(MethodCall call |\n    node = call and\n    call.getMethod().hasName(\"sanitize\") and\n    call.getMethod().getDeclaringType().hasName(\"C\")\n  )\n}\n\nfrom Expr node\nwhere isBarrierOut(node)\nselect node, \"Taint barrier-out.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_541",
+    "name": "定义只阻止污点流出的 barrier",
+    "description": "定义只阻止污点流出的 barrier\nDefine taint barrier-out\n配置契约：isBarrierOut(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_541.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_55e644a08a68cfe76f7f3278456c95f8be4d5133480f636034d05574936ddc62",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_541",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4f26fef16b8b7bb114c2300d6296b3a5434e610ff799ae85d6f92b55eb3e5b8d"
+  },
+  "collection": "codeql_java_metaops"
+}

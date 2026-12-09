@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e1f67ac8f519f150bf51d8be53a77840eeec8c6ce9945ed3fddb931c1dcda354",
+  "raw_text": "/**\n * @name Calls to enum-returning methods\n * @description Finds method calls whose resolved target declares an enum return type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-217\n */\n\nimport java\n\nfrom MethodCall call, Method target, EnumType enumType\nwhere target = call.getMethod() and enumType = target.getReturnType()\nselect call, \"Call to a method that returns an enum type.\"\n",
+  "text": "# 判断返回类型的被调用方法为enum 类型\n\n判断返回类型的被调用方法为enum 类型\nCheck whether the return type of called method is enum type\nTARGET=called method target\n\n/**\n * @name Calls to enum-returning methods\n * @description Finds method calls whose resolved target declares an enum return type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-217\n */\n\nimport java\n\nfrom MethodCall call, Method target, EnumType enumType\nwhere target = call.getMethod() and enumType = target.getReturnType()\nselect call, \"Call to a method that returns an enum type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_217",
+    "name": "判断返回类型的被调用方法为enum 类型",
+    "description": "判断返回类型的被调用方法为enum 类型\nCheck whether the return type of called method is enum type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_217.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e1f67ac8f519f150bf51d8be53a77840eeec8c6ce9945ed3fddb931c1dcda354",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_217",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f20f70bd1e520c672bc0bac922df512ea82ac610c0fefe4f81dfddc2784b62de"
+  },
+  "collection": "codeql_java_metaops"
+}

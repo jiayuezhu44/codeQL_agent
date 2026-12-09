@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c7c79998aca24e5015957561331ff085a1d5ade906addc04a7fdafe3beeb897b",
+  "raw_text": "/**\n * @name Global data flow barrier\n * @description Defines a global data-flow barrier for C.sanitize results.\n * @kind problem\n * @id java/metaop-489\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule BarrierConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { none() }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(_)\n    )\n  }\n\n  predicate isBarrier(DataFlow::Node node) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sanitize\" and\n      call.getMethod().getDeclaringType().getName() = \"C\" and\n      node.asExpr() = call\n    )\n  }\n}\n\nmodule BarrierFlow = TaintTracking::Global<BarrierConfig>;\n\nfrom DataFlow::Node node\nwhere BarrierConfig::isBarrier(node)\nselect node.asExpr(), \"C.sanitize result barrier\"\n\n",
+  "text": "# 定义全局数据流 barrier\n\n定义全局数据流 barrier\nDefine a global data-flow barrier\n配置契约：isBarrier(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @name Global data flow barrier\n * @description Defines a global data-flow barrier for C.sanitize results.\n * @kind problem\n * @id java/metaop-489\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule BarrierConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { none() }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(_)\n    )\n  }\n\n  predicate isBarrier(DataFlow::Node node) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sanitize\" and\n      call.getMethod().getDeclaringType().getName() = \"C\" and\n      node.asExpr() = call\n    )\n  }\n}\n\nmodule BarrierFlow = TaintTracking::Global<BarrierConfig>;\n\nfrom DataFlow::Node node\nwhere BarrierConfig::isBarrier(node)\nselect node.asExpr(), \"C.sanitize result barrier\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_489",
+    "name": "定义全局数据流 barrier",
+    "description": "定义全局数据流 barrier\nDefine a global data-flow barrier\n配置契约：isBarrier(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_489.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c7c79998aca24e5015957561331ff085a1d5ade906addc04a7fdafe3beeb897b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_489",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2d870afedec292ddc8b4651f8c34a7a271976b3b1eba238de4793a552fb1ae4b"
+  },
+  "collection": "codeql_java_metaops"
+}

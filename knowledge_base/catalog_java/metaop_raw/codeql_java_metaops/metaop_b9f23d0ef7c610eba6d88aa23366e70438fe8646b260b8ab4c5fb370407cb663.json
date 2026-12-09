@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b9f23d0ef7c610eba6d88aa23366e70438fe8646b260b8ab4c5fb370407cb663",
+  "raw_text": "/**\n * @name Field write-to-read flow reaches sink\n * @description Detects parameter values that flow through a field into a sink.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_498\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = DataFlow::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Parameter value flows to this sink.\"\n\n",
+  "text": "# 判断字段写入是否跨方法流到字段读取\n\n判断字段写入是否跨方法流到字段读取\nCheck field write-to-read across methods\nTARGET=input -> field write in set -> field read in get -> sink\n\n/**\n * @name Field write-to-read flow reaches sink\n * @description Detects parameter values that flow through a field into a sink.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_498\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = DataFlow::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Parameter value flows to this sink.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_498",
+    "name": "判断字段写入是否跨方法流到字段读取",
+    "description": "判断字段写入是否跨方法流到字段读取\nCheck field write-to-read across methods\nTARGET=input -> field write in set -> field read in get -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_498.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b9f23d0ef7c610eba6d88aa23366e70438fe8646b260b8ab4c5fb370407cb663",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_498",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6c901f308b69e6c9cfacdc6745af6f74c014fc18d46a05c7f6342b550bcb2fe3"
+  },
+  "collection": "codeql_java_metaops"
+}

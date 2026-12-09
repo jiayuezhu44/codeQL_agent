@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_36ca92aad9b0776f2699025016b821e761545c51b85e012e2cf3e216ba6dc503",
+  "raw_text": "/**\n * @name Get the operator of an infix expression\n * @description Finds Java addition expressions.\n * @kind problem\n * @id java/metaop/280\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom AddExpr expr\nselect expr, \"Addition operator\"\n",
+  "text": "# 获取操作符：二元表达式\n\n获取操作符：二元表达式\nGet the operator of infix expression\nTARGET=二元运算符; 断言返回值/关系=+\n\n/**\n * @name Get the operator of an infix expression\n * @description Finds Java addition expressions.\n * @kind problem\n * @id java/metaop/280\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom AddExpr expr\nselect expr, \"Addition operator\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_280",
+    "name": "获取操作符：二元表达式",
+    "description": "获取操作符：二元表达式\nGet the operator of infix expression\nTARGET=二元运算符; 断言返回值/关系=+",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_280.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_36ca92aad9b0776f2699025016b821e761545c51b85e012e2cf3e216ba6dc503",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_280",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "58b9bcbd3de21255de781ca2ef2b78b754f29d00b765ce43fb2697451bbbee0a"
+  },
+  "collection": "codeql_java_metaops"
+}

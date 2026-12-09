@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7b12b6d7bebcf1b5a3dbb44463b7703d436293b3eb5ced4679f96f7042e29a16",
+  "raw_text": "/**\n * @name Interface declares a superinterface\n * @description Detects interfaces that explicitly extend another interface.\n * @kind problem\n * @problem.severity recommendation\n * @id java/interface-declares-superinterface\n */\n\nimport java\n\nfrom Interface target\nwhere exists(target.getASupertype()) and\n  not target.getASupertype().hasName(\"Object\")\nselect target, \"This interface declares a superinterface.\"\n\n",
+  "text": "# 获取super 接口的接口\n\n获取super 接口的接口\nGet the super interface of interface\nTARGET=Target / Base\n\n/**\n * @name Interface declares a superinterface\n * @description Detects interfaces that explicitly extend another interface.\n * @kind problem\n * @problem.severity recommendation\n * @id java/interface-declares-superinterface\n */\n\nimport java\n\nfrom Interface target\nwhere exists(target.getASupertype()) and\n  not target.getASupertype().hasName(\"Object\")\nselect target, \"This interface declares a superinterface.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_033",
+    "name": "获取super 接口的接口",
+    "description": "获取super 接口的接口\nGet the super interface of interface\nTARGET=Target / Base",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_033.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7b12b6d7bebcf1b5a3dbb44463b7703d436293b3eb5ced4679f96f7042e29a16",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_033",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d68222d1f34cae214e933c363f1727e08eef20a8365daccff4e5df43ec0794fb"
+  },
+  "collection": "codeql_java_metaops"
+}

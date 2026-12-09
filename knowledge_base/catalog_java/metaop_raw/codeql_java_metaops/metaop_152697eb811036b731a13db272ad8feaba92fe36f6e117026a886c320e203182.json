@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_152697eb811036b731a13db272ad8feaba92fe36f6e117026a886c320e203182",
+  "raw_text": "/**\n * @name Variable access is being written\n * @description Reports variable accesses that are destinations of assignments.\n * @kind problem\n * @id java/variable-access-being-written\n * @problem.severity warning\n */\n\nimport java\n\nfrom VarAccess access\nwhere access.isVarWrite()\nselect access, \"This variable access is being written.\"\n",
+  "text": "# 判断被访问变量为being written\n\n判断被访问变量为being written\nCheck whether the accessed variable is being written\nTARGET=target access\n\n/**\n * @name Variable access is being written\n * @description Reports variable accesses that are destinations of assignments.\n * @kind problem\n * @id java/variable-access-being-written\n * @problem.severity warning\n */\n\nimport java\n\nfrom VarAccess access\nwhere access.isVarWrite()\nselect access, \"This variable access is being written.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_191",
+    "name": "判断被访问变量为being written",
+    "description": "判断被访问变量为being written\nCheck whether the accessed variable is being written\nTARGET=target access",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_191.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_152697eb811036b731a13db272ad8feaba92fe36f6e117026a886c320e203182",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_191",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8fb7cdc266da2e7c015fa670666c4de05481190f3ec7e2ad23bddaba99892ead"
+  },
+  "collection": "codeql_java_metaops"
+}

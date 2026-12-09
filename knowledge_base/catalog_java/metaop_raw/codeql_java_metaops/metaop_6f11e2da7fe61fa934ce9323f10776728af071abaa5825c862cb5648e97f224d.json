@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6f11e2da7fe61fa934ce9323f10776728af071abaa5825c862cb5648e97f224d",
+  "raw_text": "/**\n * @name Callable preserves taint\n * @description Identifies callables whose return value is influenced by a parameter.\n * @kind problem\n * @id java_metaop_534\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nimport semmle.code.java.dataflow.DataFlow\n\npredicate preservesTaint(Callable c) {\n  exists(DataFlow::ExplicitParameterNode p, ReturnStmt r |\n    p.getParameter().getCallable() = c and\n    r.getEnclosingCallable() = c and\n    TaintTracking::localTaint(p, DataFlow::exprNode(r.getExpr()))\n  )\n}\n\nfrom Callable c\nwhere preservesTaint(c)\nselect c, \"This callable returns a value influenced by one of its parameters.\"\n",
+  "text": "# 判断某 callable 是否保留污点\n\n判断某 callable 是否保留污点\nCheck whether callable preserves taint\nTARGET=callable keep preserves taint from parameter to return\n\n/**\n * @name Callable preserves taint\n * @description Identifies callables whose return value is influenced by a parameter.\n * @kind problem\n * @id java_metaop_534\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nimport semmle.code.java.dataflow.DataFlow\n\npredicate preservesTaint(Callable c) {\n  exists(DataFlow::ExplicitParameterNode p, ReturnStmt r |\n    p.getParameter().getCallable() = c and\n    r.getEnclosingCallable() = c and\n    TaintTracking::localTaint(p, DataFlow::exprNode(r.getExpr()))\n  )\n}\n\nfrom Callable c\nwhere preservesTaint(c)\nselect c, \"This callable returns a value influenced by one of its parameters.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_534",
+    "name": "判断某 callable 是否保留污点",
+    "description": "判断某 callable 是否保留污点\nCheck whether callable preserves taint\nTARGET=callable keep preserves taint from parameter to return",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_534.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6f11e2da7fe61fa934ce9323f10776728af071abaa5825c862cb5648e97f224d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_534",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a68e4fdf3f3aad4581c819888333813b43dd2fea80659dc677035cdca2ede569"
+  },
+  "collection": "codeql_java_metaops"
+}

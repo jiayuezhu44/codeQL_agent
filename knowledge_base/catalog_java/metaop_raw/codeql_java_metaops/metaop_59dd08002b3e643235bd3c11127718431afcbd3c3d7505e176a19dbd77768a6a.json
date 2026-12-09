@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_59dd08002b3e643235bd3c11127718431afcbd3c3d7505e176a19dbd77768a6a",
+  "raw_text": "/**\n * @id java_metaop_497\n * @kind problem\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom Constructor c, Parameter p, FieldWrite w, DataFlow::Node source, DataFlow::Node sink\nwhere\n  p.getCallable() = c and\n  w.getEnclosingCallable() = c and\n  w.getField().getDeclaringType() = c.getDeclaringType() and\n  w.isOwnFieldAccess() and\n  source.asParameter() = p and\n  sink.asExpr() = w.getASource() and\n  DataFlow::localFlow(source, sink)\nselect w, \"Constructor parameter value flows into this object's field.\"\n",
+  "text": "# 判断构造器参数是否流入新对象状态\n\n判断构造器参数是否流入新对象状态\nCheck constructor-argument flow into object state\nTARGET=constructor arg input -> object field b.v\n\n/**\n * @id java_metaop_497\n * @kind problem\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom Constructor c, Parameter p, FieldWrite w, DataFlow::Node source, DataFlow::Node sink\nwhere\n  p.getCallable() = c and\n  w.getEnclosingCallable() = c and\n  w.getField().getDeclaringType() = c.getDeclaringType() and\n  w.isOwnFieldAccess() and\n  source.asParameter() = p and\n  sink.asExpr() = w.getASource() and\n  DataFlow::localFlow(source, sink)\nselect w, \"Constructor parameter value flows into this object's field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_497",
+    "name": "判断构造器参数是否流入新对象状态",
+    "description": "判断构造器参数是否流入新对象状态\nCheck constructor-argument flow into object state\nTARGET=constructor arg input -> object field b.v",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_497.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_59dd08002b3e643235bd3c11127718431afcbd3c3d7505e176a19dbd77768a6a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_497",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3ac056da93ea7877671e2d3869836a924050b66e77a95442d6081516c470bab3"
+  },
+  "collection": "codeql_java_metaops"
+}

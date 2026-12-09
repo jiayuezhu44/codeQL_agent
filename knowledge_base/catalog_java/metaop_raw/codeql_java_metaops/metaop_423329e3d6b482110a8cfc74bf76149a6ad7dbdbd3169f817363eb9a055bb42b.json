@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_423329e3d6b482110a8cfc74bf76149a6ad7dbdbd3169f817363eb9a055bb42b",
+  "raw_text": "/**\n * @name Catch parameter has IllegalArgumentException type\n * @description Finds catch parameters declared with java.lang.IllegalArgumentException.\n * @kind problem\n * @id java/catch-parameter-illegal-argument-exception\n * @problem.severity warning\n */\nimport java\n\nfrom CatchClause c, LocalVariableDeclExpr parameter\nwhere parameter = c.getVariable() and\n  c.getACaughtType().hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect parameter, \"Catch parameter has type IllegalArgumentException.\"\n",
+  "text": "# 获取 catch 参数类型\n\n获取 catch 参数类型\nGet catch parameter type\nTARGET=catch parameter type = IllegalArgumentException\n\n/**\n * @name Catch parameter has IllegalArgumentException type\n * @description Finds catch parameters declared with java.lang.IllegalArgumentException.\n * @kind problem\n * @id java/catch-parameter-illegal-argument-exception\n * @problem.severity warning\n */\nimport java\n\nfrom CatchClause c, LocalVariableDeclExpr parameter\nwhere parameter = c.getVariable() and\n  c.getACaughtType().hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect parameter, \"Catch parameter has type IllegalArgumentException.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_546",
+    "name": "获取 catch 参数类型",
+    "description": "获取 catch 参数类型\nGet catch parameter type\nTARGET=catch parameter type = IllegalArgumentException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_546.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_423329e3d6b482110a8cfc74bf76149a6ad7dbdbd3169f817363eb9a055bb42b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_546",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8b92f68535e5defeb0d87607e5597271c72d803513eee58531148554eb547e84"
+  },
+  "collection": "codeql_java_metaops"
+}

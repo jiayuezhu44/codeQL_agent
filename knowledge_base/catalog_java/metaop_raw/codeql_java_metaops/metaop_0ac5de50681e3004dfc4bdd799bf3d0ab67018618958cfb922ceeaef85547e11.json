@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0ac5de50681e3004dfc4bdd799bf3d0ab67018618958cfb922ceeaef85547e11",
+  "raw_text": "/**\n * @name Report literal field initializers\n * @description Reports the literal value directly used to initialize a field.\n * @kind problem\n * @id java_metaop_145\n */\nimport java\n\nfrom Field f, IntegerLiteral lit\nwhere\n  f.getName() = \"target\" and\n  lit = f.getInitializer()\nselect lit, \"Field is initialized to this literal value.\"\n",
+  "text": "# 获取字面量 value that 字段为initialized to\n\n获取字面量 value that 字段为initialized to\nGet the literal value that the field is initialized to\nTARGET=field target\n\n/**\n * @name Report literal field initializers\n * @description Reports the literal value directly used to initialize a field.\n * @kind problem\n * @id java_metaop_145\n */\nimport java\n\nfrom Field f, IntegerLiteral lit\nwhere\n  f.getName() = \"target\" and\n  lit = f.getInitializer()\nselect lit, \"Field is initialized to this literal value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_145",
+    "name": "获取字面量 value that 字段为initialized to",
+    "description": "获取字面量 value that 字段为initialized to\nGet the literal value that the field is initialized to\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_145.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0ac5de50681e3004dfc4bdd799bf3d0ab67018618958cfb922ceeaef85547e11",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_145",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bd420afb179d7f1dec9c3b983e708d45d4f7d5fdfd073d4dedb45297ce83b278"
+  },
+  "collection": "codeql_java_metaops"
+}

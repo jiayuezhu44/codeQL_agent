@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bdd47f1ba618a0cd0e673cba13a734dc0552f08b27d4deba94735ed8cbc59083",
+  "raw_text": "/**\n * @name Local variable declared final\n * @description Checks whether a local variable is explicitly declared final.\n * @kind problem\n * @id java_metaop_163\n */\nimport java\n\nfrom LocalVariableDecl decl\nwhere decl.hasModifier(\"final\")\nselect decl, \"Local variable is declared final.\"\n",
+  "text": "# 判断局部变量为final\n\n判断局部变量为final\nCheck whether the local variable is final\nTARGET=local target\n\n/**\n * @name Local variable declared final\n * @description Checks whether a local variable is explicitly declared final.\n * @kind problem\n * @id java_metaop_163\n */\nimport java\n\nfrom LocalVariableDecl decl\nwhere decl.hasModifier(\"final\")\nselect decl, \"Local variable is declared final.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_163",
+    "name": "判断局部变量为final",
+    "description": "判断局部变量为final\nCheck whether the local variable is final\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_163.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bdd47f1ba618a0cd0e673cba13a734dc0552f08b27d4deba94735ed8cbc59083",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_163",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d9f1e35739b97acc6e5647c416230d1ff146d8e7fb9baa49d733166163f60d4e"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f677a8c83c576486b58f8d285753268537c5d82f226f78b0edd3e6a43778f234",
+  "raw_text": "/**\n * @name Public annotation declaration\n * @description Checks whether an annotation type declaration is public.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/300\n */\nimport java\n\nfrom AnnotationType a\nwhere a.isPublic()\nselect a, \"Annotation declaration is public.\"\n",
+  "text": "# 判断注解 declaration为public\n\n判断注解 declaration为public\nCheck whether the annotation declaration is public\nTARGET=@interface Mark\n\n/**\n * @name Public annotation declaration\n * @description Checks whether an annotation type declaration is public.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/300\n */\nimport java\n\nfrom AnnotationType a\nwhere a.isPublic()\nselect a, \"Annotation declaration is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_300",
+    "name": "判断注解 declaration为public",
+    "description": "判断注解 declaration为public\nCheck whether the annotation declaration is public\nTARGET=@interface Mark",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_300.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f677a8c83c576486b58f8d285753268537c5d82f226f78b0edd3e6a43778f234",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_300",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1df8a6b1a36536fc83b9977f10ea2eba98f9c64a3d8d7bb9766a405e349ee8c3"
+  },
+  "collection": "codeql_java_metaops"
+}

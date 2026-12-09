@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_054ab3445b7be242c16cc70b3509866f17e9292fa50c6de943162d17e95baa53",
+  "raw_text": "/**\n * @name Get entry CFG node of callable\n * @description Identifies the entry control-flow node of each Java method.\n * @kind problem\n * @severity recommendation\n * @id java/metaop-394\n */\n\nimport java\n\nfrom ControlFlow::EntryNode entry, Method method\nwhere entry.getEnclosingCallable() = method\nselect entry, \"Entry CFG node of callable \" + method.getName()\n",
+  "text": "# 获取一个 callable 的入口控制流节点\n\n获取一个 callable 的入口控制流节点\nGet entry CFG node of a callable\nTARGET=entry CFG node of callable m\n\n/**\n * @name Get entry CFG node of callable\n * @description Identifies the entry control-flow node of each Java method.\n * @kind problem\n * @severity recommendation\n * @id java/metaop-394\n */\n\nimport java\n\nfrom ControlFlow::EntryNode entry, Method method\nwhere entry.getEnclosingCallable() = method\nselect entry, \"Entry CFG node of callable \" + method.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_394",
+    "name": "获取一个 callable 的入口控制流节点",
+    "description": "获取一个 callable 的入口控制流节点\nGet entry CFG node of a callable\nTARGET=entry CFG node of callable m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_394.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_054ab3445b7be242c16cc70b3509866f17e9292fa50c6de943162d17e95baa53",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_394",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ccb37fb55dd526d8836a3faa352f55f5ed0662f167b1c6199e0b44dcd8629471"
+  },
+  "collection": "codeql_java_metaops"
+}

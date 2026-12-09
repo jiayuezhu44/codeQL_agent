@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ce66a6f07ee2fb4710e6f9477cd4b8616978d2417a4070a2e1df5147ad452e21",
+  "raw_text": "/**\n * @name Package-private constructor\n * @description Identifies explicitly declared constructors with no access modifier.\n * @kind problem\n * @id java_metaop_095\n */\n\nimport java\n\nfrom Constructor c\nwhere not c.isPublic() and not c.isProtected() and not c.isPrivate()\nselect c, \"This constructor has package-private access.\"\n",
+  "text": "# 判断constructor为default 包-private\n\n判断constructor为default 包-private\nCheck whether the constructor is default package-private\nTARGET=constructor\n\n/**\n * @name Package-private constructor\n * @description Identifies explicitly declared constructors with no access modifier.\n * @kind problem\n * @id java_metaop_095\n */\n\nimport java\n\nfrom Constructor c\nwhere not c.isPublic() and not c.isProtected() and not c.isPrivate()\nselect c, \"This constructor has package-private access.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_095",
+    "name": "判断constructor为default 包-private",
+    "description": "判断constructor为default 包-private\nCheck whether the constructor is default package-private\nTARGET=constructor",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_095.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ce66a6f07ee2fb4710e6f9477cd4b8616978d2417a4070a2e1df5147ad452e21",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_095",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "66bb208c4dc8c2db2768ea2197463fb35e6e3475a28487b4e7ea00c3c645c098"
+  },
+  "collection": "codeql_java_metaops"
+}

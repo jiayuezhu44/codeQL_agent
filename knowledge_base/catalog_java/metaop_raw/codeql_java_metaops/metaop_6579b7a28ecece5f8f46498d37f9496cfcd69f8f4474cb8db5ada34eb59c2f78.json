@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6579b7a28ecece5f8f46498d37f9496cfcd69f8f4474cb8db5ada34eb59c2f78",
+  "raw_text": "/**\n * @name Local variable initialized from another local variable\n * @description Checks whether a local variable is initialized directly from a local variable read.\n * @kind problem\n * @id custom/java/local-variable-initialized-from-local\n * @problem.severity warning\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl, VarRead read\nwhere decl.getInit() = read\nselect decl, \"Local variable is initialized from another local variable.\"\n\n",
+  "text": "# 判断局部变量为initialized到variable value\n\n判断局部变量为initialized到variable value\nCheck whether the local variable is initialized to variable value\nTARGET=local target\n\n/**\n * @name Local variable initialized from another local variable\n * @description Checks whether a local variable is initialized directly from a local variable read.\n * @kind problem\n * @id custom/java/local-variable-initialized-from-local\n * @problem.severity warning\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl, VarRead read\nwhere decl.getInit() = read\nselect decl, \"Local variable is initialized from another local variable.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_167",
+    "name": "判断局部变量为initialized到variable value",
+    "description": "判断局部变量为initialized到variable value\nCheck whether the local variable is initialized to variable value\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_167.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6579b7a28ecece5f8f46498d37f9496cfcd69f8f4474cb8db5ada34eb59c2f78",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_167",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "105bd5e070db60a09f9f459563cf975285f635e9d550b5806228393d90639688"
+  },
+  "collection": "codeql_java_metaops"
+}

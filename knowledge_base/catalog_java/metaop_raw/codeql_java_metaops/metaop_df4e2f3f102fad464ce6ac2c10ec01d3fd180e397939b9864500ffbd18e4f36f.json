@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_df4e2f3f102fad464ce6ac2c10ec01d3fd180e397939b9864500ffbd18e4f36f",
+  "raw_text": "/**\n * @name Define barrier-out\n * @description Matches only the result of C.sanitize calls.\n * @kind problem\n * @id java_metaop_512\n */\nimport java\n\npredicate isBarrierOut(Expr node) {\n  exists(MethodCall sanitize |\n    node = sanitize and\n    sanitize.getMethod().getName() = \"sanitize\"\n  )\n}\n\nfrom Expr node\nwhere isBarrierOut(node)\nselect node, \"This C.sanitize call result is a barrier-out.\"\n",
+  "text": "# 定义只阻止流出的 barrier\n\n定义只阻止流出的 barrier\nDefine barrier-out\n配置契约：isBarrierOut(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @name Define barrier-out\n * @description Matches only the result of C.sanitize calls.\n * @kind problem\n * @id java_metaop_512\n */\nimport java\n\npredicate isBarrierOut(Expr node) {\n  exists(MethodCall sanitize |\n    node = sanitize and\n    sanitize.getMethod().getName() = \"sanitize\"\n  )\n}\n\nfrom Expr node\nwhere isBarrierOut(node)\nselect node, \"This C.sanitize call result is a barrier-out.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_512",
+    "name": "定义只阻止流出的 barrier",
+    "description": "定义只阻止流出的 barrier\nDefine barrier-out\n配置契约：isBarrierOut(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_512.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_df4e2f3f102fad464ce6ac2c10ec01d3fd180e397939b9864500ffbd18e4f36f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_512",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0d543b26d7414b92781c3b14a18caebc80d66038f08859a7cfafb960a67f849a"
+  },
+  "collection": "codeql_java_metaops"
+}

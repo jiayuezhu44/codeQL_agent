@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a891e289f1d333f9fb6a053d4b5c86bb77e157841d2cf16af571ff867a12aed8",
+  "raw_text": "/**\n * @name Protected field\n * @description Check whether the field is protected.\n * @id java/protected-field\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f\nwhere f.isProtected() and exists(f.getDeclaration())\nselect f.getDeclaration(), \"Field is protected.\"\n",
+  "text": "# 判断字段是否为 protected\n\n判断字段是否为 protected\nCheck whether the field is protected\nTARGET=field target\n\n/**\n * @name Protected field\n * @description Check whether the field is protected.\n * @id java/protected-field\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f\nwhere f.isProtected() and exists(f.getDeclaration())\nselect f.getDeclaration(), \"Field is protected.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_119",
+    "name": "判断字段是否为 protected",
+    "description": "判断字段是否为 protected\nCheck whether the field is protected\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_119.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a891e289f1d333f9fb6a053d4b5c86bb77e157841d2cf16af571ff867a12aed8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_119",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b513a1119287371829444651ab9e398a66f152be2174f22cb6c81845ed31fa23"
+  },
+  "collection": "codeql_java_metaops"
+}

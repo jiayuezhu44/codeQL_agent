@@ -81,6 +81,12 @@ def render_labeled_source(source, samples):
 
 def build_planning_context(task, ast_result):
     """Use only this run's AST result; never discover or reuse a stale AST file."""
+    if getattr(task, "cases", None):
+        try:
+            from .java_autochecker import planning_context
+        except ImportError:
+            from java_autochecker import planning_context
+        return planning_context(task, ast_result)
     source, samples = load_labeled_source(task)
     if not ast_result.get("success"):
         raise ValueError("Cannot build planning context from a failed AST stage")

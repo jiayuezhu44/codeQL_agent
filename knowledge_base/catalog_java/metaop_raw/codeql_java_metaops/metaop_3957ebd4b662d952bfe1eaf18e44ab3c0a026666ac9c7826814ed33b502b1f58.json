@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3957ebd4b662d952bfe1eaf18e44ab3c0a026666ac9c7826814ed33b502b1f58",
+  "raw_text": "/**\n * @name Get called method signature\n * @description Reports the signature of calls to the method named target.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-248\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getName() = \"target\"\nselect call, call.getMethod().getSignature()\n",
+  "text": "# 获取被调用方法\n\n获取被调用方法\nGet the signature of the called method\nTARGET=call target(1)\n\n/**\n * @name Get called method signature\n * @description Reports the signature of calls to the method named target.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-248\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getName() = \"target\"\nselect call, call.getMethod().getSignature()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_248",
+    "name": "获取被调用方法",
+    "description": "获取被调用方法\nGet the signature of the called method\nTARGET=call target(1)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_248.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3957ebd4b662d952bfe1eaf18e44ab3c0a026666ac9c7826814ed33b502b1f58",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_248",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5e25dde905eb5774237cb3ef3304e11f4d6cab39d944fa5d53c6559990bd652e"
+  },
+  "collection": "codeql_java_metaops"
+}

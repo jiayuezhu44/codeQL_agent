@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_93ada63ec39eb523fbb9c2a1640cd1b1283bec40fdc179b3121c0bfdad024bc1",
+  "raw_text": "/**\n * @name Define taint source\n * @description Identifies the input parameter of C.m as a taint source.\n * @kind problem\n * @id java/metaop-515\n * @severity warning\n */\n\nimport java\n\nfrom Method m, Parameter p\nwhere\n  m.getName() = \"m\" and\n  m.getDeclaringType().getName() = \"C\" and\n  p = m.getAParameter() and\n  p.getName() = \"input\" and\n  m.getNumberOfParameters() = 1\nselect p, \"This parameter is a taint source.\"\n",
+  "text": "# 定义污点 source\n\n定义污点 source\nDefine taint source\n配置契约：isSource(node) 仅匹配 C.m 名为 input 的参数；TARGET=m 的唯一参数\n\n/**\n * @name Define taint source\n * @description Identifies the input parameter of C.m as a taint source.\n * @kind problem\n * @id java/metaop-515\n * @severity warning\n */\n\nimport java\n\nfrom Method m, Parameter p\nwhere\n  m.getName() = \"m\" and\n  m.getDeclaringType().getName() = \"C\" and\n  p = m.getAParameter() and\n  p.getName() = \"input\" and\n  m.getNumberOfParameters() = 1\nselect p, \"This parameter is a taint source.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_515",
+    "name": "定义污点 source",
+    "description": "定义污点 source\nDefine taint source\n配置契约：isSource(node) 仅匹配 C.m 名为 input 的参数；TARGET=m 的唯一参数",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_515.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_93ada63ec39eb523fbb9c2a1640cd1b1283bec40fdc179b3121c0bfdad024bc1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_515",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9dfcee6e6b37970b9f6b5505d680e0c0bea905e00195e38f1842e261ac745db0"
+  },
+  "collection": "codeql_java_metaops"
+}

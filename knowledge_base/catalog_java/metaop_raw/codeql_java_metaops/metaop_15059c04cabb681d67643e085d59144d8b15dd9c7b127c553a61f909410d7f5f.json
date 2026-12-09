@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_15059c04cabb681d67643e085d59144d8b15dd9c7b127c553a61f909410d7f5f",
+  "raw_text": "/**\n * @name Get the static type of a method call receiver\n * @description Reports the static type of an explicit method call receiver, excluding this.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-242\n */\nimport java\n\nfrom MethodCall call, Expr receiver, RefType receiverType\nwhere\n  receiver = call.getQualifier() and\n  not receiver instanceof ThisAccess and\n  receiverType = call.getReceiverType()\nselect call, receiverType.toString()\n",
+  "text": "# 获取类型：方法 caller\n\n获取类型：方法 caller\nGet the type of method caller\nTARGET=work() 调用接收者的静态类型; 断言返回值/关系=Worker\n\n/**\n * @name Get the static type of a method call receiver\n * @description Reports the static type of an explicit method call receiver, excluding this.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-242\n */\nimport java\n\nfrom MethodCall call, Expr receiver, RefType receiverType\nwhere\n  receiver = call.getQualifier() and\n  not receiver instanceof ThisAccess and\n  receiverType = call.getReceiverType()\nselect call, receiverType.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_242",
+    "name": "获取类型：方法 caller",
+    "description": "获取类型：方法 caller\nGet the type of method caller\nTARGET=work() 调用接收者的静态类型; 断言返回值/关系=Worker",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_242.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_15059c04cabb681d67643e085d59144d8b15dd9c7b127c553a61f909410d7f5f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_242",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "712b0ab648de76b73cfc527f1473c9665d5da10de5b03f195805738fe6f4a3fb"
+  },
+  "collection": "codeql_java_metaops"
+}

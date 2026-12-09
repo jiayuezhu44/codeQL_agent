@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_612fa704dae74582b97cd484dae7bf1445ea470c1d77b1c91e8f66e3a40b8efc",
+  "raw_text": "/**\n * @name Get the basic block of x++\n * @description Associates each post-increment expression with its containing basic block.\n * @kind problem\n * @id java_metaop_384\n */\nimport java\nimport semmle.code.java.controlflow.BasicBlocks\n\nfrom ExprStmt stmt, PostIncExpr inc, BasicBlock block\nwhere stmt.getExpr() = inc and block = inc.getControlFlowNode().getBasicBlock()\nselect stmt, \"Basic block: \" + block.toString()\n",
+  "text": "# 获取语句对应的基本块\n\n获取语句对应的基本块\nGet basic block of a statement\nTARGET=statement x++ -> basic block\n\n/**\n * @name Get the basic block of x++\n * @description Associates each post-increment expression with its containing basic block.\n * @kind problem\n * @id java_metaop_384\n */\nimport java\nimport semmle.code.java.controlflow.BasicBlocks\n\nfrom ExprStmt stmt, PostIncExpr inc, BasicBlock block\nwhere stmt.getExpr() = inc and block = inc.getControlFlowNode().getBasicBlock()\nselect stmt, \"Basic block: \" + block.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_384",
+    "name": "获取语句对应的基本块",
+    "description": "获取语句对应的基本块\nGet basic block of a statement\nTARGET=statement x++ -> basic block",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_384.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_612fa704dae74582b97cd484dae7bf1445ea470c1d77b1c91e8f66e3a40b8efc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_384",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b5b2df4c967afec28fce80f84723a69b80a2ba600170e55ee54623f8f38a3286"
+  },
+  "collection": "codeql_java_metaops"
+}

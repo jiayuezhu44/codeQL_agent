@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_abb3948f64a16d6c3690d41f20ef9a759bd7ca2d2c2bacf3cdf3fe314ecf63b2",
+  "raw_text": "/**\n * @name Stateful bridge taint step\n * @description Identifies bridge calls representing the raw-to-encoded additional taint step.\n * @kind problem\n * @id java_metaop_538\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getName() = \"bridge\"\nselect call, \"Stateful additional taint step: argument state raw to result state encoded.\"\n",
+  "text": "# 定义带状态的额外污点边\n\n定义带状态的额外污点边\nDefine stateful additional taint step\n配置契约：状态 {raw,encoded}；仅 bridge 的实参(raw) -> 结果(encoded) 为额外边；TARGET=该节点及状态四元组\n\n/**\n * @name Stateful bridge taint step\n * @description Identifies bridge calls representing the raw-to-encoded additional taint step.\n * @kind problem\n * @id java_metaop_538\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getName() = \"bridge\"\nselect call, \"Stateful additional taint step: argument state raw to result state encoded.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_538",
+    "name": "定义带状态的额外污点边",
+    "description": "定义带状态的额外污点边\nDefine stateful additional taint step\n配置契约：状态 {raw,encoded}；仅 bridge 的实参(raw) -> 结果(encoded) 为额外边；TARGET=该节点及状态四元组",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_538.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_abb3948f64a16d6c3690d41f20ef9a759bd7ca2d2c2bacf3cdf3fe314ecf63b2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_538",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a30881d06bdf25a9d7466dcfa316796b91eccafcb00bd9c8411405e7e530f861"
+  },
+  "collection": "codeql_java_metaops"
+}

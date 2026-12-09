@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_acd1c2ea691dd90bb2ce96912c0071901515bee3f62d6599b2664316b4df62cd",
+  "raw_text": "/**\n * @name Reachable target call\n * @description Reports target() expression statements reachable from method m under literal conditions.\n * @kind problem\n * @id java_metaop_396\n */\nimport java\n\nfrom Method m, ExprStmt stmt, MethodCall call\nwhere\n  m.getName() = \"m\" and\n  call.getMethod().getName() = \"target\" and\n  stmt.getExpr() = call and\n  call.getEnclosingCallable() = m and\n  not exists(IfStmt branch |\n    branch.getCondition() instanceof BooleanLiteral and\n    branch.getCondition().(BooleanLiteral).getValue() = \"false\" and\n    branch.getThen() = stmt.getParent*()\n  )\nselect stmt, \"This target() call is reachable from m.\"\n",
+  "text": "# 判断语句是否可达\n\n判断语句是否可达\nCheck whether a statement is reachable\nTARGET=m 中 target() 的表达式语句；从 m 入口的常量条件可行路径可达性\n\n/**\n * @name Reachable target call\n * @description Reports target() expression statements reachable from method m under literal conditions.\n * @kind problem\n * @id java_metaop_396\n */\nimport java\n\nfrom Method m, ExprStmt stmt, MethodCall call\nwhere\n  m.getName() = \"m\" and\n  call.getMethod().getName() = \"target\" and\n  stmt.getExpr() = call and\n  call.getEnclosingCallable() = m and\n  not exists(IfStmt branch |\n    branch.getCondition() instanceof BooleanLiteral and\n    branch.getCondition().(BooleanLiteral).getValue() = \"false\" and\n    branch.getThen() = stmt.getParent*()\n  )\nselect stmt, \"This target() call is reachable from m.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_396",
+    "name": "判断语句是否可达",
+    "description": "判断语句是否可达\nCheck whether a statement is reachable\nTARGET=m 中 target() 的表达式语句；从 m 入口的常量条件可行路径可达性",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_396.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_acd1c2ea691dd90bb2ce96912c0071901515bee3f62d6599b2664316b4df62cd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_396",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "14b4469dd5e531eb24272b2ed79ebed7b35d6cf1d1b70927eb6274eb3af41052"
+  },
+  "collection": "codeql_java_metaops"
+}

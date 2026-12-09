@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cd3985bfefe260a10a6a8737841d8499508b90c9ddf8c155caa8e232c4099b5a",
+  "raw_text": "/**\n * @name Byte formal parameter\n * @description Finds formal parameters declared with primitive byte type.\n * @kind problem\n * @id java_metaop_053\n */\nimport java\n\nfrom Parameter p, PrimitiveType t\nwhere p.getType() = t and t.getName() = \"byte\"\nselect p, \"Formal parameter has primitive byte type.\"\n",
+  "text": "# 判断形式参数为byte 类型\n\n判断形式参数为byte 类型\nCheck whether the formal parameter is byte type\nTARGET=parameter p\n\n/**\n * @name Byte formal parameter\n * @description Finds formal parameters declared with primitive byte type.\n * @kind problem\n * @id java_metaop_053\n */\nimport java\n\nfrom Parameter p, PrimitiveType t\nwhere p.getType() = t and t.getName() = \"byte\"\nselect p, \"Formal parameter has primitive byte type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_053",
+    "name": "判断形式参数为byte 类型",
+    "description": "判断形式参数为byte 类型\nCheck whether the formal parameter is byte type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_053.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cd3985bfefe260a10a6a8737841d8499508b90c9ddf8c155caa8e232c4099b5a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_053",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "86df615d0d85f7ae94c0963e8dd1b61c882468daf28ea188c5df583286f0e87b"
+  },
+  "collection": "codeql_java_metaops"
+}

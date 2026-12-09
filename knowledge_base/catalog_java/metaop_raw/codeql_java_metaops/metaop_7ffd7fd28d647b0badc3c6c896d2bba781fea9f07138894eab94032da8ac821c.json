@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7ffd7fd28d647b0badc3c6c896d2bba781fea9f07138894eab94032da8ac821c",
+  "raw_text": "/**\n * @name Access to a long variable\n * @description Checks whether the accessed variable has primitive long type.\n * @kind problem\n * @id java_metaop_181\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).hasName(\"long\")\nselect access, \"Access to a long variable.\"\n\n",
+  "text": "# 判断被访问变量为long 类型\n\n判断被访问变量为long 类型\nCheck whether the accessed variable is long type\nTARGET=variable access target\n\n/**\n * @name Access to a long variable\n * @description Checks whether the accessed variable has primitive long type.\n * @kind problem\n * @id java_metaop_181\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).hasName(\"long\")\nselect access, \"Access to a long variable.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_181",
+    "name": "判断被访问变量为long 类型",
+    "description": "判断被访问变量为long 类型\nCheck whether the accessed variable is long type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_181.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7ffd7fd28d647b0badc3c6c896d2bba781fea9f07138894eab94032da8ac821c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_181",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "eaeda120a392926ef88605f40a9c1e730020790aacf7be5d5eb4699dcf8a89aa"
+  },
+  "collection": "codeql_java_metaops"
+}

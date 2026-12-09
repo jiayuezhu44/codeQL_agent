@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_62a6ad7bdc491c3df1bfc0145e77690071265f36726af4b651b0233b1ff4c496",
+  "raw_text": "/**\n * @name Boolean value flows into an if condition\n * @description Reports a boolean variable read that flows into an if condition.\n * @kind problem\n * @id java_metaop_479\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom Expr source, IfStmt stmt\nwhere\n  source.getType() instanceof PrimitiveType and\n  source.getType().(PrimitiveType).hasName(\"boolean\") and\n  source instanceof VarRead and\n  DataFlow::localFlow(DataFlow::exprNode(source), DataFlow::exprNode(stmt.getCondition()))\nselect source, \"Boolean value flows into this if condition.\"\n",
+  "text": "# 判断条件表达式结果是否流入布尔上下文\n\n判断条件表达式结果是否流入布尔上下文\nCheck flow into boolean condition\nTARGET=boolean value b -> if condition context\n\n/**\n * @name Boolean value flows into an if condition\n * @description Reports a boolean variable read that flows into an if condition.\n * @kind problem\n * @id java_metaop_479\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom Expr source, IfStmt stmt\nwhere\n  source.getType() instanceof PrimitiveType and\n  source.getType().(PrimitiveType).hasName(\"boolean\") and\n  source instanceof VarRead and\n  DataFlow::localFlow(DataFlow::exprNode(source), DataFlow::exprNode(stmt.getCondition()))\nselect source, \"Boolean value flows into this if condition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_479",
+    "name": "判断条件表达式结果是否流入布尔上下文",
+    "description": "判断条件表达式结果是否流入布尔上下文\nCheck flow into boolean condition\nTARGET=boolean value b -> if condition context",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_479.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_62a6ad7bdc491c3df1bfc0145e77690071265f36726af4b651b0233b1ff4c496",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_479",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "19cf04b9cf0c3997b73ad89b082ffa693df988d047a43c1a7f07a647a83c26b6"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a31675e42f6c2982d0e55a7307ab118053536c192ba9a6c41446b42f3bee07bc",
+  "raw_text": "/**\n * @name Switch rule RHS\n * @description Gets the right hand side of an arrow switch rule.\n * @kind problem\n * @id java/switch-rule-rhs\n * @problem.severity warning\n */\nimport java\n\nfrom SwitchCase c, Expr e\nwhere c.isRule() and e = c.getRuleExpression()\nselect e, \"Arrow switch rule RHS\"\n",
+  "text": "# 获取right hand side的switch 语句 arrow branch\n\n获取right hand side的switch 语句 arrow branch\nGet the right hand side of the switch statement arrow branch\nTARGET=switch 语句 case 1 的 arrow-rule RHS；正例为 x++ 表达式语句\n\n/**\n * @name Switch rule RHS\n * @description Gets the right hand side of an arrow switch rule.\n * @kind problem\n * @id java/switch-rule-rhs\n * @problem.severity warning\n */\nimport java\n\nfrom SwitchCase c, Expr e\nwhere c.isRule() and e = c.getRuleExpression()\nselect e, \"Arrow switch rule RHS\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_259",
+    "name": "获取right hand side的switch 语句 arrow branch",
+    "description": "获取right hand side的switch 语句 arrow branch\nGet the right hand side of the switch statement arrow branch\nTARGET=switch 语句 case 1 的 arrow-rule RHS；正例为 x++ 表达式语句",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_259.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a31675e42f6c2982d0e55a7307ab118053536c192ba9a6c41446b42f3bee07bc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_259",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b827ac3c28501870c482b74ed336a87b226eef8aa875fa63c6c20c2ffcba64f0"
+  },
+  "collection": "codeql_java_metaops"
+}

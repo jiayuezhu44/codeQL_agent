@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7487c6ddbb2b6a809815ce9189aa721f3177aa6013d46fbb752d54d095f60b52",
+  "raw_text": "/**\n * @name Methods returning float\n * @description Identifies methods declared with primitive float return type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-078\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof PrimitiveType and m.getReturnType().(PrimitiveType).getName() = \"float\"\nselect m, \"Method returns primitive float.\"\n",
+  "text": "# 判断返回类型的方法为float 类型\n\n判断返回类型的方法为float 类型\nCheck whether the return type of method is float type\nTARGET=method target\n\n/**\n * @name Methods returning float\n * @description Identifies methods declared with primitive float return type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-078\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof PrimitiveType and m.getReturnType().(PrimitiveType).getName() = \"float\"\nselect m, \"Method returns primitive float.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_078",
+    "name": "判断返回类型的方法为float 类型",
+    "description": "判断返回类型的方法为float 类型\nCheck whether the return type of method is float type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_078.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7487c6ddbb2b6a809815ce9189aa721f3177aa6013d46fbb752d54d095f60b52",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_078",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a9a75c35ea4eaccbebf3406b85fa429eb53c28db2be28f57dd05007694ae4f44"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3b88207abcba7faa682d40160a4358572ea0673b855324a95520ec4fa93878fa",
+  "raw_text": "/**\n * @name Get a declared annotation of constructor\n * @description Finds constructors with at least one directly declared annotation.\n * @kind problem\n * @id java_metaop_102\n */\nimport java\n\nfrom Constructor c\nwhere exists(c.getAnAnnotation())\nselect c, \"Constructor has a declared annotation.\"\n",
+  "text": "# 获取一个声明在constructor\n\n获取一个声明在constructor\nGet a declared annotation of constructor\nTARGET=callable\n\n/**\n * @name Get a declared annotation of constructor\n * @description Finds constructors with at least one directly declared annotation.\n * @kind problem\n * @id java_metaop_102\n */\nimport java\n\nfrom Constructor c\nwhere exists(c.getAnAnnotation())\nselect c, \"Constructor has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_102",
+    "name": "获取一个声明在constructor",
+    "description": "获取一个声明在constructor\nGet a declared annotation of constructor\nTARGET=callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_102.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3b88207abcba7faa682d40160a4358572ea0673b855324a95520ec4fa93878fa",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_102",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fb15ff0edf724622ef716b395a6867a3e630b875f9657cf1e74fd11fe29c0271"
+  },
+  "collection": "codeql_java_metaops"
+}

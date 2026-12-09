@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7cc3a35ab04e69efd91f16f808708aace6ee183a0220e82366e29a5fbd61d54a",
+  "raw_text": "/**\n * @id java_metaop_492\n * @kind path-problem\n * @problem.severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule GlobalFlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule GlobalFlow = DataFlow::Global<GlobalFlowConfig>;\n\nimport GlobalFlow::PathGraph\n\nfrom GlobalFlow::PathNode source, GlobalFlow::PathNode sink\nwhere GlobalFlow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Global data flow from $@.\", source.getNode(), \"input\"\n",
+  "text": "# 获取一条全局数据流路径\n\n获取一条全局数据流路径\nGet a global data-flow path\nTARGET=path; configured relation input -> mid -> sink\n\n/**\n * @id java_metaop_492\n * @kind path-problem\n * @problem.severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule GlobalFlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p |\n      p.getName() = \"input\" and\n      source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule GlobalFlow = DataFlow::Global<GlobalFlowConfig>;\n\nimport GlobalFlow::PathGraph\n\nfrom GlobalFlow::PathNode source, GlobalFlow::PathNode sink\nwhere GlobalFlow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Global data flow from $@.\", source.getNode(), \"input\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_492",
+    "name": "获取一条全局数据流路径",
+    "description": "获取一条全局数据流路径\nGet a global data-flow path\nTARGET=path; configured relation input -> mid -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_492.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7cc3a35ab04e69efd91f16f808708aace6ee183a0220e82366e29a5fbd61d54a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_492",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b8f033e8a2bfab12b275616fed62000338304920ce3de2175cecf5c62d56333a"
+  },
+  "collection": "codeql_java_metaops"
+}

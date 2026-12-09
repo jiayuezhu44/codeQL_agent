@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_93fda34ff623c27777f2dafb9d236942a9c3ebead0aba31cce22476961862adf",
+  "raw_text": "/**\n * @name Assignment creates a new variable version\n * @description Reports assignments that define a new value for a variable.\n * @kind problem\n * @id java_metaop_451\n */\nimport java\n\nfrom AssignExpr assignment\nselect assignment, \"This assignment creates a new variable version.\"\n",
+  "text": "# 判断赋值是否产生新的 SSA 版本\n\n判断赋值是否产生新的 SSA 版本\nCheck whether assignment creates new SSA version\nTARGET=assignment x=2 creates new SSA version\n\n/**\n * @name Assignment creates a new variable version\n * @description Reports assignments that define a new value for a variable.\n * @kind problem\n * @id java_metaop_451\n */\nimport java\n\nfrom AssignExpr assignment\nselect assignment, \"This assignment creates a new variable version.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_451",
+    "name": "判断赋值是否产生新的 SSA 版本",
+    "description": "判断赋值是否产生新的 SSA 版本\nCheck whether assignment creates new SSA version\nTARGET=assignment x=2 creates new SSA version",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_451.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_93fda34ff623c27777f2dafb9d236942a9c3ebead0aba31cce22476961862adf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_451",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b6c930e46b7e31fe843a28efbaff807dcfe45aface7e31af4f0df2daa76899bd"
+  },
+  "collection": "codeql_java_metaops"
+}

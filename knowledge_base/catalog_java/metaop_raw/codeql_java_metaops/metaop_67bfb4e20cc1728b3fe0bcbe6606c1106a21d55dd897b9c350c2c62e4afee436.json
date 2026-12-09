@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_67bfb4e20cc1728b3fe0bcbe6606c1106a21d55dd897b9c350c2c62e4afee436",
+  "raw_text": "/**\n * @name Classes with declared annotations\n * @description Finds class declarations that declare one or more annotations.\n * @kind problem\n * @id java_metaop_002\n */\n\nimport java\n\nfrom Class c, Annotation a\nwhere a = c.getAnAnnotation()\nselect c, \"This class declares an annotation.\"\n\n",
+  "text": "# 判断类是否声明了注解\n\n判断类是否声明了注解\nCheck whether class has declared annotations\nTARGET=class Target\n\n/**\n * @name Classes with declared annotations\n * @description Finds class declarations that declare one or more annotations.\n * @kind problem\n * @id java_metaop_002\n */\n\nimport java\n\nfrom Class c, Annotation a\nwhere a = c.getAnAnnotation()\nselect c, \"This class declares an annotation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_002",
+    "name": "判断类是否声明了注解",
+    "description": "判断类是否声明了注解\nCheck whether class has declared annotations\nTARGET=class Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_002.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_67bfb4e20cc1728b3fe0bcbe6606c1106a21d55dd897b9c350c2c62e4afee436",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_002",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c377a99c6ff8a57f90e10f4a29131bd1aa8f6e6fa69e90fdeb63303064755cc8"
+  },
+  "collection": "codeql_java_metaops"
+}

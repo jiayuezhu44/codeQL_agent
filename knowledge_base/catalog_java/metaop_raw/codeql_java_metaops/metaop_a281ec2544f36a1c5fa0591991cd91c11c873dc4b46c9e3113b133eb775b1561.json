@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a281ec2544f36a1c5fa0591991cd91c11c873dc4b46c9e3113b133eb775b1561",
+  "raw_text": "/**\n * @name Input taint through StringBuilder to a sink\n * @description Detects input parameters whose data reaches a sink through a StringBuilder.\n * @kind problem\n * @id java_metaop_529\n * @severity warning\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { exists(Parameter p | source.asParameter() = p) }\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\nmodule Flow = TaintTracking::Global<Config>;\nfrom DataFlow::Node sink\nwhere Flow::flow(_, sink)\nselect sink.asExpr(), \"Input data reaches this sink through a StringBuilder.\"\n",
+  "text": "# 判断污点是否经 StringBuilder 传播\n\n判断污点是否经 StringBuilder 传播\nCheck taint through StringBuilder\nTARGET=input taint -> StringBuilder -> sink\n\n/**\n * @name Input taint through StringBuilder to a sink\n * @description Detects input parameters whose data reaches a sink through a StringBuilder.\n * @kind problem\n * @id java_metaop_529\n * @severity warning\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { exists(Parameter p | source.asParameter() = p) }\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\nmodule Flow = TaintTracking::Global<Config>;\nfrom DataFlow::Node sink\nwhere Flow::flow(_, sink)\nselect sink.asExpr(), \"Input data reaches this sink through a StringBuilder.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_529",
+    "name": "判断污点是否经 StringBuilder 传播",
+    "description": "判断污点是否经 StringBuilder 传播\nCheck taint through StringBuilder\nTARGET=input taint -> StringBuilder -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_529.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a281ec2544f36a1c5fa0591991cd91c11c873dc4b46c9e3113b133eb775b1561",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_529",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "550c097d8a9260b050bcc0793d4e205bd62cc456daafab7d8c9893898e616f8a"
+  },
+  "collection": "codeql_java_metaops"
+}

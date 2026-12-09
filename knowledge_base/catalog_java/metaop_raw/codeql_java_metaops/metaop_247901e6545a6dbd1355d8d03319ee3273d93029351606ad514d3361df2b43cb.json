@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_247901e6545a6dbd1355d8d03319ee3273d93029351606ad514d3361df2b43cb",
+  "raw_text": "/**\n * @name Abstract method\n * @description Check whether the method is abstract.\n * @kind problem\n * @id custom/java/abstract-method\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method method\nwhere method.isAbstract()\nselect method, \"Method is abstract.\"\n\n",
+  "text": "# 判断方法是否为 abstract\n\n判断方法是否为 abstract\nCheck whether the method is abstract\nTARGET=method target\n\n/**\n * @name Abstract method\n * @description Check whether the method is abstract.\n * @kind problem\n * @id custom/java/abstract-method\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method method\nwhere method.isAbstract()\nselect method, \"Method is abstract.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_040",
+    "name": "判断方法是否为 abstract",
+    "description": "判断方法是否为 abstract\nCheck whether the method is abstract\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_040.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_247901e6545a6dbd1355d8d03319ee3273d93029351606ad514d3361df2b43cb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_040",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "330f8fc416fda5c6536961662da00eedc76e345f670634e437b14b182e206e0d"
+  },
+  "collection": "codeql_java_metaops"
+}

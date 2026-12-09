@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8b0b6028f34156ff73abd9ab1e568de438bd7c2e967e626965ae23f846253dcd",
+  "raw_text": "/**\n * @name Local short variable\n * @description Identifies local variable declarations of primitive short type.\n * @kind problem\n * @id java_metaop_153\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType() instanceof PrimitiveType and v.getType().(PrimitiveType).hasName(\"short\")\nselect v, \"Local variable is declared with type short.\"\n\n",
+  "text": "# 判断局部变量为short 类型\n\n判断局部变量为short 类型\nCheck whether the local variable is short type\nTARGET=local target\n\n/**\n * @name Local short variable\n * @description Identifies local variable declarations of primitive short type.\n * @kind problem\n * @id java_metaop_153\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType() instanceof PrimitiveType and v.getType().(PrimitiveType).hasName(\"short\")\nselect v, \"Local variable is declared with type short.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_153",
+    "name": "判断局部变量为short 类型",
+    "description": "判断局部变量为short 类型\nCheck whether the local variable is short type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_153.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8b0b6028f34156ff73abd9ab1e568de438bd7c2e967e626965ae23f846253dcd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_153",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2492add345be73f65c355abe99da9227c13c01da3c03f6f2e4d6e874b3dae232"
+  },
+  "collection": "codeql_java_metaops"
+}

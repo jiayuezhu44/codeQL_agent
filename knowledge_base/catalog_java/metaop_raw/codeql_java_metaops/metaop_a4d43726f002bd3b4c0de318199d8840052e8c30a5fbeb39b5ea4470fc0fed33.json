@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a4d43726f002bd3b4c0de318199d8840052e8c30a5fbeb39b5ea4470fc0fed33",
+  "raw_text": "/**\n * @name Byte-typed call argument\n * @description Reports call arguments whose expression type is primitive byte.\n * @kind problem\n * @id java_metaop_229\n */\n\nimport java\n\nfrom Argument arg, PrimitiveType t\nwhere\n  t = arg.getType() and\n  t.getName() = \"byte\"\nselect arg, \"This argument has primitive byte type.\"\n",
+  "text": "# 判断argument为byte 类型\n\n判断argument为byte 类型\nCheck whether the argument is byte type\nTARGET=argument\n\n/**\n * @name Byte-typed call argument\n * @description Reports call arguments whose expression type is primitive byte.\n * @kind problem\n * @id java_metaop_229\n */\n\nimport java\n\nfrom Argument arg, PrimitiveType t\nwhere\n  t = arg.getType() and\n  t.getName() = \"byte\"\nselect arg, \"This argument has primitive byte type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_229",
+    "name": "判断argument为byte 类型",
+    "description": "判断argument为byte 类型\nCheck whether the argument is byte type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_229.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a4d43726f002bd3b4c0de318199d8840052e8c30a5fbeb39b5ea4470fc0fed33",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_229",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3b1d6316cd7224c7648901b00b1060851782bfc53a2923817962f5c1cab6c6df"
+  },
+  "collection": "codeql_java_metaops"
+}

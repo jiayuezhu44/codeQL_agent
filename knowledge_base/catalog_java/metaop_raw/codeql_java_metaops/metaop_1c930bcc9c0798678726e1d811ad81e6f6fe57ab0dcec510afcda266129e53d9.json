@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1c930bcc9c0798678726e1d811ad81e6f6fe57ab0dcec510afcda266129e53d9",
+  "raw_text": "/**\n * @name Definition dominates use\n * @description Checks whether a local variable definition dominates a later use.\n * @kind problem\n * @id java/definition-dominates-use\n * @problem.severity recommendation\n */\nimport java\n\nfrom VarRead use, LocalVariableDeclExpr def, LocalVariableDecl v, ControlFlowNode defNode, ControlFlowNode useNode\nwhere\n  v = def.getVariable() and\n  use.getVariable() = v and\n  def.getEnclosingCallable() = use.getEnclosingCallable() and\n  defNode = def.getControlFlowNode() and\n  useNode = use.getControlFlowNode() and\n  defNode.dominates(useNode) and\n  not exists(VarWrite write |\n    write.getVariable() = v and\n    write.getEnclosingCallable() = use.getEnclosingCallable() and\n    defNode.getASuccessor+() = write.getControlFlowNode() and\n    write.getControlFlowNode().getASuccessor*() = useNode\n  )\nselect use, \"This use of $@ is dominated by its definition.\", def, \"definition\"\n",
+  "text": "# 判断定义是否支配使用\n\n判断定义是否支配使用\nCheck whether definition dominates use\nTARGET=single definition x=1 dominates use x in y=x\n\n/**\n * @name Definition dominates use\n * @description Checks whether a local variable definition dominates a later use.\n * @kind problem\n * @id java/definition-dominates-use\n * @problem.severity recommendation\n */\nimport java\n\nfrom VarRead use, LocalVariableDeclExpr def, LocalVariableDecl v, ControlFlowNode defNode, ControlFlowNode useNode\nwhere\n  v = def.getVariable() and\n  use.getVariable() = v and\n  def.getEnclosingCallable() = use.getEnclosingCallable() and\n  defNode = def.getControlFlowNode() and\n  useNode = use.getControlFlowNode() and\n  defNode.dominates(useNode) and\n  not exists(VarWrite write |\n    write.getVariable() = v and\n    write.getEnclosingCallable() = use.getEnclosingCallable() and\n    defNode.getASuccessor+() = write.getControlFlowNode() and\n    write.getControlFlowNode().getASuccessor*() = useNode\n  )\nselect use, \"This use of $@ is dominated by its definition.\", def, \"definition\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_453",
+    "name": "判断定义是否支配使用",
+    "description": "判断定义是否支配使用\nCheck whether definition dominates use\nTARGET=single definition x=1 dominates use x in y=x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_453.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1c930bcc9c0798678726e1d811ad81e6f6fe57ab0dcec510afcda266129e53d9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_453",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "684eed4115d4df16cda23c4b3a1dbbfe73cfb9ae6b9479de37c35baaafc23a40"
+  },
+  "collection": "codeql_java_metaops"
+}

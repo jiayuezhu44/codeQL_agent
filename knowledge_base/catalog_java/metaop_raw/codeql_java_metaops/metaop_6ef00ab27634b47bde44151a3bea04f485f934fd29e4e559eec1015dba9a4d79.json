@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6ef00ab27634b47bde44151a3bea04f485f934fd29e4e559eec1015dba9a4d79",
+  "raw_text": "/**\n * @name Get a formal parameter of a constructor\n * @description Finds each formal parameter declared by a constructor.\n * @kind problem\n * @id java_metaop_097\n */\n\nimport java\n\nfrom Parameter p, Constructor c\nwhere p.getCallable() = c\nselect p, \"Formal parameter of a constructor.\"\n",
+  "text": "# 获取一个形式参数的constructor\n\n获取一个形式参数的constructor\nGet a formal parameter of constructor\nTARGET=parameter p\n\n/**\n * @name Get a formal parameter of a constructor\n * @description Finds each formal parameter declared by a constructor.\n * @kind problem\n * @id java_metaop_097\n */\n\nimport java\n\nfrom Parameter p, Constructor c\nwhere p.getCallable() = c\nselect p, \"Formal parameter of a constructor.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_097",
+    "name": "获取一个形式参数的constructor",
+    "description": "获取一个形式参数的constructor\nGet a formal parameter of constructor\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_097.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6ef00ab27634b47bde44151a3bea04f485f934fd29e4e559eec1015dba9a4d79",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_097",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "efeed8f582f9bb51d5f7f769d974d5b529e417b8e9f5dc58504f732f86570ef8"
+  },
+  "collection": "codeql_java_metaops"
+}

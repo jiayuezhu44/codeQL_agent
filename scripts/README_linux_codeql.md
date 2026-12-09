@@ -7,8 +7,8 @@ This avoids mixing two versions of each query/library pack.
 From the project root in PowerShell:
 
 ```powershell
-New-Item -ItemType Directory -Force .runtime/codeql-linux
-Copy-Item D:/otherDownload/edge/codeql-bundle-linux64.tar.gz .runtime/codeql-linux/codeql-bundle-linux64.tar.gz
+New-Item -ItemType Directory -Force runtime/.runtime/codeql-linux
+Copy-Item "$env:USERPROFILE/Downloads/codeql-bundle-linux64.tar.gz" runtime/.runtime/codeql-linux/codeql-bundle-linux64.tar.gz
 docker compose build app
 docker compose run --rm --no-deps -T app python scripts/check_linux_codeql.py
 ```
@@ -25,6 +25,6 @@ existing pyramid database without rebuilding it. The Dockerfile checks the
 expected CLI version during build so a mismatch fails early.
 
 No Chroma collections or catalog embeddings need rebuilding for this change.
-The archive is stored under ignored `.runtime`; it is not part of the normal
+The archive is stored under ignored `runtime/.runtime`; it is not part of the normal
 Docker project context. `build.additional_contexts.codeql_linux` supplies it
 separately. Override `CODEQL_LINUX_CONTEXT` to select another archive directory.

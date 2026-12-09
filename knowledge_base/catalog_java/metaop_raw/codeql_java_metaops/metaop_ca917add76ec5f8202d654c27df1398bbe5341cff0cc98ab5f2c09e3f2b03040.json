@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca917add76ec5f8202d654c27df1398bbe5341cff0cc98ab5f2c09e3f2b03040",
+  "raw_text": "/**\n * @name Get the return type of a method\n * @description Finds method C.m when its declared return type is java.lang.String.\n * @kind problem\n * @id java_metaop_069\n */\nimport java\n\nfrom Method m\nwhere\n  m.getName() = \"m\" and\n  m.getDeclaringType().hasName(\"C\") and\n  m.getReturnType() instanceof RefType and\n  m.getReturnType().(RefType).hasName(\"String\") and\n  m.getReturnType().(RefType).getPackage().getName() = \"java.lang\"\nselect m, \"Method has return type java.lang.String.\"\n",
+  "text": "# 获取返回类型的方法\n\n获取返回类型的方法\nGet the return type of method\nTARGET=C.m 的返回类型; 断言返回值/关系=java.lang.String\n\n/**\n * @name Get the return type of a method\n * @description Finds method C.m when its declared return type is java.lang.String.\n * @kind problem\n * @id java_metaop_069\n */\nimport java\n\nfrom Method m\nwhere\n  m.getName() = \"m\" and\n  m.getDeclaringType().hasName(\"C\") and\n  m.getReturnType() instanceof RefType and\n  m.getReturnType().(RefType).hasName(\"String\") and\n  m.getReturnType().(RefType).getPackage().getName() = \"java.lang\"\nselect m, \"Method has return type java.lang.String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_069",
+    "name": "获取返回类型的方法",
+    "description": "获取返回类型的方法\nGet the return type of method\nTARGET=C.m 的返回类型; 断言返回值/关系=java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_069.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca917add76ec5f8202d654c27df1398bbe5341cff0cc98ab5f2c09e3f2b03040",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_069",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9c0b37966d7c5b68d7a89f651e2eccdfa6f59acdd08d8584c1a610acf1c12994"
+  },
+  "collection": "codeql_java_metaops"
+}

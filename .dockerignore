@@ -2,6 +2,7 @@
 .agents
 .codex
 .runtime
+runtime
 output
 docker_output
 knowledge_base

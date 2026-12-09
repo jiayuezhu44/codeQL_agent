@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cca01a2de08056d2a5c44c194c80b10dc64798a1a7b28ed932bd92e9be6104c7",
+  "raw_text": "/**\n * @id java_metaop_199\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldAccess access, Field field\nwhere access.getField() = field and field.isPrivate()\nselect access, \"Access to private field.\"\n",
+  "text": "# 判断被访问变量为private\n\n判断被访问变量为private\nCheck whether the accessed variable is private\nTARGET=field access target\n\n/**\n * @id java_metaop_199\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldAccess access, Field field\nwhere access.getField() = field and field.isPrivate()\nselect access, \"Access to private field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_199",
+    "name": "判断被访问变量为private",
+    "description": "判断被访问变量为private\nCheck whether the accessed variable is private\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_199.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cca01a2de08056d2a5c44c194c80b10dc64798a1a7b28ed932bd92e9be6104c7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_199",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d3402281dc50a8caac960ffd6c14a91f58c945f4d27ccc08a3f50acdcc402e29"
+  },
+  "collection": "codeql_java_metaops"
+}

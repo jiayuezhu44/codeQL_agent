@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5e9e579dabecd26915acccbdc69296f60cfbd3a8f9a12b1d34cf1a09dd4346ea",
+  "raw_text": "/**\n * @name Enhanced for loop variable\n * @description Gets the loop variable of a for-each loop.\n * @kind problem\n * @id java_metaop_262\n * @problem.severity warning\n */\n\nimport java\n\nfrom EnhancedForStmt loop, LocalVariableDecl variable\nwhere variable = loop.getVariable().getVariable()\nselect variable, \"Enhanced for loop variable\"\n",
+  "text": "# 获取loop variable的增强 for 循环\n\n获取loop variable的增强 for 循环\nGet the loop variable of for-each loop\nTARGET=foreach variable s\n\n/**\n * @name Enhanced for loop variable\n * @description Gets the loop variable of a for-each loop.\n * @kind problem\n * @id java_metaop_262\n * @problem.severity warning\n */\n\nimport java\n\nfrom EnhancedForStmt loop, LocalVariableDecl variable\nwhere variable = loop.getVariable().getVariable()\nselect variable, \"Enhanced for loop variable\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_262",
+    "name": "获取loop variable的增强 for 循环",
+    "description": "获取loop variable的增强 for 循环\nGet the loop variable of for-each loop\nTARGET=foreach variable s",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_262.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5e9e579dabecd26915acccbdc69296f60cfbd3a8f9a12b1d34cf1a09dd4346ea",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_262",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "84aa4725557bb6666b6d23ddb06d3a0353fe1060627069aae87c14ef6ef5c6f5"
+  },
+  "collection": "codeql_java_metaops"
+}

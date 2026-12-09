@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ac83a304c343b505a924effd8b0ad1336f4d1f085c70437f12f8822c4aee033b",
+  "raw_text": "/**\n * @name Get one overriding method\n * @description Finds methods that override a declaration in a supertype.\n * @kind problem\n * @id java_metaop_370\n */\n\nimport java\n\nfrom Method overriding, Method overridden\nwhere overriding.overridesOrInstantiates(overridden) and overriding != overridden\nselect overriding, \"This method overrides a method in a supertype.\"\n",
+  "text": "# 获取一个重写当前方法的方法\n\n获取一个重写当前方法的方法\nGet one overriding method\nTARGET=an overriding method of A.m = B.m\n\n/**\n * @name Get one overriding method\n * @description Finds methods that override a declaration in a supertype.\n * @kind problem\n * @id java_metaop_370\n */\n\nimport java\n\nfrom Method overriding, Method overridden\nwhere overriding.overridesOrInstantiates(overridden) and overriding != overridden\nselect overriding, \"This method overrides a method in a supertype.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_370",
+    "name": "获取一个重写当前方法的方法",
+    "description": "获取一个重写当前方法的方法\nGet one overriding method\nTARGET=an overriding method of A.m = B.m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_370.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ac83a304c343b505a924effd8b0ad1336f4d1f085c70437f12f8822c4aee033b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_370",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6b578d2ae0082e6759696ca83e7ad1393e5c0c633d7e8a2ce13e1b49aaf887fd"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6134c2f928b3a95926499d8bad6e9d56747dc15b93f97eb1279fe7460118b4f4",
+  "raw_text": "/**\n * @name Access to a float variable\n * @description Reports reads of variables declared with primitive float type.\n * @kind problem\n * @id java/float-variable-access\n * @severity recommendation\n */\n\nimport java\n\nfrom VarAccess access, Variable variable\nwhere\n  access.getVariable() = variable and\n  variable.getType() instanceof PrimitiveType and\n  variable.getType().(PrimitiveType).hasName(\"float\")\nselect access, \"Access to float variable.\"\n",
+  "text": "# 判断被访问变量为float 类型\n\n判断被访问变量为float 类型\nCheck whether the accessed variable is float type\nTARGET=variable access target\n\n/**\n * @name Access to a float variable\n * @description Reports reads of variables declared with primitive float type.\n * @kind problem\n * @id java/float-variable-access\n * @severity recommendation\n */\n\nimport java\n\nfrom VarAccess access, Variable variable\nwhere\n  access.getVariable() = variable and\n  variable.getType() instanceof PrimitiveType and\n  variable.getType().(PrimitiveType).hasName(\"float\")\nselect access, \"Access to float variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_182",
+    "name": "判断被访问变量为float 类型",
+    "description": "判断被访问变量为float 类型\nCheck whether the accessed variable is float type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_182.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6134c2f928b3a95926499d8bad6e9d56747dc15b93f97eb1279fe7460118b4f4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_182",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fd6c6bd21baf6b5a065789ca5e349841db6f8b3dabd3fc45fe865f7d492937ad"
+  },
+  "collection": "codeql_java_metaops"
+}

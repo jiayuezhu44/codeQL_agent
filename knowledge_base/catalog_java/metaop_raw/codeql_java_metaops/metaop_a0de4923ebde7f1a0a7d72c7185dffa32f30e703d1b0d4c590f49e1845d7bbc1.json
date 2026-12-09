@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a0de4923ebde7f1a0a7d72c7185dffa32f30e703d1b0d4c590f49e1845d7bbc1",
+  "raw_text": "/**\n * @name Collection value passed to sink\n * @description Detects a parameter added to a collection, retrieved, and passed to a sink.\n * @kind problem\n * @id java_metaop_500\n */\nimport java\n\nfrom MethodCall add, MethodCall get, MethodCall sink, Parameter p\nwhere\n  add.getMethod().hasName(\"add\") and\n  add.getNumArgument() = 1 and\n  get.getMethod().hasName(\"get\") and\n  get.getNumArgument() = 1 and\n  add.getQualifier().toString() = get.getQualifier().toString() and\n  add.getArgument(0) = p.getAnAccess() and\n  sink.getMethod().hasName(\"sink\") and\n  sink.getNumArgument() = 1 and\n  sink.getArgument(0) = get\nselect sink, \"Parameter value stored in a collection is retrieved and passed to this sink.\"\n",
+  "text": "# 判断集合 put/add 是否流到 get/iterator\n\n判断集合 put/add 是否流到 get/iterator\nCheck collection store-to-read flow\nTARGET=input -> List.add -> List.get -> sink\n\n/**\n * @name Collection value passed to sink\n * @description Detects a parameter added to a collection, retrieved, and passed to a sink.\n * @kind problem\n * @id java_metaop_500\n */\nimport java\n\nfrom MethodCall add, MethodCall get, MethodCall sink, Parameter p\nwhere\n  add.getMethod().hasName(\"add\") and\n  add.getNumArgument() = 1 and\n  get.getMethod().hasName(\"get\") and\n  get.getNumArgument() = 1 and\n  add.getQualifier().toString() = get.getQualifier().toString() and\n  add.getArgument(0) = p.getAnAccess() and\n  sink.getMethod().hasName(\"sink\") and\n  sink.getNumArgument() = 1 and\n  sink.getArgument(0) = get\nselect sink, \"Parameter value stored in a collection is retrieved and passed to this sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_500",
+    "name": "判断集合 put/add 是否流到 get/iterator",
+    "description": "判断集合 put/add 是否流到 get/iterator\nCheck collection store-to-read flow\nTARGET=input -> List.add -> List.get -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_500.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a0de4923ebde7f1a0a7d72c7185dffa32f30e703d1b0d4c590f49e1845d7bbc1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_500",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0060cf6ff909c99940a7d1c4f47aa74868275b901b0f2fbb334e6a382dadcb87"
+  },
+  "collection": "codeql_java_metaops"
+}

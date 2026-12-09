@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f693a0d63aa35243a7ff11fd254777849a577223ea86614a127a0be35496197c",
+  "raw_text": "/**\n * @name Public enum declaration\n * @description Checks whether an enum declaration is public.\n * @kind problem\n * @id java_metaop_316\n */\n\nimport java\n\nfrom EnumType e\nwhere e.isPublic()\nselect e, \"This enum is public.\"\n\n",
+  "text": "# 判断enum为public\n\n判断enum为public\nCheck whether the enum is public\nTARGET=enum Target\n\n/**\n * @name Public enum declaration\n * @description Checks whether an enum declaration is public.\n * @kind problem\n * @id java_metaop_316\n */\n\nimport java\n\nfrom EnumType e\nwhere e.isPublic()\nselect e, \"This enum is public.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_316",
+    "name": "判断enum为public",
+    "description": "判断enum为public\nCheck whether the enum is public\nTARGET=enum Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_316.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f693a0d63aa35243a7ff11fd254777849a577223ea86614a127a0be35496197c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_316",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "dc2ecb67ca0b218be8b52939bd3a6e340a578db33c1817e60539dce84c8bc090"
+  },
+  "collection": "codeql_java_metaops"
+}

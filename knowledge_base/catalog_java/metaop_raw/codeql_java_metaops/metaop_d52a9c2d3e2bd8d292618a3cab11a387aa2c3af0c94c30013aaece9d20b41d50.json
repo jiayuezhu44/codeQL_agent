@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d52a9c2d3e2bd8d292618a3cab11a387aa2c3af0c94c30013aaece9d20b41d50",
+  "raw_text": "/**\n * @name Double literal\n * @description Reports numeric literals that are double literals.\n * @kind problem\n * @id java_metaop_347\n */\nimport java\n\nfrom DoubleLiteral literal\nselect literal, \"Double literal\"\n",
+  "text": "# 判断numeric 字面量为double 字面量\n\n判断numeric 字面量为double 字面量\nCheck whether the numeric literal is double literal\nTARGET=1.5d\n\n/**\n * @name Double literal\n * @description Reports numeric literals that are double literals.\n * @kind problem\n * @id java_metaop_347\n */\nimport java\n\nfrom DoubleLiteral literal\nselect literal, \"Double literal\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_347",
+    "name": "判断numeric 字面量为double 字面量",
+    "description": "判断numeric 字面量为double 字面量\nCheck whether the numeric literal is double literal\nTARGET=1.5d",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_347.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d52a9c2d3e2bd8d292618a3cab11a387aa2c3af0c94c30013aaece9d20b41d50",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_347",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3aef2db87cfa4e05f4546095133bde6841555e3878e6cc5a852a76c4ae773859"
+  },
+  "collection": "codeql_java_metaops"
+}

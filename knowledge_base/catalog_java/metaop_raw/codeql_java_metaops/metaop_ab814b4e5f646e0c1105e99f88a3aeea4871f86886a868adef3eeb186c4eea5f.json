@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ab814b4e5f646e0c1105e99f88a3aeea4871f86886a868adef3eeb186c4eea5f",
+  "raw_text": "/**\n * @name Local variable has boxed type\n * @description Checks whether a local variable is declared with a boxed type.\n * @kind problem\n * @id java/local-variable-boxed-type\n * @problem.severity warning\n * @precision high\n * @tags correctness\n */\nimport java\n\nfrom LocalVariableDecl v, RefType t\nwhere\n  t = v.getType() and\n  t instanceof BoxedType\nselect v, \"Local variable has boxed type.\"\n",
+  "text": "# 判断局部变量为装箱类型\n\n判断局部变量为装箱类型\nCheck whether the local variable is boxed type\nTARGET=local target\n\n/**\n * @name Local variable has boxed type\n * @description Checks whether a local variable is declared with a boxed type.\n * @kind problem\n * @id java/local-variable-boxed-type\n * @problem.severity warning\n * @precision high\n * @tags correctness\n */\nimport java\n\nfrom LocalVariableDecl v, RefType t\nwhere\n  t = v.getType() and\n  t instanceof BoxedType\nselect v, \"Local variable has boxed type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_158",
+    "name": "判断局部变量为装箱类型",
+    "description": "判断局部变量为装箱类型\nCheck whether the local variable is boxed type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_158.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ab814b4e5f646e0c1105e99f88a3aeea4871f86886a868adef3eeb186c4eea5f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_158",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e8e096e31d406bb21285edf1b09d1ea81fb26a8ea7c7305d3075c51df1a6b567"
+  },
+  "collection": "codeql_java_metaops"
+}

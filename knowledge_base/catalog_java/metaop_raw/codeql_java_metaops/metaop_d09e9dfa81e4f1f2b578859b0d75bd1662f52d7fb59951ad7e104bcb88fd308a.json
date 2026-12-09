@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d09e9dfa81e4f1f2b578859b0d75bd1662f52d7fb59951ad7e104bcb88fd308a",
+  "raw_text": "/**\n * @name Get constructor Javadoc\n * @description Gets the Javadoc comment of a constructor declared by Target.\n * @id java/get-target-constructor-javadoc\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom Constructor c\nwhere c.getDeclaringType().getName() = \"Target\" and\n  c.fromSource()\nselect c, \"Constructor Javadoc: \" + c.getDoc().getJavadoc().toString()\n",
+  "text": "# 获取constructor\n\n获取constructor\nGet the javadoc comment of constructor\nTARGET=源文件中类型 Target 声明的构造器；正例为 Target(int)\n\n/**\n * @name Get constructor Javadoc\n * @description Gets the Javadoc comment of a constructor declared by Target.\n * @id java/get-target-constructor-javadoc\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom Constructor c\nwhere c.getDeclaringType().getName() = \"Target\" and\n  c.fromSource()\nselect c, \"Constructor Javadoc: \" + c.getDoc().getJavadoc().toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_092",
+    "name": "获取constructor",
+    "description": "获取constructor\nGet the javadoc comment of constructor\nTARGET=源文件中类型 Target 声明的构造器；正例为 Target(int)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_092.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d09e9dfa81e4f1f2b578859b0d75bd1662f52d7fb59951ad7e104bcb88fd308a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_092",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e6aa56d216473447b366caca69635e10b83380b58b5088829f78c2b7c9146115"
+  },
+  "collection": "codeql_java_metaops"
+}

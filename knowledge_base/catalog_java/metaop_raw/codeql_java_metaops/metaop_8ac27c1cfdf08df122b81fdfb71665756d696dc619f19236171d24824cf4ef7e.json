@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8ac27c1cfdf08df122b81fdfb71665756d696dc619f19236171d24824cf4ef7e",
+  "raw_text": "/**\n * @name Ternary true branch is one\n * @description Detects conditional expressions whose true branch is the integer literal 1.\n * @kind problem\n * @problem.severity warning\n * @id java/ternary-true-branch-one\n */\n\nimport java\n\nfrom ConditionalExpr conditional, IntegerLiteral one\nwhere conditional.getBranchExpr(true) = one and one.getValue() = \"1\"\nselect one, \"The true branch of this conditional expression is the integer literal 1.\"\n",
+  "text": "# 获取expression if 条件：三元表达式为true\n\n获取expression if 条件：三元表达式为true\nGet the expression if the condition of ternary expression is true\nTARGET=三元 then 分支值; 断言返回值/关系=1\n\n/**\n * @name Ternary true branch is one\n * @description Detects conditional expressions whose true branch is the integer literal 1.\n * @kind problem\n * @problem.severity warning\n * @id java/ternary-true-branch-one\n */\n\nimport java\n\nfrom ConditionalExpr conditional, IntegerLiteral one\nwhere conditional.getBranchExpr(true) = one and one.getValue() = \"1\"\nselect one, \"The true branch of this conditional expression is the integer literal 1.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_287",
+    "name": "获取expression if 条件：三元表达式为true",
+    "description": "获取expression if 条件：三元表达式为true\nGet the expression if the condition of ternary expression is true\nTARGET=三元 then 分支值; 断言返回值/关系=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_287.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8ac27c1cfdf08df122b81fdfb71665756d696dc619f19236171d24824cf4ef7e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_287",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "acb41f0ab4636b99e537c535ef767805af6dfe319b964d1d0244beb463a62460"
+  },
+  "collection": "codeql_java_metaops"
+}

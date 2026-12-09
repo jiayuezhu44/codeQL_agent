@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cbc4946cf62b092a0a8f9bde223353c5e096c26b634578f3dd0864453c25c222",
+  "raw_text": "/**\n * @name Global data-flow source parameter\n * @description Identifies the sole input parameter of C.m.\n * @kind problem\n * @id java_metaop_487\n */\nimport java\n\nfrom Parameter input\nwhere input.getName() = \"input\" and\n  input.getCallable().getName() = \"m\" and\n  input.getCallable().getDeclaringType().getName() = \"C\" and\n  input.getCallable().getNumberOfParameters() = 1\nselect input, \"This parameter is the configured global data-flow source.\"\n",
+  "text": "# 定义全局数据流 source\n\n定义全局数据流 source\nDefine a global data-flow source\n配置契约：isSource(node) 仅匹配 C.m 名为 input 的参数；TARGET=m 的唯一参数\n\n/**\n * @name Global data-flow source parameter\n * @description Identifies the sole input parameter of C.m.\n * @kind problem\n * @id java_metaop_487\n */\nimport java\n\nfrom Parameter input\nwhere input.getName() = \"input\" and\n  input.getCallable().getName() = \"m\" and\n  input.getCallable().getDeclaringType().getName() = \"C\" and\n  input.getCallable().getNumberOfParameters() = 1\nselect input, \"This parameter is the configured global data-flow source.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_487",
+    "name": "定义全局数据流 source",
+    "description": "定义全局数据流 source\nDefine a global data-flow source\n配置契约：isSource(node) 仅匹配 C.m 名为 input 的参数；TARGET=m 的唯一参数",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_487.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cbc4946cf62b092a0a8f9bde223353c5e096c26b634578f3dd0864453c25c222",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_487",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ee4eb82d6e807b8979872070e8e0a565547453e3ace525e886439a04383134b1"
+  },
+  "collection": "codeql_java_metaops"
+}

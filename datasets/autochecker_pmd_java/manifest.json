@@ -1,0 +1,13 @@
+{
+  "compliant_cases": 2102,
+  "violation_cases": 1740,
+  "rules": 283,
+  "issues": [
+    {
+      "kind": "alias",
+      "ref": "NonSerializableClass"
+    }
+  ],
+  "cases": 3842,
+  "rules_with_tests": 283
+}

@@ -1,0 +1,42 @@
+{
+  "seed": 20261130,
+  "source": "/input",
+  "changes": [
+    {
+      "old": "tainted-html-string",
+      "new": "httpservlet-path-traversal",
+      "mode": "taint",
+      "positives": 2,
+      "negatives": 1
+    },
+    {
+      "old": "no-static-initialization-vector",
+      "new": "hibernate-sqli",
+      "mode": "search",
+      "positives": 5,
+      "negatives": 5
+    },
+    {
+      "old": "tainted-system-command",
+      "new": "tainted-env-from-http-request",
+      "mode": "taint",
+      "positives": 1,
+      "negatives": 2
+    }
+  ],
+  "attempts": [
+    {
+      "rule_id": "httpservlet-path-traversal",
+      "accepted": true
+    },
+    {
+      "rule_id": "hibernate-sqli",
+      "accepted": true
+    },
+    {
+      "rule_id": "tainted-env-from-http-request",
+      "accepted": true
+    }
+  ],
+  "criterion": "Pass existing strict Java preprocessing; no model or detection-result selection; retain search/taint counts"
+}

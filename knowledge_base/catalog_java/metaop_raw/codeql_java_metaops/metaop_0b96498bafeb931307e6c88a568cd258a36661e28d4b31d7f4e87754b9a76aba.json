@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0b96498bafeb931307e6c88a568cd258a36661e28d4b31d7f4e87754b9a76aba",
+  "raw_text": "/**\n * @name Finally block on an exceptional path\n * @description Reports a finally block when its try body contains an explicit throw.\n * @kind problem\n * @id java_metaop_552\n */\nimport java\n\nfrom TryStmt t, ThrowStmt th, BlockStmt fin\nwhere\n  fin = t.getFinally() and\n  th.getEnclosingStmt*() = t\nselect fin, \"This finally block is associated with a try body containing an explicit throw.\"\n\n",
+  "text": "# 判断 finally 是否在异常路径上执行\n\n判断 finally 是否在异常路径上执行\nCheck finally execution on exceptional path\nTARGET=finally block executes on exceptional path\n\n/**\n * @name Finally block on an exceptional path\n * @description Reports a finally block when its try body contains an explicit throw.\n * @kind problem\n * @id java_metaop_552\n */\nimport java\n\nfrom TryStmt t, ThrowStmt th, BlockStmt fin\nwhere\n  fin = t.getFinally() and\n  th.getEnclosingStmt*() = t\nselect fin, \"This finally block is associated with a try body containing an explicit throw.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_552",
+    "name": "判断 finally 是否在异常路径上执行",
+    "description": "判断 finally 是否在异常路径上执行\nCheck finally execution on exceptional path\nTARGET=finally block executes on exceptional path",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_552.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0b96498bafeb931307e6c88a568cd258a36661e28d4b31d7f4e87754b9a76aba",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_552",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ea17c7485386154e0d08534836237fde9f2f2e2dfd302c663a85d06cd792680f"
+  },
+  "collection": "codeql_java_metaops"
+}

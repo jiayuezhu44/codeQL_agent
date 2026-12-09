@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e38c04796ad0fe2712b0c6c4bf36e77c247d6cb34d7efa10dd7408998533acc4",
+  "raw_text": "/**\n * @name Private method\n * @description Checks whether a method is declared private.\n * @kind problem\n * @problem.severity warning\n * @id java/java_metaop_041\n */\n\nimport java\n\nfrom Method m\nwhere m.isPrivate()\nselect m, \"Method is private.\"\n\n",
+  "text": "# 判断方法是否为 private\n\n判断方法是否为 private\nCheck whether the method is private\nTARGET=method target\n\n/**\n * @name Private method\n * @description Checks whether a method is declared private.\n * @kind problem\n * @problem.severity warning\n * @id java/java_metaop_041\n */\n\nimport java\n\nfrom Method m\nwhere m.isPrivate()\nselect m, \"Method is private.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_041",
+    "name": "判断方法是否为 private",
+    "description": "判断方法是否为 private\nCheck whether the method is private\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_041.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e38c04796ad0fe2712b0c6c4bf36e77c247d6cb34d7efa10dd7408998533acc4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_041",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "db56de1b99af43b616a732716e2866d382a6eb0bb8fea1f730ae2afa39996625"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d763c805d4a58161162098f3943d5e03b604e7e91e4ddf341d5cd69806900a90",
+  "raw_text": "/**\n * @name Access to a local variable\n * @description Identifies accesses to local variables.\n * @kind problem\n * @problem.severity recommendation\n * @id java/local-variable-access\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl, VarAccess access\nwhere access = decl.getAnAccess()\nselect access, \"Access to local variable.\"\n",
+  "text": "# 获取一个access的局部变量\n\n获取一个access的局部变量\nGet an access of local variable\nTARGET=access to target\n\n/**\n * @name Access to a local variable\n * @description Identifies accesses to local variables.\n * @kind problem\n * @problem.severity recommendation\n * @id java/local-variable-access\n */\n\nimport java\n\nfrom LocalVariableDeclExpr decl, VarAccess access\nwhere access = decl.getAnAccess()\nselect access, \"Access to local variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_172",
+    "name": "获取一个access的局部变量",
+    "description": "获取一个access的局部变量\nGet an access of local variable\nTARGET=access to target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_172.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d763c805d4a58161162098f3943d5e03b604e7e91e4ddf341d5cd69806900a90",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_172",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "66846d320df1f75a9378588ac4a5ebf9de6edcd28a305329ec01de80972a187a"
+  },
+  "collection": "codeql_java_metaops"
+}

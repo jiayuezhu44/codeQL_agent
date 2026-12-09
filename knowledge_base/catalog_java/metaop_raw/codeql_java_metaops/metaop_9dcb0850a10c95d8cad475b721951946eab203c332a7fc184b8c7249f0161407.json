@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9dcb0850a10c95d8cad475b721951946eab203c332a7fc184b8c7249f0161407",
+  "raw_text": "/**\n * @name Calls to methods returning float\n * @description Reports calls whose resolved target method declares a float return type.\n * @kind problem\n * @id java_metaop_212\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof PrimitiveType and\n  call.getMethod().getReturnType().(PrimitiveType).getName() = \"float\"\nselect call, \"Called method returns float.\"\n",
+  "text": "# 判断返回类型的被调用方法为float 类型\n\n判断返回类型的被调用方法为float 类型\nCheck whether the return type of called method is float type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning float\n * @description Reports calls whose resolved target method declares a float return type.\n * @kind problem\n * @id java_metaop_212\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof PrimitiveType and\n  call.getMethod().getReturnType().(PrimitiveType).getName() = \"float\"\nselect call, \"Called method returns float.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_212",
+    "name": "判断返回类型的被调用方法为float 类型",
+    "description": "判断返回类型的被调用方法为float 类型\nCheck whether the return type of called method is float type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_212.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9dcb0850a10c95d8cad475b721951946eab203c332a7fc184b8c7249f0161407",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_212",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "93198e938aad81e837c71ff94183040c443fe71afd7e3fa266df715f1dad78cf"
+  },
+  "collection": "codeql_java_metaops"
+}

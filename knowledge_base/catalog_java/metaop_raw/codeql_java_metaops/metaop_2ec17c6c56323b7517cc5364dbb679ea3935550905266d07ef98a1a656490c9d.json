@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2ec17c6c56323b7517cc5364dbb679ea3935550905266d07ef98a1a656490c9d",
+  "raw_text": "/**\n * @name Get control-flow node for an expression\n * @description Gets the control-flow node corresponding to an expression.\n * @kind problem\n * @id java/get-control-flow-node-for-expression\n * @problem.severity recommendation\n */\nimport java\n\nfrom Expr e\nselect e, \"Control-flow node: \" + e.getControlFlowNode().toString()\n",
+  "text": "# 获取表达式对应的控制流节点\n\n获取表达式对应的控制流节点\nGet control-flow node for an expression\nTARGET=expression x+1 mapped to CFG node\n\n/**\n * @name Get control-flow node for an expression\n * @description Gets the control-flow node corresponding to an expression.\n * @kind problem\n * @id java/get-control-flow-node-for-expression\n * @problem.severity recommendation\n */\nimport java\n\nfrom Expr e\nselect e, \"Control-flow node: \" + e.getControlFlowNode().toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_383",
+    "name": "获取表达式对应的控制流节点",
+    "description": "获取表达式对应的控制流节点\nGet control-flow node for an expression\nTARGET=expression x+1 mapped to CFG node",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_383.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2ec17c6c56323b7517cc5364dbb679ea3935550905266d07ef98a1a656490c9d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_383",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "82b4ba1b8fcec891408845566ebadbc259d340a9cae9b9cf56da70b278b8008e"
+  },
+  "collection": "codeql_java_metaops"
+}

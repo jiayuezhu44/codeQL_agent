@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_662694c57aba8afcdfe7432dcfb8844a310bf2ce8678bd7b6eca74cfeaf84b06",
+  "raw_text": "/**\n * @name Local variable declared as double\n * @description Checks whether a local variable is declared with primitive double type.\n * @kind problem\n * @id java_metaop_157\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType() instanceof PrimitiveType and v.getType().getName() = \"double\"\nselect v, \"Local variable is declared as double.\"\n",
+  "text": "# 判断局部变量为double 类型\n\n判断局部变量为double 类型\nCheck whether the local variable is double type\nTARGET=local target\n\n/**\n * @name Local variable declared as double\n * @description Checks whether a local variable is declared with primitive double type.\n * @kind problem\n * @id java_metaop_157\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType() instanceof PrimitiveType and v.getType().getName() = \"double\"\nselect v, \"Local variable is declared as double.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_157",
+    "name": "判断局部变量为double 类型",
+    "description": "判断局部变量为double 类型\nCheck whether the local variable is double type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_157.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_662694c57aba8afcdfe7432dcfb8844a310bf2ce8678bd7b6eca74cfeaf84b06",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_157",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bb1b7c31c9f3f67a4c651531ae47b0dcb75f6aa32818e33284cc6fa7c551dbb3"
+  },
+  "collection": "codeql_java_metaops"
+}

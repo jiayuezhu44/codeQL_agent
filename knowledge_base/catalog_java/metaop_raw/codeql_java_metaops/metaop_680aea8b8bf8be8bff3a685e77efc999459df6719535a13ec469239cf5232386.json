@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_680aea8b8bf8be8bff3a685e77efc999459df6719535a13ec469239cf5232386",
+  "raw_text": "/**\n * @name Access to a String variable\n * @description Reports accesses to variables declared with type java.lang.String.\n * @kind problem\n * @id java_metaop_175\n */\nimport java\n\nfrom VarAccess access, RefType type\nwhere\n  type = access.getVariable().getType() and\n  type.getQualifiedName() = \"java.lang.String\"\nselect access, \"Access to a String variable.\"\n",
+  "text": "# 判断被访问变量为String 类型\n\n判断被访问变量为String 类型\nCheck whether the accessed variable is string type\nTARGET=variable access target\n\n/**\n * @name Access to a String variable\n * @description Reports accesses to variables declared with type java.lang.String.\n * @kind problem\n * @id java_metaop_175\n */\nimport java\n\nfrom VarAccess access, RefType type\nwhere\n  type = access.getVariable().getType() and\n  type.getQualifiedName() = \"java.lang.String\"\nselect access, \"Access to a String variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_175",
+    "name": "判断被访问变量为String 类型",
+    "description": "判断被访问变量为String 类型\nCheck whether the accessed variable is string type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_175.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_680aea8b8bf8be8bff3a685e77efc999459df6719535a13ec469239cf5232386",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_175",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8983f06ee2fec058002c1009b12b5fb1d43e64e9d748fb8a8dbb273abc465e52"
+  },
+  "collection": "codeql_java_metaops"
+}

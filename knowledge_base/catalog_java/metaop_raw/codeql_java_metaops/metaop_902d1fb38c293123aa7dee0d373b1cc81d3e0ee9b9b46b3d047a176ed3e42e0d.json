@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_902d1fb38c293123aa7dee0d373b1cc81d3e0ee9b9b46b3d047a176ed3e42e0d",
+  "raw_text": "/**\n * @name Get the name of enum\n * @description Identifies enum type declarations.\n * @kind problem\n * @id java_metaop_313\n */\nimport java\n\nfrom EnumType e\nselect e, \"Enum declaration: \" + e.getName()\n",
+  "text": "# 获取enum\n\n获取enum\nGet the name of enum\nTARGET=enum Target\n\n/**\n * @name Get the name of enum\n * @description Identifies enum type declarations.\n * @kind problem\n * @id java_metaop_313\n */\nimport java\n\nfrom EnumType e\nselect e, \"Enum declaration: \" + e.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_313",
+    "name": "获取enum",
+    "description": "获取enum\nGet the name of enum\nTARGET=enum Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_313.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_902d1fb38c293123aa7dee0d373b1cc81d3e0ee9b9b46b3d047a176ed3e42e0d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_313",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8a7874fea85865533cdba14cab5ef9cb47404f2cb59364392ea7b9ebf6baff58"
+  },
+  "collection": "codeql_java_metaops"
+}

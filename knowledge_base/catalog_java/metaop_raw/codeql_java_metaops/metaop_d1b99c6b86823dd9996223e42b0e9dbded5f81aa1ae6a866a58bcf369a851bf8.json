@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d1b99c6b86823dd9996223e42b0e9dbded5f81aa1ae6a866a58bcf369a851bf8",
+  "raw_text": "/**\n * @name Boolean formal parameter\n * @description Reports formal parameters declared with primitive boolean type.\n * @kind problem\n * @id java/boolean-formal-parameter\n * @severity warning\n */\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof PrimitiveType and p.getType().(PrimitiveType).hasName(\"boolean\")\nselect p, \"Formal parameter has primitive boolean type.\"\n",
+  "text": "# 判断形式参数为boolean 类型\n\n判断形式参数为boolean 类型\nCheck whether the formal parameter is boolean type\nTARGET=parameter p\n\n/**\n * @name Boolean formal parameter\n * @description Reports formal parameters declared with primitive boolean type.\n * @kind problem\n * @id java/boolean-formal-parameter\n * @severity warning\n */\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof PrimitiveType and p.getType().(PrimitiveType).hasName(\"boolean\")\nselect p, \"Formal parameter has primitive boolean type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_051",
+    "name": "判断形式参数为boolean 类型",
+    "description": "判断形式参数为boolean 类型\nCheck whether the formal parameter is boolean type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_051.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d1b99c6b86823dd9996223e42b0e9dbded5f81aa1ae6a866a58bcf369a851bf8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_051",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4bdeaffbc812feea3f08500450b7cb43781c262f50707cca3c126949dab1c03b"
+  },
+  "collection": "codeql_java_metaops"
+}

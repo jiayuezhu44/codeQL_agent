@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b2108d8b80bd6ea98c1c0a9f482efd9737680da2bd5fea152e3679efaf65e3f6",
+  "raw_text": "/**\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-109\n * @name Overridden method declaration\n * @description Reports a method declaration that is overridden by a method in a subtype.\n */\n\nimport java\n\nfrom Method base, Method child\nwhere child.overrides(base)\nselect base, \"This method is overridden by a method in a subtype.\"\n",
+  "text": "# 判断方法为overridden\n\n判断方法为overridden\nCheck whether the method is overridden\nTARGET=Base 中被 Child 重写的方法声明\n\n/**\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-109\n * @name Overridden method declaration\n * @description Reports a method declaration that is overridden by a method in a subtype.\n */\n\nimport java\n\nfrom Method base, Method child\nwhere child.overrides(base)\nselect base, \"This method is overridden by a method in a subtype.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_109",
+    "name": "判断方法为overridden",
+    "description": "判断方法为overridden\nCheck whether the method is overridden\nTARGET=Base 中被 Child 重写的方法声明",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_109.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b2108d8b80bd6ea98c1c0a9f482efd9737680da2bd5fea152e3679efaf65e3f6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_109",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1cd1fac2b7597a1bf73a7134bff86330e2c3677f9c379e3f6f8c4e897e4681ad"
+  },
+  "collection": "codeql_java_metaops"
+}

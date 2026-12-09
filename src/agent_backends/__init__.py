@@ -13,6 +13,8 @@ import logging
 
 
 ABLATION_MODES = (
+    "rag_whole_no_metaop_noql_mcp",
+    "rag_whole_noql_mcp",
     "full", "no_tools", "no_lsp", "no_docs", "no_ast",
     "no_rag", "no_rag_no_feedback", "rag_atomic", "rag_whole",
     "rag_atomic_no_metaop", "rag_whole_no_metaop",
@@ -108,7 +110,7 @@ class AgentBackend(ABC):
 
 
 def create_backend(agent_type: str, model: str, logger: logging.Logger,
-                   ablation_mode: str = "full", use_codeql_compile_mcp: bool = False) -> AgentBackend:
+                   ablation_mode: str = "full", use_codeql_compile_mcp: bool = True) -> AgentBackend:
     """Factory function to create the appropriate backend."""
     if use_codeql_compile_mcp and agent_type != "codex":
         raise ValueError("Compile MCP is currently supported only by the Codex backend")

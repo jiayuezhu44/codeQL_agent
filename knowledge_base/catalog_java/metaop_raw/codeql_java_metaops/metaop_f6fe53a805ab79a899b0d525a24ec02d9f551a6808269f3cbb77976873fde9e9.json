@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f6fe53a805ab79a899b0d525a24ec02d9f551a6808269f3cbb77976873fde9e9",
+  "raw_text": "/**\n * @name Read access to a byte variable\n * @description Checks whether the accessed variable is of primitive byte type.\n * @kind problem\n * @problem.severity warning\n * @id java/byte-variable-read\n */\n\nimport java\n\nfrom VarRead access\nwhere\n  access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).hasName(\"byte\")\nselect access, \"Read access to a byte variable.\"\n",
+  "text": "# 判断被访问变量为byte 类型\n\n判断被访问变量为byte 类型\nCheck whether the accessed variable is byte type\nTARGET=variable access target\n\n/**\n * @name Read access to a byte variable\n * @description Checks whether the accessed variable is of primitive byte type.\n * @kind problem\n * @problem.severity warning\n * @id java/byte-variable-read\n */\n\nimport java\n\nfrom VarRead access\nwhere\n  access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).hasName(\"byte\")\nselect access, \"Read access to a byte variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_178",
+    "name": "判断被访问变量为byte 类型",
+    "description": "判断被访问变量为byte 类型\nCheck whether the accessed variable is byte type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_178.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f6fe53a805ab79a899b0d525a24ec02d9f551a6808269f3cbb77976873fde9e9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_178",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bf5a6759ac24234122880080f3c761aa7b4b99825ddcf9a2d074f8ce24b296b7"
+  },
+  "collection": "codeql_java_metaops"
+}

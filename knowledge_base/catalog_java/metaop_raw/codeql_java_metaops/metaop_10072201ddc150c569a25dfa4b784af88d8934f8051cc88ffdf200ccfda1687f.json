@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_10072201ddc150c569a25dfa4b784af88d8934f8051cc88ffdf200ccfda1687f",
+  "raw_text": "/**\n * @name Break exits outer while loop\n * @description Identifies a break that exits a while loop not nested in another loop.\n * @kind problem\n * @problem.severity warning\n * @id java/break-exits-specified-outer-while\n */\nimport java\n\nfrom BreakStmt b, WhileStmt w\nwhere b.getTarget() = w and\n  not exists(ForStmt f | f = w.getParent*())\nselect b, \"This break exits the specified outer while loop.\"\n",
+  "text": "# 判断 break 是否跳出指定循环/开关\n\n判断 break 是否跳出指定循环/开关\nResolve break target\nTARGET=break exits specified outer while\n\n/**\n * @name Break exits outer while loop\n * @description Identifies a break that exits a while loop not nested in another loop.\n * @kind problem\n * @problem.severity warning\n * @id java/break-exits-specified-outer-while\n */\nimport java\n\nfrom BreakStmt b, WhileStmt w\nwhere b.getTarget() = w and\n  not exists(ForStmt f | f = w.getParent*())\nselect b, \"This break exits the specified outer while loop.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_399",
+    "name": "判断 break 是否跳出指定循环/开关",
+    "description": "判断 break 是否跳出指定循环/开关\nResolve break target\nTARGET=break exits specified outer while",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_399.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_10072201ddc150c569a25dfa4b784af88d8934f8051cc88ffdf200ccfda1687f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_399",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a596c4e82256ee1f17e48486d3608ce2df355ea821ecf433b6bf6811a9bc9017"
+  },
+  "collection": "codeql_java_metaops"
+}

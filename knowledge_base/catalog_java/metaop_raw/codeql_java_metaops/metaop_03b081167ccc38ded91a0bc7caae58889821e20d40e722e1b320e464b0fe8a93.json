@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_03b081167ccc38ded91a0bc7caae58889821e20d40e722e1b320e464b0fe8a93",
+  "raw_text": "/**\n * @name Field access reads value\n * @description Reports field accesses that read the referenced field's value.\n * @kind problem\n * @id java_metaop_190\n */\nimport java\n\nfrom FieldRead access\nselect access, \"This field access reads the field's value.\"\n",
+  "text": "# 判断被访问变量为being read\n\n判断被访问变量为being read\nCheck whether the accessed variable is being read\nTARGET=target access\n\n/**\n * @name Field access reads value\n * @description Reports field accesses that read the referenced field's value.\n * @kind problem\n * @id java_metaop_190\n */\nimport java\n\nfrom FieldRead access\nselect access, \"This field access reads the field's value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_190",
+    "name": "判断被访问变量为being read",
+    "description": "判断被访问变量为being read\nCheck whether the accessed variable is being read\nTARGET=target access",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_190.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_03b081167ccc38ded91a0bc7caae58889821e20d40e722e1b320e464b0fe8a93",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_190",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e36b900edbc51f92b01c2a89f90c97338e02b1bacecde56ed6d9fe78e696327b"
+  },
+  "collection": "codeql_java_metaops"
+}

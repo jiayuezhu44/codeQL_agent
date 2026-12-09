@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8a1980fbb42a7c98de8f59547e0bb6f7afc424a088ed185d4fe25e195fa9ab0f",
+  "raw_text": "/**\n * @name Array field with record component type\n * @description Detects fields declared as arrays whose component type is a record.\n * @kind problem\n * @id java_metaop_338\n */\nimport java\n\nfrom FieldDeclaration field, Field f, Array arrayType, ClassOrInterface componentDecl\nwhere\n  field.getAField() = f and\n  f.getType() = arrayType and\n  arrayType.getComponentType() = componentDecl and\n  componentDecl instanceof Record\nselect field, \"Array field has record component type.\"\n",
+  "text": "# 判断数组为record 类型\n\n判断数组为record 类型\nCheck whether the array is record type\nTARGET=target array component record Pair\n\n/**\n * @name Array field with record component type\n * @description Detects fields declared as arrays whose component type is a record.\n * @kind problem\n * @id java_metaop_338\n */\nimport java\n\nfrom FieldDeclaration field, Field f, Array arrayType, ClassOrInterface componentDecl\nwhere\n  field.getAField() = f and\n  f.getType() = arrayType and\n  arrayType.getComponentType() = componentDecl and\n  componentDecl instanceof Record\nselect field, \"Array field has record component type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_338",
+    "name": "判断数组为record 类型",
+    "description": "判断数组为record 类型\nCheck whether the array is record type\nTARGET=target array component record Pair",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_338.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8a1980fbb42a7c98de8f59547e0bb6f7afc424a088ed185d4fe25e195fa9ab0f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_338",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8f7ddf659738a93e7af53728c3cff320dc294e075d776cd37e10be1bbe224b5a"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fe177f78d6a8225b4721f3b03c199fb8ae238d67574421a775a2b5251faedb0f",
+  "raw_text": "/**\n * @name Value guard controls a node\n * @description Reports a node executed under the true branch of a value comparison.\n * @kind problem\n * @problem.severity warning\n * @id java/value-guard-controls-node\n */\nimport java\n\nfrom IfStmt guard, GreaterThanComparison comparison, LocalVariableDeclStmt node,\n  ConditionNode condition, ControlFlowNode branch, ControlFlowNode target\nwhere\n  comparison = guard.getCondition() and\n  condition.getCondition() = comparison and\n  branch = condition.getATrueSuccessor() and\n  target = node.getControlFlowNode() and\n  branch.getEnclosingCallable() = target.getEnclosingCallable() and\n  branch.getASuccessor*() = target\nselect node, \"This node is controlled by the true branch of a value comparison.\"\n\n",
+  "text": "# 获取值控制某节点的 guard\n\n获取值控制某节点的 guard\nGet value guard controlling a node\nTARGET=value guard x>0 controls y=1\n\n/**\n * @name Value guard controls a node\n * @description Reports a node executed under the true branch of a value comparison.\n * @kind problem\n * @problem.severity warning\n * @id java/value-guard-controls-node\n */\nimport java\n\nfrom IfStmt guard, GreaterThanComparison comparison, LocalVariableDeclStmt node,\n  ConditionNode condition, ControlFlowNode branch, ControlFlowNode target\nwhere\n  comparison = guard.getCondition() and\n  condition.getCondition() = comparison and\n  branch = condition.getATrueSuccessor() and\n  target = node.getControlFlowNode() and\n  branch.getEnclosingCallable() = target.getEnclosingCallable() and\n  branch.getASuccessor*() = target\nselect node, \"This node is controlled by the true branch of a value comparison.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_413",
+    "name": "获取值控制某节点的 guard",
+    "description": "获取值控制某节点的 guard\nGet value guard controlling a node\nTARGET=value guard x>0 controls y=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_413.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fe177f78d6a8225b4721f3b03c199fb8ae238d67574421a775a2b5251faedb0f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_413",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "04f0c0c0f35f86b0b6ec7796ad6b616564ffe377673e29e5f9a3053cedc41a38"
+  },
+  "collection": "codeql_java_metaops"
+}

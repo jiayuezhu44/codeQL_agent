@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e18263a739a528fa3811ce51a7dc7e5ac29ddde03e8339bbc9b5673cc10c6388",
+  "raw_text": "/**\n * @name Enums with annotation x\n * @description Reports enum declarations annotated with x.\n * @kind problem\n * @id java_metaop_323\n */\nimport java\n\nfrom EnumType e, DeclAnnotation a, AnnotationType t\nwhere a = e.getAnAnnotation() and t = a.getType() and t.getName() = \"Mark\"\nselect e, \"Enum has annotation x.\"\n",
+  "text": "# 判断enum具有x 注解\n\n判断enum具有x 注解\nCheck whether the enum has x annotation\nTARGET=enum Target\n\n/**\n * @name Enums with annotation x\n * @description Reports enum declarations annotated with x.\n * @kind problem\n * @id java_metaop_323\n */\nimport java\n\nfrom EnumType e, DeclAnnotation a, AnnotationType t\nwhere a = e.getAnAnnotation() and t = a.getType() and t.getName() = \"Mark\"\nselect e, \"Enum has annotation x.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_323",
+    "name": "判断enum具有x 注解",
+    "description": "判断enum具有x 注解\nCheck whether the enum has x annotation\nTARGET=enum Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_323.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e18263a739a528fa3811ce51a7dc7e5ac29ddde03e8339bbc9b5673cc10c6388",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_323",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9f91361031ac95638efc71941ff48f9bf1d98c7aed5f838fa6fa86ec78ff400a"
+  },
+  "collection": "codeql_java_metaops"
+}

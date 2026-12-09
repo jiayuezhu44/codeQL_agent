@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f558a124c0a1be627c6468c1d66f6c8ec5ea0479c0ace2b6181f39925b861c3c",
+  "raw_text": "/**\n * @name Get the operand of a cast expression\n * @description Reports the target operand reference a when it is directly converted by a Java cast.\n * @kind problem\n * @severity warning\n * @id java/metaop282\n */\n\nimport java\n\nfrom CastExpr cast, VarRead operand\nwhere operand = cast.getExpr() and operand.toString() = \"a\"\nselect operand, \"This expression is the operand of a cast.\" \n\n",
+  "text": "# 获取操作数：类型转换表达式\n\n获取操作数：类型转换表达式\nGet the operand of cast expression\nTARGET=cast 的被转换表达式引用; 断言返回值/关系=a\n\n/**\n * @name Get the operand of a cast expression\n * @description Reports the target operand reference a when it is directly converted by a Java cast.\n * @kind problem\n * @severity warning\n * @id java/metaop282\n */\n\nimport java\n\nfrom CastExpr cast, VarRead operand\nwhere operand = cast.getExpr() and operand.toString() = \"a\"\nselect operand, \"This expression is the operand of a cast.\" \n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_282",
+    "name": "获取操作数：类型转换表达式",
+    "description": "获取操作数：类型转换表达式\nGet the operand of cast expression\nTARGET=cast 的被转换表达式引用; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_282.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f558a124c0a1be627c6468c1d66f6c8ec5ea0479c0ace2b6181f39925b861c3c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_282",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e89fd6a967d2ae61c95bebbb5a6740b54501d079691ebcc94f0eedf22f9fe996"
+  },
+  "collection": "codeql_java_metaops"
+}

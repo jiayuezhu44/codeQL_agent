@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_985cc9db1abcaca97aecaa5e8112f8403e4db1113ce69a9082f9328eeea47995",
+  "raw_text": "/**\n * @name Read of an int variable\n * @description Reports reads of variables declared with primitive int type.\n * @kind problem\n * @id java_metaop_180\n */\nimport java\n\nfrom VarRead access, PrimitiveType type\nwhere\n  access.getVariable().getType() = type and\n  type.hasName(\"int\")\nselect access, \"This variable read refers to an int variable.\"\n",
+  "text": "# 判断被访问变量为int 类型\n\n判断被访问变量为int 类型\nCheck whether the accessed variable is int type\nTARGET=variable access target\n\n/**\n * @name Read of an int variable\n * @description Reports reads of variables declared with primitive int type.\n * @kind problem\n * @id java_metaop_180\n */\nimport java\n\nfrom VarRead access, PrimitiveType type\nwhere\n  access.getVariable().getType() = type and\n  type.hasName(\"int\")\nselect access, \"This variable read refers to an int variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_180",
+    "name": "判断被访问变量为int 类型",
+    "description": "判断被访问变量为int 类型\nCheck whether the accessed variable is int type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_180.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_985cc9db1abcaca97aecaa5e8112f8403e4db1113ce69a9082f9328eeea47995",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_180",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "03be41f2e01d8911af119178503f3ea7502738952b28b912b35df2570f1fe761"
+  },
+  "collection": "codeql_java_metaops"
+}

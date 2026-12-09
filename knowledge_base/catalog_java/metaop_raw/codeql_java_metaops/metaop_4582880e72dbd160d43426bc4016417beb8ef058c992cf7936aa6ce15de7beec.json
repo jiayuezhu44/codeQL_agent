@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4582880e72dbd160d43426bc4016417beb8ef058c992cf7936aa6ce15de7beec",
+  "raw_text": "/**\n * @name Final formal parameter\n * @description Reports formal parameters declared with the final modifier.\n * @kind problem\n * @id java_metaop_068\n */\nimport java\n\nfrom Parameter p\nwhere p.isFinal()\nselect p, \"Formal parameter is final.\"\n",
+  "text": "# 判断形式参数为final\n\n判断形式参数为final\nCheck whether the formal parameter is final\nTARGET=parameter p\n\n/**\n * @name Final formal parameter\n * @description Reports formal parameters declared with the final modifier.\n * @kind problem\n * @id java_metaop_068\n */\nimport java\n\nfrom Parameter p\nwhere p.isFinal()\nselect p, \"Formal parameter is final.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_068",
+    "name": "判断形式参数为final",
+    "description": "判断形式参数为final\nCheck whether the formal parameter is final\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_068.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4582880e72dbd160d43426bc4016417beb8ef058c992cf7936aa6ce15de7beec",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_068",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e1675495f03a52a696d4b52129600e70cb08bf6b4bdd1570764dc06e4ac1b9b8"
+  },
+  "collection": "codeql_java_metaops"
+}

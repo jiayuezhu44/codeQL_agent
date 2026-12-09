@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e669be86f1e6309073e137a5fc760ea96947f991d6429e4d8c955c11a7347d24",
+  "raw_text": "/**\n * @name Map parameter to data-flow node\n * @description Maps each declared Java parameter to its data-flow parameter node.\n * @kind problem\n * @id java/metaop-464\n * @problem.severity warning\n */\n\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::ExplicitParameterNode node\nselect node, \"Parameter mapped to data-flow node.\"\n",
+  "text": "# 将参数映射为数据流节点\n\n将参数映射为数据流节点\nMap parameter to data-flow node\nTARGET=parameter p -> DataFlow::ParameterNode\n\n/**\n * @name Map parameter to data-flow node\n * @description Maps each declared Java parameter to its data-flow parameter node.\n * @kind problem\n * @id java/metaop-464\n * @problem.severity warning\n */\n\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::ExplicitParameterNode node\nselect node, \"Parameter mapped to data-flow node.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_464",
+    "name": "将参数映射为数据流节点",
+    "description": "将参数映射为数据流节点\nMap parameter to data-flow node\nTARGET=parameter p -> DataFlow::ParameterNode",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_464.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e669be86f1e6309073e137a5fc760ea96947f991d6429e4d8c955c11a7347d24",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_464",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "718e9e6ba0c97611f99eb676809fba7c438675826ed39f54b4d282e7064356df"
+  },
+  "collection": "codeql_java_metaops"
+}

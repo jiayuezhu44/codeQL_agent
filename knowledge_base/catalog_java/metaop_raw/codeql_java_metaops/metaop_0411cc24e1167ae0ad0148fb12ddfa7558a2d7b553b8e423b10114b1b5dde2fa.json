@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0411cc24e1167ae0ad0148fb12ddfa7558a2d7b553b8e423b10114b1b5dde2fa",
+  "raw_text": "/**\n * @name Protected constructor\n * @description Checks whether a constructor is protected.\n * @kind problem\n * @id java/protected-constructor\n * @severity warning\n */\n\nimport java\n\nfrom Constructor c\nwhere c.isProtected()\nselect c, \"This constructor is protected.\"\n",
+  "text": "# 判断constructor为protected\n\n判断constructor为protected\nCheck whether the constructor is protected\nTARGET=constructor\n\n/**\n * @name Protected constructor\n * @description Checks whether a constructor is protected.\n * @kind problem\n * @id java/protected-constructor\n * @severity warning\n */\n\nimport java\n\nfrom Constructor c\nwhere c.isProtected()\nselect c, \"This constructor is protected.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_096",
+    "name": "判断constructor为protected",
+    "description": "判断constructor为protected\nCheck whether the constructor is protected\nTARGET=constructor",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_096.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0411cc24e1167ae0ad0148fb12ddfa7558a2d7b553b8e423b10114b1b5dde2fa",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_096",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "efdf983747d2e868c4b5acb222f13d5a8a44e153cf7733cb6c54f4c4c4103a93"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a4db554e3b0050394839a34573691193b17fc5c0c5fe598204df4d864bae06fc",
+  "raw_text": "/**\n * @name Methods returning an enum type\n * @description Detects methods whose declared return type is an enum.\n * @kind problem\n * @id java/enum-return-type\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method m, EnumType e\nwhere m.getReturnType() = e\nselect m, \"This method returns an enum type.\"\n",
+  "text": "# 判断返回类型的方法为enum 类型\n\n判断返回类型的方法为enum 类型\nCheck whether the return type of method is enum type\nTARGET=method target\n\n/**\n * @name Methods returning an enum type\n * @description Detects methods whose declared return type is an enum.\n * @kind problem\n * @id java/enum-return-type\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method m, EnumType e\nwhere m.getReturnType() = e\nselect m, \"This method returns an enum type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_083",
+    "name": "判断返回类型的方法为enum 类型",
+    "description": "判断返回类型的方法为enum 类型\nCheck whether the return type of method is enum type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_083.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a4db554e3b0050394839a34573691193b17fc5c0c5fe598204df4d864bae06fc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_083",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8b6302332c5729c82b648b424555eaceb97081cb1a2f3e6c846bea464f709820"
+  },
+  "collection": "codeql_java_metaops"
+}

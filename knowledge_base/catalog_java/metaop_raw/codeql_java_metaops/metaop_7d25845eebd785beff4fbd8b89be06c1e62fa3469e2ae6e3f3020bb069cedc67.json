@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7d25845eebd785beff4fbd8b89be06c1e62fa3469e2ae6e3f3020bb069cedc67",
+  "raw_text": "/**\n * @name Check whether the array is byte type\n * @description Identifies declarations of arrays whose component type is primitive byte.\n * @kind problem\n * @id java_metaop_329\n */\nimport java\n\nfrom ArrayTypeAccess arrayType, TypeAccess component\nwhere\n  arrayType.getComponentName() = component and\n  component.getType().getName() = \"byte\"\nselect arrayType, \"Array has primitive byte component type.\"\n",
+  "text": "# 判断数组为byte 类型\n\n判断数组为byte 类型\nCheck whether the array is byte type\nTARGET=array target\n\n/**\n * @name Check whether the array is byte type\n * @description Identifies declarations of arrays whose component type is primitive byte.\n * @kind problem\n * @id java_metaop_329\n */\nimport java\n\nfrom ArrayTypeAccess arrayType, TypeAccess component\nwhere\n  arrayType.getComponentName() = component and\n  component.getType().getName() = \"byte\"\nselect arrayType, \"Array has primitive byte component type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_329",
+    "name": "判断数组为byte 类型",
+    "description": "判断数组为byte 类型\nCheck whether the array is byte type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_329.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7d25845eebd785beff4fbd8b89be06c1e62fa3469e2ae6e3f3020bb069cedc67",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_329",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "743a9fdc6e3b0337aeede29a80e998a9f2e9608bf570215ce3ca261834ff5889"
+  },
+  "collection": "codeql_java_metaops"
+}

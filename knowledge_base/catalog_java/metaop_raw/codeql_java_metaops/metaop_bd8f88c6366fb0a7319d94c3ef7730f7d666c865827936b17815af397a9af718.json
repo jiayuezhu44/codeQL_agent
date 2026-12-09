@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bd8f88c6366fb0a7319d94c3ef7730f7d666c865827936b17815af397a9af718",
+  "raw_text": "/**\n * @name Get loop header CFG node\n * @description Identifies the condition expression of each while loop as its loop-head node.\n * @kind problem\n * @id java_metaop_405\n * @problem.severity warning\n */\n\nimport java\n\nfrom WhileStmt loop\nselect loop.getCondition() as condition, \"Loop header CFG node\"\n\n",
+  "text": "# 获取循环头控制流节点\n\n获取循环头控制流节点\nGet loop header CFG node\nTARGET=loop head = condition c of while\n\n/**\n * @name Get loop header CFG node\n * @description Identifies the condition expression of each while loop as its loop-head node.\n * @kind problem\n * @id java_metaop_405\n * @problem.severity warning\n */\n\nimport java\n\nfrom WhileStmt loop\nselect loop.getCondition() as condition, \"Loop header CFG node\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_405",
+    "name": "获取循环头控制流节点",
+    "description": "获取循环头控制流节点\nGet loop header CFG node\nTARGET=loop head = condition c of while",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_405.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bd8f88c6366fb0a7319d94c3ef7730f7d666c865827936b17815af397a9af718",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_405",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "743d466dda617240fd2fa9451871b887d7988c9073040be60ce14f162f9c1fd3"
+  },
+  "collection": "codeql_java_metaops"
+}

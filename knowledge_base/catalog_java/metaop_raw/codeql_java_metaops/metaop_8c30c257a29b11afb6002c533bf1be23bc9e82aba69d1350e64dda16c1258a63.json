@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8c30c257a29b11afb6002c533bf1be23bc9e82aba69d1350e64dda16c1258a63",
+  "raw_text": "/**\n * @id java/metaop-567/thread-start-call\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().hasName(\"start\") and\n  call.getMethod().getDeclaringType().hasQualifiedName(\"java.lang\", \"Thread\")\nselect call, \"Thread start call.\"\n",
+  "text": "# 判断线程启动调用\n\n判断线程启动调用\nIdentify thread start call\nTARGET=t.start()\n\n/**\n * @id java/metaop-567/thread-start-call\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().hasName(\"start\") and\n  call.getMethod().getDeclaringType().hasQualifiedName(\"java.lang\", \"Thread\")\nselect call, \"Thread start call.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_567",
+    "name": "判断线程启动调用",
+    "description": "判断线程启动调用\nIdentify thread start call\nTARGET=t.start()",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_567.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8c30c257a29b11afb6002c533bf1be23bc9e82aba69d1350e64dda16c1258a63",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_567",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "daab4524fb3d74851a2a306f56ae269858de00f7a6290f846508141b40d5cd45"
+  },
+  "collection": "codeql_java_metaops"
+}

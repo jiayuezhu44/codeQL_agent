@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bf917ea6293dc0611cab1545870d252ba78de9fbef45e067844d54fdcc150935",
+  "raw_text": "/**\n * @name Statement inside a loop body\n * @description Checks whether a statement is located within the body of a loop.\n * @kind problem\n * @id java_metaop_403\n */\n\nimport java\n\nfrom Stmt stmt, Stmt loop\nwhere\n  (\n    loop instanceof WhileStmt and\n    loop.(WhileStmt).getBody().getAChild*() = stmt\n    or loop instanceof DoStmt and\n    loop.(DoStmt).getBody().getAChild*() = stmt\n    or loop instanceof ForStmt and\n    loop.(ForStmt).getBody().getAChild*() = stmt\n    or loop instanceof EnhancedForStmt and\n    loop.(EnhancedForStmt).getBody().getAChild*() = stmt\n  )\nselect stmt, \"This statement is inside a loop body.\"\n",
+  "text": "# 判断节点是否位于循环体内\n\n判断节点是否位于循环体内\nCheck whether node is inside loop body\nTARGET=statement x=1 inside loop body\n\n/**\n * @name Statement inside a loop body\n * @description Checks whether a statement is located within the body of a loop.\n * @kind problem\n * @id java_metaop_403\n */\n\nimport java\n\nfrom Stmt stmt, Stmt loop\nwhere\n  (\n    loop instanceof WhileStmt and\n    loop.(WhileStmt).getBody().getAChild*() = stmt\n    or loop instanceof DoStmt and\n    loop.(DoStmt).getBody().getAChild*() = stmt\n    or loop instanceof ForStmt and\n    loop.(ForStmt).getBody().getAChild*() = stmt\n    or loop instanceof EnhancedForStmt and\n    loop.(EnhancedForStmt).getBody().getAChild*() = stmt\n  )\nselect stmt, \"This statement is inside a loop body.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_403",
+    "name": "判断节点是否位于循环体内",
+    "description": "判断节点是否位于循环体内\nCheck whether node is inside loop body\nTARGET=statement x=1 inside loop body",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_403.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bf917ea6293dc0611cab1545870d252ba78de9fbef45e067844d54fdcc150935",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_403",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "17c50708ff8f587755d2896d62dfefa670e5ec1fb3a31f80ef94c3701ce77c31"
+  },
+  "collection": "codeql_java_metaops"
+}

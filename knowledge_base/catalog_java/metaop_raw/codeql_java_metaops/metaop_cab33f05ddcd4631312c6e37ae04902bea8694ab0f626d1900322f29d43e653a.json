@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cab33f05ddcd4631312c6e37ae04902bea8694ab0f626d1900322f29d43e653a",
+  "raw_text": "/**\n * @name Global data-flow sink in C.sink\n * @description Defines the first argument of C.sink in m as a global data-flow sink.\n * @kind problem\n * @id java_metaop_488\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule SinkConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { none() }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().hasName(\"sink\") and\n      call.getMethod().getDeclaringType().hasName(\"C\") and\n      call.getEnclosingCallable().hasName(\"m\") and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nfrom DataFlow::Node sink\nwhere SinkConfig::isSink(sink)\nselect sink, \"Global data-flow sink\"\n",
+  "text": "# 定义全局数据流 sink\n\n定义全局数据流 sink\nDefine a global data-flow sink\n配置契约：isSink(node) 仅匹配 C.sink 第 0 个实参；TARGET=m 中调用的第 0 个实参\n\n/**\n * @name Global data-flow sink in C.sink\n * @description Defines the first argument of C.sink in m as a global data-flow sink.\n * @kind problem\n * @id java_metaop_488\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule SinkConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) { none() }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().hasName(\"sink\") and\n      call.getMethod().getDeclaringType().hasName(\"C\") and\n      call.getEnclosingCallable().hasName(\"m\") and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nfrom DataFlow::Node sink\nwhere SinkConfig::isSink(sink)\nselect sink, \"Global data-flow sink\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_488",
+    "name": "定义全局数据流 sink",
+    "description": "定义全局数据流 sink\nDefine a global data-flow sink\n配置契约：isSink(node) 仅匹配 C.sink 第 0 个实参；TARGET=m 中调用的第 0 个实参",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_488.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cab33f05ddcd4631312c6e37ae04902bea8694ab0f626d1900322f29d43e653a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_488",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "29fa8ede86a4da6e989ddb500337be750c3c300fcb0d616eaaf0424f73798284"
+  },
+  "collection": "codeql_java_metaops"
+}

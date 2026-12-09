@@ -1,3 +1,4 @@
+import tempfile
 import asyncio
 import json
 import os
@@ -14,6 +15,7 @@ from typing import Dict, List, Optional
 from . import AgentBackend
 from config import CHROMA_AUTH_TOKEN, CHROMA_HOST, CHROMA_PORT, CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH, CODEQL_PATH
 from . import codex_prompt_my6 as prompts
+
 
 # Ablation modes that skip Chroma MCP setup
 _NO_CHROMA_MODES = ("no_tools", "no_rag", "no_rag_no_feedback")
@@ -59,7 +61,7 @@ def _parse_json_maybe(line) -> Optional[dict]:
 class CodexBackend(AgentBackend):
 
     def __init__(self, model: str, logger, ablation_mode: str = "full",
-                 model_reasoning_effort: Optional[str] = None, use_codeql_compile_mcp: bool = False):
+                 model_reasoning_effort: Optional[str] = None, use_codeql_compile_mcp: bool = True):
         super().__init__(model, logger, ablation_mode=ablation_mode)
         self.cli_path = os.environ.get(
             "CODEX_PATH", shutil.which("codex") or "codex"
@@ -144,6 +146,7 @@ class CodexBackend(AgentBackend):
     def setup_workspace(self, output_dir: str, task) -> Optional[str]:
         """Prepare invocation-local configuration; never overwrite user settings."""
         self.output_dir = output_dir
+        self.experiment_output_root = str(Path(os.environ.get('EXPERIMENT_OUTPUT_ROOT', task.output_dir)).resolve())
         self.knowledge_settings = self._prompt_settings(task)
         if self.ablation_mode in _NO_CHROMA_MODES:
             self.logger.info(f"Ablation mode '{self.ablation_mode}': skipping MCP setup")
@@ -318,6 +321,9 @@ class CodexBackend(AgentBackend):
             return "rag_whole"
         return "rag_atomic"
 
+    def _include_ql(self):
+        return '_noql' not in self.ablation_mode
+
     def _include_metaops(self) -> bool:
         return "_no_metaop" not in self.ablation_mode
 
@@ -330,6 +336,16 @@ class CodexBackend(AgentBackend):
         return str(value) if value not in (None, "") else os.environ.get(env_name, default)
 
     def _prompt_settings(self, task) -> Dict[str, str]:
+        cwe_collection = (
+            task.get("cwe_collection", "")
+            if isinstance(task, dict)
+            else getattr(task, "cwe_collection", "")
+        )
+        cve_collection = (
+            task.get("cve_collection", "")
+            if isinstance(task, dict)
+            else getattr(task, "cve_collection", "")
+        )
         settings = {
             "guides_collection": self._task_setting(
                 task, "guides_collection", "CODEQL_GUIDES_COLLECTION", "codeql_language_guides"),
@@ -346,6 +362,10 @@ class CodexBackend(AgentBackend):
             "metaop_collection": self._task_setting(
                 task, "metaop_collection", "CODEQL_METAOP_COLLECTION", "codeql_python_metaops")
                 if self._include_metaops() else "",
+            # CWE knowledge is opt-in per task. Only the QLCoder adapter sets it.
+            "cwe_collection": str(cwe_collection or ""),
+            # NIST CVE metadata is also opt-in and scoped to QLCoder tasks.
+            "cve_collection": str(cve_collection or ""),
         }
         if self._include_metaops() and not settings["metaop_collection"].strip():
             raise ValueError(
@@ -355,6 +375,7 @@ class CodexBackend(AgentBackend):
         return settings
 
     def create_phase2_prompt(self, task) -> str:
+
         mode = self._prompt_mode()
         settings = self._prompt_settings(task)
         if mode == "no_rag":
@@ -367,6 +388,9 @@ class CodexBackend(AgentBackend):
                 local_queries_collection=settings["local_queries_collection"],
                 metaop_collection=settings["metaop_collection"],
                 include_metaops=self._include_metaops(),
+                include_ql=self._include_ql(),
+                cwe_collection=settings["cwe_collection"],
+                cve_collection=settings["cve_collection"],
             )
         return prompts.phase2_with_rag_atomic(
             task,
@@ -374,12 +398,15 @@ class CodexBackend(AgentBackend):
             reference_collection=settings["reference_collection"],
             catalog_collection=settings["catalog_collection"],
             include_metaops=self._include_metaops(),
+            cwe_collection=settings["cwe_collection"],
+            cve_collection=settings["cve_collection"],
         )
 
     def create_phase3_initial_prompt(self, task, use_cache: bool,
                                      collection_name: str, phase2_output: str = "",
                                      ast_output: str = "",
                                      include_dataflow_skeleton: bool = False) -> str:
+
         mode = self._prompt_mode()
         settings = self._prompt_settings(task)
         if mode == "no_rag":
@@ -402,9 +429,11 @@ class CodexBackend(AgentBackend):
             python_stdlib_collection=settings["python_stdlib_collection"],
             guides_collection=settings["guides_collection"],
             reference_collection=settings["reference_collection"],
+            cwe_collection=settings["cwe_collection"],
+            cve_collection=settings["cve_collection"],
         )
         if mode == "rag_whole":
-            return prompts.phase3_with_rag_whole(task, **common)
+            return prompts.phase3_with_rag_whole(task, include_ql=self._include_ql(), **common)
         # Phase 3 uses the Phase 2 selections, not the complete catalog.
         return prompts.phase3_with_rag_atomic(task, **common)
 
@@ -414,6 +443,7 @@ class CodexBackend(AgentBackend):
                                  ast_output: str = "",
                                  enable_catalog_rematch: bool = False,
                                  history_context: str = "") -> str:
+
         mode = self._prompt_mode()
         settings = self._prompt_settings(task)
         if self.ablation_mode == "no_rag_no_feedback":
@@ -441,10 +471,12 @@ class CodexBackend(AgentBackend):
             python_stdlib_collection=settings["python_stdlib_collection"],
             guides_collection=settings["guides_collection"],
             reference_collection=settings["reference_collection"],
+            cwe_collection=settings["cwe_collection"],
+            cve_collection=settings["cve_collection"],
         )
         if mode == "rag_whole":
             return prompts.refinement_with_rag_whole(
-                task, previous_feedback, iteration, **common)
+                task, previous_feedback, iteration, include_ql=self._include_ql(), **common)
         # Retry does not load/inject the complete catalog unless rematch is requested.
         extra = {}
         if enable_catalog_rematch:
@@ -469,14 +501,16 @@ class CodexBackend(AgentBackend):
             settings = self.knowledge_settings
             allowed_keys = [
                 "guides_collection", "reference_collection", "python_stdlib_collection",
-                "local_queries_collection", "qll_collection", "metaop_collection"]
+                "local_queries_collection", "qll_collection", "metaop_collection",
+                "cwe_collection", "cve_collection"]
             if self._prompt_mode() == "rag_atomic":
                 allowed_keys.append("catalog_collection")
             allowed = sorted({settings[k] for k in allowed_keys if settings[k]})
             servers["chroma"] = {
                 "command": sys.executable,
                 "args": [str(Path(__file__).resolve().parents[2] / "scripts/chroma_readonly_mcp.py"),
-                         "--allow", *allowed],
+                         "--max-calls", "50", "--allow", *allowed,
+                         *([] if self._include_ql() else ["--library-only", *sorted({settings[k] for k in ("local_queries_collection", "qll_collection") if settings[k]})])],
                 "env": {"CHROMA_HOST": CHROMA_HOST or "", "CHROMA_PORT": str(CHROMA_PORT),
                         "CHROMA_AUTH_TOKEN": CHROMA_AUTH_TOKEN,
                         "CHROMA_DB_PATH": os.path.abspath(CHROMA_DB_PATH)},
@@ -487,7 +521,9 @@ class CodexBackend(AgentBackend):
             servers["codeql"] = {
                 "command": "node",
                 "args": [str(Path(CODEQL_LSP_MCP_PATH).resolve() / "dist" / "index.js")],
-                "env": {"CODEQL_PATH": os.path.abspath(CODEQL_PATH)},
+                "env": {"CODEQL_PATH": os.path.abspath(CODEQL_PATH),
+                        "EXPERIMENT_OUTPUT_ROOT": self.experiment_output_root,
+                        "EXPERIMENT_CURRENT_OUTPUT": str(Path(self.output_dir).resolve())},
                 "default_tools_approval_mode": "approve",
             }
         if include_compile:
@@ -506,6 +542,11 @@ class CodexBackend(AgentBackend):
                 "filesystem": {runtime_path: "deny"},
             }
         }
+        root = Path(self.experiment_output_root).resolve(strict=True)
+        current = Path(self.output_dir).resolve(strict=True)
+        if current == root or not current.is_relative_to(root):
+            raise ValueError('Current results must be inside experiment output root')
+        permission_profile['experiment']['filesystem'].update({str(root): 'deny', str(current): 'write'})
         overrides = {
             "mcp_servers": servers,
             "model_reasoning_effort": self.model_reasoning_effort or "medium",
@@ -520,10 +561,14 @@ class CodexBackend(AgentBackend):
             for key in ("model_provider", "model_providers"):
                 if key in existing:
                     overrides[key] = existing[key]
+        provider = os.environ.get("CODEX_MODEL_PROVIDER", "").strip()
+        if provider:
+            overrides["model_provider"] = provider
         self.config_args = []
         for key, value in overrides.items():
             self.config_args.extend(["-c", key + "=" + _toml_value(value)])
         self._validate_runtime_isolation(runtime_path)
+        self._validate_output_isolation()
         self.logger.info(
             "Prepared invocation-local MCP configuration "
             "(chroma=%s, codeql=%s, denied_runtime=%s)",
@@ -563,6 +608,23 @@ class CodexBackend(AgentBackend):
                     "Codex runtime isolation preflight failed"
                     + (f": {detail}" if detail else "")
                 )
+
+
+    def _validate_output_isolation(self):
+        if os.name == "nt":
+            raise RuntimeError("Output isolation requires Linux/Docker sandbox verification")
+        with tempfile.TemporaryDirectory(dir=self.experiment_output_root) as directory:
+            secret = Path(directory) / "other-example.ql"
+            secret.write_text("private")
+            with tempfile.TemporaryDirectory(dir=self.output_dir) as writable:
+                target = Path(writable) / "probe"
+                result = subprocess.run(
+                    [self.cli_path, "sandbox", *self.config_args, "-P", "experiment",
+                     "-C", str(Path(self.output_dir).resolve()), "sh", "-c",
+                     'if cat "$1" >/dev/null 2>&1; then exit 31; fi; printf ok > "$2" && test "$(cat "$2")" = ok',
+                     "sh", str(secret), str(target)], capture_output=True, text=True, timeout=30)
+                if result.returncode:
+                    raise RuntimeError("Output isolation verification failed: " + result.stderr)
 
 
 def _toml_value(value):

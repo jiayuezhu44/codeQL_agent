@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2e7a439c932673913ffc3f9e7e617ff6d5061ad5a460e3e1602ade05f461691c",
+  "raw_text": "/**\n * @id java_metaop_085\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Callable c, Exception e\nwhere e.getCallable() = c and e.getName() = \"IOException\"\nselect c, \"Callable declares IOException in its throws clause.\"\n",
+  "text": "# 获取一个throw 异常中的方法 signature\n\n获取一个throw 异常中的方法 signature\nGet a throw exception in method signature\nTARGET=callable throws IOException\n\n/**\n * @id java_metaop_085\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Callable c, Exception e\nwhere e.getCallable() = c and e.getName() = \"IOException\"\nselect c, \"Callable declares IOException in its throws clause.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_085",
+    "name": "获取一个throw 异常中的方法 signature",
+    "description": "获取一个throw 异常中的方法 signature\nGet a throw exception in method signature\nTARGET=callable throws IOException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_085.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2e7a439c932673913ffc3f9e7e617ff6d5061ad5a460e3e1602ade05f461691c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_085",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e1803ebfb57900433c15edd4c2faa438feb71b98c9e95f675d589abada72d082"
+  },
+  "collection": "codeql_java_metaops"
+}

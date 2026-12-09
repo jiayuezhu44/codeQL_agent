@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7d0b7ec63807205e2b45223063f303ae6c22222ec5082d48cffb44288e15b5f6",
+  "raw_text": "/**\n * @name Tainted args[0] reaches sink\n * @description Detects taint from the first args element reaching sink.\n * @kind path-problem\n * @problem.severity warning\n * @id java/args-to-sink\n */\n\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nimport semmle.code.java.dataflow.DataFlow\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p, ArrayAccess access |\n      p.getName() = \"args\" and\n      access.getArray() = p.getAnAccess() and\n      access.getIndexExpr().toString() = \"0\" and\n      source.asExpr() = access\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call, Expr argument |\n      call.getMethod().getName() = \"sink\" and\n      argument = call.getAnArgument() and\n      sink.asExpr() = argument\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Tainted data from args[0] reaches sink.\"\n",
+  "text": "# 判断 source 是否能污点传播到 sink\n\n判断 source 是否能污点传播到 sink\nCheck global taint flow\nTARGET=args[0] taint -> trim -> sink\n\n/**\n * @name Tainted args[0] reaches sink\n * @description Detects taint from the first args element reaching sink.\n * @kind path-problem\n * @problem.severity warning\n * @id java/args-to-sink\n */\n\nimport java\nimport semmle.code.java.dataflow.TaintTracking\nimport semmle.code.java.dataflow.DataFlow\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p, ArrayAccess access |\n      p.getName() = \"args\" and\n      access.getArray() = p.getAnAccess() and\n      access.getIndexExpr().toString() = \"0\" and\n      source.asExpr() = access\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call, Expr argument |\n      call.getMethod().getName() = \"sink\" and\n      argument = call.getAnArgument() and\n      sink.asExpr() = argument\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Tainted data from args[0] reaches sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_519",
+    "name": "判断 source 是否能污点传播到 sink",
+    "description": "判断 source 是否能污点传播到 sink\nCheck global taint flow\nTARGET=args[0] taint -> trim -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_519.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7d0b7ec63807205e2b45223063f303ae6c22222ec5082d48cffb44288e15b5f6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_519",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "92b766f15816656687fdb752ff13c8fefe36db95112941884b514f1721e088c2"
+  },
+  "collection": "codeql_java_metaops"
+}

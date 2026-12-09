@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d194e632f7cb5e1ad390f7727f2d1c5f072f6cd6a433bd47525f1049186ff15e",
+  "raw_text": "/**\n * @name Get value of int literal\n * @description Finds fields named x initialized to the integer literal 42.\n * @kind problem\n * @problem.severity warning\n * @id custom/java/metaop-349\n */\nimport java\n\nfrom FieldDeclaration field, Field f, IntegerLiteral literal\nwhere\n  f = field.getAField() and\n  f.getName() = \"x\" and\n  f.getType() instanceof IntegralType and\n  f.getType().getName() = \"int\" and\n  literal = f.getInitializer() and\n  literal.getIntValue() = 42\nselect literal, \"Field x is initialized to 42.\"\n",
+  "text": "# 获取值：int 字面量\n\n获取值：int 字面量\nGet the value of int literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=42\n\n/**\n * @name Get value of int literal\n * @description Finds fields named x initialized to the integer literal 42.\n * @kind problem\n * @problem.severity warning\n * @id custom/java/metaop-349\n */\nimport java\n\nfrom FieldDeclaration field, Field f, IntegerLiteral literal\nwhere\n  f = field.getAField() and\n  f.getName() = \"x\" and\n  f.getType() instanceof IntegralType and\n  f.getType().getName() = \"int\" and\n  literal = f.getInitializer() and\n  literal.getIntValue() = 42\nselect literal, \"Field x is initialized to 42.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_349",
+    "name": "获取值：int 字面量",
+    "description": "获取值：int 字面量\nGet the value of int literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=42",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_349.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d194e632f7cb5e1ad390f7727f2d1c5f072f6cd6a433bd47525f1049186ff15e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_349",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "03bc6deab162950ca87af44ed2570e54f6c5cb955d7f793be3f25067072da9fc"
+  },
+  "collection": "codeql_java_metaops"
+}

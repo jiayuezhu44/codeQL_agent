@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8b66a7779f8fa75e270ae591930777bd36d17829ae0ff0448ad36d7946f91a9d",
+  "raw_text": "/**\n * @name Methods returning String\n * @description Finds methods whose declared return type is String.\n * @kind problem\n * @id java_metaop_071\n */\n\nimport java\n\nfrom Method m, RefType t\nwhere\n  t = m.getReturnType() and\n  t.hasQualifiedName(\"java.lang\", \"String\")\nselect m, \"This method returns String.\"\n",
+  "text": "# 判断返回类型的方法为String 类型\n\n判断返回类型的方法为String 类型\nCheck whether the return type of method is string type\nTARGET=method target\n\n/**\n * @name Methods returning String\n * @description Finds methods whose declared return type is String.\n * @kind problem\n * @id java_metaop_071\n */\n\nimport java\n\nfrom Method m, RefType t\nwhere\n  t = m.getReturnType() and\n  t.hasQualifiedName(\"java.lang\", \"String\")\nselect m, \"This method returns String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_071",
+    "name": "判断返回类型的方法为String 类型",
+    "description": "判断返回类型的方法为String 类型\nCheck whether the return type of method is string type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_071.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8b66a7779f8fa75e270ae591930777bd36d17829ae0ff0448ad36d7946f91a9d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_071",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "526dafe39d5886dc744ce9dd6e5aba5324159eacdd175e85d1ddb56b6adb5df5"
+  },
+  "collection": "codeql_java_metaops"
+}

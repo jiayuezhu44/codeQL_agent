@@ -15,7 +15,7 @@ sys.path.insert(0, str(ROOT / "src"))
 sys.path.insert(0, str(ROOT))
 from agent_backends.codex_backend import CodexBackend
 from scripts.run_pilot_experiments import MODES
-from scripts.chroma_readonly_mcp import create_server
+from scripts.chroma_readonly_mcp import _CallLimiter, create_server
 from ql_agent import QLAgentIterative
 
 
@@ -105,6 +105,13 @@ class PilotModesTest(unittest.TestCase):
 
 
 class ReadOnlyMCPTest(unittest.IsolatedAsyncioTestCase):
+    def test_chroma_call_limit_is_shared_across_tools(self):
+        limiter = _CallLimiter(2)
+        limiter.consume("chroma_get_documents")
+        limiter.consume("chroma_query_documents")
+        with self.assertRaisesRegex(RuntimeError, r"call limit reached \(2\)"):
+            limiter.consume("chroma_get_documents")
+
     async def test_directory_marker_is_not_compiled_as_a_query(self):
         agent = QLAgentIterative(agent_type="codex", model="gpt-5.6-luna", ablation_mode="no_rag")
         with tempfile.TemporaryDirectory() as directory:

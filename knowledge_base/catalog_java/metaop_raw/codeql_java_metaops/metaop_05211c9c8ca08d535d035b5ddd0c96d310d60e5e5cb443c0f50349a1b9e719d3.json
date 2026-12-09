@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_05211c9c8ca08d535d035b5ddd0c96d310d60e5e5cb443c0f50349a1b9e719d3",
+  "raw_text": "/**\n * @name Java float literal\n * @description Identifies numeric literals whose literal form denotes a float.\n * @kind problem\n * @problem.severity warning\n * @id java/float-literal\n */\nimport java\n\nfrom FloatLiteral literal\nselect literal, \"This is a float literal.\"\n",
+  "text": "# 判断numeric 字面量为float 字面量\n\n判断numeric 字面量为float 字面量\nCheck whether the numeric literal is float literal\nTARGET=1.5f\n\n/**\n * @name Java float literal\n * @description Identifies numeric literals whose literal form denotes a float.\n * @kind problem\n * @problem.severity warning\n * @id java/float-literal\n */\nimport java\n\nfrom FloatLiteral literal\nselect literal, \"This is a float literal.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_346",
+    "name": "判断numeric 字面量为float 字面量",
+    "description": "判断numeric 字面量为float 字面量\nCheck whether the numeric literal is float literal\nTARGET=1.5f",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_346.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_05211c9c8ca08d535d035b5ddd0c96d310d60e5e5cb443c0f50349a1b9e719d3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_346",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3224df089c31a0e2f031221647545ccf39c25f61ff72f3703ef803a43bc2b09d"
+  },
+  "collection": "codeql_java_metaops"
+}

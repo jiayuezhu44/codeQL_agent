@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_00e5f4688c9edd041b603f57fb73e64f5177c6a7ec142f8bed91ee4610277522",
+  "raw_text": "/**\n * @name Get entry callable in call graph\n * @description Identifies methods named main as entry callables.\n * @kind problem\n * @id java_metaop_382\n */\nimport java\n\nfrom Method m\nwhere m.hasName(\"main\")\nselect m, \"Entry callable\"\n",
+  "text": "# 获取调用图入口方法\n\n获取调用图入口方法\nGet entry callable in call graph\nTARGET=entry method main\n\n/**\n * @name Get entry callable in call graph\n * @description Identifies methods named main as entry callables.\n * @kind problem\n * @id java_metaop_382\n */\nimport java\n\nfrom Method m\nwhere m.hasName(\"main\")\nselect m, \"Entry callable\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_382",
+    "name": "获取调用图入口方法",
+    "description": "获取调用图入口方法\nGet entry callable in call graph\nTARGET=entry method main",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_382.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_00e5f4688c9edd041b603f57fb73e64f5177c6a7ec142f8bed91ee4610277522",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_382",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2379daf39d1569d4a60dcb00546eaaa003a6d47ec82c1416a449ef22c4c42866"
+  },
+  "collection": "codeql_java_metaops"
+}

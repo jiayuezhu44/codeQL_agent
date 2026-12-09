@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2bb158a8ea19e38f0265b4e22cf3e634a13dbd9537b6917a3bb49b97c3e91bb7",
+  "raw_text": "/**\n * @name Java long literal\n * @description Checks whether a numeric literal is written as a long literal.\n * @kind problem\n * @id java_metaop_345\n */\nimport java\n\nfrom LongLiteral literal\nselect literal, \"Long literal\"\n",
+  "text": "# 判断numeric 字面量为long 字面量\n\n判断numeric 字面量为long 字面量\nCheck whether the numeric literal is long literal\nTARGET=42L\n\n/**\n * @name Java long literal\n * @description Checks whether a numeric literal is written as a long literal.\n * @kind problem\n * @id java_metaop_345\n */\nimport java\n\nfrom LongLiteral literal\nselect literal, \"Long literal\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_345",
+    "name": "判断numeric 字面量为long 字面量",
+    "description": "判断numeric 字面量为long 字面量\nCheck whether the numeric literal is long literal\nTARGET=42L",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_345.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2bb158a8ea19e38f0265b4e22cf3e634a13dbd9537b6917a3bb49b97c3e91bb7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_345",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7d5040915bddcd78b5db4482c0ecf6b1a5ad95c1f1319f3bfca38aadafe1137e"
+  },
+  "collection": "codeql_java_metaops"
+}

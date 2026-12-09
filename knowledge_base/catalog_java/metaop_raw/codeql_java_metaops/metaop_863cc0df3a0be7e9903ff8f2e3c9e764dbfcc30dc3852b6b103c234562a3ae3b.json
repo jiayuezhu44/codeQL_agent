@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_863cc0df3a0be7e9903ff8f2e3c9e764dbfcc30dc3852b6b103c234562a3ae3b",
+  "raw_text": "/**\n * @name String literal length is three\n * @description Finds string literals whose decoded value has three characters.\n * @kind problem\n * @id java-metaop-339-string-literal-length\n */\nimport java\n\nfrom StringLiteral literal\nwhere literal.getValue().length() = 3\nselect literal, \"This string literal has length 3.\"\n",
+  "text": "# 获取length的string 字面量\n\n获取length的string 字面量\nGet the length of string literal\nTARGET=字符串字面量 x 的字符个数; 断言返回值/关系=3\n\n/**\n * @name String literal length is three\n * @description Finds string literals whose decoded value has three characters.\n * @kind problem\n * @id java-metaop-339-string-literal-length\n */\nimport java\n\nfrom StringLiteral literal\nwhere literal.getValue().length() = 3\nselect literal, \"This string literal has length 3.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_339",
+    "name": "获取length的string 字面量",
+    "description": "获取length的string 字面量\nGet the length of string literal\nTARGET=字符串字面量 x 的字符个数; 断言返回值/关系=3",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_339.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_863cc0df3a0be7e9903ff8f2e3c9e764dbfcc30dc3852b6b103c234562a3ae3b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_339",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f1cee89962d5490173fa6f50814d399197a4802cbfcf285cded0afa867a73968"
+  },
+  "collection": "codeql_java_metaops"
+}

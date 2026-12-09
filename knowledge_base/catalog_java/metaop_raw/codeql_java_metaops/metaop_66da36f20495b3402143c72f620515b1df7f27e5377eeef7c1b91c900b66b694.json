@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_66da36f20495b3402143c72f620515b1df7f27e5377eeef7c1b91c900b66b694",
+  "raw_text": "/**\n * @id java/metaop-214\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom MethodCall call, Callable target, RefType boxed\nwhere\n  call.getMethod() = target and\n  target.getReturnType() = boxed and\n  boxed instanceof BoxedType\nselect call, \"Call to a method returning a boxed primitive type.\"\n",
+  "text": "# 判断返回类型的被调用方法为装箱类型\n\n判断返回类型的被调用方法为装箱类型\nCheck whether the return type of called method is boxed type\nTARGET=called method target\n\n/**\n * @id java/metaop-214\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom MethodCall call, Callable target, RefType boxed\nwhere\n  call.getMethod() = target and\n  target.getReturnType() = boxed and\n  boxed instanceof BoxedType\nselect call, \"Call to a method returning a boxed primitive type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_214",
+    "name": "判断返回类型的被调用方法为装箱类型",
+    "description": "判断返回类型的被调用方法为装箱类型\nCheck whether the return type of called method is boxed type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_214.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_66da36f20495b3402143c72f620515b1df7f27e5377eeef7c1b91c900b66b694",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_214",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b25f93531822913170d19a220207cbf4ea16a95b319681ddf5c5a5c18944d6d1"
+  },
+  "collection": "codeql_java_metaops"
+}

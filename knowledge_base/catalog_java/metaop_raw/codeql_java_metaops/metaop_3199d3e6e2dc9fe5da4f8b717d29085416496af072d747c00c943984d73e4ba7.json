@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3199d3e6e2dc9fe5da4f8b717d29085416496af072d747c00c943984d73e4ba7",
+  "raw_text": "/**\n * @name Check whether the method is static\n * @description Finds Java methods declared with the static modifier.\n * @kind problem\n * @id java/has-static-method\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Method m\nwhere m.isStatic()\nselect m, \"This method is static.\"\n",
+  "text": "# 判断方法为static\n\n判断方法为static\nCheck whether the method is static\nTARGET=method target\n\n/**\n * @name Check whether the method is static\n * @description Finds Java methods declared with the static modifier.\n * @kind problem\n * @id java/has-static-method\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Method m\nwhere m.isStatic()\nselect m, \"This method is static.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_105",
+    "name": "判断方法为static",
+    "description": "判断方法为static\nCheck whether the method is static\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_105.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3199d3e6e2dc9fe5da4f8b717d29085416496af072d747c00c943984d73e4ba7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_105",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6c3fa8ead5f5dfa2a0106851cba0fe7559957662e7829ae303d432b245d97116"
+  },
+  "collection": "codeql_java_metaops"
+}

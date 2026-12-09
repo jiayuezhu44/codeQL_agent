@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2ad37a740a7812c13862579f237af0d794f9a4618192c6d6e66f8e27f3763d53",
+  "raw_text": "/**\n * @name Formal parameter has an array type\n * @description Checks whether a formal parameter is declared with an array type.\n * @kind problem\n * @id java/metaop-061-array-parameter\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof Array\nselect p, \"Formal parameter has an array type.\"\n",
+  "text": "# 判断形式参数为数组类型\n\n判断形式参数为数组类型\nCheck whether the formal parameter is array type\nTARGET=parameter p\n\n/**\n * @name Formal parameter has an array type\n * @description Checks whether a formal parameter is declared with an array type.\n * @kind problem\n * @id java/metaop-061-array-parameter\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof Array\nselect p, \"Formal parameter has an array type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_061",
+    "name": "判断形式参数为数组类型",
+    "description": "判断形式参数为数组类型\nCheck whether the formal parameter is array type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_061.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2ad37a740a7812c13862579f237af0d794f9a4618192c6d6e66f8e27f3763d53",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_061",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8a0a60f4c1bc9dadabc628797778dc5fdac3ecd7a9756eaf5bcefbe3e4508e77"
+  },
+  "collection": "codeql_java_metaops"
+}

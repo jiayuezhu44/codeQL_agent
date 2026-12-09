@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3679be3378b7fe87c0d67620d49de0716a1d91be341671e708d79faa45e017b0",
+  "raw_text": "/**\n * @name Methods returning int\n * @description Identifies methods whose declared return type is the primitive int type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-076\n */\n\nimport java\n\nfrom Method method, PrimitiveType returnType\nwhere\n  returnType = method.getReturnType() and\n  returnType.getName() = \"int\"\nselect method, \"Method returns int.\"\n",
+  "text": "# 判断返回类型的方法为int 类型\n\n判断返回类型的方法为int 类型\nCheck whether the return type of method is int type\nTARGET=method target\n\n/**\n * @name Methods returning int\n * @description Identifies methods whose declared return type is the primitive int type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-076\n */\n\nimport java\n\nfrom Method method, PrimitiveType returnType\nwhere\n  returnType = method.getReturnType() and\n  returnType.getName() = \"int\"\nselect method, \"Method returns int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_076",
+    "name": "判断返回类型的方法为int 类型",
+    "description": "判断返回类型的方法为int 类型\nCheck whether the return type of method is int type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_076.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3679be3378b7fe87c0d67620d49de0716a1d91be341671e708d79faa45e017b0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_076",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f852407d7923b47bf7c519f15f9ef323f6bf46196723292b9120d1020a1036d1"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_de76d142de2e2e03c83db96f03c68df40fbca00e443c08536df93e4d18ae4073",
+  "raw_text": "/**\n * @name Detect non-static member class named Target\n * @description Identifies Target when declared as a non-static member class.\n * @kind problem\n * @id java_metaop_019\n */\nimport java\n\nfrom InnerClass c\nwhere c.getName() = \"Target\"\nselect c, \"This class is an inner class.\"\n",
+  "text": "# 判断类为inner 类\n\n判断类为inner 类\nCheck whether the class is inner class\nTARGET=class Target\n\n/**\n * @name Detect non-static member class named Target\n * @description Identifies Target when declared as a non-static member class.\n * @kind problem\n * @id java_metaop_019\n */\nimport java\n\nfrom InnerClass c\nwhere c.getName() = \"Target\"\nselect c, \"This class is an inner class.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_019",
+    "name": "判断类为inner 类",
+    "description": "判断类为inner 类\nCheck whether the class is inner class\nTARGET=class Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_019.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_de76d142de2e2e03c83db96f03c68df40fbca00e443c08536df93e4d18ae4073",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_019",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "df582af1ea6d7ef85153fc4c4d31d38ea56bf48b86092a5aedd1361d26be7839"
+  },
+  "collection": "codeql_java_metaops"
+}

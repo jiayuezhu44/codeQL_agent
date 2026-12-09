@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5ea77697f837bd64a12f6eda45f3680a48437afcf024a8e74750804169614e63",
+  "raw_text": "/**\n * @name Get enum constant A\n * @description Finds the declaration of the enum constant named A.\n * @kind problem\n * @problem.severity recommendation\n * @id java/enum-constant-a\n */\n\nimport java\n\nfrom EnumConstant c\nwhere c.getName() = \"A\"\nselect c, \"Enum constant A is declared here.\"\n",
+  "text": "# 获取enum constant\n\n获取enum constant\nGet the name of enum constant\nTARGET=enum constant A\n\n/**\n * @name Get enum constant A\n * @description Finds the declaration of the enum constant named A.\n * @kind problem\n * @problem.severity recommendation\n * @id java/enum-constant-a\n */\n\nimport java\n\nfrom EnumConstant c\nwhere c.getName() = \"A\"\nselect c, \"Enum constant A is declared here.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_319",
+    "name": "获取enum constant",
+    "description": "获取enum constant\nGet the name of enum constant\nTARGET=enum constant A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_319.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5ea77697f837bd64a12f6eda45f3680a48437afcf024a8e74750804169614e63",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_319",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b0defaa3b88542474e4e84532980859de8749fb06ca17ea1b36c0949835d02b2"
+  },
+  "collection": "codeql_java_metaops"
+}

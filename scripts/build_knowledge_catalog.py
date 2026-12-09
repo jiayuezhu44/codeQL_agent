@@ -167,7 +167,7 @@ def prepare_metaops(manifest_path, collection_name):
             "catalog_id": catalog_id, "name": record["name"],
             "description": record["description"], "source_path": str(path),
             "collection_name": collection_name, "document_id": document_id,
-            "type": "metaop", "language": "python",
+            "type": "metaop", "language": record.get("language", "python"),
         }
         for key in MANIFEST_METADATA_FIELDS:
             value = record.get(key)

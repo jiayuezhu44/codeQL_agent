@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cd121d9d1adf1ac7947dd03489d35858637be1a5caab17e6b33ce9428b26f690",
+  "raw_text": "/**\n * @name Finally block executes on normal path\n * @description Reports finally blocks associated with try statements, which execute when the try completes normally.\n * @kind problem\n * @id java_metaop_553\n */\n\nimport java\n\nfrom TryStmt tryStmt, BlockStmt finallyBlock\nwhere finallyBlock = tryStmt.getFinally()\nselect finallyBlock, \"This finally block executes when the try statement completes normally.\"\n",
+  "text": "# 判断 finally 是否在正常路径上执行\n\n判断 finally 是否在正常路径上执行\nCheck finally execution on normal path\nTARGET=finally block executes on normal path\n\n/**\n * @name Finally block executes on normal path\n * @description Reports finally blocks associated with try statements, which execute when the try completes normally.\n * @kind problem\n * @id java_metaop_553\n */\n\nimport java\n\nfrom TryStmt tryStmt, BlockStmt finallyBlock\nwhere finallyBlock = tryStmt.getFinally()\nselect finallyBlock, \"This finally block executes when the try statement completes normally.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_553",
+    "name": "判断 finally 是否在正常路径上执行",
+    "description": "判断 finally 是否在正常路径上执行\nCheck finally execution on normal path\nTARGET=finally block executes on normal path",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_553.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cd121d9d1adf1ac7947dd03489d35858637be1a5caab17e6b33ce9428b26f690",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_553",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "21bf05b7e1e6617912388350682ef082f510766431b4a5ea7e71f74ba542b0de"
+  },
+  "collection": "codeql_java_metaops"
+}

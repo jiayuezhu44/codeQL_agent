@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_61a9f5449813d1c17e8d29e85ecd04f9f7a4ed5964176755b28e1b682f0cc714",
+  "raw_text": "/**\n * @name String fields\n * @description Identifies fields declared with the String type.\n * @kind problem\n * @problem.severity recommendation\n * @id java/string-field\n */\nimport java\n\nfrom FieldDeclaration declaration, Expr typeAccess\nwhere\n  declaration.getTypeAccess() = typeAccess and\n  typeAccess.toString() = \"String\"\nselect declaration, \"Field is declared as String.\"\n",
+  "text": "# 判断字段为String 类型\n\n判断字段为String 类型\nCheck whether the field is string type\nTARGET=field target\n\n/**\n * @name String fields\n * @description Identifies fields declared with the String type.\n * @kind problem\n * @problem.severity recommendation\n * @id java/string-field\n */\nimport java\n\nfrom FieldDeclaration declaration, Expr typeAccess\nwhere\n  declaration.getTypeAccess() = typeAccess and\n  typeAccess.toString() = \"String\"\nselect declaration, \"Field is declared as String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_125",
+    "name": "判断字段为String 类型",
+    "description": "判断字段为String 类型\nCheck whether the field is string type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_125.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_61a9f5449813d1c17e8d29e85ecd04f9f7a4ed5964176755b28e1b682f0cc714",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_125",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f498631c751fb71146fbd9e53e1eb65ced468baeda0725474998292e88be0a2d"
+  },
+  "collection": "codeql_java_metaops"
+}

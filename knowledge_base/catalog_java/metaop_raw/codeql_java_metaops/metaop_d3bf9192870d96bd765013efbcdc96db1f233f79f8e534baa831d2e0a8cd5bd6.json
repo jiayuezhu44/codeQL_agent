@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d3bf9192870d96bd765013efbcdc96db1f233f79f8e534baa831d2e0a8cd5bd6",
+  "raw_text": "/**\n * @name Public interface declaration\n * @description Checks whether an interface declaration is public.\n * @kind problem\n * @id java/public-interface-declaration\n * @problem.severity warning\n */\n\nimport java\n\nfrom Interface i\nwhere i.isPublic()\nselect i, \"This interface is public.\"\n",
+  "text": "# 判断接口为public\n\n判断接口为public\nCheck whether the interface is public\nTARGET=Target\n\n/**\n * @name Public interface declaration\n * @description Checks whether an interface declaration is public.\n * @kind problem\n * @id java/public-interface-declaration\n * @problem.severity warning\n */\n\nimport java\n\nfrom Interface i\nwhere i.isPublic()\nselect i, \"This interface is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_027",
+    "name": "判断接口为public",
+    "description": "判断接口为public\nCheck whether the interface is public\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_027.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d3bf9192870d96bd765013efbcdc96db1f233f79f8e534baa831d2e0a8cd5bd6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_027",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d368a5519107b7a6f175b397120b8a14604ba5867425541ae3b5a2ca51f26a5d"
+  },
+  "collection": "codeql_java_metaops"
+}

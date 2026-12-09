@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_afff015c4920f95974b9a354fa4d7105598c15c3b21aadc42734c92da0f272c3",
+  "raw_text": "/**\n * @name Get return type of called method\n * @description Finds method calls whose resolved return type is java.lang.String.\n * @kind problem\n * @id java_metaop_204\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof Class\n  and call.getMethod().getReturnType().(Class).hasQualifiedName(\"java.lang\", \"String\")\nselect call, \"Called method returns java.lang.String.\"\n",
+  "text": "# 获取返回类型的被调用方法\n\n获取返回类型的被调用方法\nGet the return type of called method\nTARGET=m 内 target() 调用的返回类型; 断言返回值/关系=java.lang.String\n\n/**\n * @name Get return type of called method\n * @description Finds method calls whose resolved return type is java.lang.String.\n * @kind problem\n * @id java_metaop_204\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof Class\n  and call.getMethod().getReturnType().(Class).hasQualifiedName(\"java.lang\", \"String\")\nselect call, \"Called method returns java.lang.String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_204",
+    "name": "获取返回类型的被调用方法",
+    "description": "获取返回类型的被调用方法\nGet the return type of called method\nTARGET=m 内 target() 调用的返回类型; 断言返回值/关系=java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_204.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_afff015c4920f95974b9a354fa4d7105598c15c3b21aadc42734c92da0f272c3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_204",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "21d21156159c645aaee459f192f6f69e0ec5efddc31c54493aa6eacd3dd73ddb"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7fa122802c708f17fa4903641449bfce9ff97e9785fb4a031542e9d55008e42c",
+  "raw_text": "/**\n * @name Annotation declarations with members\n * @description Identifies annotation element declarations in annotation types that declare members.\n * @kind problem\n * @id java_metaop_303\n */\n\nimport java\n\nfrom AnnotationElement element\nselect element, \"Annotation type member value\"\n\n",
+  "text": "# 获取一个member的注解 declaration\n\n获取一个member的注解 declaration\nGet a member of annotation declaration\nTARGET=annotation member value\n\n/**\n * @name Annotation declarations with members\n * @description Identifies annotation element declarations in annotation types that declare members.\n * @kind problem\n * @id java_metaop_303\n */\n\nimport java\n\nfrom AnnotationElement element\nselect element, \"Annotation type member value\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_303",
+    "name": "获取一个member的注解 declaration",
+    "description": "获取一个member的注解 declaration\nGet a member of annotation declaration\nTARGET=annotation member value",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_303.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7fa122802c708f17fa4903641449bfce9ff97e9785fb4a031542e9d55008e42c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_303",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bf0fe7764ae04f848a3030c94d66fea5f7f604f08f1d43fe906a35c8b5f16757"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_718e5db61bb355b1f57cb5ec2178f16eb5d54bf0badea5830aab12f8d9c93ea6",
+  "raw_text": "/**\n * @name Get one use of a definition\n * @description Reports a read reached by a local variable definition.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-449\n */\nimport java\nimport semmle.code.java.dataflow.DefUse\n\nfrom VariableUpdate def, VarRead use\nwhere defUsePair(def, use)\nselect use, \"Use of a definition\"\n",
+  "text": "# 获取某定义的一个使用点\n\n获取某定义的一个使用点\nGet one use of a definition\nTARGET=a use of definition x=1\n\n/**\n * @name Get one use of a definition\n * @description Reports a read reached by a local variable definition.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-449\n */\nimport java\nimport semmle.code.java.dataflow.DefUse\n\nfrom VariableUpdate def, VarRead use\nwhere defUsePair(def, use)\nselect use, \"Use of a definition\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_449",
+    "name": "获取某定义的一个使用点",
+    "description": "获取某定义的一个使用点\nGet one use of a definition\nTARGET=a use of definition x=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_449.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_718e5db61bb355b1f57cb5ec2178f16eb5d54bf0badea5830aab12f8d9c93ea6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_449",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4ca3821781fd6a51ef31d20d1777f82a97bd88cecb851f38c45f0e0e6898069b"
+  },
+  "collection": "codeql_java_metaops"
+}

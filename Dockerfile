@@ -29,6 +29,7 @@ RUN groupadd --gid "${APP_GID}" appuser \
 # Copy the project into the image. Historical experiment output is excluded by
 # .dockerignore, so every newly created container starts with an empty output.
 COPY --chown=appuser:appuser . /app
+RUN cd /app/tools/codeql-lsp-mcp && npm ci && npm run build
 # The host checkout contains Windows tools. Overlay the Linux bundle only in
 # the image; never replace the host's Windows CodeQL installation.
 RUN --mount=type=bind,from=codeql_linux,source=codeql-bundle-linux64.tar.gz,target=/tmp/codeql-linux.tar.gz \

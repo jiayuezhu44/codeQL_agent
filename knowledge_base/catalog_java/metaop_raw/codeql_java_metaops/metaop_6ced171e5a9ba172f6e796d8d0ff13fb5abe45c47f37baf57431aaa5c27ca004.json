@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6ced171e5a9ba172f6e796d8d0ff13fb5abe45c47f37baf57431aaa5c27ca004",
+  "raw_text": "/**\n * @name Callable entry basic block\n * @kind problem\n * @id java_metaop_434\n */\nimport java\nimport codeql.controlflow.BasicBlock\n\nfrom EntryBasicBlock bb, Callable c\nwhere bb.getEnclosingCallable() = c and not c instanceof Constructor\nselect bb, \"Entry basic block of \" + c.toString()\n\n",
+  "text": "# 获取 callable 的入口基本块\n\n获取 callable 的入口基本块\nGet entry basic block of callable\nTARGET=entry basic block of m\n\n/**\n * @name Callable entry basic block\n * @kind problem\n * @id java_metaop_434\n */\nimport java\nimport codeql.controlflow.BasicBlock\n\nfrom EntryBasicBlock bb, Callable c\nwhere bb.getEnclosingCallable() = c and not c instanceof Constructor\nselect bb, \"Entry basic block of \" + c.toString()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_434",
+    "name": "获取 callable 的入口基本块",
+    "description": "获取 callable 的入口基本块\nGet entry basic block of callable\nTARGET=entry basic block of m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_434.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6ced171e5a9ba172f6e796d8d0ff13fb5abe45c47f37baf57431aaa5c27ca004",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_434",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f38ec2fccb013708e0c7dc855551af54314501778d02f8f00ddc2dded8abb122"
+  },
+  "collection": "codeql_java_metaops"
+}

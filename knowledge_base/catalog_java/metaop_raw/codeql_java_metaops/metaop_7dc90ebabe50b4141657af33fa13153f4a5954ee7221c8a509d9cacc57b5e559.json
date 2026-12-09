@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7dc90ebabe50b4141657af33fa13153f4a5954ee7221c8a509d9cacc57b5e559",
+  "raw_text": "/**\n * @name Get a declared annotation of record\n * @description Identifies record declarations with at least one declared annotation.\n * @kind problem\n * @id java_metaop_311\n */\nimport java\n\nfrom Record r\nwhere r.hasDeclaredAnnotation()\nselect r, \"Record has a declared annotation.\"\n\n",
+  "text": "# 获取一个声明在record\n\n获取一个声明在record\nGet a declared annotation of record\nTARGET=record Target\n\n/**\n * @name Get a declared annotation of record\n * @description Identifies record declarations with at least one declared annotation.\n * @kind problem\n * @id java_metaop_311\n */\nimport java\n\nfrom Record r\nwhere r.hasDeclaredAnnotation()\nselect r, \"Record has a declared annotation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_311",
+    "name": "获取一个声明在record",
+    "description": "获取一个声明在record\nGet a declared annotation of record\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_311.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7dc90ebabe50b4141657af33fa13153f4a5954ee7221c8a509d9cacc57b5e559",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_311",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "98bb583a9d855c7168e82babb754c82370bac6959b4c83b9a45f43edd253ce6b"
+  },
+  "collection": "codeql_java_metaops"
+}

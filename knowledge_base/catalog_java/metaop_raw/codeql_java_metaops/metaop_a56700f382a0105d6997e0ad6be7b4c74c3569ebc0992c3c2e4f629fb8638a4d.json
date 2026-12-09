@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a56700f382a0105d6997e0ad6be7b4c74c3569ebc0992c3c2e4f629fb8638a4d",
+  "raw_text": "/**\n * @name Get signature of target(int)\n * @description Finds declarations named target with exactly one int parameter.\n * @kind problem\n * @id java/target-int-signature\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method m, Parameter p, PrimitiveType pt\nwhere\n  m.getName() = \"target\" and\n  p = m.getAParameter() and\n  not exists(Parameter other | other = m.getAParameter() and other != p) and\n  pt = p.getType() and\n  pt.hasName(\"int\")\nselect m, \"Method target has signature target(int).\"\n",
+  "text": "# 获取方法签名\n\n获取方法签名\nGet the signature of method\nTARGET=C.target 的签名（参数类型序列）; 断言返回值/关系=target(int)\n\n/**\n * @name Get signature of target(int)\n * @description Finds declarations named target with exactly one int parameter.\n * @kind problem\n * @id java/target-int-signature\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method m, Parameter p, PrimitiveType pt\nwhere\n  m.getName() = \"target\" and\n  p = m.getAParameter() and\n  not exists(Parameter other | other = m.getAParameter() and other != p) and\n  pt = p.getType() and\n  pt.hasName(\"int\")\nselect m, \"Method target has signature target(int).\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_038",
+    "name": "获取方法签名",
+    "description": "获取方法签名\nGet the signature of method\nTARGET=C.target 的签名（参数类型序列）; 断言返回值/关系=target(int)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_038.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a56700f382a0105d6997e0ad6be7b4c74c3569ebc0992c3c2e4f629fb8638a4d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_038",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bfd81b4d2335b01a604bcf580527a16868484a064dd287ab91996185f07a4068"
+  },
+  "collection": "codeql_java_metaops"
+}

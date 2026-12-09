@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_23814dd02dbc99133c99dcb6e15588142b4677f0f5bd7083ae8fb78118cd6b2a",
+  "raw_text": "/**\n * @id java/metaop-132-float-field\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().toString() = \"float\"\nselect field, \"Field has primitive float type.\"\n",
+  "text": "# 判断字段为float 类型\n\n判断字段为float 类型\nCheck whether the field is float type\nTARGET=field target\n\n/**\n * @id java/metaop-132-float-field\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().toString() = \"float\"\nselect field, \"Field has primitive float type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_132",
+    "name": "判断字段为float 类型",
+    "description": "判断字段为float 类型\nCheck whether the field is float type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_132.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_23814dd02dbc99133c99dcb6e15588142b4677f0f5bd7083ae8fb78118cd6b2a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_132",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f688c2cac02908d18f0e4e2cd947fbdf6db78d7248d8657cef4907ac75b62d5c"
+  },
+  "collection": "codeql_java_metaops"
+}

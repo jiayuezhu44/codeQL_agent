@@ -1,0 +1,686 @@
+{
+  "repository": "https://github.com/semgrep/semgrep-rules",
+  "commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "seed": 20261129,
+  "java_file_count": 253,
+  "candidate_count": 112,
+  "selected_count": 30,
+  "selection_scope": "Minimal two-rule replacement to match Python 16 AST / 11 DataFlow / 3 CFG composition",
+  "records": [
+    {
+      "rule_id": "java-jwt-decode-without-verify",
+      "rule_file": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+      "test_files": [
+        "java/java-jwt/security/audit/jwt-decode-without-verify.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.yaml",
+          "sha256": "8417c762c147b09e73e9a0f21ada4d629bf6ab8f3aea0de2deabcdcaa7dfabbe",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/audit/jwt-decode-without-verify.yaml"
+        },
+        {
+          "path": "java/java-jwt/security/audit/jwt-decode-without-verify.java",
+          "sha256": "347490d886f3e213f5cf316b575e96801c1673191df21c3d64c02cdb2e9470a5",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/audit/jwt-decode-without-verify.java"
+        }
+      ],
+      "analysis_type": "CFG",
+      "classification_basis": "required safety/configuration step before sensitive operation"
+    },
+    {
+      "rule_id": "jdbc-sql-formatted-string",
+      "rule_file": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+      "test_files": [
+        "java/lang/security/audit/jdbc-sql-formatted-string.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.yaml",
+          "sha256": "ade5c43c741513addddbc6f1d4a53834d08720393a9ceb627f50fcec3e93be17",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/jdbc-sql-formatted-string.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/jdbc-sql-formatted-string.java",
+          "sha256": "998b2f4dc17ba1c2151c47852a8304ff174bbc0e5abfffea7c54894d846dcaa7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/jdbc-sql-formatted-string.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "saxparserfactory-disallow-doctype-decl-missing",
+      "rule_file": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+      "test_files": [
+        "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml",
+          "sha256": "80b430caa16f223d4bf7471a6232328dfd55c67265da6e6078670c90aa45dad5",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java",
+          "sha256": "1123c1864f7d29f26db107cf4e0b2238559a9af90badde3de6184b15865ef25e",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/saxparserfactory-disallow-doctype-decl-missing.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "use-of-aes-ecb",
+      "rule_file": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+      "test_files": [
+        "java/lang/security/audit/crypto/use-of-aes-ecb.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.yaml",
+          "sha256": "8091f196ba58f485a7ce050f94ef3ec019e1a4cf5943a1044bdeef0b35d5f4cf",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/use-of-aes-ecb.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/crypto/use-of-aes-ecb.java",
+          "sha256": "7f6a1ad97254216337c2d90adaccd23d03ef028c9514a0b59cebbbb071b8a18e",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/crypto/use-of-aes-ecb.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "command-injection-process-builder",
+      "rule_file": "java/lang/security/audit/command-injection-process-builder.yaml",
+      "test_files": [
+        "java/lang/security/audit/command-injection-process-builder.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.yaml",
+          "sha256": "a8d032fb81b8bea99be7927b5a41036673ed3e04a501358d32d91d2d551e899a",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/command-injection-process-builder.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/command-injection-process-builder.java",
+          "sha256": "ed616b25a0097e36091e48e69f4ee47e0b37e3040f5c375859669338c037515b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/command-injection-process-builder.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "value/assignment/use relationship"
+    },
+    {
+      "rule_id": "xssrequestwrapper-is-insecure",
+      "rule_file": "java/lang/security/audit/xssrequestwrapper-is-insecure.yaml",
+      "test_files": [
+        "java/lang/security/audit/xssrequestwrapper-is-insecure.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xssrequestwrapper-is-insecure.yaml",
+          "sha256": "a1c7934d4ef9eb5b60608e306909b46f3740b748a0c8ce7b6c4da3cd7cdcc269",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xssrequestwrapper-is-insecure.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xssrequestwrapper-is-insecure.java",
+          "sha256": "f9c44ade06b1a49829266a4fd2aa4cefc97b1f980bae6d15f7caf6306b2e58e9",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xssrequestwrapper-is-insecure.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "formatted-sql-string",
+      "rule_file": "java/lang/security/audit/formatted-sql-string.yaml",
+      "test_files": [
+        "java/lang/security/audit/formatted-sql-string.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.yaml",
+          "sha256": "da30652df4857c6058e9acea6403a2bcd8789f5373d0089792c1e97ebb3e7bda",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/formatted-sql-string.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/formatted-sql-string.java",
+          "sha256": "fa6d2376b62c30080c4b8bc88d7fe81a61337d98681672e0db435ee65bc298b7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/formatted-sql-string.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "cookie-missing-secure-flag",
+      "rule_file": "java/lang/security/audit/cookie-missing-secure-flag.yaml",
+      "test_files": [
+        "java/lang/security/audit/cookie-missing-secure-flag.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/cookie-missing-secure-flag.yaml",
+          "sha256": "944e2c63cfd3cbfd47af97128d12502b16302ef61a76c2cde9f66fdb24ac15fe",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cookie-missing-secure-flag.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/cookie-missing-secure-flag.java",
+          "sha256": "f81a0b93697aa966d0a7d27c85d02e6564d9129d256846d637e823242e16cca3",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cookie-missing-secure-flag.java"
+        }
+      ],
+      "analysis_type": "CFG",
+      "classification_basis": "required safety/configuration step before sensitive operation"
+    },
+    {
+      "rule_id": "java-pattern-from-string-parameter",
+      "rule_file": "java/lang/security/java-pattern-from-string-parameter.yaml",
+      "test_files": [
+        "java/lang/security/java-pattern-from-string-parameter.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.yaml",
+          "sha256": "1d9ca2d2c8f48f8e8178c0541f75d77cb38367fa7fe27def93883a8bc7c04495",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/java-pattern-from-string-parameter.yaml"
+        },
+        {
+          "path": "java/lang/security/java-pattern-from-string-parameter.java",
+          "sha256": "87cca32a84ed00d24e494a5a3cc1bb494478958ec2e266d64a578de1b7672af1",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/java-pattern-from-string-parameter.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "server-dangerous-class-deserialization",
+      "rule_file": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+      "test_files": [
+        "java/rmi/security/server-dangerous-class-deserialization.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.yaml",
+          "sha256": "31a3938e9a47df4428c208ec110cd2eb02ce3cf8dc3502b44045ab1c58068b6c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/rmi/security/server-dangerous-class-deserialization.yaml"
+        },
+        {
+          "path": "java/rmi/security/server-dangerous-class-deserialization.java",
+          "sha256": "5a8ee0a3723bbeb039f8d5853cbba949a94a74d0dbdb5e2a38952d71bf4b0c80",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/rmi/security/server-dangerous-class-deserialization.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "httpservlet-path-traversal",
+      "rule_file": "java/lang/security/httpservlet-path-traversal.yaml",
+      "test_files": [
+        "java/lang/security/httpservlet-path-traversal.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/httpservlet-path-traversal.yaml",
+          "sha256": "b80ab0816edf64337c2699bad25fe4a71b1c223f51e8eeebc3c2722ad021ae1e",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/httpservlet-path-traversal.yaml"
+        },
+        {
+          "path": "java/lang/security/httpservlet-path-traversal.java",
+          "sha256": "b99e9b151fd5991982afac599025963d0f276e5cbfa0cc5cba45127ee28ba114",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/httpservlet-path-traversal.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "insecure-smtp-connection",
+      "rule_file": "java/lang/security/audit/insecure-smtp-connection.yaml",
+      "test_files": [
+        "java/lang/security/audit/insecure-smtp-connection.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/insecure-smtp-connection.yaml",
+          "sha256": "4765bc5a91d21329e8e47766656f97f42d3b01a71f67ffdfb3aa5ba4051693b5",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/insecure-smtp-connection.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/insecure-smtp-connection.java",
+          "sha256": "16ce5b45b1bc55d68247ca8ba3248323f81f5e5006e10e44f7b89bc3ff64ea1e",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/insecure-smtp-connection.java"
+        }
+      ],
+      "analysis_type": "CFG",
+      "classification_basis": "required safety/configuration step before sensitive operation"
+    },
+    {
+      "rule_id": "transformerfactory-dtds-not-disabled",
+      "rule_file": "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml",
+      "test_files": [
+        "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml",
+          "sha256": "5d59a51843eeca45a8584fe69e283e4cd401e4b5c5358dc1aac6948fde812703",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.java",
+          "sha256": "dd6ce3e0369af33e462f4e3657fb49d1e8c81ecc39d8d330ca44d755ea93cba3",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/transformerfactory-dtds-not-disabled.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "java-jwt-hardcoded-secret",
+      "rule_file": "java/java-jwt/security/jwt-hardcode.yaml",
+      "test_files": [
+        "java/java-jwt/security/jwt-hardcode.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.yaml",
+          "sha256": "04b4bf16bffa56ec57279bf48637ebe01818d6f2aa22bf93673703008d5928e7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/jwt-hardcode.yaml"
+        },
+        {
+          "path": "java/java-jwt/security/jwt-hardcode.java",
+          "sha256": "e494eae4cfc631d26aa8e27c1934704822d224902542f6066ba275990114ab6d",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/java-jwt/security/jwt-hardcode.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "jjwt-none-alg",
+      "rule_file": "java/jjwt/security/jwt-none-alg.yaml",
+      "test_files": [
+        "java/jjwt/security/jwt-none-alg.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/jjwt/security/jwt-none-alg.yaml",
+          "sha256": "3c30712c3dd81c56a1f4b3612b5926ec96a8b9a35b7676062ea2d712b1befb85",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jjwt/security/jwt-none-alg.yaml"
+        },
+        {
+          "path": "java/jjwt/security/jwt-none-alg.java",
+          "sha256": "d2557093c29ebb5647e1a95291169a2b562cab1ec10c25074fac2a1b6d0ef373",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/jjwt/security/jwt-none-alg.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "permissive-cors",
+      "rule_file": "java/lang/security/audit/permissive-cors.yaml",
+      "test_files": [
+        "java/lang/security/audit/permissive-cors.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/permissive-cors.yaml",
+          "sha256": "0d94df280577537b9b4fcc5588bf523a7336101613deede2dc1897794bbe62c3",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/permissive-cors.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/permissive-cors.java",
+          "sha256": "f0d3fb2be2aca848e7a40264094bf086dde3bf141b781b340a47aa5baa8328f7",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/permissive-cors.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "cbc-padding-oracle",
+      "rule_file": "java/lang/security/audit/cbc-padding-oracle.yaml",
+      "test_files": [
+        "java/lang/security/audit/cbc-padding-oracle.fixed.java",
+        "java/lang/security/audit/cbc-padding-oracle.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.yaml",
+          "sha256": "c598231903a7089e29e4e3a78dc54aa84f00dd8565011cce9535402c5e149526",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cbc-padding-oracle.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.fixed.java",
+          "sha256": "d9563fa9f12216cf7832dc4e5a734e4a9f3555be8ed0451b116abffa5c24dcde",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cbc-padding-oracle.fixed.java"
+        },
+        {
+          "path": "java/lang/security/audit/cbc-padding-oracle.java",
+          "sha256": "11970dfa64d1fe6a8f9e0394df37e32773ce9c96beb17c407d66f58845e7a32c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/cbc-padding-oracle.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "servletresponse-writer-xss",
+      "rule_file": "java/lang/security/servletresponse-writer-xss.yaml",
+      "test_files": [
+        "java/lang/security/servletresponse-writer-xss.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/servletresponse-writer-xss.yaml",
+          "sha256": "15bd86d8dccd2680d4035d27e95ed34d2512ba863812a0bd44ca0adbdd66fa1c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/servletresponse-writer-xss.yaml"
+        },
+        {
+          "path": "java/lang/security/servletresponse-writer-xss.java",
+          "sha256": "f0b07bb20ce28d5b526331855f2fef98276cb7cff4bff6ad80d2d416b7716d16",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/servletresponse-writer-xss.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "value/assignment/use relationship"
+    },
+    {
+      "rule_id": "hibernate-sqli",
+      "rule_file": "java/lang/security/audit/sqli/hibernate-sqli.yaml",
+      "test_files": [
+        "java/lang/security/audit/sqli/hibernate-sqli.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/sqli/hibernate-sqli.yaml",
+          "sha256": "60d8edf2ea1fa71b93b2edf47cdf0923cbdcaa62cf64a6ff6a4762c0bf8d6f98",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/hibernate-sqli.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/hibernate-sqli.java",
+          "sha256": "082fb4597e0bbfe7f8144709f15285a226f4ad2316fab9e0b4c6b47120350fef",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/hibernate-sqli.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "dangerous-groovy-shell",
+      "rule_file": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+      "test_files": [
+        "java/lang/security/audit/dangerous-groovy-shell.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.yaml",
+          "sha256": "4a31803a1ebe4cc02377d4243db045fe24b364220ddf370781fb0c8653fa6956",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/dangerous-groovy-shell.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/dangerous-groovy-shell.java",
+          "sha256": "660723a967eba41dc909568fabc59185582a742b50434520a177ac2f4f2723bc",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/dangerous-groovy-shell.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "tainted-sql-from-http-request",
+      "rule_file": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+      "test_files": [
+        "java/lang/security/audit/sqli/tainted-sql-from-http-request.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml",
+          "sha256": "29e9de156fe5a3e04c574b8dc3f25c309d1da53f8dc7af11bc636675c03e76a8",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/tainted-sql-from-http-request.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/tainted-sql-from-http-request.java",
+          "sha256": "79f319b6dd811547d3e6132abaae17a014b635663d00a2ba1676700b87e0ab55",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/tainted-sql-from-http-request.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "jdo-sqli",
+      "rule_file": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+      "test_files": [
+        "java/lang/security/audit/sqli/jdo-sqli.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.yaml",
+          "sha256": "cfef58cd0396519fe7738e75ef997516087a86f2c34d269ff1d49bdfc9570817",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/jdo-sqli.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/sqli/jdo-sqli.java",
+          "sha256": "32b47c8ee9fa84f6ba09b5fce7f795dbceb922b4817497b9bd79c83b5e612186",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/sqli/jdo-sqli.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "assignment-comparison",
+      "rule_file": "java/lang/correctness/assignment-comparison.yaml",
+      "test_files": [
+        "java/lang/correctness/assignment-comparison.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/correctness/assignment-comparison.yaml",
+          "sha256": "c368be6c075695083ec80dc766faea6d30df6c6f17cc73ab0a32e80131beb983",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/correctness/assignment-comparison.yaml"
+        },
+        {
+          "path": "java/lang/correctness/assignment-comparison.java",
+          "sha256": "5776419cfb90e25989e47e4bead24310e7155fdc6e86737e7d0eeb0f96d03d37",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/correctness/assignment-comparison.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "documentbuilderfactory-disallow-doctype-decl-false",
+      "rule_file": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+      "test_files": [
+        "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml",
+          "sha256": "7f28db830a5c215e5f4a89c522640a06b320a423bd4f4306491b183c09bf338b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.java",
+          "sha256": "9203475c1d910296d5fb9569604f6e43497d679f20ac9ec22dbcb1b28c37d37d",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xxe/documentbuilderfactory-disallow-doctype-decl-false.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "tainted-url-host",
+      "rule_file": "java/spring/security/injection/tainted-url-host.yaml",
+      "test_files": [
+        "java/spring/security/injection/tainted-url-host.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/spring/security/injection/tainted-url-host.yaml",
+          "sha256": "56e7b17126fd37b46930ca896a3bae6237c9efb3f0fd819ab851579897b4f348",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-url-host.yaml"
+        },
+        {
+          "path": "java/spring/security/injection/tainted-url-host.java",
+          "sha256": "c7f6996bd58599589e7da5647085cca2bc181a2b342fa4e29e87cbe3450a9306",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/spring/security/injection/tainted-url-host.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "weak-ssl-context",
+      "rule_file": "java/lang/security/audit/weak-ssl-context.yaml",
+      "test_files": [
+        "java/lang/security/audit/weak-ssl-context.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.yaml",
+          "sha256": "3f04555daac9b4df611798b568f5a743f1579d3e5ea2cc0680af8b2df90cd4f6",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/weak-ssl-context.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/weak-ssl-context.java",
+          "sha256": "959de5c65bce8e3bbf10c3cb728710812c929f10c8fcbef5525d6c2b5ff99d5c",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/weak-ssl-context.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    },
+    {
+      "rule_id": "tainted-sql-string",
+      "rule_file": "java/aws-lambda/security/tainted-sql-string.yaml",
+      "test_files": [
+        "java/aws-lambda/security/tainted-sql-string.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.yaml",
+          "sha256": "2e1487f0a22bcc15aeb14cb19cd711a13c1c7284cfe29eec73f65133b61c7ba1",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/aws-lambda/security/tainted-sql-string.yaml"
+        },
+        {
+          "path": "java/aws-lambda/security/tainted-sql-string.java",
+          "sha256": "1789d9a8569f0d2fd89cd779d8d84a28fb182373dfd771088c6e3efcb19198c3",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/aws-lambda/security/tainted-sql-string.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "tainted-env-from-http-request",
+      "rule_file": "java/lang/security/audit/tainted-env-from-http-request.yaml",
+      "test_files": [
+        "java/lang/security/audit/tainted-env-from-http-request.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/tainted-env-from-http-request.yaml",
+          "sha256": "986dd8893edabca49488df8422dd027d6f0d6eaeb1bf1988cee5ff954d2700cf",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/tainted-env-from-http-request.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-env-from-http-request.java",
+          "sha256": "eb960d55cd116f3002b64b17eae2c2c381909985c87426264055a92206d92d11",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/tainted-env-from-http-request.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "tainted-ldapi-from-http-request",
+      "rule_file": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+      "test_files": [
+        "java/lang/security/audit/tainted-ldapi-from-http-request.java"
+      ],
+      "mode": "taint",
+      "files": [
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.yaml",
+          "sha256": "330d2111dbe0a32a1c66bf64e9fd77675bdfc1e38da6acd2d596e57c30aaf2df",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/tainted-ldapi-from-http-request.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/tainted-ldapi-from-http-request.java",
+          "sha256": "2d7e8dd9b1e2dd28351c52b75376737d709a4ec4aa21b11cfe35a5b2df40c088",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/tainted-ldapi-from-http-request.java"
+        }
+      ],
+      "analysis_type": "DataFlow",
+      "classification_basis": "explicit Semgrep taint mode"
+    },
+    {
+      "rule_id": "xml-decoder",
+      "rule_file": "java/lang/security/audit/xml-decoder.yaml",
+      "test_files": [
+        "java/lang/security/audit/xml-decoder.java"
+      ],
+      "mode": "search",
+      "files": [
+        {
+          "path": "java/lang/security/audit/xml-decoder.yaml",
+          "sha256": "70a198756d67ba9455a7aa1d9bbbfc0feb0e8468ffb63f08e0a7c3677e2e7952",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xml-decoder.yaml"
+        },
+        {
+          "path": "java/lang/security/audit/xml-decoder.java",
+          "sha256": "358e9106f9c40179f4508138c3cf799f8f377832512a1e8b39555eba0c095a2b",
+          "url": "https://github.com/semgrep/semgrep-rules/blob/a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2/java/lang/security/audit/xml-decoder.java"
+        }
+      ],
+      "analysis_type": "AST",
+      "classification_basis": "structural syntax/API pattern"
+    }
+  ],
+  "replacement_seed": 20261130,
+  "original_selection_sha256": "9ffb3469f041745fdc5b883ed3132173d6d91520f5c171a612b7b1c8042fed78",
+  "build_replacement_seed": 20261129,
+  "analysis_mix": {
+    "AST": 16,
+    "DataFlow": 11,
+    "CFG": 3
+  },
+  "parent_selection": "/datasets/semgrep_java_random30_v3/selection.json"
+}

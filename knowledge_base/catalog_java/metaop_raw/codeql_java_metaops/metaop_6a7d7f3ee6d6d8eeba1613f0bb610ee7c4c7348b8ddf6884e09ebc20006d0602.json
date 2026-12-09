@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6a7d7f3ee6d6d8eeba1613f0bb610ee7c4c7348b8ddf6884e09ebc20006d0602",
+  "raw_text": "/**\n * @name IOException caught locally\n * @description Reports a thrown IOException when a compatible catch clause handles it in the same callable.\n * @kind problem\n * @id java_metaop_550\n */\n\nimport java\n\nfrom ThrowStmt ts, Callable callable, CatchClause cc, RefType thrownType, RefType caughtType\nwhere\n  ts.getThrownExceptionType() = thrownType and\n  thrownType.hasQualifiedName(\"java.io\", \"IOException\") and\n  callable = ts.getEnclosingCallable() and\n  cc.getEnclosingCallable() = callable and\n  caughtType = cc.getACaughtType() and\n  thrownType.getASupertype*() = caughtType\nselect ts, \"This IOException is caught locally.\"\n",
+  "text": "# 判断异常是否在当前 callable 内被捕获\n\n判断异常是否在当前 callable 内被捕获\nCheck whether exception is caught locally\nTARGET=IOException raised in m\n\n/**\n * @name IOException caught locally\n * @description Reports a thrown IOException when a compatible catch clause handles it in the same callable.\n * @kind problem\n * @id java_metaop_550\n */\n\nimport java\n\nfrom ThrowStmt ts, Callable callable, CatchClause cc, RefType thrownType, RefType caughtType\nwhere\n  ts.getThrownExceptionType() = thrownType and\n  thrownType.hasQualifiedName(\"java.io\", \"IOException\") and\n  callable = ts.getEnclosingCallable() and\n  cc.getEnclosingCallable() = callable and\n  caughtType = cc.getACaughtType() and\n  thrownType.getASupertype*() = caughtType\nselect ts, \"This IOException is caught locally.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_550",
+    "name": "判断异常是否在当前 callable 内被捕获",
+    "description": "判断异常是否在当前 callable 内被捕获\nCheck whether exception is caught locally\nTARGET=IOException raised in m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_550.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6a7d7f3ee6d6d8eeba1613f0bb610ee7c4c7348b8ddf6884e09ebc20006d0602",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_550",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8c71ba90f16205f3c2123fe9873eee3e13bfc8a72f8e722b1221008a6952df13"
+  },
+  "collection": "codeql_java_metaops"
+}

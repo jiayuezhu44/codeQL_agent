@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_edfe7f9b5c98f3f70babeb327f0bc0bb1874bcfb9a29639e0779e2a1fd66c3b5",
+  "raw_text": "/**\n * @name Get the name of method\n * @description Selects the name element of an explicitly declared ordinary method named target.\n * @kind problem\n * @id java_metaop_037\n */\n\nimport java\n\nfrom Callable c\nwhere c.getName() = \"target\" and not c instanceof Constructor\nselect c, \"Method name is target\"\n",
+  "text": "# 获取方法名称\n\n获取方法名称\nGet the name of method\nTARGET=唯一显式普通方法的名称; 断言返回值/关系=target\n\n/**\n * @name Get the name of method\n * @description Selects the name element of an explicitly declared ordinary method named target.\n * @kind problem\n * @id java_metaop_037\n */\n\nimport java\n\nfrom Callable c\nwhere c.getName() = \"target\" and not c instanceof Constructor\nselect c, \"Method name is target\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_037",
+    "name": "获取方法名称",
+    "description": "获取方法名称\nGet the name of method\nTARGET=唯一显式普通方法的名称; 断言返回值/关系=target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_037.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_edfe7f9b5c98f3f70babeb327f0bc0bb1874bcfb9a29639e0779e2a1fd66c3b5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_037",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "70c43255933f80ccefebee0e194b4265a30c982f8c7b3d7731cbdc068bd3a6f4"
+  },
+  "collection": "codeql_java_metaops"
+}

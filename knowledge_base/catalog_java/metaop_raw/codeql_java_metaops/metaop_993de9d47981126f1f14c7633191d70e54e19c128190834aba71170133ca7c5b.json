@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_993de9d47981126f1f14c7633191d70e54e19c128190834aba71170133ca7c5b",
+  "raw_text": "/**\n * @name Get ultimate definition of SSA variable\n * @description Reports the last local variable write that reaches a subsequent read.\n * @kind problem\n * @id java_metaop_445\n */\nimport java\n\nfrom VarRead read, VarWrite write\nwhere write.getVariable() = read.getVariable() and\n  write.getEnclosingCallable() = read.getEnclosingCallable() and\n  write.getControlFlowNode().getASuccessor*() = read.getControlFlowNode()\nselect write, \"This write is the final definition reaching the read.\"\n",
+  "text": "# 获取 SSA 变量的最终定义\n\n获取 SSA 变量的最终定义\nGet ultimate definition of SSA variable\nTARGET=final SSA definition of x before print = x=2\n\n/**\n * @name Get ultimate definition of SSA variable\n * @description Reports the last local variable write that reaches a subsequent read.\n * @kind problem\n * @id java_metaop_445\n */\nimport java\n\nfrom VarRead read, VarWrite write\nwhere write.getVariable() = read.getVariable() and\n  write.getEnclosingCallable() = read.getEnclosingCallable() and\n  write.getControlFlowNode().getASuccessor*() = read.getControlFlowNode()\nselect write, \"This write is the final definition reaching the read.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_445",
+    "name": "获取 SSA 变量的最终定义",
+    "description": "获取 SSA 变量的最终定义\nGet ultimate definition of SSA variable\nTARGET=final SSA definition of x before print = x=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_445.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_993de9d47981126f1f14c7633191d70e54e19c128190834aba71170133ca7c5b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_445",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5f21a11d54deaf4dcb2a2b57ec3032c8b61eb4e65c05e585f7b976f888026829"
+  },
+  "collection": "codeql_java_metaops"
+}

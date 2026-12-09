@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4bdb6ae8e4d42a6801fe3edcbd2f3298ddd0e48833e830af8da305c6b897f2c9",
+  "raw_text": "/**\n * @name Anonymous Runnable class\n * @description Identifies anonymous classes that implement Runnable.\n * @kind problem\n * @id java/anonymous-runnable-class\n * @problem.severity warning\n */\nimport java\n\nfrom AnonymousClass c, RefType t\nwhere c.extendsOrImplements(t) and t.getName() = \"Runnable\"\nselect c, \"Anonymous class implements Runnable.\"\n",
+  "text": "# 判断类为anonymous 类\n\n判断类为anonymous 类\nCheck whether the class is anonymous class\nTARGET=anonymous Runnable class\n\n/**\n * @name Anonymous Runnable class\n * @description Identifies anonymous classes that implement Runnable.\n * @kind problem\n * @id java/anonymous-runnable-class\n * @problem.severity warning\n */\nimport java\n\nfrom AnonymousClass c, RefType t\nwhere c.extendsOrImplements(t) and t.getName() = \"Runnable\"\nselect c, \"Anonymous class implements Runnable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_020",
+    "name": "判断类为anonymous 类",
+    "description": "判断类为anonymous 类\nCheck whether the class is anonymous class\nTARGET=anonymous Runnable class",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_020.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4bdb6ae8e4d42a6801fe3edcbd2f3298ddd0e48833e830af8da305c6b897f2c9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_020",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "84a2ced233b32741885dcbf553c0b8a09c2343cc64526e643ecacad717137b71"
+  },
+  "collection": "codeql_java_metaops"
+}

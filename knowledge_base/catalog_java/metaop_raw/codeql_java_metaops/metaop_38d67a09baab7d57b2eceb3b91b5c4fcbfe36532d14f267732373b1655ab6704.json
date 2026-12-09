@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_38d67a09baab7d57b2eceb3b91b5c4fcbfe36532d14f267732373b1655ab6704",
+  "raw_text": "/**\n * @name Calls with two explicit arguments\n * @description Finds method calls that provide exactly two explicit arguments.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/223\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getNumArgument() = 2\nselect call, \"This method call has exactly two explicit arguments.\"\n",
+  "text": "# 获取数量：arguments的被调用方法\n\n获取数量：arguments的被调用方法\nGet the number of arguments of called method\nTARGET=源码 f 调用的显式实参个数; 断言返回值/关系=2\n\n/**\n * @name Calls with two explicit arguments\n * @description Finds method calls that provide exactly two explicit arguments.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/223\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getNumArgument() = 2\nselect call, \"This method call has exactly two explicit arguments.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_223",
+    "name": "获取数量：arguments的被调用方法",
+    "description": "获取数量：arguments的被调用方法\nGet the number of arguments of called method\nTARGET=源码 f 调用的显式实参个数; 断言返回值/关系=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_223.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_38d67a09baab7d57b2eceb3b91b5c4fcbfe36532d14f267732373b1655ab6704",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_223",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8270a70e740f30f2b1bbe8174974684962914f65047f598574af1527f5b885aa"
+  },
+  "collection": "codeql_java_metaops"
+}

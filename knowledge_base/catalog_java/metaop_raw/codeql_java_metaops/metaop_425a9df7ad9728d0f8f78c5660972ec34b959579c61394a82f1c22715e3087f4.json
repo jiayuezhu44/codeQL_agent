@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_425a9df7ad9728d0f8f78c5660972ec34b959579c61394a82f1c22715e3087f4",
+  "raw_text": "/**\n * @name CFG back edge from loop body to loop head\n * @description Identifies control-flow edges that return to a dominating loop head.\n * @kind problem\n * @id codeql/java/metaop-404\n * @problem.severity warning\n */\nimport java\n\nfrom ControlFlowNode source, ControlFlowNode target\nwhere source.getASuccessor() = target and target.dominates(source)\nselect source, \"This control-flow edge returns to a loop head.\"\n",
+  "text": "# 判断 CFG 边是否为循环回边\n\n判断 CFG 边是否为循环回边\nCheck whether CFG edge is a loop back-edge\nTARGET=CFG back edge from loop body to loop head\n\n/**\n * @name CFG back edge from loop body to loop head\n * @description Identifies control-flow edges that return to a dominating loop head.\n * @kind problem\n * @id codeql/java/metaop-404\n * @problem.severity warning\n */\nimport java\n\nfrom ControlFlowNode source, ControlFlowNode target\nwhere source.getASuccessor() = target and target.dominates(source)\nselect source, \"This control-flow edge returns to a loop head.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_404",
+    "name": "判断 CFG 边是否为循环回边",
+    "description": "判断 CFG 边是否为循环回边\nCheck whether CFG edge is a loop back-edge\nTARGET=CFG back edge from loop body to loop head",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_404.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_425a9df7ad9728d0f8f78c5660972ec34b959579c61394a82f1c22715e3087f4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_404",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "49a2a73e13e02bf8830a7a07a7cccfbcf4b496747f006903c4c41dc5287d915e"
+  },
+  "collection": "codeql_java_metaops"
+}

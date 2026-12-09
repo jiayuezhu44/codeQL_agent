@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_56737edd6bdea146b4d0b01806ac1bfc65a7fee1e1638ca0a5ae2205bcd7df73",
+  "raw_text": "/**\n * @id java/short-return-type\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof PrimitiveType and\n  m.getReturnType().(PrimitiveType).getName() = \"short\"\nselect m, \"Method returns primitive short.\"\n",
+  "text": "# 判断返回类型的方法为short 类型\n\n判断返回类型的方法为short 类型\nCheck whether the return type of method is short type\nTARGET=method target\n\n/**\n * @id java/short-return-type\n * @kind problem\n * @problem.severity warning\n */\n\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof PrimitiveType and\n  m.getReturnType().(PrimitiveType).getName() = \"short\"\nselect m, \"Method returns primitive short.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_075",
+    "name": "判断返回类型的方法为short 类型",
+    "description": "判断返回类型的方法为short 类型\nCheck whether the return type of method is short type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_075.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_56737edd6bdea146b4d0b01806ac1bfc65a7fee1e1638ca0a5ae2205bcd7df73",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_075",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9ff97163b386fde704e8241b34bf73411ca79e380e661d934032c543d4dbc896"
+  },
+  "collection": "codeql_java_metaops"
+}

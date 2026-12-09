@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8e6e9c683e5f24b2473822c841e1458f27c42ac31fc744fe79f33c6d68262f53",
+  "raw_text": "/**\n * @id java/metaop-120\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f\nwhere f.isStatic()\nselect f, \"This field is static.\"\n",
+  "text": "# 判断字段是否为 static\n\n判断字段是否为 static\nCheck whether the field is static\nTARGET=field target\n\n/**\n * @id java/metaop-120\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f\nwhere f.isStatic()\nselect f, \"This field is static.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_120",
+    "name": "判断字段是否为 static",
+    "description": "判断字段是否为 static\nCheck whether the field is static\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_120.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8e6e9c683e5f24b2473822c841e1458f27c42ac31fc744fe79f33c6d68262f53",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_120",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b94493fb1a9dd235192ef0d4185f045c1a4dfaff6b08ae27d9939225ec5ee089"
+  },
+  "collection": "codeql_java_metaops"
+}

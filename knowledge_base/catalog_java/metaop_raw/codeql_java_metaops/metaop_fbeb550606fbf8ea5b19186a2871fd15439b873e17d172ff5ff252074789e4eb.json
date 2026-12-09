@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fbeb550606fbf8ea5b19186a2871fd15439b873e17d172ff5ff252074789e4eb",
+  "raw_text": "/**\n * @id java_metaop_559\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom SynchronizedStmt stmt\nselect stmt.getExpr(), \"Lock expression of synchronized statement\"\n",
+  "text": "# 获取 synchronized 语句的锁对象\n\n获取 synchronized 语句的锁对象\nGet lock object of synchronized statement\nTARGET=lock expression of synchronized statement = lock\n\n/**\n * @id java_metaop_559\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom SynchronizedStmt stmt\nselect stmt.getExpr(), \"Lock expression of synchronized statement\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_559",
+    "name": "获取 synchronized 语句的锁对象",
+    "description": "获取 synchronized 语句的锁对象\nGet lock object of synchronized statement\nTARGET=lock expression of synchronized statement = lock",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_559.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fbeb550606fbf8ea5b19186a2871fd15439b873e17d172ff5ff252074789e4eb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_559",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8c1905ba4dbf1c61c542fc5162f19410cbd31bb2eb9d3f53ba5acb661c2bc39d"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_29047c908894689ae868ed4427ea898382cba8913764157ce5838fafc4a4c4c0",
+  "raw_text": "/** @name Assignment of 2 in case 1\n * @description Finds assignment of integer literal 2 in a switch branch.\n * @kind problem\n * @id java_metaop_255\n */\nimport java\nfrom AssignExpr a, IntegerLiteral rhs\nwhere rhs.getValue() = \"2\" and a.getRhs() = rhs\nselect rhs, \"Integer literal 2 is assigned in a switch branch.\"\n",
+  "text": "# 获取一个branch的switch 语句\n\n获取一个branch的switch 语句\nGet a branch of switch statement\nTARGET=case 1 分支体中的赋值右侧字面量; 断言返回值/关系=2\n\n/** @name Assignment of 2 in case 1\n * @description Finds assignment of integer literal 2 in a switch branch.\n * @kind problem\n * @id java_metaop_255\n */\nimport java\nfrom AssignExpr a, IntegerLiteral rhs\nwhere rhs.getValue() = \"2\" and a.getRhs() = rhs\nselect rhs, \"Integer literal 2 is assigned in a switch branch.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_255",
+    "name": "获取一个branch的switch 语句",
+    "description": "获取一个branch的switch 语句\nGet a branch of switch statement\nTARGET=case 1 分支体中的赋值右侧字面量; 断言返回值/关系=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_255.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_29047c908894689ae868ed4427ea898382cba8913764157ce5838fafc4a4c4c0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_255",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8f8f2cd849e76702543840421af5cbef5f9d3cc1476dd195f28ba36b3f796d27"
+  },
+  "collection": "codeql_java_metaops"
+}

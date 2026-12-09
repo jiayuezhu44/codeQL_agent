@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b3d657cfdfac79001de80a06bccafd510323646fdfeac5e4476b8c21fba6a605",
+  "raw_text": "/**\n * @name Private class declaration\n * @description Identifies class declarations with a private access modifier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop_008\n */\nimport java\n\nfrom Class c\nwhere c.isPrivate()\nselect c, \"This class is private.\"\n",
+  "text": "# 判断类是否为 private\n\n判断类是否为 private\nCheck whether the class is private\nTARGET=Target\n\n/**\n * @name Private class declaration\n * @description Identifies class declarations with a private access modifier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop_008\n */\nimport java\n\nfrom Class c\nwhere c.isPrivate()\nselect c, \"This class is private.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_008",
+    "name": "判断类是否为 private",
+    "description": "判断类是否为 private\nCheck whether the class is private\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_008.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b3d657cfdfac79001de80a06bccafd510323646fdfeac5e4476b8c21fba6a605",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_008",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "97181afa80b9c78a84cd228dcc87ac6e92c416feda5b6f6a762ec928974bde5c"
+  },
+  "collection": "codeql_java_metaops"
+}

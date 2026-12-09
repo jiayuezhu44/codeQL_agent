@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e29f2127ffec3842270aa288e5606de3748d0b859e9a7b05d8c8ae8c56d5843d",
+  "raw_text": "/**\n * @name Annotation declaration package\n * @description Gets the name of the package containing an annotation declaration.\n * @kind problem\n * @id java_metaop_299\n */\nimport java\n\nfrom AnnotationType target, Package pkg\nwhere target.getPackage() = pkg and pkg.getName() = \"demo\"\nselect target, pkg.getName()\n",
+  "text": "# 获取包 where 注解 declaration为located\n\n获取包 where 注解 declaration为located\nGet the name of the package where the annotation declaration is located\nTARGET=Target 所属包名; 断言返回值/关系=demo\n\n/**\n * @name Annotation declaration package\n * @description Gets the name of the package containing an annotation declaration.\n * @kind problem\n * @id java_metaop_299\n */\nimport java\n\nfrom AnnotationType target, Package pkg\nwhere target.getPackage() = pkg and pkg.getName() = \"demo\"\nselect target, pkg.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_299",
+    "name": "获取包 where 注解 declaration为located",
+    "description": "获取包 where 注解 declaration为located\nGet the name of the package where the annotation declaration is located\nTARGET=Target 所属包名; 断言返回值/关系=demo",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_299.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e29f2127ffec3842270aa288e5606de3748d0b859e9a7b05d8c8ae8c56d5843d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_299",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "42f724c7bb6f2cb28ff8e64d9f87efb0730f9d8d0c538804971ab26c80be56a0"
+  },
+  "collection": "codeql_java_metaops"
+}

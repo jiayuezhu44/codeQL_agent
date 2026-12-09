@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b84ee9e57d79ea96e62693f3496fe84ccfc0869e08cc262f8b490093a9ed8eba",
+  "raw_text": "/**\n * @name Get method declaration from method call\n * @description Reports the declaration of the method resolved from each method call.\n * @kind problem\n * @id java_metaop_249\n */\n\nimport java\n\nfrom MethodCall call, Method target\nwhere target = call.getMethod()\nselect target, \"Method declaration targeted by this call.\"\n",
+  "text": "# Get 方法 declaration from 方法 call\n\nGet 方法 declaration from 方法 call\nGet method declaration from method call\nTARGET=call target(1)\n\n/**\n * @name Get method declaration from method call\n * @description Reports the declaration of the method resolved from each method call.\n * @kind problem\n * @id java_metaop_249\n */\n\nimport java\n\nfrom MethodCall call, Method target\nwhere target = call.getMethod()\nselect target, \"Method declaration targeted by this call.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_249",
+    "name": "Get 方法 declaration from 方法 call",
+    "description": "Get 方法 declaration from 方法 call\nGet method declaration from method call\nTARGET=call target(1)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_249.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b84ee9e57d79ea96e62693f3496fe84ccfc0869e08cc262f8b490093a9ed8eba",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_249",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "549ed9696e8729defa2817db4f168fb777d9206993980af7c7b8e5e57a4388d1"
+  },
+  "collection": "codeql_java_metaops"
+}

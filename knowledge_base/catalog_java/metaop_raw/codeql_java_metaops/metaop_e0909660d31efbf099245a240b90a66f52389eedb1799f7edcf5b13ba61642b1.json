@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e0909660d31efbf099245a240b90a66f52389eedb1799f7edcf5b13ba61642b1",
+  "raw_text": "/**\n * @name Get catch clause parameter\n * @description Selects the parameter named e declared by a catch clause.\n * @kind problem\n * @id java_metaop_265\n * @severity recommendation\n */\nimport java\n\nfrom CatchClause c\nwhere c.getVariable().getName() = \"e\"\nselect c.getVariable(), \"Catch clause parameter\"\n",
+  "text": "# 获取一个parameter的catch 子句\n\n获取一个parameter的catch 子句\nGet a parameter of catch clause\nTARGET=catch 参数名称; 断言返回值/关系=e\n\n/**\n * @name Get catch clause parameter\n * @description Selects the parameter named e declared by a catch clause.\n * @kind problem\n * @id java_metaop_265\n * @severity recommendation\n */\nimport java\n\nfrom CatchClause c\nwhere c.getVariable().getName() = \"e\"\nselect c.getVariable(), \"Catch clause parameter\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_265",
+    "name": "获取一个parameter的catch 子句",
+    "description": "获取一个parameter的catch 子句\nGet a parameter of catch clause\nTARGET=catch 参数名称; 断言返回值/关系=e",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_265.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e0909660d31efbf099245a240b90a66f52389eedb1799f7edcf5b13ba61642b1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_265",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f7c840d24221ee3033cc1a3345acaa4daf4230b4d0d04ba622eadb00164f1626"
+  },
+  "collection": "codeql_java_metaops"
+}

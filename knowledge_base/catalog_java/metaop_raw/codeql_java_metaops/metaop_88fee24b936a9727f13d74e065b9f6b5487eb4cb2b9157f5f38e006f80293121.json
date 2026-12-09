@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_88fee24b936a9727f13d74e065b9f6b5487eb4cb2b9157f5f38e006f80293121",
+  "raw_text": "/**\n * @id java_metaop_127\n * @name Fields of char type\n * @description Check whether a field is of type char.\n * @kind problem\n */\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().getType().hasName(\"char\")\nselect field, \"Field has type char.\"\n",
+  "text": "# 判断字段为char 类型\n\n判断字段为char 类型\nCheck whether the field is char type\nTARGET=field target\n\n/**\n * @id java_metaop_127\n * @name Fields of char type\n * @description Check whether a field is of type char.\n * @kind problem\n */\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().getType().hasName(\"char\")\nselect field, \"Field has type char.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_127",
+    "name": "判断字段为char 类型",
+    "description": "判断字段为char 类型\nCheck whether the field is char type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_127.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_88fee24b936a9727f13d74e065b9f6b5487eb4cb2b9157f5f38e006f80293121",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_127",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e39a4bf4f2dc631f1c99c4c59f50ff13b86aa74f7788b0a433b6cc50032d9110"
+  },
+  "collection": "codeql_java_metaops"
+}

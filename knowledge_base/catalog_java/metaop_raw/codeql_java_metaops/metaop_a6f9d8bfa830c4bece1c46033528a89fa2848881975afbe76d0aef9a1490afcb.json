@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a6f9d8bfa830c4bece1c46033528a89fa2848881975afbe76d0aef9a1490afcb",
+  "raw_text": "/**\n * @name Public record declaration\n * @description Checks whether a record is explicitly declared public.\n * @kind problem\n * @id java_metaop_307\n */\nimport java\n\nfrom Record r, Modifier m\nwhere m = r.getAModifier() and m.getName() = \"public\"\nselect r, \"This record is public.\"\n",
+  "text": "# 判断record为public\n\n判断record为public\nCheck whether the record is public\nTARGET=record Target\n\n/**\n * @name Public record declaration\n * @description Checks whether a record is explicitly declared public.\n * @kind problem\n * @id java_metaop_307\n */\nimport java\n\nfrom Record r, Modifier m\nwhere m = r.getAModifier() and m.getName() = \"public\"\nselect r, \"This record is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_307",
+    "name": "判断record为public",
+    "description": "判断record为public\nCheck whether the record is public\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_307.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a6f9d8bfa830c4bece1c46033528a89fa2848881975afbe76d0aef9a1490afcb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_307",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e67f96ac21a234e0c6e91a8ae5901bec931dda17f5620950883a3923b191c171"
+  },
+  "collection": "codeql_java_metaops"
+}

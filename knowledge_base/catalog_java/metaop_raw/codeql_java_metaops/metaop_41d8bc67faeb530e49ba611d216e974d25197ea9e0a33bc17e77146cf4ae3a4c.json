@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_41d8bc67faeb530e49ba611d216e974d25197ea9e0a33bc17e77146cf4ae3a4c",
+  "raw_text": "/**\n * @name Interface with declared annotation\n * @description Reports interfaces that have at least one directly declared annotation.\n * @kind problem\n * @id java/metaop/023\n * @problem.severity warning\n */\n\nimport java\n\nfrom Interface i\nwhere exists(i.getADeclaredAnnotation())\nselect i, \"Interface has a declared annotation.\"\n",
+  "text": "# 获取一个声明在接口\n\n获取一个声明在接口\nGet a declared annotation of interface\nTARGET=interface Target\n\n/**\n * @name Interface with declared annotation\n * @description Reports interfaces that have at least one directly declared annotation.\n * @kind problem\n * @id java/metaop/023\n * @problem.severity warning\n */\n\nimport java\n\nfrom Interface i\nwhere exists(i.getADeclaredAnnotation())\nselect i, \"Interface has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_023",
+    "name": "获取一个声明在接口",
+    "description": "获取一个声明在接口\nGet a declared annotation of interface\nTARGET=interface Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_023.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_41d8bc67faeb530e49ba611d216e974d25197ea9e0a33bc17e77146cf4ae3a4c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_023",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "850da17bec5cbcd5e2ef810df15f101f45a06405aa93c29be9457b5ec00ddac2"
+  },
+  "collection": "codeql_java_metaops"
+}

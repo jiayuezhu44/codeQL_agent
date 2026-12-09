@@ -10,13 +10,15 @@ param(
         "rag_atomic_mcp",
         "rag_whole_mcp",
         "rag_atomic_no_metaop_mcp",
-        "rag_whole_no_metaop_mcp"
+        "rag_whole_no_metaop_mcp",
+        "rag_whole_no_metaop_noql_mcp",
+        "rag_whole_noql_mcp"
     )]
     [string]$Mode,
 
     [int]$FirstRow = 1,
     [int]$LastRow = 20,
-    [string]$Model = "gpt-6-luna",
+    [string]$Model = "gpt-5.6-luna",
     [int]$MaxIteration = 5,
     [string]$Csv = "datasets/ha_selected_30.csv",
     [string]$PreparedDir = "datasets/ha_selected_30/prepared",
@@ -32,6 +34,12 @@ if ($FirstRow -lt 1 -or $LastRow -lt $FirstRow) {
     throw "Invalid row range: $FirstRow..$LastRow"
 }
 
+$projectRoot = Split-Path -Parent $PSScriptRoot
+$composeFile = Join-Path $projectRoot "docker-compose.yml"
+if (-not [System.IO.Path]::IsPathRooted($HostOutputRoot)) {
+    $HostOutputRoot = Join-Path $projectRoot $HostOutputRoot
+}
+
 $timestamp = Get-Date -Format "yyyyMMdd_HHmmss"
 $runName = "${Mode}_${FirstRow}-${LastRow}_${timestamp}"
 $containerName = "qlcoder_$runName" -replace "[^a-zA-Z0-9_.-]", "_"
@@ -42,7 +50,7 @@ $experimentExitCode = 1
 
 try {
     Write-Host "Running mode '$Mode' for examples $FirstRow..$LastRow in $containerName"
-    docker compose run --name $containerName app `
+    docker compose --project-directory $projectRoot -f $composeFile run --name $containerName app `
         python scripts/run_pilot_experiments.py `
         --csv $Csv `
         --prepared-dir $PreparedDir `

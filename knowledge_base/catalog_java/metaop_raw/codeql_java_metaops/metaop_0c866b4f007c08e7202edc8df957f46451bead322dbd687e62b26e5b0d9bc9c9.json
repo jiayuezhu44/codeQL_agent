@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0c866b4f007c08e7202edc8df957f46451bead322dbd687e62b26e5b0d9bc9c9",
+  "raw_text": "/**\n * @name Local variable declared as long\n * @description Identifies local variable declarations with primitive long type.\n * @kind problem\n * @id java_metaop_155\n */\n\nimport java\n\nfrom LocalVariableDecl variable\nwhere variable.getType() instanceof PrimitiveType and\n  variable.getType().(PrimitiveType).getName() = \"long\"\nselect variable, \"Local variable is declared as long.\"\n",
+  "text": "# 判断局部变量为long 类型\n\n判断局部变量为long 类型\nCheck whether the local variable is long type\nTARGET=local target\n\n/**\n * @name Local variable declared as long\n * @description Identifies local variable declarations with primitive long type.\n * @kind problem\n * @id java_metaop_155\n */\n\nimport java\n\nfrom LocalVariableDecl variable\nwhere variable.getType() instanceof PrimitiveType and\n  variable.getType().(PrimitiveType).getName() = \"long\"\nselect variable, \"Local variable is declared as long.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_155",
+    "name": "判断局部变量为long 类型",
+    "description": "判断局部变量为long 类型\nCheck whether the local variable is long type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_155.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0c866b4f007c08e7202edc8df957f46451bead322dbd687e62b26e5b0d9bc9c9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_155",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "50ac08a6dfbea132a858d89f5c93b9a205a56f691b05e714f8c91039c1834ee9"
+  },
+  "collection": "codeql_java_metaops"
+}

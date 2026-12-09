@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_20a8b2afaedc24de9b9ec33b4e3cc7dd5fcecdd40a118138cacf381e75ec8f68",
+  "raw_text": "/**\n * @name Fluent setter returns its receiver\n * @description A fluent set method should return the receiver object.\n * @kind problem\n * @id java_metaop_506\n */\nimport java\n\nfrom Method m, ReturnStmt ret, Expr returned\nwhere\n  m.getName() = \"set\" and\n  ret.getEnclosingCallable() = m and\n  returned = ret.getExpr() and\n  returned instanceof ThisAccess\nselect m, \"This set method returns its receiver.\"\n",
+  "text": "# 判断 fluent API 返回 receiver 的值传播\n\n判断 fluent API 返回 receiver 的值传播\nCheck fluent receiver-to-result flow\nTARGET=set(...) 调用的接收者对象 -> 该调用的返回值；正例 return this，反例 return new Box()。不测试 String 参数内容。\n\n/**\n * @name Fluent setter returns its receiver\n * @description A fluent set method should return the receiver object.\n * @kind problem\n * @id java_metaop_506\n */\nimport java\n\nfrom Method m, ReturnStmt ret, Expr returned\nwhere\n  m.getName() = \"set\" and\n  ret.getEnclosingCallable() = m and\n  returned = ret.getExpr() and\n  returned instanceof ThisAccess\nselect m, \"This set method returns its receiver.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_506",
+    "name": "判断 fluent API 返回 receiver 的值传播",
+    "description": "判断 fluent API 返回 receiver 的值传播\nCheck fluent receiver-to-result flow\nTARGET=set(...) 调用的接收者对象 -> 该调用的返回值；正例 return this，反例 return new Box()。不测试 String 参数内容。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_506.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_20a8b2afaedc24de9b9ec33b4e3cc7dd5fcecdd40a118138cacf381e75ec8f68",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_506",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2ae2e76137b1ecc488e0efa5738c88cdb320aa027036b359912bb18b4350c5fc"
+  },
+  "collection": "codeql_java_metaops"
+}

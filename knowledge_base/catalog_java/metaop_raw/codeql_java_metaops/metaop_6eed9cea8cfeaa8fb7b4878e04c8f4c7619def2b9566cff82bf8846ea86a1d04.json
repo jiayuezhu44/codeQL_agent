@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6eed9cea8cfeaa8fb7b4878e04c8f4c7619def2b9566cff82bf8846ea86a1d04",
+  "raw_text": "/**\n * @name Float argument\n * @description Checks whether an invocation argument has primitive float type.\n * @kind problem\n * @problem.severity warning\n * @id java/float-argument\n */\n\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof PrimitiveType and arg.getType().getName() = \"float\"\nselect arg, \"Argument has primitive float type.\"\n\n",
+  "text": "# 判断argument为float 类型\n\n判断argument为float 类型\nCheck whether the argument is float type\nTARGET=argument\n\n/**\n * @name Float argument\n * @description Checks whether an invocation argument has primitive float type.\n * @kind problem\n * @problem.severity warning\n * @id java/float-argument\n */\n\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof PrimitiveType and arg.getType().getName() = \"float\"\nselect arg, \"Argument has primitive float type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_233",
+    "name": "判断argument为float 类型",
+    "description": "判断argument为float 类型\nCheck whether the argument is float type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_233.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6eed9cea8cfeaa8fb7b4878e04c8f4c7619def2b9566cff82bf8846ea86a1d04",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_233",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cdc95b8f016604ced0baf206a11ad0d8fedaa7f527fc73042493085f95d85856"
+  },
+  "collection": "codeql_java_metaops"
+}

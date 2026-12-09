@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_638d61831a060e68d060d5706cecac25d2b10ec4c5216ed097f10035b473cb8c",
+  "raw_text": "/**\n * @id java/throw-expression\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom ThrowStmt t\nselect t.getExpr(), \"Thrown expression\"\n",
+  "text": "# 获取expression中的throw 语句\n\n获取expression中的throw 语句\nGet the expression in throw statement\nTARGET=throw expression\n\n/**\n * @id java/throw-expression\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom ThrowStmt t\nselect t.getExpr(), \"Thrown expression\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_271",
+    "name": "获取expression中的throw 语句",
+    "description": "获取expression中的throw 语句\nGet the expression in throw statement\nTARGET=throw expression",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_271.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_638d61831a060e68d060d5706cecac25d2b10ec4c5216ed097f10035b473cb8c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_271",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e7eb20e7f5025e0bde84fc0eeb465ae0c0638bcdff53b875d8fec414d650a6ba"
+  },
+  "collection": "codeql_java_metaops"
+}

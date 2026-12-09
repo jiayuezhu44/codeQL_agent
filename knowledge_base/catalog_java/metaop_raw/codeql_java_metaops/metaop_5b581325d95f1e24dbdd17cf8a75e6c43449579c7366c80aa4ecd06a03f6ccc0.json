@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5b581325d95f1e24dbdd17cf8a75e6c43449579c7366c80aa4ecd06a03f6ccc0",
+  "raw_text": "/**\n * @name Field initialized from another field\n * @description Checks whether a field is initialized to another field's value.\n * @kind problem\n * @problem.severity warning\n * @id java/field-initialized-from-field\n */\nimport java\n\nfrom FieldDeclaration declaration, Field initialized, FieldRead read, Field source\nwhere\n  declaration.getAField() = initialized and\n  initialized.getInitializer() = read and\n  read.getField() = source and\n  source != initialized\nselect declaration, \"Field is initialized from another field's value.\"\n",
+  "text": "# 判断字段为initialized到variable value\n\n判断字段为initialized到variable value\nCheck whether the field is initialized to variable value\nTARGET=field target\n\n/**\n * @name Field initialized from another field\n * @description Checks whether a field is initialized to another field's value.\n * @kind problem\n * @problem.severity warning\n * @id java/field-initialized-from-field\n */\nimport java\n\nfrom FieldDeclaration declaration, Field initialized, FieldRead read, Field source\nwhere\n  declaration.getAField() = initialized and\n  initialized.getInitializer() = read and\n  read.getField() = source and\n  source != initialized\nselect declaration, \"Field is initialized from another field's value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_144",
+    "name": "判断字段为initialized到variable value",
+    "description": "判断字段为initialized到variable value\nCheck whether the field is initialized to variable value\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_144.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5b581325d95f1e24dbdd17cf8a75e6c43449579c7366c80aa4ecd06a03f6ccc0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_144",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "77a07aadc989852c489e0ee1b0c15735c39090f16f95c12aede42d9a74087c75"
+  },
+  "collection": "codeql_java_metaops"
+}

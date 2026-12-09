@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1a0ffb343088446e28bb97a2903a18c6a927e917e0719b0e92185742afe79d7d",
+  "raw_text": "/**\n * @name Local variable declared as Widget\n * @description Identifies local variables whose declared class type is Widget.\n * @kind problem\n * @id java_metaop_159\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere\n  v.getType().(RefType).hasQualifiedName(\"\", \"Widget\")\nselect v, \"Local variable is declared with type Widget.\"\n",
+  "text": "# 判断局部变量为x 类 type\n\n判断局部变量为x 类 type\nCheck whether the local variable is x class type\nTARGET=local target\n\n/**\n * @name Local variable declared as Widget\n * @description Identifies local variables whose declared class type is Widget.\n * @kind problem\n * @id java_metaop_159\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere\n  v.getType().(RefType).hasQualifiedName(\"\", \"Widget\")\nselect v, \"Local variable is declared with type Widget.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_159",
+    "name": "判断局部变量为x 类 type",
+    "description": "判断局部变量为x 类 type\nCheck whether the local variable is x class type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_159.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1a0ffb343088446e28bb97a2903a18c6a927e917e0719b0e92185742afe79d7d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_159",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c575d7ee062d595512d9bb5029597527568fefae42a2875f1aa6c57bb3de19b2"
+  },
+  "collection": "codeql_java_metaops"
+}

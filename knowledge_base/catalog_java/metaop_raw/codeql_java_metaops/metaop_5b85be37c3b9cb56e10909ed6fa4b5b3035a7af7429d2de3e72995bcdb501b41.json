@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5b85be37c3b9cb56e10909ed6fa4b5b3035a7af7429d2de3e72995bcdb501b41",
+  "raw_text": "/**\n * @name Class type formal parameter\n * @description Finds formal parameters declared with a class type.\n * @kind problem\n * @id java_metaop_060\n */\nimport java\n\nfrom Parameter p, Class c\nwhere p.getType() = c and c.fromSource()\nselect p, \"Formal parameter is declared with a class type.\"\n\n",
+  "text": "# 判断形式参数为a x 类 type\n\n判断形式参数为a x 类 type\nCheck whether the formal parameter is a x class type\nTARGET=parameter p\n\n/**\n * @name Class type formal parameter\n * @description Finds formal parameters declared with a class type.\n * @kind problem\n * @id java_metaop_060\n */\nimport java\n\nfrom Parameter p, Class c\nwhere p.getType() = c and c.fromSource()\nselect p, \"Formal parameter is declared with a class type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_060",
+    "name": "判断形式参数为a x 类 type",
+    "description": "判断形式参数为a x 类 type\nCheck whether the formal parameter is a x class type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_060.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5b85be37c3b9cb56e10909ed6fa4b5b3035a7af7429d2de3e72995bcdb501b41",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_060",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "637f3471df1e99dc891dd629344aad56bde14db9cf801d2d7fceb468d730ff8d"
+  },
+  "collection": "codeql_java_metaops"
+}

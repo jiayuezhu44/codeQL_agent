@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_115f76ad1c96cbad018c19f6f584aff9506dd15dbbab629f176c60fc40fa749a",
+  "raw_text": "/**\n * @name Node is blocked by barrier\n * @description Checks whether a sink argument is the result of C.sanitize.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-510\n */\nimport java\n\nfrom MethodCall sinkCall, MethodCall barrierCall\nwhere\n  sinkCall.getMethod().hasName(\"sink\") and\n  barrierCall.getMethod().hasQualifiedName(\"\", \"C\", \"sanitize\") and\n  sinkCall.getArgument(0) = barrierCall\nselect barrierCall, \"Node is blocked by barrier\"\n",
+  "text": "# 判断节点是否被 barrier 阻断\n\n判断节点是否被 barrier 阻断\nCheck whether node is blocked by barrier\n配置契约：isBarrier(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @name Node is blocked by barrier\n * @description Checks whether a sink argument is the result of C.sanitize.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-510\n */\nimport java\n\nfrom MethodCall sinkCall, MethodCall barrierCall\nwhere\n  sinkCall.getMethod().hasName(\"sink\") and\n  barrierCall.getMethod().hasQualifiedName(\"\", \"C\", \"sanitize\") and\n  sinkCall.getArgument(0) = barrierCall\nselect barrierCall, \"Node is blocked by barrier\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_510",
+    "name": "判断节点是否被 barrier 阻断",
+    "description": "判断节点是否被 barrier 阻断\nCheck whether node is blocked by barrier\n配置契约：isBarrier(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_510.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_115f76ad1c96cbad018c19f6f584aff9506dd15dbbab629f176c60fc40fa749a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_510",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3a4b537b90c7a166e01d3ed046f2f73f571e9c56b9d0f9a71221f4b292c648de"
+  },
+  "collection": "codeql_java_metaops"
+}

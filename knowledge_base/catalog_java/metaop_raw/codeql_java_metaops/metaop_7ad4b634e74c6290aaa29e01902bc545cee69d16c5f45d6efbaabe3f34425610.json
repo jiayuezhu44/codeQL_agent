@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7ad4b634e74c6290aaa29e01902bc545cee69d16c5f45d6efbaabe3f34425610",
+  "raw_text": "/**\n * @name Record-typed formal parameter\n * @description Reports formal parameters whose declared type is a record.\n * @kind problem\n * @id java_metaop_063\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof Record\nselect p, \"Formal parameter has record type.\"\n",
+  "text": "# 判断形式参数为record 类型\n\n判断形式参数为record 类型\nCheck whether the formal parameter is record type\nTARGET=parameter p\n\n/**\n * @name Record-typed formal parameter\n * @description Reports formal parameters whose declared type is a record.\n * @kind problem\n * @id java_metaop_063\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof Record\nselect p, \"Formal parameter has record type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_063",
+    "name": "判断形式参数为record 类型",
+    "description": "判断形式参数为record 类型\nCheck whether the formal parameter is record type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_063.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7ad4b634e74c6290aaa29e01902bc545cee69d16c5f45d6efbaabe3f34425610",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_063",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fd05165546deb06076e59c6e0781257e074b910d94550cc7b531fa8676e5df4f"
+  },
+  "collection": "codeql_java_metaops"
+}

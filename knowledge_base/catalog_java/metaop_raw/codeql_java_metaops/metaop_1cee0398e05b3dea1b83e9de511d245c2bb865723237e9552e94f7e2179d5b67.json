@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1cee0398e05b3dea1b83e9de511d245c2bb865723237e9552e94f7e2179d5b67",
+  "raw_text": "/**\n * @name Argument has char type\n * @description Checks whether an invocation argument has primitive char type.\n * @kind problem\n * @problem.severity warning\n * @id java/argument-char-type\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType().toString() = \"char\"\nselect arg, \"Argument has primitive char type\"\n",
+  "text": "# 判断argument为char 类型\n\n判断argument为char 类型\nCheck whether the argument is char type\nTARGET=argument\n\n/**\n * @name Argument has char type\n * @description Checks whether an invocation argument has primitive char type.\n * @kind problem\n * @problem.severity warning\n * @id java/argument-char-type\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType().toString() = \"char\"\nselect arg, \"Argument has primitive char type\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_228",
+    "name": "判断argument为char 类型",
+    "description": "判断argument为char 类型\nCheck whether the argument is char type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_228.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1cee0398e05b3dea1b83e9de511d245c2bb865723237e9552e94f7e2179d5b67",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_228",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9518c1cc9995a88815abb0f074a0dfc27ac1213b810919a18fbaa84ae5f6965e"
+  },
+  "collection": "codeql_java_metaops"
+}

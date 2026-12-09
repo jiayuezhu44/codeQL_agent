@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9fbc514424a1e84e55a8e67d4361511cbfdbd2b020ba187a0430e20e2d02a323",
+  "raw_text": "/**\n * @name Get name of target class\n * @description Identifies the top-level class named Target.\n * @kind problem\n * @id java_metaop_001\n */\nimport java\n\nfrom TopLevelClass c\nwhere c.getName() = \"Target\"\nselect c, \"Target class declaration\"\n",
+  "text": "# 获取类名称\n\n获取类名称\nGet the name of class\nTARGET=唯一顶层类的名称; 断言返回值/关系=Target\n\n/**\n * @name Get name of target class\n * @description Identifies the top-level class named Target.\n * @kind problem\n * @id java_metaop_001\n */\nimport java\n\nfrom TopLevelClass c\nwhere c.getName() = \"Target\"\nselect c, \"Target class declaration\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_001",
+    "name": "获取类名称",
+    "description": "获取类名称\nGet the name of class\nTARGET=唯一顶层类的名称; 断言返回值/关系=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_001.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9fbc514424a1e84e55a8e67d4361511cbfdbd2b020ba187a0430e20e2d02a323",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_001",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c0e58d583897fbe4fdec5ae7715ea8a6dc04febcecb4e1635e0bdc8be4ae556f"
+  },
+  "collection": "codeql_java_metaops"
+}

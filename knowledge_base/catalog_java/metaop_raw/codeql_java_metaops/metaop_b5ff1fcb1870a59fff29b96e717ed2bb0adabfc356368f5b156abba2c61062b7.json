@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b5ff1fcb1870a59fff29b96e717ed2bb0adabfc356368f5b156abba2c61062b7",
+  "raw_text": "/**\n * @name Get true successor of a condition\n * @description Reports calls to hit() in the true branch of an if statement.\n * @kind problem\n * @id java_metaop_390\n */\nimport java\n\nfrom IfStmt ifs, MethodCall call\nwhere\n  call.getCallee().toString() = \"hit\" and\n  call.getEnclosingCallable() = ifs.getEnclosingCallable() and\n  ifs.getThen().getAChild*() = call.getEnclosingStmt()\nselect call, \"This hit() call is in the true branch of this condition.\"\n",
+  "text": "# 获取条件节点的 true 后继\n\n获取条件节点的 true 后继\nGet true successor of a condition\nTARGET=同一条件 c 的true 分支指向 hit() 所在分支入口\n\n/**\n * @name Get true successor of a condition\n * @description Reports calls to hit() in the true branch of an if statement.\n * @kind problem\n * @id java_metaop_390\n */\nimport java\n\nfrom IfStmt ifs, MethodCall call\nwhere\n  call.getCallee().toString() = \"hit\" and\n  call.getEnclosingCallable() = ifs.getEnclosingCallable() and\n  ifs.getThen().getAChild*() = call.getEnclosingStmt()\nselect call, \"This hit() call is in the true branch of this condition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_390",
+    "name": "获取条件节点的 true 后继",
+    "description": "获取条件节点的 true 后继\nGet true successor of a condition\nTARGET=同一条件 c 的true 分支指向 hit() 所在分支入口",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_390.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b5ff1fcb1870a59fff29b96e717ed2bb0adabfc356368f5b156abba2c61062b7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_390",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f2a2cec9dbf475f12822e843b7277818da5d57c80b90754b8120c6930ac982e3"
+  },
+  "collection": "codeql_java_metaops"
+}

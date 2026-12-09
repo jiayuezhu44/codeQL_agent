@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c9d85a2566fd3db228810febbcc4db64daba305912e1c5127aa30b57bcb9d6d4",
+  "raw_text": "/**\n * @name Constructor has a declared annotation\n * @description Checks whether a constructor has a directly declared annotation.\n * @kind problem\n * @id java_metaop_101\n */\nimport java\n\nfrom Constructor c, Annotation a\nwhere a = c.getADeclaredAnnotation()\nselect c, \"Constructor has a declared annotation.\"\n",
+  "text": "# 判断constructor具有declared 注解s\n\n判断constructor具有declared 注解s\nCheck whether constructor has declared annotations\nTARGET=callable\n\n/**\n * @name Constructor has a declared annotation\n * @description Checks whether a constructor has a directly declared annotation.\n * @kind problem\n * @id java_metaop_101\n */\nimport java\n\nfrom Constructor c, Annotation a\nwhere a = c.getADeclaredAnnotation()\nselect c, \"Constructor has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_101",
+    "name": "判断constructor具有declared 注解s",
+    "description": "判断constructor具有declared 注解s\nCheck whether constructor has declared annotations\nTARGET=callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_101.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c9d85a2566fd3db228810febbcc4db64daba305912e1c5127aa30b57bcb9d6d4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_101",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ec1cedc1d9d5e419d9d54c25cf0af9b6e317aa5c700f6a2543da5aa76907e404"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a647577954cad53e25019fca29cc1482c53e3c39f5c9e122347c3d516ac5302c",
+  "raw_text": "/**\n * @name Public constructor\n * @description Checks whether a constructor is public.\n * @kind problem\n * @problem.severity warning\n * @id java/public-constructor-metaop-094\n */\nimport java\n\nfrom Constructor c\nwhere c.isPublic()\nselect c, \"Constructor is public.\"\n",
+  "text": "# 判断constructor为public\n\n判断constructor为public\nCheck whether the constructor is public\nTARGET=constructor\n\n/**\n * @name Public constructor\n * @description Checks whether a constructor is public.\n * @kind problem\n * @problem.severity warning\n * @id java/public-constructor-metaop-094\n */\nimport java\n\nfrom Constructor c\nwhere c.isPublic()\nselect c, \"Constructor is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_094",
+    "name": "判断constructor为public",
+    "description": "判断constructor为public\nCheck whether the constructor is public\nTARGET=constructor",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_094.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a647577954cad53e25019fca29cc1482c53e3c39f5c9e122347c3d516ac5302c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_094",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ada4e231d0f51cc2a0272c287fe3f4c7e986ecb6abc3690458a365bfba5287d1"
+  },
+  "collection": "codeql_java_metaops"
+}

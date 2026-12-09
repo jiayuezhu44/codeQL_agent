@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bd14165ed458f19dd7344b48371a907fb81aedf88c26fb2b7ba684e4b683c791",
+  "raw_text": "/**\n * @name Call-chain reachability\n * @description Check whether method c is reachable from method a.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-365\n */\nimport java\n\nfrom Callable a, Callable b\nwhere\n  a.getName() = \"a\" and\n  b.getName() = \"c\" and\n  a.getDeclaringType() = b.getDeclaringType() and\n  a.polyCalls+(b)\nselect b, \"Method $@ is reachable from $@.\", b, b.getName(), a, a.getName()\n",
+  "text": "# 判断方法 B 是否可从 A 的调用链到达\n\n判断方法 B 是否可从 A 的调用链到达\nCheck call-chain reachability from A to B\nTARGET=reachable(a,c)\n\n/**\n * @name Call-chain reachability\n * @description Check whether method c is reachable from method a.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-365\n */\nimport java\n\nfrom Callable a, Callable b\nwhere\n  a.getName() = \"a\" and\n  b.getName() = \"c\" and\n  a.getDeclaringType() = b.getDeclaringType() and\n  a.polyCalls+(b)\nselect b, \"Method $@ is reachable from $@.\", b, b.getName(), a, a.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_365",
+    "name": "判断方法 B 是否可从 A 的调用链到达",
+    "description": "判断方法 B 是否可从 A 的调用链到达\nCheck call-chain reachability from A to B\nTARGET=reachable(a,c)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_365.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bd14165ed458f19dd7344b48371a907fb81aedf88c26fb2b7ba684e4b683c791",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_365",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "055006496d7232e0079d64085c48aca12ea5e8426983ecca17e029b41d61d684"
+  },
+  "collection": "codeql_java_metaops"
+}

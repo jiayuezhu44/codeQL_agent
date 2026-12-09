@@ -5,7 +5,7 @@
 | 脚本 | 用途 |
 |---|---|
 | `prepare_dataset.py` | 从原始规则和 Python fixture 生成 task、去除答案注释的源码和区间标注 |
-| `build_codeql_dbs.py` | 为准备好的任务构建单个 Python CodeQL 数据库 |
+| `build_codeql_dbs.py` | 按 task.json 的语言构建 Python／Java 数据库，支持正负案例子任务 |
 | `codeql_docs_fetcher.py` | 抓取官网、扫描 QL/QLL、保存原文并入库 |
 | `build_knowledge_catalog.py` | 转换原始 MetaOp，或将已审核 manifest 入库并构建目录 |
 | `chroma_readonly_mcp.py` | backend 自动启动的只读 Chroma 服务，只提供 query/get |
@@ -117,7 +117,7 @@ python scripts/run_pilot_experiments.py --rows 2 3 4 5 --dry-run
 python scripts/run_pilot_experiments.py --all --modes no_rag --dry-run
 ```
 
-`--row`、`--rows`、`--all` 互斥。默认模型 `gpt-6-luna`，最大迭代 5 轮，
+`--row`、`--rows`、`--all` 互斥。默认模型 `gpt-5.6-luna`，最大迭代 5 轮，
 可用 `--model` 和 `--max-iteration` 覆盖。不指定 `--modes` 会运行全部十组。
 单条输出为 `<输出目录>/<mode>/`；多条输出为 `<输出目录>/<rule_id>/<mode>/`。
 每条有汇总，批次根目录的 `summary.json` 汇总全部所选任务。
@@ -176,3 +176,29 @@ python -m unittest discover -s tests -p "test_*.py"
 
 整理前脚本的备份位于本次操作机器的 `/tmp/scripts-before-cleanup`（临时备份）。
 历史实验结果和分析报告仍保留在 `output`，脚本整理没有删除这些数据。
+
+## 脚本入口整合（2026-11-20）
+
+- 建库统一使用 build_codeql_dbs.py；语言从 task.json 读取。Java 数据集请显式传 --prepared-dir。
+- Java AutoChecker 运行使用 run_pilot_experiments.py --preset java；仍可覆盖数据目录、CSV 和模式。默认选择原来的两个 no-metaop 模式。
+- workflow_metaop_java.py 保留 prepare/build/run，build 已转到统一建库入口。
+- token 统计和 MCP 错误审计统一使用 audit_experiments.py，必须明确指定批次和报告目录，不再绑定旧日期。
+
+示例：
+
+    python scripts/build_codeql_dbs.py --prepared-dir datasets/autochecker_pmd_java/prepared --dry-run
+    python scripts/run_pilot_experiments.py --preset java --dry-run
+    python scripts/audit_experiments.py --batches metaop_java_smoke_retry3 --output-dir outputs/metaop_audit
+
+已删除的旧入口与替代方式：
+
+| 旧入口 | 替代 |
+|---|---|
+| build_java_autochecker_dbs.py | build_codeql_dbs.py --prepared-dir datasets/autochecker_pmd_java/prepared |
+| run_java_autochecker_experiments.py | run_pilot_experiments.py --preset java |
+| summarize_rag_tokens.py | audit_experiments.py --kind tokens |
+| audit_rag_infra.py | audit_experiments.py --kind infra |
+
+独立保留：知识抓取与目录构建、两个 MCP 服务、Docker 运行入口、数据准备、CodeQL/LSP 诊断、MCP 材料报告。它们没有被上述入口替代。
+
+analyze_latest_batch.py 与 organize_experiment_output.py 是旧 20 样例报告/归档流程；后者读取前者生成的 analysis_data.json，还依赖历史快照，因此暂不作为通用入口，也不直接删除。

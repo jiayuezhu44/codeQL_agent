@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4f644c9fbde5751f121f4bb6bab2fdcbfef1d1591ffc29fc0633752bb16131bd",
+  "raw_text": "/**\n * @name Check dominance-frontier membership\n * @description Reports a control-flow join block in the dominance frontier of a branch block.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-433\n */\n\nimport java\n\nfrom BasicBlock branch, BasicBlock join, ControlFlowNode node\nwhere\n  branch != join and\n  branch.inDominanceFrontier(join) and\n  node = join.getANode()\nselect node, \"This node is in the dominance frontier of this branch block.\"\n",
+  "text": "# 判断节点是否在另一节点的支配边界\n\n判断节点是否在另一节点的支配边界\nCheck dominance-frontier membership\nTARGET=join node y is in dominance frontier of branch node x\n\n/**\n * @name Check dominance-frontier membership\n * @description Reports a control-flow join block in the dominance frontier of a branch block.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-433\n */\n\nimport java\n\nfrom BasicBlock branch, BasicBlock join, ControlFlowNode node\nwhere\n  branch != join and\n  branch.inDominanceFrontier(join) and\n  node = join.getANode()\nselect node, \"This node is in the dominance frontier of this branch block.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_433",
+    "name": "判断节点是否在另一节点的支配边界",
+    "description": "判断节点是否在另一节点的支配边界\nCheck dominance-frontier membership\nTARGET=join node y is in dominance frontier of branch node x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_433.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4f644c9fbde5751f121f4bb6bab2fdcbfef1d1591ffc29fc0633752bb16131bd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_433",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "70d88c590dc36e4eda950af4c4c87b035093862231d412417f861942777242f5"
+  },
+  "collection": "codeql_java_metaops"
+}

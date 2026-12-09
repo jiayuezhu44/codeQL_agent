@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3eb7654abda068a8d31ded15028feada0f6b029ede937744326f0d08abc70fc4",
+  "raw_text": "/**\n * @name Interprocedural argument-to-parameter flow\n * @description Reports non-constant actual arguments that flow into the target formal parameter across a resolved method call.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-495\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\n/**\n * A non-constant actual argument considered as the source of the rule.\n */\nclass NonConstantActualArgument extends DataFlow::ExprNode {\n  NonConstantActualArgument() {\n    exists(Call call, int index |\n      index >= 0 and\n      this.asExpr() = call.getArgument(index) and\n      not call.getArgument(index) instanceof CompileTimeConstantExpr\n    )\n  }\n}\n\nmodule ArgumentToParameterConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    source instanceof NonConstantActualArgument\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    sink instanceof DataFlow::ParameterNode and\n    sink.asParameter().hasName(\"p\")\n  }\n}\n\nmodule ArgumentToParameterFlow = DataFlow::Global<ArgumentToParameterConfig>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere\n  source instanceof NonConstantActualArgument and\n  sink instanceof DataFlow::ParameterNode and\n  ArgumentToParameterFlow::flow(source, sink)\nselect source.asExpr(),\n  \"This non-constant actual argument flows into formal parameter p across a call.\"\n",
+  "text": "# 判断实参是否跨过程流入形参\n\n判断实参是否跨过程流入形参\nCheck interprocedural argument-to-parameter flow\nTARGET=actual argument input -> formal parameter p\n\n/**\n * @name Interprocedural argument-to-parameter flow\n * @description Reports non-constant actual arguments that flow into the target formal parameter across a resolved method call.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-495\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\n/**\n * A non-constant actual argument considered as the source of the rule.\n */\nclass NonConstantActualArgument extends DataFlow::ExprNode {\n  NonConstantActualArgument() {\n    exists(Call call, int index |\n      index >= 0 and\n      this.asExpr() = call.getArgument(index) and\n      not call.getArgument(index) instanceof CompileTimeConstantExpr\n    )\n  }\n}\n\nmodule ArgumentToParameterConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    source instanceof NonConstantActualArgument\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    sink instanceof DataFlow::ParameterNode and\n    sink.asParameter().hasName(\"p\")\n  }\n}\n\nmodule ArgumentToParameterFlow = DataFlow::Global<ArgumentToParameterConfig>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere\n  source instanceof NonConstantActualArgument and\n  sink instanceof DataFlow::ParameterNode and\n  ArgumentToParameterFlow::flow(source, sink)\nselect source.asExpr(),\n  \"This non-constant actual argument flows into formal parameter p across a call.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_495",
+    "name": "判断实参是否跨过程流入形参",
+    "description": "判断实参是否跨过程流入形参\nCheck interprocedural argument-to-parameter flow\nTARGET=actual argument input -> formal parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_495.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3eb7654abda068a8d31ded15028feada0f6b029ede937744326f0d08abc70fc4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_495",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "dca6e2b08e1ab702bcc8d0af25649f2bbb32b8865810e1e0408cf33c2ea205b3"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1b449a61e843cbba11fdfbedc53b348815fececac8287f5de7119d25fca5577e",
+  "raw_text": "/**\n * @name Method participates in a recursion cycle\n * @description Checks whether a method can reach itself through method calls.\n * @kind problem\n * @id java/recursion-cycle\n * @problem.severity warning\n */\nimport java\n\nfrom Callable method\nwhere method.polyCalls+(method)\nselect method, \"This method participates in a recursion cycle.\"\n",
+  "text": "# 判断方法是否处于递归调用环\n\n判断方法是否处于递归调用环\nCheck whether method participates in recursion cycle\nTARGET=f participates in recursion cycle\n\n/**\n * @name Method participates in a recursion cycle\n * @description Checks whether a method can reach itself through method calls.\n * @kind problem\n * @id java/recursion-cycle\n * @problem.severity warning\n */\nimport java\n\nfrom Callable method\nwhere method.polyCalls+(method)\nselect method, \"This method participates in a recursion cycle.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_381",
+    "name": "判断方法是否处于递归调用环",
+    "description": "判断方法是否处于递归调用环\nCheck whether method participates in recursion cycle\nTARGET=f participates in recursion cycle",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_381.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1b449a61e843cbba11fdfbedc53b348815fececac8287f5de7119d25fca5577e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_381",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f1a61078e6fb3c755d0b86f370f60396ba73fa2d2cfd2f2d187fa0b1f3699b01"
+  },
+  "collection": "codeql_java_metaops"
+}

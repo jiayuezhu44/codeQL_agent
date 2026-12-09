@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f42955292ee4b364a876d8ab164e33e65befebee8d1b6b069f309b4063755e7c",
+  "raw_text": "/**\n * @name Check whether a field has a boxed primitive type\n * @description Identifies fields declared with a Java boxed primitive type.\n * @kind problem\n * @id java_metaop_134\n */\nimport java\n\npredicate isBoxedPrimitiveType(Type t) {\n  exists(RefType r |\n    t = r and\n    (\n      r.hasQualifiedName(\"java.lang\", \"Boolean\") or\n      r.hasQualifiedName(\"java.lang\", \"Byte\") or\n      r.hasQualifiedName(\"java.lang\", \"Character\") or\n      r.hasQualifiedName(\"java.lang\", \"Short\") or\n      r.hasQualifiedName(\"java.lang\", \"Integer\") or\n      r.hasQualifiedName(\"java.lang\", \"Long\") or\n      r.hasQualifiedName(\"java.lang\", \"Float\") or\n      r.hasQualifiedName(\"java.lang\", \"Double\")\n    )\n  )\n}\n\nfrom FieldDeclaration field, Field f\nwhere field.getAField() = f and isBoxedPrimitiveType(f.getType())\nselect f, \"Field has a boxed primitive type.\"\n",
+  "text": "# 判断字段为装箱类型\n\n判断字段为装箱类型\nCheck whether the field is boxed type\nTARGET=field target\n\n/**\n * @name Check whether a field has a boxed primitive type\n * @description Identifies fields declared with a Java boxed primitive type.\n * @kind problem\n * @id java_metaop_134\n */\nimport java\n\npredicate isBoxedPrimitiveType(Type t) {\n  exists(RefType r |\n    t = r and\n    (\n      r.hasQualifiedName(\"java.lang\", \"Boolean\") or\n      r.hasQualifiedName(\"java.lang\", \"Byte\") or\n      r.hasQualifiedName(\"java.lang\", \"Character\") or\n      r.hasQualifiedName(\"java.lang\", \"Short\") or\n      r.hasQualifiedName(\"java.lang\", \"Integer\") or\n      r.hasQualifiedName(\"java.lang\", \"Long\") or\n      r.hasQualifiedName(\"java.lang\", \"Float\") or\n      r.hasQualifiedName(\"java.lang\", \"Double\")\n    )\n  )\n}\n\nfrom FieldDeclaration field, Field f\nwhere field.getAField() = f and isBoxedPrimitiveType(f.getType())\nselect f, \"Field has a boxed primitive type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_134",
+    "name": "判断字段为装箱类型",
+    "description": "判断字段为装箱类型\nCheck whether the field is boxed type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_134.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f42955292ee4b364a876d8ab164e33e65befebee8d1b6b069f309b4063755e7c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_134",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "16e52f57c9886aa30af8ef153e81704b716cb84df79f3d9c9c27b27a26c23dcc"
+  },
+  "collection": "codeql_java_metaops"
+}

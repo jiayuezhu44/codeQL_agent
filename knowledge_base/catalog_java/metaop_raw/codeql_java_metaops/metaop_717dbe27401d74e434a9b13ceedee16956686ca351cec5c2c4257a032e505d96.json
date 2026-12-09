@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_717dbe27401d74e434a9b13ceedee16956686ca351cec5c2c4257a032e505d96",
+  "raw_text": "/**\n * @name Calls to methods returning char\n * @description Reports calls whose resolved target method declares primitive char as its return type.\n * @kind problem\n * @id java_metaop_207\n * @problem.severity warning\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType().getName() = \"char\"\nselect call, \"This call targets a method that returns char.\"\n",
+  "text": "# 判断返回类型的被调用方法为char 类型\n\n判断返回类型的被调用方法为char 类型\nCheck whether the return type of called method is char type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning char\n * @description Reports calls whose resolved target method declares primitive char as its return type.\n * @kind problem\n * @id java_metaop_207\n * @problem.severity warning\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType().getName() = \"char\"\nselect call, \"This call targets a method that returns char.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_207",
+    "name": "判断返回类型的被调用方法为char 类型",
+    "description": "判断返回类型的被调用方法为char 类型\nCheck whether the return type of called method is char type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_207.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_717dbe27401d74e434a9b13ceedee16956686ca351cec5c2c4257a032e505d96",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_207",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d05969444a9577d80bc4d1252443d5aecbedb8fbdc35af450107b5201938da9f"
+  },
+  "collection": "codeql_java_metaops"
+}

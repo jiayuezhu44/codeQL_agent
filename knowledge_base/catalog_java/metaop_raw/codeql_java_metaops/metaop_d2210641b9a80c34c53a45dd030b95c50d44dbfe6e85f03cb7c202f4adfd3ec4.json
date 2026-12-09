@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d2210641b9a80c34c53a45dd030b95c50d44dbfe6e85f03cb7c202f4adfd3ec4",
+  "raw_text": "/**\n * @name Argument has primitive int type\n * @description Reports argument expressions whose type is primitive int.\n * @kind problem\n * @id java_metaop_231\n */\n\nimport java\n\nfrom Argument argument\nwhere argument.getType() instanceof PrimitiveType and\n  argument.getType().(PrimitiveType).getName() = \"int\"\nselect argument, \"This argument has primitive int type.\"\n",
+  "text": "# 判断argument为int 类型\n\n判断argument为int 类型\nCheck whether the argument is int type\nTARGET=argument\n\n/**\n * @name Argument has primitive int type\n * @description Reports argument expressions whose type is primitive int.\n * @kind problem\n * @id java_metaop_231\n */\n\nimport java\n\nfrom Argument argument\nwhere argument.getType() instanceof PrimitiveType and\n  argument.getType().(PrimitiveType).getName() = \"int\"\nselect argument, \"This argument has primitive int type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_231",
+    "name": "判断argument为int 类型",
+    "description": "判断argument为int 类型\nCheck whether the argument is int type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_231.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d2210641b9a80c34c53a45dd030b95c50d44dbfe6e85f03cb7c202f4adfd3ec4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_231",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f000659837d3ad1b4d771eca395628e2553f989e8c854e4c4dd537cd8ece4e86"
+  },
+  "collection": "codeql_java_metaops"
+}

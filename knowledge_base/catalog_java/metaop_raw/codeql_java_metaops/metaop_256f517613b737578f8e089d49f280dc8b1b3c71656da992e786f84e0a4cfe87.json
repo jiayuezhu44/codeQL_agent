@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_256f517613b737578f8e089d49f280dc8b1b3c71656da992e786f84e0a4cfe87",
+  "raw_text": "/**\n * @name Local variable declaration has an initializer\n * @description Checks whether a local variable is initialized in its declaration.\n * @kind problem\n * @id java_metaop_165\n */\nimport java\n\nfrom LocalVariableDecl variable\nwhere exists(Expr initializer | initializer = variable.getInitializer())\nselect variable, \"Local variable is initialized in its declaration.\"\n",
+  "text": "# 判断局部变量为initialized\n\n判断局部变量为initialized\nCheck whether the local variable is initialized\nTARGET=local declaration\n\n/**\n * @name Local variable declaration has an initializer\n * @description Checks whether a local variable is initialized in its declaration.\n * @kind problem\n * @id java_metaop_165\n */\nimport java\n\nfrom LocalVariableDecl variable\nwhere exists(Expr initializer | initializer = variable.getInitializer())\nselect variable, \"Local variable is initialized in its declaration.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_165",
+    "name": "判断局部变量为initialized",
+    "description": "判断局部变量为initialized\nCheck whether the local variable is initialized\nTARGET=local declaration",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_165.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_256f517613b737578f8e089d49f280dc8b1b3c71656da992e786f84e0a4cfe87",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_165",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2ff4e6b7a046fa9e2dae9f76b77e9593c71b8a2f6de733eb1fed20157f017f0b"
+  },
+  "collection": "codeql_java_metaops"
+}

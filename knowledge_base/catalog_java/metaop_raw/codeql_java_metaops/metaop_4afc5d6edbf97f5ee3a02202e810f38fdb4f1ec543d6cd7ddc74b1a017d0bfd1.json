@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4afc5d6edbf97f5ee3a02202e810f38fdb4f1ec543d6cd7ddc74b1a017d0bfd1",
+  "raw_text": "/**\n * @name Control-flow element may execute after another element\n * @description Reports control-flow element B when there is a possible execution path in which B executes strictly after A.\n * @kind problem\n * @severity warning\n * @problem.severity warning\n * @id java/metaop-389\n */\n\nimport java\n\n/** Holds if s declares the local variable with the given name. */\npredicate declares(LocalVariableDeclStmt s, string name) {\n  s.getVariable(1).getName() = name\n}\n\n/** Holds if b may execute strictly after a in the same callable. */\npredicate mayExecuteAfter(LocalVariableDeclStmt a, LocalVariableDeclStmt b) {\n  a != b and\n  declares(a, \"a\") and\n  declares(b, \"b\") and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  b.getControlFlowNode() = a.getControlFlowNode().getASuccessor+()\n}\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b\nwhere mayExecuteAfter(a, b)\nselect b, \"This declaration may execute after $@.\", a, \"the earlier declaration\"\n\n",
+  "text": "# 判断控制流节点 B 是否可能在 A 之后执行\n\n判断控制流节点 B 是否可能在 A 之后执行\nCheck whether B may execute after A\nTARGET=B may execute after A\n\n/**\n * @name Control-flow element may execute after another element\n * @description Reports control-flow element B when there is a possible execution path in which B executes strictly after A.\n * @kind problem\n * @severity warning\n * @problem.severity warning\n * @id java/metaop-389\n */\n\nimport java\n\n/** Holds if s declares the local variable with the given name. */\npredicate declares(LocalVariableDeclStmt s, string name) {\n  s.getVariable(1).getName() = name\n}\n\n/** Holds if b may execute strictly after a in the same callable. */\npredicate mayExecuteAfter(LocalVariableDeclStmt a, LocalVariableDeclStmt b) {\n  a != b and\n  declares(a, \"a\") and\n  declares(b, \"b\") and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  b.getControlFlowNode() = a.getControlFlowNode().getASuccessor+()\n}\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b\nwhere mayExecuteAfter(a, b)\nselect b, \"This declaration may execute after $@.\", a, \"the earlier declaration\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_389",
+    "name": "判断控制流节点 B 是否可能在 A 之后执行",
+    "description": "判断控制流节点 B 是否可能在 A 之后执行\nCheck whether B may execute after A\nTARGET=B may execute after A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_389.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4afc5d6edbf97f5ee3a02202e810f38fdb4f1ec543d6cd7ddc74b1a017d0bfd1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_389",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c2813ae0cac2a9c3dc4ad4c598844922a7513dff6390d48682a833c8a13f6ae7"
+  },
+  "collection": "codeql_java_metaops"
+}

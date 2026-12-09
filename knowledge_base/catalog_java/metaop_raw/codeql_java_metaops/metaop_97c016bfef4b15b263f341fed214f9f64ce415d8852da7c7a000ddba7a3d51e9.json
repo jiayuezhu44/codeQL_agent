@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_97c016bfef4b15b263f341fed214f9f64ce415d8852da7c7a000ddba7a3d51e9",
+  "raw_text": "/**\n * @name Tainted data passed through sanitizer to sink\n * @description Reports a sink argument that is the result of C.sanitize.\n * @kind problem\n * @id java_metaop_517\n * @problem.severity warning\n */\n\nimport java\n\nfrom MethodCall sinkCall, MethodCall sanitizerCall\nwhere\n  sinkCall.getMethod().getName() = \"sink\" and\n  sanitizerCall.getMethod().getName() = \"sanitize\" and\n  sanitizerCall.getMethod().getDeclaringType().getName() = \"C\" and\n  sinkCall.getArgument(0) = sanitizerCall\nselect sanitizerCall, \"Sanitized call result is passed to the sink.\"\n",
+  "text": "# 定义污点 sanitizer/barrier\n\n定义污点 sanitizer/barrier\nDefine taint sanitizer/barrier\n配置契约：isBarrier(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @name Tainted data passed through sanitizer to sink\n * @description Reports a sink argument that is the result of C.sanitize.\n * @kind problem\n * @id java_metaop_517\n * @problem.severity warning\n */\n\nimport java\n\nfrom MethodCall sinkCall, MethodCall sanitizerCall\nwhere\n  sinkCall.getMethod().getName() = \"sink\" and\n  sanitizerCall.getMethod().getName() = \"sanitize\" and\n  sanitizerCall.getMethod().getDeclaringType().getName() = \"C\" and\n  sinkCall.getArgument(0) = sanitizerCall\nselect sanitizerCall, \"Sanitized call result is passed to the sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_517",
+    "name": "定义污点 sanitizer/barrier",
+    "description": "定义污点 sanitizer/barrier\nDefine taint sanitizer/barrier\n配置契约：isBarrier(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_517.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_97c016bfef4b15b263f341fed214f9f64ce415d8852da7c7a000ddba7a3d51e9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_517",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "40aef6a024bad7eec23b1284f4f3cadf7ee8cfc83c0d8739af57937b98293cf7"
+  },
+  "collection": "codeql_java_metaops"
+}

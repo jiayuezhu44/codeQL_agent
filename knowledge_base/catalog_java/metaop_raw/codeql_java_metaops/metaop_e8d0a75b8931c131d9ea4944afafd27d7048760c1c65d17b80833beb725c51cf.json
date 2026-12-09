@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e8d0a75b8931c131d9ea4944afafd27d7048760c1c65d17b80833beb725c51cf",
+  "raw_text": "/**\n * @name Get variable declaration of accessed variable\n * @description Identifies field reads that resolve to a variable declared in the same compilation unit.\n * @kind problem\n * @id java_metaop_189\n */\nimport java\n\nfrom FieldRead access, Variable variable\nwhere\n  variable = access.getVariable() and\n  variable.getCompilationUnit() = access.getCompilationUnit()\nselect access, \"Accesses variable \" + variable.getName()\n\n",
+  "text": "# 获取variable declaration的被访问变量\n\n获取variable declaration的被访问变量\nGet the variable declaration of the accessed variable\nTARGET=access target\n\n/**\n * @name Get variable declaration of accessed variable\n * @description Identifies field reads that resolve to a variable declared in the same compilation unit.\n * @kind problem\n * @id java_metaop_189\n */\nimport java\n\nfrom FieldRead access, Variable variable\nwhere\n  variable = access.getVariable() and\n  variable.getCompilationUnit() = access.getCompilationUnit()\nselect access, \"Accesses variable \" + variable.getName()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_189",
+    "name": "获取variable declaration的被访问变量",
+    "description": "获取variable declaration的被访问变量\nGet the variable declaration of the accessed variable\nTARGET=access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_189.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e8d0a75b8931c131d9ea4944afafd27d7048760c1c65d17b80833beb725c51cf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_189",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c03f99014106758eac712d9ac5818fe28fed58a4f88bebad5bdfd88ebfb324fb"
+  },
+  "collection": "codeql_java_metaops"
+}

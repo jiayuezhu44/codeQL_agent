@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_04070fad02bacf392f4e6b0c51be725726580bd71db0e721f7c1751734a1dd3f",
+  "raw_text": "/**\n * @name Global flow through id to sink\n * @description Checks whether the argument passed to id flows to an argument passed to sink.\n * @kind problem\n * @problem.severity warning\n * @id java/global-flow-id-sink\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule FlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(MethodCall idCall |\n      idCall.getMethod().hasName(\"id\") and\n      source = DataFlow::exprNode(idCall.getArgument(0))\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall sinkCall |\n      sinkCall.getMethod().hasName(\"sink\") and\n      sink = DataFlow::exprNode(sinkCall.getArgument(0))\n    )\n  }\n}\n\nmodule Flow = DataFlow::Global<FlowConfig>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Value passed to id flows to this sink argument.\"\n\n",
+  "text": "# 判断 source 是否全局流到 sink\n\n判断 source 是否全局流到 sink\nCheck global flow from source to sink\nTARGET=input -> id() -> sink()\n\n/**\n * @name Global flow through id to sink\n * @description Checks whether the argument passed to id flows to an argument passed to sink.\n * @kind problem\n * @problem.severity warning\n * @id java/global-flow-id-sink\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule FlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(MethodCall idCall |\n      idCall.getMethod().hasName(\"id\") and\n      source = DataFlow::exprNode(idCall.getArgument(0))\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall sinkCall |\n      sinkCall.getMethod().hasName(\"sink\") and\n      sink = DataFlow::exprNode(sinkCall.getArgument(0))\n    )\n  }\n}\n\nmodule Flow = DataFlow::Global<FlowConfig>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Value passed to id flows to this sink argument.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_491",
+    "name": "判断 source 是否全局流到 sink",
+    "description": "判断 source 是否全局流到 sink\nCheck global flow from source to sink\nTARGET=input -> id() -> sink()",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_491.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_04070fad02bacf392f4e6b0c51be725726580bd71db0e721f7c1751734a1dd3f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_491",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "987db59f0da2aebbdbda81315a33ccd8233026e5a644d23592ad4c4f7c4e975e"
+  },
+  "collection": "codeql_java_metaops"
+}

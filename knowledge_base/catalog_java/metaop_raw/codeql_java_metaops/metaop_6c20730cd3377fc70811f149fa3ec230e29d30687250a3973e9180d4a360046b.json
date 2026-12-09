@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6c20730cd3377fc70811f149fa3ec230e29d30687250a3973e9180d4a360046b",
+  "raw_text": "/**\n * @name Local variable initialized to a literal\n * @description Checks whether the local variable target is initialized directly to a literal value.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-166\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getName() = \"target\" and v.getInitializer() instanceof IntegerLiteral\nselect v, \"Local variable is initialized to a literal value.\"\n",
+  "text": "# 判断局部变量为initialized到字面量 value\n\n判断局部变量为initialized到字面量 value\nCheck whether the local variable is initialized to literal value\nTARGET=local target\n\n/**\n * @name Local variable initialized to a literal\n * @description Checks whether the local variable target is initialized directly to a literal value.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-166\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getName() = \"target\" and v.getInitializer() instanceof IntegerLiteral\nselect v, \"Local variable is initialized to a literal value.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_166",
+    "name": "判断局部变量为initialized到字面量 value",
+    "description": "判断局部变量为initialized到字面量 value\nCheck whether the local variable is initialized to literal value\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_166.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6c20730cd3377fc70811f149fa3ec230e29d30687250a3973e9180d4a360046b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_166",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "07b0ef73708cc790c081a9d93072e8ad6616ad58a94974a4f85a307ab88a8c74"
+  },
+  "collection": "codeql_java_metaops"
+}

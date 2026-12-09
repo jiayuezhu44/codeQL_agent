@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7b4bb681656971323f921567d31eb83cb5c6d42484fa6a81abc6a1c2182b2f77",
+  "raw_text": "/**\n * @id java_metaop_325\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom ArrayCreationExpr creation, Expr length, CompileTimeConstantExpr constant\nwhere\n  creation.getDimension(0) = length and\n  not exists(creation.getDimension(1)) and\n  length = constant and\n  constant.getIntValue() = 3\nselect length, \"One-dimensional array length is 3.\"\n",
+  "text": "# 获取one dimension 数组 length\n\n获取one dimension 数组 length\nGet the one dimension array length\nTARGET=数组创建表达式第 0 维长度表达式的整数值; 断言返回值/关系=3\n\n/**\n * @id java_metaop_325\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom ArrayCreationExpr creation, Expr length, CompileTimeConstantExpr constant\nwhere\n  creation.getDimension(0) = length and\n  not exists(creation.getDimension(1)) and\n  length = constant and\n  constant.getIntValue() = 3\nselect length, \"One-dimensional array length is 3.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_325",
+    "name": "获取one dimension 数组 length",
+    "description": "获取one dimension 数组 length\nGet the one dimension array length\nTARGET=数组创建表达式第 0 维长度表达式的整数值; 断言返回值/关系=3",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_325.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7b4bb681656971323f921567d31eb83cb5c6d42484fa6a81abc6a1c2182b2f77",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_325",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "54960a93825c77287b94dfdb8f9fb771b3609864c289b125bec5be95d87cce03"
+  },
+  "collection": "codeql_java_metaops"
+}

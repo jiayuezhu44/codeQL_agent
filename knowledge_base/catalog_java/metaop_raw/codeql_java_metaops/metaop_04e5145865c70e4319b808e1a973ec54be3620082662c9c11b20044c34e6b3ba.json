@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_04e5145865c70e4319b808e1a973ec54be3620082662c9c11b20044c34e6b3ba",
+  "raw_text": "/**\n * @name Value preserved through cast to long\n * @description Checks value flow through a cast to long.\n * @kind problem\n * @id java/value-preserved-through-cast-to-long\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom CastExpr cast\nwhere\n  cast.getType().(PrimitiveType).hasName(\"long\") and\n  DataFlow::localFlow(DataFlow::exprNode(cast.getExpr()), DataFlow::exprNode(cast))\nselect cast, \"Value is preserved through cast to long.\"\n",
+  "text": "# 判断类型转换前后值是否保持流\n\n判断类型转换前后值是否保持流\nCheck value flow through cast\nTARGET=value x preserved through cast to long\n\n/**\n * @name Value preserved through cast to long\n * @description Checks value flow through a cast to long.\n * @kind problem\n * @id java/value-preserved-through-cast-to-long\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom CastExpr cast\nwhere\n  cast.getType().(PrimitiveType).hasName(\"long\") and\n  DataFlow::localFlow(DataFlow::exprNode(cast.getExpr()), DataFlow::exprNode(cast))\nselect cast, \"Value is preserved through cast to long.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_478",
+    "name": "判断类型转换前后值是否保持流",
+    "description": "判断类型转换前后值是否保持流\nCheck value flow through cast\nTARGET=value x preserved through cast to long",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_478.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_04e5145865c70e4319b808e1a973ec54be3620082662c9c11b20044c34e6b3ba",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_478",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2aea5d1dff71495249a925f86ec3779df3db31b7e553ea501c90de9d4fc43927"
+  },
+  "collection": "codeql_java_metaops"
+}

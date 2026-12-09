@@ -1,3 +1,8 @@
+try:
+    from . import java_prompt_examples as java_examples
+except ImportError:
+    import java_prompt_examples as java_examples
+
 """Shared output formats, optional data-flow skeleton, and prompt examples."""
 
 
@@ -14,7 +19,7 @@ End with: [PHASE_2_COMPLETE]
 """
 
 
-def phase2_rag_expected_output(atomic: bool = False, include_metaops: bool = True) -> str:
+def phase2_rag_expected_output(atomic: bool = False, include_metaops: bool = True, include_ql: bool = True) -> str:
     reusable_knowledge = (
         """### Atomic Capability Mapping
 Repeat the following block for every decomposed capability:
@@ -47,6 +52,18 @@ full implementation verification belongs to Phase 3.
             "- Matched MetaOp: preserve available `catalog_id`, `collection_name`,\n"
             "  `document_id` and `source_path` exactly as recorded in the catalog, or None\n", "")
         reusable_knowledge = reusable_knowledge.replace("QL / MetaOp", "QL")
+    if not include_ql:
+        reusable_knowledge = reusable_knowledge.replace(
+            "- Matched QL: preserve available `catalog_id`, `collection_name`, `document_id`\n"
+            "  and `source_path` exactly as recorded in the catalog, or None\n", "")
+        reusable_knowledge = reusable_knowledge.replace("QL / MetaOp", "MetaOp")
+        if not include_metaops:
+            reusable_knowledge = """### QLL / API Knowledge
+- Confirmed QLL / API knowledge and actual sources, if already available:
+- Documentation evidence supporting the detection logic:
+- Unresolved QLL / API questions to verify in Phase 3:
+Do not invent API verification or sources; write None when unavailable.
+"""
     return f"""## Expected Output
 
 ### Rule Understanding
@@ -71,12 +88,17 @@ otherwise choose `problem`, including data-flow queries without path reporting.
 Replace the bracketed instruction with exactly one value. Do not output both alternatives.
 
 {reusable_knowledge}
+Record only evidence actually available. Leave unverified QLL / API questions
+for Phase 3; do not claim that an API has been verified without supporting evidence.
 
 End with: [PHASE_2_COMPLETE]
 """
 
 
-def analysis_technique_examples() -> str:
+def analysis_technique_examples(language: str = "python") -> str:
+    if language == "java":
+        return java_examples.analysis_examples()
+
     return """### Analysis Guidance
 
 Choose techniques based on rule semantics.
@@ -112,7 +134,10 @@ Do not force data-flow modeling onto AST-only rules.
 """
 
 
-def ql_metaop_matching_examples(include_metaops: bool = True) -> str:
+def ql_metaop_matching_examples(include_metaops: bool = True, language: str = "python") -> str:
+    if language == "java":
+        return java_examples.matching_examples(include_metaops)
+
     """Illustrate catalog matching granularity without inventing local IDs."""
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     return f"""### Catalog Matching Examples
@@ -154,7 +179,10 @@ these entries exist in the local catalog.
 """
 
 
-def qll_retrieval_examples(heading: str = "### API Retrieval Few-shot Examples") -> str:
+def qll_retrieval_examples(heading: str = "### API Retrieval Few-shot Examples", language: str = "python") -> str:
+    if language == "java":
+        return java_examples.api_examples(heading)
+
     """API-first retrieval examples with supplementary QLL verification."""
     return f"""{heading}
 Use rule-specific terms against the configured CodeQL Python API docs.
@@ -264,7 +292,10 @@ QUERY_FILE_PATH: {file_path}
 """
 
 
-def dataflow_query_skeleton_detailed() -> str:
+def dataflow_query_skeleton_detailed(language: str = "python") -> str:
+    if language == "java":
+        return java_examples.dataflow_template()
+
     """Python path-query TEMPLATE, based on official CodeQL guidance.
 
     Non-executable placeholders must be replaced with verified predicates.

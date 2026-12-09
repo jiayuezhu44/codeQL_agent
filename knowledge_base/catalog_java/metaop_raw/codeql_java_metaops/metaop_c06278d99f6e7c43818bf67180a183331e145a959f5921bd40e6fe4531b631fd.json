@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c06278d99f6e7c43818bf67180a183331e145a959f5921bd40e6fe4531b631fd",
+  "raw_text": "import java\nfrom LocalVariableDecl v\nwhere v.getEnclosingCallable().getName() = \"m\" and not exists(v.getInitializer().getBasicBlock().getAPredecessor())\nselect v.getName()\n",
+  "text": "# 判断基本块是否为入口块\n\n判断基本块是否为入口块\nCheck whether block is entry block\nTARGET=block containing first=1\nTARGET=block containing later=2\n\nimport java\nfrom LocalVariableDecl v\nwhere v.getEnclosingCallable().getName() = \"m\" and not exists(v.getInitializer().getBasicBlock().getAPredecessor())\nselect v.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_435",
+    "name": "判断基本块是否为入口块",
+    "description": "判断基本块是否为入口块\nCheck whether block is entry block\nTARGET=block containing first=1\nTARGET=block containing later=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_435.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c06278d99f6e7c43818bf67180a183331e145a959f5921bd40e6fe4531b631fd",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_435",
+    "validation_claim": "manual_relation_review",
+    "source_sha256": "b868018a638369404f4c7dbdee1079755b74bc47c15e454d21ea15961b05a807"
+  },
+  "collection": "codeql_java_metaops"
+}

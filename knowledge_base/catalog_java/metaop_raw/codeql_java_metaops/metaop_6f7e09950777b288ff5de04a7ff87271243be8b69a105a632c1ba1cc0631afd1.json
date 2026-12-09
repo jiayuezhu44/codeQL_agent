@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6f7e09950777b288ff5de04a7ff87271243be8b69a105a632c1ba1cc0631afd1",
+  "raw_text": "/**\n * @name Get type of local variable\n * @description Reports local variables declared with primitive type int.\n * @kind problem\n * @id java_metaop_148\n */\n\nimport java\n\nfrom LocalVariableDecl d, TypeAccess t\nwhere\n  d.getType() = t.getType() and\n  t.getType().hasName(\"int\")\nselect t, \"Local variable has declared type int.\"\n",
+  "text": "# 获取类型：局部变量\n\n获取类型：局部变量\nGet the type of local variable\nTARGET=局部变量 target 类型; 断言返回值/关系=int\n\n/**\n * @name Get type of local variable\n * @description Reports local variables declared with primitive type int.\n * @kind problem\n * @id java_metaop_148\n */\n\nimport java\n\nfrom LocalVariableDecl d, TypeAccess t\nwhere\n  d.getType() = t.getType() and\n  t.getType().hasName(\"int\")\nselect t, \"Local variable has declared type int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_148",
+    "name": "获取类型：局部变量",
+    "description": "获取类型：局部变量\nGet the type of local variable\nTARGET=局部变量 target 类型; 断言返回值/关系=int",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_148.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6f7e09950777b288ff5de04a7ff87271243be8b69a105a632c1ba1cc0631afd1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_148",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3f2fee50e4df1c49418fce580ff3127b0f8b10c112e072ac58c274de5c6eab31"
+  },
+  "collection": "codeql_java_metaops"
+}

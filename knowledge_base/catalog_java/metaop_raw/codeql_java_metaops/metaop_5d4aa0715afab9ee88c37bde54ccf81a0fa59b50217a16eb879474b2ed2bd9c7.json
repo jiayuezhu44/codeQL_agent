@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5d4aa0715afab9ee88c37bde54ccf81a0fa59b50217a16eb879474b2ed2bd9c7",
+  "raw_text": "/**\n * @name Calls on receivers of type A\n * @description Gets method calls whose receiver has type A.\n * @kind problem\n * @problem.severity warning\n * @id java/receiver-type-a\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getReceiverType().getName() = \"A\"\nselect call, \"Receiver has type A.\"\n",
+  "text": "# 获取调用点接收者类型\n\n获取调用点接收者类型\nGet receiver type of a method call\nTARGET=receiver type of m() = A\n\n/**\n * @name Calls on receivers of type A\n * @description Gets method calls whose receiver has type A.\n * @kind problem\n * @problem.severity warning\n * @id java/receiver-type-a\n */\n\nimport java\n\nfrom MethodCall call\nwhere call.getReceiverType().getName() = \"A\"\nselect call, \"Receiver has type A.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_358",
+    "name": "获取调用点接收者类型",
+    "description": "获取调用点接收者类型\nGet receiver type of a method call\nTARGET=receiver type of m() = A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_358.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5d4aa0715afab9ee88c37bde54ccf81a0fa59b50217a16eb879474b2ed2bd9c7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_358",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a4eb8740d4b9f13fa42b33cf5c9c661bac625d30228e9625c0c1c96acdeaeffc"
+  },
+  "collection": "codeql_java_metaops"
+}

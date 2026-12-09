@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7cabc03b287fef7a4646fcb48603d95105adb20363e392da1dfd53fbad67d1e3",
+  "raw_text": "/**\n * @name Switch case label is 1\n * @description Finds switch case branches labeled with integer constant 1.\n * @kind problem\n * @id java_metaop_257\n */\nimport java\n\nfrom ConstCase c, CompileTimeConstantExpr label\nwhere label = c.getValue() and label.getIntValue() = 1\nselect c, \"Switch case label is 1.\"\n",
+  "text": "# 获取label的switch 语句 branch\n\n获取label的switch 语句 branch\nGet the label of switch statement branch\nTARGET=switch 的 case 标签常量; 断言返回值/关系=1\n\n/**\n * @name Switch case label is 1\n * @description Finds switch case branches labeled with integer constant 1.\n * @kind problem\n * @id java_metaop_257\n */\nimport java\n\nfrom ConstCase c, CompileTimeConstantExpr label\nwhere label = c.getValue() and label.getIntValue() = 1\nselect c, \"Switch case label is 1.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_257",
+    "name": "获取label的switch 语句 branch",
+    "description": "获取label的switch 语句 branch\nGet the label of switch statement branch\nTARGET=switch 的 case 标签常量; 断言返回值/关系=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_257.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7cabc03b287fef7a4646fcb48603d95105adb20363e392da1dfd53fbad67d1e3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_257",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c87d1fb01d4d644985dc4c2a0f9c3aaebf5664cb4f8152d41388a074d3e2083b"
+  },
+  "collection": "codeql_java_metaops"
+}

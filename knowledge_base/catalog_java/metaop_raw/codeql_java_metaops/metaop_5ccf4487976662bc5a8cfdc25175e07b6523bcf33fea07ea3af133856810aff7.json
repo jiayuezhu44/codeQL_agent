@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5ccf4487976662bc5a8cfdc25175e07b6523bcf33fea07ea3af133856810aff7",
+  "raw_text": "/**\n * @name Protected interface declaration\n * @description Checks whether an interface is explicitly declared protected.\n * @kind problem\n * @id java/java_metaop_029\n * @problem.severity warning\n */\nimport java\n\nfrom Interface i\nwhere i.getAModifier().getName() = \"protected\"\nselect i, \"This interface is protected.\"\n",
+  "text": "# 判断接口为protected\n\n判断接口为protected\nCheck whether the interface is protected\nTARGET=Target\n\n/**\n * @name Protected interface declaration\n * @description Checks whether an interface is explicitly declared protected.\n * @kind problem\n * @id java/java_metaop_029\n * @problem.severity warning\n */\nimport java\n\nfrom Interface i\nwhere i.getAModifier().getName() = \"protected\"\nselect i, \"This interface is protected.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_029",
+    "name": "判断接口为protected",
+    "description": "判断接口为protected\nCheck whether the interface is protected\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_029.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5ccf4487976662bc5a8cfdc25175e07b6523bcf33fea07ea3af133856810aff7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_029",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "41e3a2be9f1ae5ee00d0d3ff90cf8333539dcac855cb2366e18796e4b1681aa6"
+  },
+  "collection": "codeql_java_metaops"
+}

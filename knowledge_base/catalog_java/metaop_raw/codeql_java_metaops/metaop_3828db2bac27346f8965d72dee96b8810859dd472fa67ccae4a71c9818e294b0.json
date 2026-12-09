@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3828db2bac27346f8965d72dee96b8810859dd472fa67ccae4a71c9818e294b0",
+  "raw_text": "/**\n * @name Short array declaration\n * @description Checks whether an array declaration has short component type.\n * @kind problem\n * @id java/short-array-declaration\n */\nimport java\n\nfrom ArrayTypeAccess arrayType, FieldDeclaration field\nwhere\n  arrayType.getComponentName().toString() = \"short\" and\n  field.getTypeAccess() = arrayType\nselect field, \"Array has short component type.\"\n",
+  "text": "# 判断数组为short 类型\n\n判断数组为short 类型\nCheck whether the array is short type\nTARGET=array target\n\n/**\n * @name Short array declaration\n * @description Checks whether an array declaration has short component type.\n * @kind problem\n * @id java/short-array-declaration\n */\nimport java\n\nfrom ArrayTypeAccess arrayType, FieldDeclaration field\nwhere\n  arrayType.getComponentName().toString() = \"short\" and\n  field.getTypeAccess() = arrayType\nselect field, \"Array has short component type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_330",
+    "name": "判断数组为short 类型",
+    "description": "判断数组为short 类型\nCheck whether the array is short type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_330.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3828db2bac27346f8965d72dee96b8810859dd472fa67ccae4a71c9818e294b0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_330",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ed5f462ea019040fd98d593617d3c5b430ac0314d23ab70fcacc70e6219e42ad"
+  },
+  "collection": "codeql_java_metaops"
+}

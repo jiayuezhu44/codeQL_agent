@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cab2c14864d48ae4af91cc6412682971f5c622e1a069678f7256fe799acac2f1",
+  "raw_text": "/**\n * @name Get name of accessed field returned directly\n * @description Reports the name of the field accessed directly in a return expression.\n * @kind problem\n * @id java_metaop_173\n */\nimport java\n\nfrom ReturnStmt ret, FieldRead access, Field field\nwhere ret.getExpr() = access and access.getField() = field and field.getName() = \"target\"\nselect access, field.getName()\n",
+  "text": "# 获取被访问变量名称\n\n获取被访问变量名称\nGet the name of accessed variable\nTARGET=return 中字段访问所引用的字段名称; 断言返回值/关系=target\n\n/**\n * @name Get name of accessed field returned directly\n * @description Reports the name of the field accessed directly in a return expression.\n * @kind problem\n * @id java_metaop_173\n */\nimport java\n\nfrom ReturnStmt ret, FieldRead access, Field field\nwhere ret.getExpr() = access and access.getField() = field and field.getName() = \"target\"\nselect access, field.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_173",
+    "name": "获取被访问变量名称",
+    "description": "获取被访问变量名称\nGet the name of accessed variable\nTARGET=return 中字段访问所引用的字段名称; 断言返回值/关系=target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_173.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cab2c14864d48ae4af91cc6412682971f5c622e1a069678f7256fe799acac2f1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_173",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8e0b4ad417987bde3c316f8a86fe78da5d544ebdc477d19375582e44492a6180"
+  },
+  "collection": "codeql_java_metaops"
+}

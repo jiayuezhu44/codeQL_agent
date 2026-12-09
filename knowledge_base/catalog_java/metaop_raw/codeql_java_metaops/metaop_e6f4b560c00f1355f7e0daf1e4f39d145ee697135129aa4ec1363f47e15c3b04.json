@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e6f4b560c00f1355f7e0daf1e4f39d145ee697135129aa4ec1363f47e15c3b04",
+  "raw_text": "/**\n * @name Switch default branch\n * @description Identifies an explicitly labeled default branch in a switch statement.\n * @kind problem\n * @id java_metaop_256\n */\nimport java\n\nfrom DefaultCase branch\nselect branch, \"This is a default switch branch.\"\n",
+  "text": "# 判断switch branch为default\n\n判断switch branch为default\nCheck whether the switch branch is default\nTARGET=switch default branch\n\n/**\n * @name Switch default branch\n * @description Identifies an explicitly labeled default branch in a switch statement.\n * @kind problem\n * @id java_metaop_256\n */\nimport java\n\nfrom DefaultCase branch\nselect branch, \"This is a default switch branch.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_256",
+    "name": "判断switch branch为default",
+    "description": "判断switch branch为default\nCheck whether the switch branch is default\nTARGET=switch default branch",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_256.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e6f4b560c00f1355f7e0daf1e4f39d145ee697135129aa4ec1363f47e15c3b04",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_256",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "667d2769cb7dc321c7979e72a3a03e9e026d8cb6bde135863311b62053f58c32"
+  },
+  "collection": "codeql_java_metaops"
+}

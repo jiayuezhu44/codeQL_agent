@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca5704468523c3783587970157c71dc4fac8e585e9ce5ff3015a63bb0c141bb4",
+  "raw_text": "/**\n * @name Method directly calls another method\n * @description Reports a call expression when its enclosing method directly calls the resolved target method.\n * @kind problem\n * @id java_metaop_360\n */\n\nimport java\n\nfrom Call call, Method caller, Method callee\nwhere\n  call.getCaller() = caller and\n  call.getCallee() = callee\nselect call, \"This method directly calls $@.\", callee, callee.getName()\n\n",
+  "text": "# 判断方法 A 是否直接调用方法 B\n\n判断方法 A 是否直接调用方法 B\nCheck whether method A directly calls method B\nTARGET=A=a, B=b, directCall(A,B)\n\n/**\n * @name Method directly calls another method\n * @description Reports a call expression when its enclosing method directly calls the resolved target method.\n * @kind problem\n * @id java_metaop_360\n */\n\nimport java\n\nfrom Call call, Method caller, Method callee\nwhere\n  call.getCaller() = caller and\n  call.getCallee() = callee\nselect call, \"This method directly calls $@.\", callee, callee.getName()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_360",
+    "name": "判断方法 A 是否直接调用方法 B",
+    "description": "判断方法 A 是否直接调用方法 B\nCheck whether method A directly calls method B\nTARGET=A=a, B=b, directCall(A,B)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_360.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca5704468523c3783587970157c71dc4fac8e585e9ce5ff3015a63bb0c141bb4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_360",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "68012a98d12c6ef8f347f25cae4d9e8daf32aad39430785e30657cdf822163f7"
+  },
+  "collection": "codeql_java_metaops"
+}

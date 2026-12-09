@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_959a5b9b2d7337ea620d3c2b95ff2c5fc5e49c262c7208e4f08a98349f0e3f6c",
+  "raw_text": "/**\n * @name Transitive parameter definition chain to return\n * @description Reports a return value that remains transitively dependent on a method parameter through a local variable definition chain.\n * @kind problem\n * @id java/metaop-460\n * @severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.SSA\n\npredicate dependsOnParameter(SsaDefinition def, Parameter p) {\n  (\n    def instanceof SsaParameterInit and\n    def.getSourceVariable().getVariable() = p\n  )\n  or\n  exists(SsaExplicitWrite write, VarRead input, SsaDefinition inputDef |\n    def = write and\n    input = write.getDefiningExpr().getAChildExpr*() and\n    inputDef.getARead() = input and\n    dependsOnParameter(inputDef, p)\n  )\n  or\n  exists(SsaPhiDefinition phi, SsaDefinition input |\n    def = phi and\n    phi.getAnInput() = input and\n    dependsOnParameter(input, p)\n  )\n}\n\nfrom ReturnStmt ret, Parameter p, VarRead read, SsaDefinition def\nwhere\n  ret.getEnclosingCallable() = p.getCallable() and\n  read = ret.getExpr() and\n  def.getARead() = read and\n  dependsOnParameter(def, p)\nselect ret, \"Return value remains transitively dependent on parameter $@.\", p, p.getName()\n",
+  "text": "# 获取变量定义链\n\n获取变量定义链\nGet transitive definition chain\nTARGET=参数 p 的定义是否通过 x 的 SSA 定义依赖链到达 return\n\n/**\n * @name Transitive parameter definition chain to return\n * @description Reports a return value that remains transitively dependent on a method parameter through a local variable definition chain.\n * @kind problem\n * @id java/metaop-460\n * @severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.SSA\n\npredicate dependsOnParameter(SsaDefinition def, Parameter p) {\n  (\n    def instanceof SsaParameterInit and\n    def.getSourceVariable().getVariable() = p\n  )\n  or\n  exists(SsaExplicitWrite write, VarRead input, SsaDefinition inputDef |\n    def = write and\n    input = write.getDefiningExpr().getAChildExpr*() and\n    inputDef.getARead() = input and\n    dependsOnParameter(inputDef, p)\n  )\n  or\n  exists(SsaPhiDefinition phi, SsaDefinition input |\n    def = phi and\n    phi.getAnInput() = input and\n    dependsOnParameter(input, p)\n  )\n}\n\nfrom ReturnStmt ret, Parameter p, VarRead read, SsaDefinition def\nwhere\n  ret.getEnclosingCallable() = p.getCallable() and\n  read = ret.getExpr() and\n  def.getARead() = read and\n  dependsOnParameter(def, p)\nselect ret, \"Return value remains transitively dependent on parameter $@.\", p, p.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_460",
+    "name": "获取变量定义链",
+    "description": "获取变量定义链\nGet transitive definition chain\nTARGET=参数 p 的定义是否通过 x 的 SSA 定义依赖链到达 return",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_460.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_959a5b9b2d7337ea620d3c2b95ff2c5fc5e49c262c7208e4f08a98349f0e3f6c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_460",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e3d0373c8049e46321e6a6190a0321ad9eb7c24a6c5412f843d693a59a134aa8"
+  },
+  "collection": "codeql_java_metaops"
+}

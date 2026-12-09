@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e8667ec56ae357a46d046a6f74b6d1ed44e5cdaedb89515c2a6260563956e7f3",
+  "raw_text": "/**\n * @name Strict post-dominance\n * @description Reports when the block containing end strictly post-dominates the branch block containing a.\n * @kind problem\n * @id java_metaop_425\n */\nimport java\n\nfrom IfStmt branch, Expr a, Expr end\nwhere\n  a.getEnclosingCallable() = branch.getEnclosingCallable() and\n  end.getEnclosingCallable() = branch.getEnclosingCallable() and\n  a = branch.getCondition() and\n  end.getEnclosingStmt() instanceof LocalVariableDeclStmt and\n  strictlyPostDominates(end.getControlFlowNode(), branch.getControlFlowNode())\nselect end.getEnclosingStmt(), \"This block strictly post-dominates the branch block containing a.\"\n",
+  "text": "# 判断基本块 A 是否严格后支配 B\n\n判断基本块 A 是否严格后支配 B\nCheck strict post-dominance\nTARGET=block(end) strictly post-dominates branch block containing a\n\n/**\n * @name Strict post-dominance\n * @description Reports when the block containing end strictly post-dominates the branch block containing a.\n * @kind problem\n * @id java_metaop_425\n */\nimport java\n\nfrom IfStmt branch, Expr a, Expr end\nwhere\n  a.getEnclosingCallable() = branch.getEnclosingCallable() and\n  end.getEnclosingCallable() = branch.getEnclosingCallable() and\n  a = branch.getCondition() and\n  end.getEnclosingStmt() instanceof LocalVariableDeclStmt and\n  strictlyPostDominates(end.getControlFlowNode(), branch.getControlFlowNode())\nselect end.getEnclosingStmt(), \"This block strictly post-dominates the branch block containing a.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_425",
+    "name": "判断基本块 A 是否严格后支配 B",
+    "description": "判断基本块 A 是否严格后支配 B\nCheck strict post-dominance\nTARGET=block(end) strictly post-dominates branch block containing a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_425.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e8667ec56ae357a46d046a6f74b6d1ed44e5cdaedb89515c2a6260563956e7f3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_425",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fb517f7b4d806056cfc2ee011deef0790e8c135c343da08668f8e9584e892f6c"
+  },
+  "collection": "codeql_java_metaops"
+}

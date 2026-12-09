@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e6debadcebab9b5a9ef9edc54c909b6e5a396b54c183eced7d25f62b6a0a1671",
+  "raw_text": "/**\n * @name Check local flow through array element\n * @description Detect values assigned to an array element and later read to initialize a local variable in the same method.\n * @kind problem\n * @id java_metaop_476\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nmodule ArrayElementFlowConfig implements DataFlow::ConfigSig {\n predicate isSource(DataFlow::Node source) {\n  exists(AssignExpr assignment, ArrayAccess write, Expr rhs |\n   assignment.getAChildExpr() = write and assignment.getAChildExpr() = rhs and\n   source.asExpr() = rhs\n  )\n }\n predicate isSink(DataFlow::Node sink) {\n  exists(LocalVariableDeclExpr decl, ArrayAccess read |\n   decl.getAChildExpr() = read and sink.asExpr() = read\n  )\n }\n}\nmodule ArrayElementFlow = DataFlow::Global<ArrayElementFlowConfig>;\nfrom DataFlow::Node source, DataFlow::Node sink, ArrayAccess read\nwhere ArrayElementFlow::flow(source,sink) and sink.asExpr()=read and\n source.getEnclosingCallable()=sink.getEnclosingCallable()\nselect read, \"Array element value flows into this local initializer.\"\n",
+  "text": "# 判断数组元素值是否局部传播\n\n判断数组元素值是否局部传播\nCheck local flow through array element\nTARGET=同一 m 方法中 a[0]=7 的右值 -> int x=a[0] 的初始化值；用支持数组内容的 DataFlow::Global 验证，源汇约束在同一方法。\n\n/**\n * @name Check local flow through array element\n * @description Detect values assigned to an array element and later read to initialize a local variable in the same method.\n * @kind problem\n * @id java_metaop_476\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nmodule ArrayElementFlowConfig implements DataFlow::ConfigSig {\n predicate isSource(DataFlow::Node source) {\n  exists(AssignExpr assignment, ArrayAccess write, Expr rhs |\n   assignment.getAChildExpr() = write and assignment.getAChildExpr() = rhs and\n   source.asExpr() = rhs\n  )\n }\n predicate isSink(DataFlow::Node sink) {\n  exists(LocalVariableDeclExpr decl, ArrayAccess read |\n   decl.getAChildExpr() = read and sink.asExpr() = read\n  )\n }\n}\nmodule ArrayElementFlow = DataFlow::Global<ArrayElementFlowConfig>;\nfrom DataFlow::Node source, DataFlow::Node sink, ArrayAccess read\nwhere ArrayElementFlow::flow(source,sink) and sink.asExpr()=read and\n source.getEnclosingCallable()=sink.getEnclosingCallable()\nselect read, \"Array element value flows into this local initializer.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_476",
+    "name": "判断数组元素值是否局部传播",
+    "description": "判断数组元素值是否局部传播\nCheck local flow through array element\nTARGET=同一 m 方法中 a[0]=7 的右值 -> int x=a[0] 的初始化值；用支持数组内容的 DataFlow::Global 验证，源汇约束在同一方法。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_476.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e6debadcebab9b5a9ef9edc54c909b6e5a396b54c183eced7d25f62b6a0a1671",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_476",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fe51c538f70c36fe9961ba1800b1c271f496bb1062cc764d314e1f62443e96be"
+  },
+  "collection": "codeql_java_metaops"
+}

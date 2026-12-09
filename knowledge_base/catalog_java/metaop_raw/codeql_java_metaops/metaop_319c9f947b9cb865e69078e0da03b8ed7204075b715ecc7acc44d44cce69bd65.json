@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_319c9f947b9cb865e69078e0da03b8ed7204075b715ecc7acc44d44cce69bd65",
+  "raw_text": "/**\n * @name Method call argument has array type\n * @description Reports method-call arguments whose static type is an array type.\n * @kind problem\n * @id java_metaop_237\n */\n\nimport java\n\nfrom Call call, Expr arg\nwhere\n  arg = call.getArgument(_)\n  and arg.getType() instanceof Array\nselect arg, \"Argument has array type.\"\n",
+  "text": "# 判断argument为数组类型\n\n判断argument为数组类型\nCheck whether the argument is array type\nTARGET=argument\n\n/**\n * @name Method call argument has array type\n * @description Reports method-call arguments whose static type is an array type.\n * @kind problem\n * @id java_metaop_237\n */\n\nimport java\n\nfrom Call call, Expr arg\nwhere\n  arg = call.getArgument(_)\n  and arg.getType() instanceof Array\nselect arg, \"Argument has array type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_237",
+    "name": "判断argument为数组类型",
+    "description": "判断argument为数组类型\nCheck whether the argument is array type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_237.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_319c9f947b9cb865e69078e0da03b8ed7204075b715ecc7acc44d44cce69bd65",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_237",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e2f03551c86bc421a3790ce479a551eda65599c548c29c45a3b5f6ad624d0bc5"
+  },
+  "collection": "codeql_java_metaops"
+}

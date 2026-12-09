@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cac2e9b46884d3fa1b357f8710a6f967432f20afaff26e5d6139b2d05fc943c2",
+  "raw_text": "/**\n * @name Lambda formal parameter\n * @description Gets the name of the first formal parameter of a lambda expression.\n * @kind problem\n * @id java_metaop_295\n * @problem.severity warning\n */\nimport java\n\nfrom LambdaExpr lambda, Parameter p\nwhere p = lambda.asMethod().getParameter(0)\nselect p, p.getName()\n",
+  "text": "# 获取形式参数的lambda 表达式\n\n获取形式参数的lambda 表达式\nGet the name of formal parameter of lambda expression\nTARGET=lambda 的第 0 个参数 p\n\n/**\n * @name Lambda formal parameter\n * @description Gets the name of the first formal parameter of a lambda expression.\n * @kind problem\n * @id java_metaop_295\n * @problem.severity warning\n */\nimport java\n\nfrom LambdaExpr lambda, Parameter p\nwhere p = lambda.asMethod().getParameter(0)\nselect p, p.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_295",
+    "name": "获取形式参数的lambda 表达式",
+    "description": "获取形式参数的lambda 表达式\nGet the name of formal parameter of lambda expression\nTARGET=lambda 的第 0 个参数 p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_295.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cac2e9b46884d3fa1b357f8710a6f967432f20afaff26e5d6139b2d05fc943c2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_295",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "db2fd3e5572ce1ea30a792697a6132c9f61cfd68a3ee07229a623982d57e8176"
+  },
+  "collection": "codeql_java_metaops"
+}

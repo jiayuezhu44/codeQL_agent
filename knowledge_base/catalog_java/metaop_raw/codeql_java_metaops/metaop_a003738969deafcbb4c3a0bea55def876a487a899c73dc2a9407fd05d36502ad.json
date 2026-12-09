@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a003738969deafcbb4c3a0bea55def876a487a899c73dc2a9407fd05d36502ad",
+  "raw_text": "/**\n * @name Control-flow node dominance\n * @description Reports when one control-flow node dominates another node in the same callable.\n * @kind problem\n * @id java_metaop_427\n */\n\nimport java\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b\nwhere\n  a != b and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  a.getLocation().getStartColumn() < b.getLocation().getStartColumn() and\n  dominates(a.getControlFlowNode(), b.getControlFlowNode())\nselect b, \"This control-flow node is dominated by another node.\", a, \"Dominating node\"\n",
+  "text": "# 判断控制流节点 A 是否支配 B\n\n判断控制流节点 A 是否支配 B\nCheck node dominance\nTARGET=node a dominates node b\n\n/**\n * @name Control-flow node dominance\n * @description Reports when one control-flow node dominates another node in the same callable.\n * @kind problem\n * @id java_metaop_427\n */\n\nimport java\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b\nwhere\n  a != b and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  a.getLocation().getStartColumn() < b.getLocation().getStartColumn() and\n  dominates(a.getControlFlowNode(), b.getControlFlowNode())\nselect b, \"This control-flow node is dominated by another node.\", a, \"Dominating node\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_427",
+    "name": "判断控制流节点 A 是否支配 B",
+    "description": "判断控制流节点 A 是否支配 B\nCheck node dominance\nTARGET=node a dominates node b",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_427.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a003738969deafcbb4c3a0bea55def876a487a899c73dc2a9407fd05d36502ad",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_427",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4a326f82805b315dac7cc9077799718738a081c8f67be1e3c3f4504c9eaa197a"
+  },
+  "collection": "codeql_java_metaops"
+}

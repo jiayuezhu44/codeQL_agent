@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d9dd80e4d61fcd66fafd8f5557006bf21dad3f4409cbe58abcb1df7fea5ac5be",
+  "raw_text": "/**\n * @name Read of a formal parameter\n * @description Finds reads of variables declared as formal parameters.\n * @kind problem\n * @id java_metaop_194\n */\nimport java\n\nfrom VarRead read\nwhere read.getVariable() instanceof Parameter\nselect read, \"Formal parameter is read here.\"\n\n",
+  "text": "# 判断被访问变量为a 形式参数\n\n判断被访问变量为a 形式参数\nCheck whether the accessed variable is a formal parameter\nTARGET=access target\n\n/**\n * @name Read of a formal parameter\n * @description Finds reads of variables declared as formal parameters.\n * @kind problem\n * @id java_metaop_194\n */\nimport java\n\nfrom VarRead read\nwhere read.getVariable() instanceof Parameter\nselect read, \"Formal parameter is read here.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_194",
+    "name": "判断被访问变量为a 形式参数",
+    "description": "判断被访问变量为a 形式参数\nCheck whether the accessed variable is a formal parameter\nTARGET=access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_194.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d9dd80e4d61fcd66fafd8f5557006bf21dad3f4409cbe58abcb1df7fea5ac5be",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_194",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2e8e6ca46627553b9a93f171e43c4fe6db277fc9b5cce81dcae3c0912fbed31a"
+  },
+  "collection": "codeql_java_metaops"
+}

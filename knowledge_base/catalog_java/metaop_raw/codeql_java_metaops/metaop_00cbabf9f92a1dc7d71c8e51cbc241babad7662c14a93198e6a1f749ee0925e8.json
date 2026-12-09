@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_00cbabf9f92a1dc7d71c8e51cbc241babad7662c14a93198e6a1f749ee0925e8",
+  "raw_text": "/**\n * @name False branch value equal to 2\n * @description Selects the false-branch expression when its value is the integer constant 2.\n * @kind problem\n * @problem.severity recommendation\n * @id java/false-branch-expression\n */\nimport java\n\nfrom ConditionalExpr c, Expr e, IntegerLiteral lit\nwhere\n  e = c.getBranchExpr(false) and\n  lit = e and\n  lit.getValue() = \"2\"\nselect e, \"False branch expression\"\n",
+  "text": "# 获取expression if 条件：三元表达式为false\n\n获取expression if 条件：三元表达式为false\nGet the expression if the condition of ternary expression is false\nTARGET=三元 else 分支值; 断言返回值/关系=2\n\n/**\n * @name False branch value equal to 2\n * @description Selects the false-branch expression when its value is the integer constant 2.\n * @kind problem\n * @problem.severity recommendation\n * @id java/false-branch-expression\n */\nimport java\n\nfrom ConditionalExpr c, Expr e, IntegerLiteral lit\nwhere\n  e = c.getBranchExpr(false) and\n  lit = e and\n  lit.getValue() = \"2\"\nselect e, \"False branch expression\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_288",
+    "name": "获取expression if 条件：三元表达式为false",
+    "description": "获取expression if 条件：三元表达式为false\nGet the expression if the condition of ternary expression is false\nTARGET=三元 else 分支值; 断言返回值/关系=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_288.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_00cbabf9f92a1dc7d71c8e51cbc241babad7662c14a93198e6a1f749ee0925e8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_288",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "96654a8504ba471dbf1238689bd4ada8d70453b79f83854c4fe7e4db6a02aca5"
+  },
+  "collection": "codeql_java_metaops"
+}

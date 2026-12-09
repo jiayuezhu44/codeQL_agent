@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_88994a1970378179e13647e0a0f8d9b49d8f71ad325261e9d4b041125246e1fa",
+  "raw_text": "/**\n * @name Taint through value-preserving method\n * @description Reports a sink argument reached from a method parameter through a value-preserving method.\n * @kind problem\n * @id java_metaop_533\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nclass IdentityMethod extends TaintTracking::ValuePreservingMethod {\n  IdentityMethod() {\n    this.getName() = \"id\" and this.getNumberOfParameters() = 1\n  }\n\n  override predicate returnsValue(int arg) {\n    arg = 0\n  }\n}\n\nmodule IdentityToSinkConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(IdentityMethod id, Parameter p |\n      p = id.getParameter(0) and source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().hasName(\"sink\") and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule IdentityToSinkFlow = DataFlow::Global<IdentityToSinkConfig>;\n\nfrom DataFlow::Node sink\nwhere IdentityToSinkFlow::flow(_, sink)\nselect sink.asExpr(), \"A parameter value reaches this sink through a value-preserving method.\"\n",
+  "text": "# 判断污点是否经 value-preserving 方法传播\n\n判断污点是否经 value-preserving 方法传播\nCheck taint through value-preserving method\nTARGET=taint through value-preserving id\n\n/**\n * @name Taint through value-preserving method\n * @description Reports a sink argument reached from a method parameter through a value-preserving method.\n * @kind problem\n * @id java_metaop_533\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nclass IdentityMethod extends TaintTracking::ValuePreservingMethod {\n  IdentityMethod() {\n    this.getName() = \"id\" and this.getNumberOfParameters() = 1\n  }\n\n  override predicate returnsValue(int arg) {\n    arg = 0\n  }\n}\n\nmodule IdentityToSinkConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(IdentityMethod id, Parameter p |\n      p = id.getParameter(0) and source.asParameter() = p\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().hasName(\"sink\") and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule IdentityToSinkFlow = DataFlow::Global<IdentityToSinkConfig>;\n\nfrom DataFlow::Node sink\nwhere IdentityToSinkFlow::flow(_, sink)\nselect sink.asExpr(), \"A parameter value reaches this sink through a value-preserving method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_533",
+    "name": "判断污点是否经 value-preserving 方法传播",
+    "description": "判断污点是否经 value-preserving 方法传播\nCheck taint through value-preserving method\nTARGET=taint through value-preserving id",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_533.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_88994a1970378179e13647e0a0f8d9b49d8f71ad325261e9d4b041125246e1fa",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_533",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3e5cda2c20736dd0278e6c4787bf2879f7810ac8fd6ff008c8ec25a528b5ae17"
+  },
+  "collection": "codeql_java_metaops"
+}

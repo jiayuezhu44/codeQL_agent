@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c1cefb5ba7a763630976dfd2f23c1e7d7b3e486664d3f84666f30b05bb33468f",
+  "raw_text": "/**\n * @name Read of a char variable\n * @description Detects reads of variables declared with primitive char type.\n * @kind problem\n * @id java/metaop-177\n * @problem.severity warning\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getVariable().getType().getName() = \"char\"\nselect access, \"Read of a char variable.\"\n",
+  "text": "# 判断被访问变量为char 类型\n\n判断被访问变量为char 类型\nCheck whether the accessed variable is char type\nTARGET=variable access target\n\n/**\n * @name Read of a char variable\n * @description Detects reads of variables declared with primitive char type.\n * @kind problem\n * @id java/metaop-177\n * @problem.severity warning\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getVariable().getType().getName() = \"char\"\nselect access, \"Read of a char variable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_177",
+    "name": "判断被访问变量为char 类型",
+    "description": "判断被访问变量为char 类型\nCheck whether the accessed variable is char type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_177.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c1cefb5ba7a763630976dfd2f23c1e7d7b3e486664d3f84666f30b05bb33468f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_177",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9fb3b4968a077b992b7817f3336cd18ad9dae548360c989997ecb8aaf0fba5c7"
+  },
+  "collection": "codeql_java_metaops"
+}

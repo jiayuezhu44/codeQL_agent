@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_608befd21f1f34c4360746edb1365d8f476d05a0b1203d9f08788652b24b5bdf",
+  "raw_text": "/**\n * @name Explain global source-to-sink data flow\n * @description Reports configured input values that flow through intermediate values to a sink.\n * @kind path-problem\n * @problem.severity warning\n * @id java_metaop_514\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule FlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | p.getName() = \"input\" and source.asParameter() = p)\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      call.getNumArgument() > 0 and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = DataFlow::Global<FlowConfig>;\n\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Input data flows to this sink from $@.\",\n  source.getNode(), \"input\"\n",
+  "text": "# 获取全局数据流路径的 source-to-sink 解释\n\n获取全局数据流路径的 source-to-sink 解释\nExplain global source-to-sink path\nTARGET=path explanation; configured relation input -> mid -> sink\n\n/**\n * @name Explain global source-to-sink data flow\n * @description Reports configured input values that flow through intermediate values to a sink.\n * @kind path-problem\n * @problem.severity warning\n * @id java_metaop_514\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule FlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | p.getName() = \"input\" and source.asParameter() = p)\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      call.getNumArgument() > 0 and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = DataFlow::Global<FlowConfig>;\n\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Input data flows to this sink from $@.\",\n  source.getNode(), \"input\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_514",
+    "name": "获取全局数据流路径的 source-to-sink 解释",
+    "description": "获取全局数据流路径的 source-to-sink 解释\nExplain global source-to-sink path\nTARGET=path explanation; configured relation input -> mid -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_514.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_608befd21f1f34c4360746edb1365d8f476d05a0b1203d9f08788652b24b5bdf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_514",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3167e18500d27b2f0925c8a59290624e858fdcf124ae889adc1ca243acc75f7a"
+  },
+  "collection": "codeql_java_metaops"
+}

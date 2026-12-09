@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bda518d79aedb049b6a2a794c9916352d633ac50054d982555a0176a08044393",
+  "raw_text": "/**\n * @name Get the value of a double literal\n * @description Matches a double field named x initialized to 1.5.\n * @kind problem\n * @id java_metaop_351\n */\nimport java\n\nfrom Field f, DoubleLiteral lit\nwhere\n  f.hasName(\"x\") and\n  f.getType().hasName(\"double\") and\n  f.getInitializer() = lit and\n  lit.toString() = \"1.5\"\nselect lit, \"Double literal value is 1.5.\"\n",
+  "text": "# 获取值：double 字面量\n\n获取值：double 字面量\nGet the value of double literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=1.5\n\n/**\n * @name Get the value of a double literal\n * @description Matches a double field named x initialized to 1.5.\n * @kind problem\n * @id java_metaop_351\n */\nimport java\n\nfrom Field f, DoubleLiteral lit\nwhere\n  f.hasName(\"x\") and\n  f.getType().hasName(\"double\") and\n  f.getInitializer() = lit and\n  lit.toString() = \"1.5\"\nselect lit, \"Double literal value is 1.5.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_351",
+    "name": "获取值：double 字面量",
+    "description": "获取值：double 字面量\nGet the value of double literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=1.5",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_351.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bda518d79aedb049b6a2a794c9916352d633ac50054d982555a0176a08044393",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_351",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "75d51d9094452e6cf295d20e803dce385615684eebb1a745538fd82aa7d4fc92"
+  },
+  "collection": "codeql_java_metaops"
+}

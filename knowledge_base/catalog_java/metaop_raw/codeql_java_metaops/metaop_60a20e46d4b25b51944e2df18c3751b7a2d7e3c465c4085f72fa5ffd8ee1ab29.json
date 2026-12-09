@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_60a20e46d4b25b51944e2df18c3751b7a2d7e3c465c4085f72fa5ffd8ee1ab29",
+  "raw_text": "/**\n * @name Restrict local flow to same callable\n * @description Detects value flow from one local variable definition to another within the same Java callable.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/484\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate localDefinitionFlow(LocalVariableDeclExpr source, LocalVariableDeclExpr sink) {\n  source != sink and\n  source.getVariable() != sink.getVariable() and\n  DataFlow::localExprFlow(source.getInit(), sink.getInit()) and\n  exists(DataFlow::Node sourceNode, DataFlow::Node sinkNode |\n    sourceNode = DataFlow::exprNode(source.getInit()) and\n    sinkNode = DataFlow::exprNode(sink.getInit()) and\n    sourceNode.getEnclosingCallable() = sinkNode.getEnclosingCallable()\n  )\n}\n\nfrom LocalVariableDeclExpr source, LocalVariableDeclExpr sink\nwhere localDefinitionFlow(source, sink)\nselect sink, \"Value flow remains within the same callable.\"\n",
+  "text": "# 限制局部流只在同一 callable 内\n\n限制局部流只在同一 callable 内\nRestrict local flow to same callable\nTARGET=flow restricted to same callable\n\n/**\n * @name Restrict local flow to same callable\n * @description Detects value flow from one local variable definition to another within the same Java callable.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/484\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate localDefinitionFlow(LocalVariableDeclExpr source, LocalVariableDeclExpr sink) {\n  source != sink and\n  source.getVariable() != sink.getVariable() and\n  DataFlow::localExprFlow(source.getInit(), sink.getInit()) and\n  exists(DataFlow::Node sourceNode, DataFlow::Node sinkNode |\n    sourceNode = DataFlow::exprNode(source.getInit()) and\n    sinkNode = DataFlow::exprNode(sink.getInit()) and\n    sourceNode.getEnclosingCallable() = sinkNode.getEnclosingCallable()\n  )\n}\n\nfrom LocalVariableDeclExpr source, LocalVariableDeclExpr sink\nwhere localDefinitionFlow(source, sink)\nselect sink, \"Value flow remains within the same callable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_484",
+    "name": "限制局部流只在同一 callable 内",
+    "description": "限制局部流只在同一 callable 内\nRestrict local flow to same callable\nTARGET=flow restricted to same callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_484.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_60a20e46d4b25b51944e2df18c3751b7a2d7e3c465c4085f72fa5ffd8ee1ab29",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_484",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bb0e34491beccb3c2b88fff82226f54ddb87ef2d6e8d4168f5a95dfdc86ce143"
+  },
+  "collection": "codeql_java_metaops"
+}

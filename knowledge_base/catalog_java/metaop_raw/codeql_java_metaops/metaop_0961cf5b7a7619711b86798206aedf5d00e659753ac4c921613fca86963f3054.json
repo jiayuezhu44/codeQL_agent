@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0961cf5b7a7619711b86798206aedf5d00e659753ac4c921613fca86963f3054",
+  "raw_text": "/**\n * @name Class directly implements Markable\n * @description Reports classes that directly implement the Markable interface.\n * @kind problem\n * @problem.severity warning\n * @id java/implemented-markable\n */\nimport java\n\nfrom Class c, Interface i\nwhere c.getASourceSupertype() = i and i.hasName(\"Markable\")\nselect c, \"This class directly implements Markable.\"\n",
+  "text": "# 获取一个implemented 接口的类\n\n获取一个implemented 接口的类\nGet a implemented interface of class\nTARGET=Target / Markable\n\n/**\n * @name Class directly implements Markable\n * @description Reports classes that directly implement the Markable interface.\n * @kind problem\n * @problem.severity warning\n * @id java/implemented-markable\n */\nimport java\n\nfrom Class c, Interface i\nwhere c.getASourceSupertype() = i and i.hasName(\"Markable\")\nselect c, \"This class directly implements Markable.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_015",
+    "name": "获取一个implemented 接口的类",
+    "description": "获取一个implemented 接口的类\nGet a implemented interface of class\nTARGET=Target / Markable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_015.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0961cf5b7a7619711b86798206aedf5d00e659753ac4c921613fca86963f3054",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_015",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "70505fa7858fe9005f70ac0ff1c48141e128a3998776b0cbc1249de7c3bac6e9"
+  },
+  "collection": "codeql_java_metaops"
+}

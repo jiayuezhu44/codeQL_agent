@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bbeeb7bdcf855a09a0258b453d88187e51be546f5d5460099cf859310402d9bf",
+  "raw_text": "/**\n * @name Stream value propagation to sink\n * @description Detects a parameter flowing through Stream.of(...).findFirst().orElse(\"\") to a sink.\n * @kind problem\n * @id java_metaop_503\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asExpr() = p.getAnAccess())\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call, Expr arg |\n      call.getMethod().hasName(\"sink\") and\n      arg = call.getArgument(0) and\n      sink.asExpr() = arg\n    )\n  }\n\n  predicate isAdditionalFlowStep(DataFlow::Node node1, DataFlow::Node node2) {\n    none()\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), \"Parameter value reaches sink through stream propagation.\"\n\n",
+  "text": "# 判断 Stream 操作中的值传播\n\n判断 Stream 操作中的值传播\nCheck value flow through Java Stream operations\nTARGET=参数 input -> Stream.of(...).findFirst().orElse(\"\") -> sink；值保持流，未使用 trim 或其他转换。\n\n/**\n * @name Stream value propagation to sink\n * @description Detects a parameter flowing through Stream.of(...).findFirst().orElse(\"\") to a sink.\n * @kind problem\n * @id java_metaop_503\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asExpr() = p.getAnAccess())\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call, Expr arg |\n      call.getMethod().hasName(\"sink\") and\n      arg = call.getArgument(0) and\n      sink.asExpr() = arg\n    )\n  }\n\n  predicate isAdditionalFlowStep(DataFlow::Node node1, DataFlow::Node node2) {\n    none()\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), \"Parameter value reaches sink through stream propagation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_503",
+    "name": "判断 Stream 操作中的值传播",
+    "description": "判断 Stream 操作中的值传播\nCheck value flow through Java Stream operations\nTARGET=参数 input -> Stream.of(...).findFirst().orElse(\"\") -> sink；值保持流，未使用 trim 或其他转换。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_503.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bbeeb7bdcf855a09a0258b453d88187e51be546f5d5460099cf859310402d9bf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_503",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1fe5230b29ee0845354b1c9f726a50f2aa12d0c0fa57976c9d4b611b34936467"
+  },
+  "collection": "codeql_java_metaops"
+}

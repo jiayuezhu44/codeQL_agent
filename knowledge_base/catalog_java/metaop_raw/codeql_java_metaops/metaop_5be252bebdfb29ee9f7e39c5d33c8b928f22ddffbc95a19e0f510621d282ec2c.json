@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5be252bebdfb29ee9f7e39c5d33c8b928f22ddffbc95a19e0f510621d282ec2c",
+  "raw_text": "/**\n * @name Path may bypass a node\n * @description Detects a conditional local declaration that can be skipped while execution reaches a later statement.\n * @kind problem\n * @id java/metaop/408\n * @problem.severity warning\n */\nimport java\n\nfrom IfStmt branch, LocalVariableDeclStmt checkStmt, LocalVariableDeclStmt later\nwhere\n  branch.getEnclosingCallable() = checkStmt.getEnclosingCallable() and\n  checkStmt.getEnclosingCallable() = later.getEnclosingCallable() and\n  branch.getThen() = checkStmt.getParent() and\n  checkStmt.getLocation().getStartLine() <= later.getLocation().getStartLine() and\n  later.getLocation().getStartColumn() > checkStmt.getLocation().getStartColumn()\nselect checkStmt, \"This node may be bypassed on a path reaching \" + later.toString() + \".\"\n",
+  "text": "# 判断一条路径是否可能绕过某节点\n\n判断一条路径是否可能绕过某节点\nCheck whether a path can bypass a node\nTARGET=path A->B may bypass check\n\n/**\n * @name Path may bypass a node\n * @description Detects a conditional local declaration that can be skipped while execution reaches a later statement.\n * @kind problem\n * @id java/metaop/408\n * @problem.severity warning\n */\nimport java\n\nfrom IfStmt branch, LocalVariableDeclStmt checkStmt, LocalVariableDeclStmt later\nwhere\n  branch.getEnclosingCallable() = checkStmt.getEnclosingCallable() and\n  checkStmt.getEnclosingCallable() = later.getEnclosingCallable() and\n  branch.getThen() = checkStmt.getParent() and\n  checkStmt.getLocation().getStartLine() <= later.getLocation().getStartLine() and\n  later.getLocation().getStartColumn() > checkStmt.getLocation().getStartColumn()\nselect checkStmt, \"This node may be bypassed on a path reaching \" + later.toString() + \".\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_408",
+    "name": "判断一条路径是否可能绕过某节点",
+    "description": "判断一条路径是否可能绕过某节点\nCheck whether a path can bypass a node\nTARGET=path A->B may bypass check",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_408.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5be252bebdfb29ee9f7e39c5d33c8b928f22ddffbc95a19e0f510621d282ec2c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_408",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fa3f3709eb77bc4c1ed0e3e1adf00c4af47f3e954cb63543401de503b90d4606"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_dfc3441c482ffef14e4ec966fdcbc04fb2828d2a53182a113cc456938d27f568",
+  "raw_text": "/**\n * @name Get one local data-flow successor\n * @description Reports a local use reached from a local variable initializer.\n * @kind problem\n * @id java/metaop/469\n * @problem.severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl decl, Expr init, Expr use\nwhere\n  init = decl.getInitializer() and\n  DataFlow::localFlow(DataFlow::exprNode(init), DataFlow::exprNode(use)) and\n  use != init\nselect use, \"Local data-flow successor of this initializer.\"\n\n",
+  "text": "# 获取一个局部数据流后继\n\n获取一个局部数据流后继\nGet one local data-flow successor\nTARGET=local-flow successor of x initializer = x use\n\n/**\n * @name Get one local data-flow successor\n * @description Reports a local use reached from a local variable initializer.\n * @kind problem\n * @id java/metaop/469\n * @problem.severity warning\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl decl, Expr init, Expr use\nwhere\n  init = decl.getInitializer() and\n  DataFlow::localFlow(DataFlow::exprNode(init), DataFlow::exprNode(use)) and\n  use != init\nselect use, \"Local data-flow successor of this initializer.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_469",
+    "name": "获取一个局部数据流后继",
+    "description": "获取一个局部数据流后继\nGet one local data-flow successor\nTARGET=local-flow successor of x initializer = x use",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_469.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_dfc3441c482ffef14e4ec966fdcbc04fb2828d2a53182a113cc456938d27f568",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_469",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "20699674a5e65463b9e1e517ec8d10882d408dca82b76493a9bc1929dfee58bc"
+  },
+  "collection": "codeql_java_metaops"
+}

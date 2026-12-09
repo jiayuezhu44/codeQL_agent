@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_57e3d1fee34474cc849f00fc30c0b276faa7422536af8d3859b683ea66fbd4d3",
+  "raw_text": "/**\n * @name Get value of float literal\n * @id java/metaop/352\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f, FloatLiteral literal\nwhere\n  f.getName() = \"x\" and\n  literal = f.getInitializer() and\n  literal.getFloatValue() = 1.5\nselect literal, \"Float literal value is 1.5.\"\n",
+  "text": "# 获取值：float 字面量\n\n获取值：float 字面量\nGet the value of float literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=1.5\n\n/**\n * @name Get value of float literal\n * @id java/metaop/352\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Field f, FloatLiteral literal\nwhere\n  f.getName() = \"x\" and\n  literal = f.getInitializer() and\n  literal.getFloatValue() = 1.5\nselect literal, \"Float literal value is 1.5.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_352",
+    "name": "获取值：float 字面量",
+    "description": "获取值：float 字面量\nGet the value of float literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=1.5",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_352.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_57e3d1fee34474cc849f00fc30c0b276faa7422536af8d3859b683ea66fbd4d3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_352",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "86f79d29faf8df8229f8e0586ab7936a8628e82fcb3bc8f96335f04058f86063"
+  },
+  "collection": "codeql_java_metaops"
+}

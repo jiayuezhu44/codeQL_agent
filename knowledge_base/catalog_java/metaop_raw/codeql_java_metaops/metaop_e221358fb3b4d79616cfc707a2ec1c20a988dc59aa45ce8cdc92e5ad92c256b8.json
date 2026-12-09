@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e221358fb3b4d79616cfc707a2ec1c20a988dc59aa45ce8cdc92e5ad92c256b8",
+  "raw_text": "/**\n * @name Static member interface\n * @description Identifies interfaces that are static by virtue of being nested in another type.\n * @kind problem\n * @id java/metaop032\n * @problem.severity warning\n */\n\nimport java\n\nfrom Interface i\nwhere i instanceof MemberType\nselect i, \"This interface is implicitly static because it is a member type.\"\n",
+  "text": "# 判断接口为static\n\n判断接口为static\nCheck whether the interface is static\nTARGET=interface Target; static（包含隐式修饰符）\n\n/**\n * @name Static member interface\n * @description Identifies interfaces that are static by virtue of being nested in another type.\n * @kind problem\n * @id java/metaop032\n * @problem.severity warning\n */\n\nimport java\n\nfrom Interface i\nwhere i instanceof MemberType\nselect i, \"This interface is implicitly static because it is a member type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_032",
+    "name": "判断接口为static",
+    "description": "判断接口为static\nCheck whether the interface is static\nTARGET=interface Target; static（包含隐式修饰符）",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_032.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e221358fb3b4d79616cfc707a2ec1c20a988dc59aa45ce8cdc92e5ad92c256b8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_032",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a93653d064a2e2b6e2c9f3bbda918b5547693dcd793ad553e3324542a9aee61e"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_66c8f3dc92e948168c1bd720c7a9b170c9d23c4df5b44c8c72fe14b5a1d5991f",
+  "raw_text": "/**\n * @name Calls to methods returning byte\n * @description Reports calls whose resolved target declares a byte return type.\n * @kind problem\n * @id java_metaop_208\n */\n\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().getReturnType() instanceof PrimitiveType and\n  call.getMethod().getReturnType().getName() = \"byte\"\nselect call, \"This call invokes a method returning byte.\"\n\n",
+  "text": "# 判断返回类型的被调用方法为byte 类型\n\n判断返回类型的被调用方法为byte 类型\nCheck whether the return type of called method is byte type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning byte\n * @description Reports calls whose resolved target declares a byte return type.\n * @kind problem\n * @id java_metaop_208\n */\n\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().getReturnType() instanceof PrimitiveType and\n  call.getMethod().getReturnType().getName() = \"byte\"\nselect call, \"This call invokes a method returning byte.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_208",
+    "name": "判断返回类型的被调用方法为byte 类型",
+    "description": "判断返回类型的被调用方法为byte 类型\nCheck whether the return type of called method is byte type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_208.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_66c8f3dc92e948168c1bd720c7a9b170c9d23c4df5b44c8c72fe14b5a1d5991f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_208",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9e73a70d5e2e054f680a8bc1b570d42ca937a3b61e074ce40bf596d841e966e1"
+  },
+  "collection": "codeql_java_metaops"
+}

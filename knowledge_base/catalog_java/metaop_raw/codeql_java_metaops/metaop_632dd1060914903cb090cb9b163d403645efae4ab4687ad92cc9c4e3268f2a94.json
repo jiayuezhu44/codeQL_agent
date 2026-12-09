@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_632dd1060914903cb090cb9b163d403645efae4ab4687ad92cc9c4e3268f2a94",
+  "raw_text": "/**\n * @name Resolve method call to target method\n * @description Identifies a call in C.a() that statically resolves to C.b().\n * @kind problem\n * @severity warning\n * @id java/metaop357\n */\n\nimport java\n\npredicate targetCall(MethodCall call) {\n  exists(Method caller, Method target |\n    call.getCaller() = caller and\n    caller.getName() = \"a\" and\n    caller.getDeclaringType().getName() = \"C\" and\n    target = call.getMethod() and\n    target.getName() = \"b\" and\n    target.getDeclaringType() = caller.getDeclaringType() and\n    target.getNumberOfParameters() = 0\n  )\n}\n\nfrom MethodCall call\nwhere targetCall(call)\nselect call, \"This call resolves to C.b().\"\n\n",
+  "text": "# 获取调用点解析到的目标方法\n\n获取调用点解析到的目标方法\nResolve a method call to target method\nTARGET=检查 C.a() 方法体中的调用。仅当该调用解析到声明 C.b() 时，样例断言成立。\n\n/**\n * @name Resolve method call to target method\n * @description Identifies a call in C.a() that statically resolves to C.b().\n * @kind problem\n * @severity warning\n * @id java/metaop357\n */\n\nimport java\n\npredicate targetCall(MethodCall call) {\n  exists(Method caller, Method target |\n    call.getCaller() = caller and\n    caller.getName() = \"a\" and\n    caller.getDeclaringType().getName() = \"C\" and\n    target = call.getMethod() and\n    target.getName() = \"b\" and\n    target.getDeclaringType() = caller.getDeclaringType() and\n    target.getNumberOfParameters() = 0\n  )\n}\n\nfrom MethodCall call\nwhere targetCall(call)\nselect call, \"This call resolves to C.b().\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_357",
+    "name": "获取调用点解析到的目标方法",
+    "description": "获取调用点解析到的目标方法\nResolve a method call to target method\nTARGET=检查 C.a() 方法体中的调用。仅当该调用解析到声明 C.b() 时，样例断言成立。",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_357.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_632dd1060914903cb090cb9b163d403645efae4ab4687ad92cc9c4e3268f2a94",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_357",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "43e33683db04780a62055c49864d815536485dae08d0fa7cc8d8948d3a346b2e"
+  },
+  "collection": "codeql_java_metaops"
+}

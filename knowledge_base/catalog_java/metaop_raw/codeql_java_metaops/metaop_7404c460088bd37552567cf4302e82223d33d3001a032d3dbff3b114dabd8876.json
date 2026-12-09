@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7404c460088bd37552567cf4302e82223d33d3001a032d3dbff3b114dabd8876",
+  "raw_text": "/**\n * @name Volatile field\n * @description Identifies fields declared with the volatile modifier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/volatile-field\n */\nimport java\n\nfrom Field f\nwhere f.isVolatile()\nselect f, \"This field is volatile.\"\n\n",
+  "text": "# 判断字段是否为 volatile\n\n判断字段是否为 volatile\nCheck whether the field is volatile\nTARGET=field target\n\n/**\n * @name Volatile field\n * @description Identifies fields declared with the volatile modifier.\n * @kind problem\n * @problem.severity recommendation\n * @id java/volatile-field\n */\nimport java\n\nfrom Field f\nwhere f.isVolatile()\nselect f, \"This field is volatile.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_122",
+    "name": "判断字段是否为 volatile",
+    "description": "判断字段是否为 volatile\nCheck whether the field is volatile\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_122.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7404c460088bd37552567cf4302e82223d33d3001a032d3dbff3b114dabd8876",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_122",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4d5dabedd19b95d97bfe41768e662a921d79dfe02f451bea098403fb9d639738"
+  },
+  "collection": "codeql_java_metaops"
+}

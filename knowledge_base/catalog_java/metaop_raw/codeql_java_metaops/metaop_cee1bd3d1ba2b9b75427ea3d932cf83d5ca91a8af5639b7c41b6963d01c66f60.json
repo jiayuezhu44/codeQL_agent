@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cee1bd3d1ba2b9b75427ea3d932cf83d5ca91a8af5639b7c41b6963d01c66f60",
+  "raw_text": "/** @name Switch selector references first parameter\n * @description Reports a switch whose selector reads the first parameter of its enclosing callable.\n * @kind problem\n * @id java_metaop_254\n */\nimport java\n\nfrom SwitchStmt s, Callable c, Parameter p, VarAccess v\nwhere\n  c = s.getEnclosingCallable() and\n  p = c.getParameter(0) and\n  s.getExpr().getAChildExpr*() = v and\n  v.getVariable() = p and\n  v.isVarRead()\nselect s, \"Switch selector references the first parameter.\"\n",
+  "text": "# 获取条件：switch 语句\n\n获取条件：switch 语句\nGet the condition of switch statement\nTARGET=switch 选择表达式引用的参数; 断言返回值/关系=x\n\n/** @name Switch selector references first parameter\n * @description Reports a switch whose selector reads the first parameter of its enclosing callable.\n * @kind problem\n * @id java_metaop_254\n */\nimport java\n\nfrom SwitchStmt s, Callable c, Parameter p, VarAccess v\nwhere\n  c = s.getEnclosingCallable() and\n  p = c.getParameter(0) and\n  s.getExpr().getAChildExpr*() = v and\n  v.getVariable() = p and\n  v.isVarRead()\nselect s, \"Switch selector references the first parameter.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_254",
+    "name": "获取条件：switch 语句",
+    "description": "获取条件：switch 语句\nGet the condition of switch statement\nTARGET=switch 选择表达式引用的参数; 断言返回值/关系=x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_254.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cee1bd3d1ba2b9b75427ea3d932cf83d5ca91a8af5639b7c41b6963d01c66f60",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_254",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e46d9df1ddf825cf249d6c0ec475703716bd777a5af12d2881e4f1281a4aeaf3"
+  },
+  "collection": "codeql_java_metaops"
+}

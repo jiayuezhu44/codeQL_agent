@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5593c37195aec3bb604df2f77a2fe28f71b2d30dba4531e89be256db5d361c77",
+  "raw_text": "/**\n * @name Local variable initialized with String constructor\n * @description Finds local variables directly initialized with new java.lang.String(...).\n * @kind problem\n * @id java_metaop_275\n */\nimport java\n\nfrom LocalVariableDecl decl, NewClassExpr creation\nwhere decl.getInitializer() = creation and\n  creation.getConstructedType().hasQualifiedName(\"java.lang\", \"String\")\nselect creation, \"Local variable is initialized with a new java.lang.String instance.\"\n",
+  "text": "# 判断类型：object为x 类 type\n\n判断类型：object为x 类 type\nCheck whether the type of object is x class type\nTARGET=局部变量 x 初始化中的 new 表达式；构造类型为 java.lang.String\n\n/**\n * @name Local variable initialized with String constructor\n * @description Finds local variables directly initialized with new java.lang.String(...).\n * @kind problem\n * @id java_metaop_275\n */\nimport java\n\nfrom LocalVariableDecl decl, NewClassExpr creation\nwhere decl.getInitializer() = creation and\n  creation.getConstructedType().hasQualifiedName(\"java.lang\", \"String\")\nselect creation, \"Local variable is initialized with a new java.lang.String instance.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_275",
+    "name": "判断类型：object为x 类 type",
+    "description": "判断类型：object为x 类 type\nCheck whether the type of object is x class type\nTARGET=局部变量 x 初始化中的 new 表达式；构造类型为 java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_275.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5593c37195aec3bb604df2f77a2fe28f71b2d30dba4531e89be256db5d361c77",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_275",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "408c456e6aff24490f6830dd83d6c48f70f1e122bcdee8e8b6463244cebca23e"
+  },
+  "collection": "codeql_java_metaops"
+}

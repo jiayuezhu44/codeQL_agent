@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca320cfd753c4c519a8468038bd47f68dac4688ab85c4171a45b95339c809287",
+  "raw_text": "/**\n * @name Get one-step local must-flow\n * @description Reports a local declaration whose value is directly given by another local value in the same callable.\n * @kind problem\n * @id java/metaop/481\n * @severity warning\n */\n\nimport java\n\nfrom LocalVariableDeclExpr destination, VarAccess source\nwhere\n  source = destination.getInit() and\n  source.getEnclosingCallable() = destination.getEnclosingCallable()\nselect destination, \"Local value flows directly into this declaration.\"\n",
+  "text": "# 获取局部 must-flow 一步关系\n\n获取局部 must-flow 一步关系\nGet one-step local must-flow\nTARGET=must-flow step x -> y\n\n/**\n * @name Get one-step local must-flow\n * @description Reports a local declaration whose value is directly given by another local value in the same callable.\n * @kind problem\n * @id java/metaop/481\n * @severity warning\n */\n\nimport java\n\nfrom LocalVariableDeclExpr destination, VarAccess source\nwhere\n  source = destination.getInit() and\n  source.getEnclosingCallable() = destination.getEnclosingCallable()\nselect destination, \"Local value flows directly into this declaration.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_481",
+    "name": "获取局部 must-flow 一步关系",
+    "description": "获取局部 must-flow 一步关系\nGet one-step local must-flow\nTARGET=must-flow step x -> y",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_481.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca320cfd753c4c519a8468038bd47f68dac4688ab85c4171a45b95339c809287",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_481",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "957229550da8a6a19974c069a64b0b95e87f2550e4fb609ac4003fe7ef44b0dd"
+  },
+  "collection": "codeql_java_metaops"
+}

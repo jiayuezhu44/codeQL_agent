@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a53adf0358fe72f020dd20d9fe444820519b5e56d69a799ab11aeac91117bacc",
+  "raw_text": "/**\n * @name Catch parameter named e\n * @description Select the declaration of a catch parameter named e.\n * @kind problem\n * @id java_metaop_266\n */\nimport java\n\nfrom CatchClause c, LocalVariableDeclExpr v\nwhere c.getVariable() = v and v.getName() = \"e\"\nselect v, \"Catch parameter name is e.\"\n",
+  "text": "# 获取catch parameter\n\n获取catch parameter\nGet the name of catch parameter\nTARGET=catch 参数名称; 断言返回值/关系=e\n\n/**\n * @name Catch parameter named e\n * @description Select the declaration of a catch parameter named e.\n * @kind problem\n * @id java_metaop_266\n */\nimport java\n\nfrom CatchClause c, LocalVariableDeclExpr v\nwhere c.getVariable() = v and v.getName() = \"e\"\nselect v, \"Catch parameter name is e.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_266",
+    "name": "获取catch parameter",
+    "description": "获取catch parameter\nGet the name of catch parameter\nTARGET=catch 参数名称; 断言返回值/关系=e",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_266.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a53adf0358fe72f020dd20d9fe444820519b5e56d69a799ab11aeac91117bacc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_266",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8cac29ed6de4f2733a3077cad2e3df7492f418aed04783a0c5acd973e6a7accc"
+  },
+  "collection": "codeql_java_metaops"
+}

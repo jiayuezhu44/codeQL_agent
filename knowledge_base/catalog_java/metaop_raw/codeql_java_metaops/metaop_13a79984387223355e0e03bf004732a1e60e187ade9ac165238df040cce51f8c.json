@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_13a79984387223355e0e03bf004732a1e60e187ade9ac165238df040cce51f8c",
+  "raw_text": "/**\n * @name Formal parameter has type int\n * @description Identifies formal parameters declared with primitive type int.\n * @kind problem\n * @id java_metaop_055\n */\nimport java\n\nfrom Parameter p, PrimitiveType t\nwhere p.getType() = t and t.hasName(\"int\")\nselect p, \"Formal parameter has primitive type int.\"\n",
+  "text": "# 判断形式参数为int 类型\n\n判断形式参数为int 类型\nCheck whether the formal parameter is int type\nTARGET=parameter p\n\n/**\n * @name Formal parameter has type int\n * @description Identifies formal parameters declared with primitive type int.\n * @kind problem\n * @id java_metaop_055\n */\nimport java\n\nfrom Parameter p, PrimitiveType t\nwhere p.getType() = t and t.hasName(\"int\")\nselect p, \"Formal parameter has primitive type int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_055",
+    "name": "判断形式参数为int 类型",
+    "description": "判断形式参数为int 类型\nCheck whether the formal parameter is int type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_055.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_13a79984387223355e0e03bf004732a1e60e187ade9ac165238df040cce51f8c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_055",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9ba033e5983ad585127987008e78d041ececaf8d76f508d4cbb9f4a2462fc847"
+  },
+  "collection": "codeql_java_metaops"
+}

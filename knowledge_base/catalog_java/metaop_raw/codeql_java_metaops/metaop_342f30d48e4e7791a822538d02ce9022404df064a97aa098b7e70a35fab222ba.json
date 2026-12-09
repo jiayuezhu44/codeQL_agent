@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_342f30d48e4e7791a822538d02ce9022404df064a97aa098b7e70a35fab222ba",
+  "raw_text": "/**\n * @name Int array declaration\n * @description Finds declarations of arrays whose component type is int.\n * @kind problem\n * @id java/java_metaop_331\n * @problem.severity warning\n */\nimport java\n\nfrom ArrayTypeAccess arrayType\nwhere arrayType.getComponentName().toString() = \"int\"\nselect arrayType, \"Array component type is int.\"\n",
+  "text": "# 判断数组为int 类型\n\n判断数组为int 类型\nCheck whether the array is int type\nTARGET=array target\n\n/**\n * @name Int array declaration\n * @description Finds declarations of arrays whose component type is int.\n * @kind problem\n * @id java/java_metaop_331\n * @problem.severity warning\n */\nimport java\n\nfrom ArrayTypeAccess arrayType\nwhere arrayType.getComponentName().toString() = \"int\"\nselect arrayType, \"Array component type is int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_331",
+    "name": "判断数组为int 类型",
+    "description": "判断数组为int 类型\nCheck whether the array is int type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_331.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_342f30d48e4e7791a822538d02ce9022404df064a97aa098b7e70a35fab222ba",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_331",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6d0f10d19f3f89a5e926a8dc5861b063a2a213db4d6a0b8ba95cd6a355a7470d"
+  },
+  "collection": "codeql_java_metaops"
+}

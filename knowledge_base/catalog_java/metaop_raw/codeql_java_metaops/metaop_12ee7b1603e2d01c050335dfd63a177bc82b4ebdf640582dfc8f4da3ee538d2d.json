@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_12ee7b1603e2d01c050335dfd63a177bc82b4ebdf640582dfc8f4da3ee538d2d",
+  "raw_text": "/**\n * @name Local constant propagation to return\n * @description Use SSA to reason about local constant propagation\n * @kind problem\n * @problem.severity recommendation\n * @id java_metaop_462\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom ReturnStmt ret, LocalVariableDecl decl, IntegerLiteral one, VarAccess read,\n     SsaSourceVariable source, SsaDefinition definition\nwhere\n  one.getValue() = \"1\" and\n  decl.getInitializer() = one and\n  source.getAnAccess() = read and\n  source.getAnSsaVariable() = definition and\n  definition.getARead() = read and\n  ret.getExpr().getAChildExpr*() = read\nselect ret.getExpr(), \"The returned value depends on a local initialized to constant 1.\"\n",
+  "text": "# 用 SSA 判断局部变量常量传播\n\n用 SSA 判断局部变量常量传播\nUse SSA to reason about local constant propagation\nTARGET=SSA proves x constant 1 at return\n\n/**\n * @name Local constant propagation to return\n * @description Use SSA to reason about local constant propagation\n * @kind problem\n * @problem.severity recommendation\n * @id java_metaop_462\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom ReturnStmt ret, LocalVariableDecl decl, IntegerLiteral one, VarAccess read,\n     SsaSourceVariable source, SsaDefinition definition\nwhere\n  one.getValue() = \"1\" and\n  decl.getInitializer() = one and\n  source.getAnAccess() = read and\n  source.getAnSsaVariable() = definition and\n  definition.getARead() = read and\n  ret.getExpr().getAChildExpr*() = read\nselect ret.getExpr(), \"The returned value depends on a local initialized to constant 1.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_462",
+    "name": "用 SSA 判断局部变量常量传播",
+    "description": "用 SSA 判断局部变量常量传播\nUse SSA to reason about local constant propagation\nTARGET=SSA proves x constant 1 at return",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_462.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_12ee7b1603e2d01c050335dfd63a177bc82b4ebdf640582dfc8f4da3ee538d2d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_462",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "029838fa0e7d9821d492339a7c4e3349ff372031f7381fbccf21c28fa1adf32d"
+  },
+  "collection": "codeql_java_metaops"
+}

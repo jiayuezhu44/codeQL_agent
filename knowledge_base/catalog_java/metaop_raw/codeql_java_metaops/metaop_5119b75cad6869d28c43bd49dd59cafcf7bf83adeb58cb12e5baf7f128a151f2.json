@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5119b75cad6869d28c43bd49dd59cafcf7bf83adeb58cb12e5baf7f128a151f2",
+  "raw_text": "/**\n * @id java/metaop-025\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Interface i, Javadoc j\nwhere j.getCommentedElement() = i\nselect i, \"Interface has Javadoc documentation\"\n",
+  "text": "# 获取接口\n\n获取接口\nGet the javadoc comment of interface\nTARGET=interface Target\n\n/**\n * @id java/metaop-025\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Interface i, Javadoc j\nwhere j.getCommentedElement() = i\nselect i, \"Interface has Javadoc documentation\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_025",
+    "name": "获取接口",
+    "description": "获取接口\nGet the javadoc comment of interface\nTARGET=interface Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_025.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5119b75cad6869d28c43bd49dd59cafcf7bf83adeb58cb12e5baf7f128a151f2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_025",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "018ae687a4ecefc5b5b90148b2fbd7a2b89a45306af8cfcae4e903b419352fe8"
+  },
+  "collection": "codeql_java_metaops"
+}

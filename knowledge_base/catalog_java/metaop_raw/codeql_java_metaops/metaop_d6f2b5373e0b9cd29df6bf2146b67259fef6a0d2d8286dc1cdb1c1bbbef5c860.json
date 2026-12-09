@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d6f2b5373e0b9cd29df6bf2146b67259fef6a0d2d8286dc1cdb1c1bbbef5c860",
+  "raw_text": "/**\n * @name Boolean local variable declaration\n * @description Identifies local variable declarations with primitive boolean type.\n * @kind problem\n * @id java_metaop_150\n */\n\nimport java\n\nfrom LocalVariableDecl decl\nwhere\n  decl.getType() instanceof PrimitiveType and\n  decl.getType().(PrimitiveType).getName() = \"boolean\"\nselect decl, \"Local variable is of primitive boolean type.\"\n",
+  "text": "# 判断局部变量为boolean 类型\n\n判断局部变量为boolean 类型\nCheck whether the local variable is boolean type\nTARGET=local target\n\n/**\n * @name Boolean local variable declaration\n * @description Identifies local variable declarations with primitive boolean type.\n * @kind problem\n * @id java_metaop_150\n */\n\nimport java\n\nfrom LocalVariableDecl decl\nwhere\n  decl.getType() instanceof PrimitiveType and\n  decl.getType().(PrimitiveType).getName() = \"boolean\"\nselect decl, \"Local variable is of primitive boolean type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_150",
+    "name": "判断局部变量为boolean 类型",
+    "description": "判断局部变量为boolean 类型\nCheck whether the local variable is boolean type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_150.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d6f2b5373e0b9cd29df6bf2146b67259fef6a0d2d8286dc1cdb1c1bbbef5c860",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_150",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "59af51c4358c1856f4848190d5899b2222fd9b4f9906cce324dbe77bfa82c534"
+  },
+  "collection": "codeql_java_metaops"
+}

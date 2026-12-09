@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bc6b14bee54b4bac71a4919699b5d6e566ae9d41af6e5621821bea9bc7c2f540",
+  "raw_text": "/**\n * @name Method returns primitive double\n * @description Finds methods whose declared return type is primitive double.\n * @kind problem\n * @id java_metaop_079\n */\n\nimport java\n\nfrom Method m\nwhere m.getReturnType().(PrimitiveType).hasName(\"double\")\nselect m, \"Method has a double return type.\"\n\n",
+  "text": "# 判断返回类型的方法为double 类型\n\n判断返回类型的方法为double 类型\nCheck whether the return type of method is double type\nTARGET=method target\n\n/**\n * @name Method returns primitive double\n * @description Finds methods whose declared return type is primitive double.\n * @kind problem\n * @id java_metaop_079\n */\n\nimport java\n\nfrom Method m\nwhere m.getReturnType().(PrimitiveType).hasName(\"double\")\nselect m, \"Method has a double return type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_079",
+    "name": "判断返回类型的方法为double 类型",
+    "description": "判断返回类型的方法为double 类型\nCheck whether the return type of method is double type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_079.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bc6b14bee54b4bac71a4919699b5d6e566ae9d41af6e5621821bea9bc7c2f540",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_079",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c81de1ba968b49907df7444440c2586293840d0a9223b86a8d2bca6afc749c67"
+  },
+  "collection": "codeql_java_metaops"
+}

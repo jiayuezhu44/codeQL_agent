@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7c1d03127ffcd082da0a675d45c2df550a9cecdc7cbf757fc54b84fca66b431a",
+  "raw_text": "/**\n * @name SSA merge use\n * @description Finds a variable use supplied by an SSA merge definition.\n * @kind problem\n * @id java/ssa-merge-use\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead read, SsaPhiNode phi\nwhere\n  phi.getAUse() = read\nselect read, \"This use is supplied by an SSA merge definition.\"\n",
+  "text": "# 获取 phi/合流语义对应的 SSA 定义\n\n获取 phi/合流语义对应的 SSA 定义\nGet SSA merge definition\nTARGET=merge use of x after if requires phi/merge semantics\n\n/**\n * @name SSA merge use\n * @description Finds a variable use supplied by an SSA merge definition.\n * @kind problem\n * @id java/ssa-merge-use\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead read, SsaPhiNode phi\nwhere\n  phi.getAUse() = read\nselect read, \"This use is supplied by an SSA merge definition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_452",
+    "name": "获取 phi/合流语义对应的 SSA 定义",
+    "description": "获取 phi/合流语义对应的 SSA 定义\nGet SSA merge definition\nTARGET=merge use of x after if requires phi/merge semantics",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_452.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7c1d03127ffcd082da0a675d45c2df550a9cecdc7cbf757fc54b84fca66b431a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_452",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d97b2ccb9abe7ae9e29a91cae60cbbb1c8583b7b427676cd13e18d8933c84bf7"
+  },
+  "collection": "codeql_java_metaops"
+}

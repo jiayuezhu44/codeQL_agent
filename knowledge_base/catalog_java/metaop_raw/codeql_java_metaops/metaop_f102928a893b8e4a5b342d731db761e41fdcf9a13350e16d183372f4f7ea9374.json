@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f102928a893b8e4a5b342d731db761e41fdcf9a13350e16d183372f4f7ea9374",
+  "raw_text": "/**\n * @name Public Target class\n * @description Checks whether the class Target is public.\n * @kind problem\n * @id java_metaop_007\n */\nimport java\n\nfrom TopLevelClass c\nwhere c.getName() = \"Target\" and c.isPublic()\nselect c, \"Class Target is public.\"\n",
+  "text": "# 判断类是否为 public\n\n判断类是否为 public\nCheck whether the class is public\nTARGET=Target\n\n/**\n * @name Public Target class\n * @description Checks whether the class Target is public.\n * @kind problem\n * @id java_metaop_007\n */\nimport java\n\nfrom TopLevelClass c\nwhere c.getName() = \"Target\" and c.isPublic()\nselect c, \"Class Target is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_007",
+    "name": "判断类是否为 public",
+    "description": "判断类是否为 public\nCheck whether the class is public\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_007.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f102928a893b8e4a5b342d731db761e41fdcf9a13350e16d183372f4f7ea9374",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_007",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e8b5a3d3720d0425030e0ced6aa049a5b85426698b698bcd2ba3b6761f00261d"
+  },
+  "collection": "codeql_java_metaops"
+}

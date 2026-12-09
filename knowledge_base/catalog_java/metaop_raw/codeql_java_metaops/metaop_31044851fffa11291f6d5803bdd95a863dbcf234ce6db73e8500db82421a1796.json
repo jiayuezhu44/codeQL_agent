@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_31044851fffa11291f6d5803bdd95a863dbcf234ce6db73e8500db82421a1796",
+  "raw_text": "/**\n * @id java/metaop-047\n * @kind problem\n * @problem.severity recommendation\n * @precision high\n */\nimport java\n\nfrom Method m\nwhere m.getNumberOfParameters() = 2\nselect m, \"Method has exactly two formal parameters.\"\n",
+  "text": "# 获取数量：形式参数s的方法\n\n获取数量：形式参数s的方法\nGet the number of formal parameters of method\nTARGET=C.m 形式参数个数; 断言返回值/关系=2\n\n/**\n * @id java/metaop-047\n * @kind problem\n * @problem.severity recommendation\n * @precision high\n */\nimport java\n\nfrom Method m\nwhere m.getNumberOfParameters() = 2\nselect m, \"Method has exactly two formal parameters.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_047",
+    "name": "获取数量：形式参数s的方法",
+    "description": "获取数量：形式参数s的方法\nGet the number of formal parameters of method\nTARGET=C.m 形式参数个数; 断言返回值/关系=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_047.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_31044851fffa11291f6d5803bdd95a863dbcf234ce6db73e8500db82421a1796",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_047",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a804ad037d7a413065eebd7d2b9de6afc9d4effd10df75648306b2259746a909"
+  },
+  "collection": "codeql_java_metaops"
+}

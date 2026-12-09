@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_320ea1fde816f28acf8408e877a868ca37ed1871b8cbf3d8e379c847c31e90e8",
+  "raw_text": "/**\n * @name Lambda expression with one parameter\n * @description Reports lambda expressions that have exactly one formal parameter.\n * @kind problem\n * @id java_metaop_289\n */\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.asMethod().getNumberOfParameters() = 1\nselect lambda, \"Lambda expression has exactly one formal parameter.\"\n",
+  "text": "# 获取数量：形式参数s的lambda 表达式\n\n获取数量：形式参数s的lambda 表达式\nGet the number of formal parameters of lambda expression\nTARGET=唯一 lambda 的参数个数; 断言返回值/关系=1\n\n/**\n * @name Lambda expression with one parameter\n * @description Reports lambda expressions that have exactly one formal parameter.\n * @kind problem\n * @id java_metaop_289\n */\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.asMethod().getNumberOfParameters() = 1\nselect lambda, \"Lambda expression has exactly one formal parameter.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_289",
+    "name": "获取数量：形式参数s的lambda 表达式",
+    "description": "获取数量：形式参数s的lambda 表达式\nGet the number of formal parameters of lambda expression\nTARGET=唯一 lambda 的参数个数; 断言返回值/关系=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_289.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_320ea1fde816f28acf8408e877a868ca37ed1871b8cbf3d8e379c847c31e90e8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_289",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a49620ae6015a60b2be3f8953f07f93f0e476bc705f98d1bddf94f3111f88b83"
+  },
+  "collection": "codeql_java_metaops"
+}

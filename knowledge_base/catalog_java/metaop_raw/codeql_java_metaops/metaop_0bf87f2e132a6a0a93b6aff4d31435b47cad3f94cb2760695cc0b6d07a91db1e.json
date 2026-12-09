@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0bf87f2e132a6a0a93b6aff4d31435b47cad3f94cb2760695cc0b6d07a91db1e",
+  "raw_text": "/**\n * @name Catch parameter declared as IllegalArgumentException\n * @description Finds catch parameters whose declared type is exactly java.lang.IllegalArgumentException.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-267\n */\n\nimport java\n\nfrom CatchClause c, LocalVariableDeclExpr e, RefType t\nwhere\n  e = c.getVariable() and\n  t = e.getType() and\n  t.hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect e, \"Catch parameter is declared as java.lang.IllegalArgumentException.\"\n\n",
+  "text": "# 获取一个异常 类型： catch parameter\n\n获取一个异常 类型： catch parameter\nGet an exception type of  catch parameter\nTARGET=catch 参数 e 的声明类型精确为 java.lang.IllegalArgumentException\n\n/**\n * @name Catch parameter declared as IllegalArgumentException\n * @description Finds catch parameters whose declared type is exactly java.lang.IllegalArgumentException.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-267\n */\n\nimport java\n\nfrom CatchClause c, LocalVariableDeclExpr e, RefType t\nwhere\n  e = c.getVariable() and\n  t = e.getType() and\n  t.hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect e, \"Catch parameter is declared as java.lang.IllegalArgumentException.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_267",
+    "name": "获取一个异常 类型： catch parameter",
+    "description": "获取一个异常 类型： catch parameter\nGet an exception type of  catch parameter\nTARGET=catch 参数 e 的声明类型精确为 java.lang.IllegalArgumentException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_267.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0bf87f2e132a6a0a93b6aff4d31435b47cad3f94cb2760695cc0b6d07a91db1e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_267",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fae4074f2a6382487ad39834e0a7fc1bfa81f1589798011940086e70b68b3b35"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ebb9c28e9bd8d29fdf39d00503074df3f7c52868b6fdbf955533dbe25eef8e7c",
+  "raw_text": "/**\n * @name Boxed primitive argument\n * @description Checks whether a call argument has a boxed primitive type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-235\n */\n\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof BoxedType\nselect arg, \"Argument has a boxed primitive type.\"\n",
+  "text": "# 判断argument为装箱类型\n\n判断argument为装箱类型\nCheck whether the argument is boxed type\nTARGET=argument\n\n/**\n * @name Boxed primitive argument\n * @description Checks whether a call argument has a boxed primitive type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-235\n */\n\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof BoxedType\nselect arg, \"Argument has a boxed primitive type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_235",
+    "name": "判断argument为装箱类型",
+    "description": "判断argument为装箱类型\nCheck whether the argument is boxed type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_235.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ebb9c28e9bd8d29fdf39d00503074df3f7c52868b6fdbf955533dbe25eef8e7c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_235",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e68dad6c9e616eb6800b1359984f8aff1e0b71864878e7f3a7d6b09d59ee5161"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_17c0f49ed47e9a36f68ea6452e9add01a9536e929314f130719e369f1639168a",
+  "raw_text": "/**\n * @name Long field declaration\n * @description Identifies fields declared with the primitive long type.\n * @kind problem\n * @id java/long-field-declaration\n * @problem.severity warning\n */\n\nimport java\n\nfrom FieldDeclaration field\nwhere\n  field.getTypeAccess().getType() instanceof PrimitiveType and\n  field.getTypeAccess().getType().(PrimitiveType).hasName(\"long\")\nselect field, \"Field is declared with type long.\"\n",
+  "text": "# 判断字段为long 类型\n\n判断字段为long 类型\nCheck whether the field is long type\nTARGET=field target\n\n/**\n * @name Long field declaration\n * @description Identifies fields declared with the primitive long type.\n * @kind problem\n * @id java/long-field-declaration\n * @problem.severity warning\n */\n\nimport java\n\nfrom FieldDeclaration field\nwhere\n  field.getTypeAccess().getType() instanceof PrimitiveType and\n  field.getTypeAccess().getType().(PrimitiveType).hasName(\"long\")\nselect field, \"Field is declared with type long.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_131",
+    "name": "判断字段为long 类型",
+    "description": "判断字段为long 类型\nCheck whether the field is long type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_131.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_17c0f49ed47e9a36f68ea6452e9add01a9536e929314f130719e369f1639168a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_131",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fa099cba95e67f95e8b1b5535bd1b1bdb748cd2c69870841a666b6875a03a084"
+  },
+  "collection": "codeql_java_metaops"
+}

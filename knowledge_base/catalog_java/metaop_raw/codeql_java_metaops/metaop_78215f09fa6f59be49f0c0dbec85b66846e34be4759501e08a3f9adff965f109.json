@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_78215f09fa6f59be49f0c0dbec85b66846e34be4759501e08a3f9adff965f109",
+  "raw_text": "/**\n * @name Recursive method call\n * @description Identifies a call that targets the method containing it.\n * @kind problem\n * @problem.severity warning\n * @id java/recursive-method-call\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod() = call.getEnclosingCallable()\nselect call, \"This call is recursive.\"\n\n",
+  "text": "# 判断调用是否递归\n\n判断调用是否递归\nCheck whether a call is recursive\nTARGET=call in f recursively targets f\n\n/**\n * @name Recursive method call\n * @description Identifies a call that targets the method containing it.\n * @kind problem\n * @problem.severity warning\n * @id java/recursive-method-call\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod() = call.getEnclosingCallable()\nselect call, \"This call is recursive.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_380",
+    "name": "判断调用是否递归",
+    "description": "判断调用是否递归\nCheck whether a call is recursive\nTARGET=call in f recursively targets f",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_380.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_78215f09fa6f59be49f0c0dbec85b66846e34be4759501e08a3f9adff965f109",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_380",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "18226d804ea3af5e119a947efcbf7a68dde484519b72e2bfc4096d69ab176b0b"
+  },
+  "collection": "codeql_java_metaops"
+}

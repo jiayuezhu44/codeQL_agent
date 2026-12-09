@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b0d9401a34f45972fd91005974ee45641b45df654132f0e1e467448900d72d0f",
+  "raw_text": "/**\n * @name Get finally block\n * @description Identifies the finally block associated with a try statement.\n * @kind problem\n * @id java_metaop_548\n */\n\nimport java\n\nfrom TryStmt t, BlockStmt finallyBlock\nwhere finallyBlock = t.getFinally()\nselect finallyBlock, \"Finally block\"\n",
+  "text": "# 获取 finally 分支\n\n获取 finally 分支\nGet finally block\nTARGET=finally branch of try\n\n/**\n * @name Get finally block\n * @description Identifies the finally block associated with a try statement.\n * @kind problem\n * @id java_metaop_548\n */\n\nimport java\n\nfrom TryStmt t, BlockStmt finallyBlock\nwhere finallyBlock = t.getFinally()\nselect finallyBlock, \"Finally block\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_548",
+    "name": "获取 finally 分支",
+    "description": "获取 finally 分支\nGet finally block\nTARGET=finally branch of try",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_548.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b0d9401a34f45972fd91005974ee45641b45df654132f0e1e467448900d72d0f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_548",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7271cabc88304bc89406978cac56f161c01a5e96906373029a41c08cb13b7cb7"
+  },
+  "collection": "codeql_java_metaops"
+}

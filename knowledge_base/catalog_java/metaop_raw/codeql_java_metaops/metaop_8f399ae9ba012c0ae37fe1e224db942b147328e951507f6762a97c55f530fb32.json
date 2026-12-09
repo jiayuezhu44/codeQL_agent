@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8f399ae9ba012c0ae37fe1e224db942b147328e951507f6762a97c55f530fb32",
+  "raw_text": "/**\n * @name Get parameter represented by a data-flow node\n * @description Gets the parameter represented by a data-flow node.\n * @kind problem\n * @id java_metaop_466\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::Node node, Parameter p\nwhere node.asParameter() = p\nselect p, \"This data-flow node represents this parameter.\"\n",
+  "text": "# 获取数据流节点对应参数\n\n获取数据流节点对应参数\nGet parameter represented by a data-flow node\nTARGET=data-flow node corresponding to parameter p\n\n/**\n * @name Get parameter represented by a data-flow node\n * @description Gets the parameter represented by a data-flow node.\n * @kind problem\n * @id java_metaop_466\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::Node node, Parameter p\nwhere node.asParameter() = p\nselect p, \"This data-flow node represents this parameter.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_466",
+    "name": "获取数据流节点对应参数",
+    "description": "获取数据流节点对应参数\nGet parameter represented by a data-flow node\nTARGET=data-flow node corresponding to parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_466.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8f399ae9ba012c0ae37fe1e224db942b147328e951507f6762a97c55f530fb32",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_466",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fafb7f61a533466c46b7459165a479b4be77c71730c39c82f1d49e1cbe290312"
+  },
+  "collection": "codeql_java_metaops"
+}

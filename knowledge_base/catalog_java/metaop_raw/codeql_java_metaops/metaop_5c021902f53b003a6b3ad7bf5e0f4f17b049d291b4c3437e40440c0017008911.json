@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5c021902f53b003a6b3ad7bf5e0f4f17b049d291b4c3437e40440c0017008911",
+  "raw_text": "/**\n * @name Method calls on record receivers\n * @description Checks whether a method call receiver has record type.\n * @kind problem\n * @id java_metaop_247\n */\nimport java\n\nfrom MethodCall call\nwhere call.getReceiverType() instanceof Record\nselect call, \"Method call receiver has record type.\"\n",
+  "text": "# 判断方法 caller为record 类型\n\n判断方法 caller为record 类型\nCheck whether the method caller is record type\nTARGET=call receiver\n\n/**\n * @name Method calls on record receivers\n * @description Checks whether a method call receiver has record type.\n * @kind problem\n * @id java_metaop_247\n */\nimport java\n\nfrom MethodCall call\nwhere call.getReceiverType() instanceof Record\nselect call, \"Method call receiver has record type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_247",
+    "name": "判断方法 caller为record 类型",
+    "description": "判断方法 caller为record 类型\nCheck whether the method caller is record type\nTARGET=call receiver",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_247.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5c021902f53b003a6b3ad7bf5e0f4f17b049d291b4c3437e40440c0017008911",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_247",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2172137c4ba698d8979de5e8fde92fcc20d657be8bf2d50e5ca40cd7430cdcaf"
+  },
+  "collection": "codeql_java_metaops"
+}

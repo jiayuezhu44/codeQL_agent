@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1d19b568e58f361d45d38e32f36693607f1f5f0a68c8894bfed200789657f53a",
+  "raw_text": "/**\n * @name Define taint sink\n * @description Reports the first argument to C.sink called from method m.\n * @kind problem\n * @id java_metaop_516\n */\nimport java\n\nfrom Method m, MethodCall call, Expr arg\nwhere\n  m.getName() = \"m\" and\n  call.getEnclosingCallable() = m and\n  call.getMethod().getName() = \"sink\" and\n  call.getMethod().getDeclaringType().getName() = \"C\" and\n  arg = call.getArgument(0)\nselect arg, \"This expression is passed to C.sink.\"\n",
+  "text": "# 定义污点 sink\n\n定义污点 sink\nDefine taint sink\n配置契约：isSink(node) 仅匹配 C.sink 第 0 个实参；TARGET=m 中调用的第 0 个实参\n\n/**\n * @name Define taint sink\n * @description Reports the first argument to C.sink called from method m.\n * @kind problem\n * @id java_metaop_516\n */\nimport java\n\nfrom Method m, MethodCall call, Expr arg\nwhere\n  m.getName() = \"m\" and\n  call.getEnclosingCallable() = m and\n  call.getMethod().getName() = \"sink\" and\n  call.getMethod().getDeclaringType().getName() = \"C\" and\n  arg = call.getArgument(0)\nselect arg, \"This expression is passed to C.sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_516",
+    "name": "定义污点 sink",
+    "description": "定义污点 sink\nDefine taint sink\n配置契约：isSink(node) 仅匹配 C.sink 第 0 个实参；TARGET=m 中调用的第 0 个实参",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_516.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1d19b568e58f361d45d38e32f36693607f1f5f0a68c8894bfed200789657f53a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_516",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "99b4390e23183d163eb6c11b88b4ceee15c5ebd52768196b221faefd2fa9ab94"
+  },
+  "collection": "codeql_java_metaops"
+}

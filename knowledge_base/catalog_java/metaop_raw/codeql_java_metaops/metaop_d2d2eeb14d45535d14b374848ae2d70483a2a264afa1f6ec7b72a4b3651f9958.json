@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d2d2eeb14d45535d14b374848ae2d70483a2a264afa1f6ec7b72a4b3651f9958",
+  "raw_text": "/**\n * @name Callable declares IOException\n * @description Finds callable declarations whose throws clause includes java.io.IOException.\n * @kind problem\n * @problem.severity warning\n * @id java/declares-ioexception\n */\nimport java\n\nfrom Callable c, RefType t\nwhere\n  t = c.getAThrownExceptionType() and\n  t.hasQualifiedName(\"java.io\", \"IOException\")\nselect c, \"This callable declares IOException in its throws clause.\"\n",
+  "text": "# 判断方法 signature throws x Exception\n\n判断方法 signature throws x Exception\nCheck whether the method signature throws x Exception\nTARGET=callable throws IOException\n\n/**\n * @name Callable declares IOException\n * @description Finds callable declarations whose throws clause includes java.io.IOException.\n * @kind problem\n * @problem.severity warning\n * @id java/declares-ioexception\n */\nimport java\n\nfrom Callable c, RefType t\nwhere\n  t = c.getAThrownExceptionType() and\n  t.hasQualifiedName(\"java.io\", \"IOException\")\nselect c, \"This callable declares IOException in its throws clause.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_086",
+    "name": "判断方法 signature throws x Exception",
+    "description": "判断方法 signature throws x Exception\nCheck whether the method signature throws x Exception\nTARGET=callable throws IOException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_086.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d2d2eeb14d45535d14b374848ae2d70483a2a264afa1f6ec7b72a4b3651f9958",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_086",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ef291ffff3ea2c99a0218cecc190a73413a915b0589f4d74469b644479c42e8a"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5ed6c25b5f559db7216fed2a3d26dea6dbc5d256ca82a1366d24367eadbd700d",
+  "raw_text": "/**\n * @name Thrown exception assignable to catch type\n * @description A thrown exception type is assignable to a catch type.\n * @kind problem\n * @problem.severity warning\n * @id java/throw-catch-type-compatibility\n */\nimport java\n\nfrom ThrowStmt ts, CatchClause cc, Expr thrown, RefType thrownType, RefType caughtType\nwhere\n  ts.getExpr() = thrown and\n  thrownType = thrown.getType() and\n  cc.getACaughtType() = caughtType and\n  ts.getEnclosingStmt*() = cc.getEnclosingStmt() and\n  thrownType.getASupertype*() = caughtType\nselect cc, \"Thrown exception type \" + thrownType.getName() + \" is assignable to catch type \" + caughtType.getName() + \".\"\n",
+  "text": "# 判断异常类型是否能被 catch 类型赋值兼容\n\n判断异常类型是否能被 catch 类型赋值兼容\nCheck catch-type compatibility\nTARGET=thrown FileNotFoundException is assignable to catch IOException\n\n/**\n * @name Thrown exception assignable to catch type\n * @description A thrown exception type is assignable to a catch type.\n * @kind problem\n * @problem.severity warning\n * @id java/throw-catch-type-compatibility\n */\nimport java\n\nfrom ThrowStmt ts, CatchClause cc, Expr thrown, RefType thrownType, RefType caughtType\nwhere\n  ts.getExpr() = thrown and\n  thrownType = thrown.getType() and\n  cc.getACaughtType() = caughtType and\n  ts.getEnclosingStmt*() = cc.getEnclosingStmt() and\n  thrownType.getASupertype*() = caughtType\nselect cc, \"Thrown exception type \" + thrownType.getName() + \" is assignable to catch type \" + caughtType.getName() + \".\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_558",
+    "name": "判断异常类型是否能被 catch 类型赋值兼容",
+    "description": "判断异常类型是否能被 catch 类型赋值兼容\nCheck catch-type compatibility\nTARGET=thrown FileNotFoundException is assignable to catch IOException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_558.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5ed6c25b5f559db7216fed2a3d26dea6dbc5d256ca82a1366d24367eadbd700d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_558",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "885e8b8de52a2d8861f8ca0558499e8084667d4336ca07a40bb87dfcedbebac7"
+  },
+  "collection": "codeql_java_metaops"
+}

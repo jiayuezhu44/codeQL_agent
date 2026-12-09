@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4e5c887a2bf17055f00247f8cb50d0c6f9e181eb39ba627782303760d4284bfb",
+  "raw_text": "/**\n * @name Interface method implementation\n * @description Detects methods that implement an interface method.\n * @kind problem\n * @id java_metaop_377\n */\nimport java\n\nfrom Method implementation, Method interfaceMethod\nwhere interfaceMethod.getDeclaringType() instanceof Interface and\n  interfaceMethod.getAPossibleImplementation() = implementation\nselect implementation, \"This method implements an interface method.\"\n",
+  "text": "# 判断目标方法是否为接口方法实现\n\n判断目标方法是否为接口方法实现\nCheck whether target implements an interface method\nTARGET=A.m implements I.m\n\n/**\n * @name Interface method implementation\n * @description Detects methods that implement an interface method.\n * @kind problem\n * @id java_metaop_377\n */\nimport java\n\nfrom Method implementation, Method interfaceMethod\nwhere interfaceMethod.getDeclaringType() instanceof Interface and\n  interfaceMethod.getAPossibleImplementation() = implementation\nselect implementation, \"This method implements an interface method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_377",
+    "name": "判断目标方法是否为接口方法实现",
+    "description": "判断目标方法是否为接口方法实现\nCheck whether target implements an interface method\nTARGET=A.m implements I.m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_377.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4e5c887a2bf17055f00247f8cb50d0c6f9e181eb39ba627782303760d4284bfb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_377",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "70f10e6206937e278d99e5d60a97628a4d90c6e754f0b657e1e451b20df17b16"
+  },
+  "collection": "codeql_java_metaops"
+}

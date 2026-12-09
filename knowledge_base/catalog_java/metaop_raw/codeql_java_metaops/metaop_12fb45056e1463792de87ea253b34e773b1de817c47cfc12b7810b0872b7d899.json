@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_12fb45056e1463792de87ea253b34e773b1de817c47cfc12b7810b0872b7d899",
+  "raw_text": "/**\n * @id java_metaop_440\n * @kind problem\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead read, SsaDefinition definition\nwhere definition.getARead() = read\nselect definition, \"SSA definition reaching this expression.\"\n",
+  "text": "# 获取表达式对应的 SSA 定义\n\n获取表达式对应的 SSA 定义\nGet SSA definition for an expression\nTARGET=SSA definition reaching expression x in y=x\n\n/**\n * @id java_metaop_440\n * @kind problem\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead read, SsaDefinition definition\nwhere definition.getARead() = read\nselect definition, \"SSA definition reaching this expression.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_440",
+    "name": "获取表达式对应的 SSA 定义",
+    "description": "获取表达式对应的 SSA 定义\nGet SSA definition for an expression\nTARGET=SSA definition reaching expression x in y=x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_440.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_12fb45056e1463792de87ea253b34e773b1de817c47cfc12b7810b0872b7d899",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_440",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "27eb9f7dbb3596bb79f29fdc5b5ec7c47b163ad8b91f1eb37a1ed199a5c04d98"
+  },
+  "collection": "codeql_java_metaops"
+}

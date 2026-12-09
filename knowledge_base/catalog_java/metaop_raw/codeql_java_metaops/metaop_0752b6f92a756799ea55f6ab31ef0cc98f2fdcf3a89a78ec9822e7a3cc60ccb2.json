@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0752b6f92a756799ea55f6ab31ef0cc98f2fdcf3a89a78ec9822e7a3cc60ccb2",
+  "raw_text": "/**\n * @name Get method Javadoc\n * @description Retrieves the Javadoc comment attached to a Java method.\n * @kind problem\n * @id java_metaop_039\n */\n\nimport java\n\nfrom Method m, Documentable d\nwhere d = m.getDoc() and exists(d.getJavadoc())\nselect m, \"Method has Javadoc: \" + d.getJavadoc().toString()\n",
+  "text": "# 获取方法\n\n获取方法\nGet the javadoc comment of method\nTARGET=method target\n\n/**\n * @name Get method Javadoc\n * @description Retrieves the Javadoc comment attached to a Java method.\n * @kind problem\n * @id java_metaop_039\n */\n\nimport java\n\nfrom Method m, Documentable d\nwhere d = m.getDoc() and exists(d.getJavadoc())\nselect m, \"Method has Javadoc: \" + d.getJavadoc().toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_039",
+    "name": "获取方法",
+    "description": "获取方法\nGet the javadoc comment of method\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_039.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0752b6f92a756799ea55f6ab31ef0cc98f2fdcf3a89a78ec9822e7a3cc60ccb2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_039",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bfe0d69c842ae6f569352106da5eb82073f2ae458d0c74a3dbb6cbadd183fbec"
+  },
+  "collection": "codeql_java_metaops"
+}

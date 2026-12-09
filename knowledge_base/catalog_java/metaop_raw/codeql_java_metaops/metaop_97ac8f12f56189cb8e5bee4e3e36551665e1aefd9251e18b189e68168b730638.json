@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_97ac8f12f56189cb8e5bee4e3e36551665e1aefd9251e18b189e68168b730638",
+  "raw_text": "/**\n * @name Get interface name\n * @description Reports each interface declaration and its name.\n * @kind problem\n * @id java_metaop_021\n */\nimport java\n\nfrom Interface i\nselect i, i.getName()\n",
+  "text": "# 获取接口\n\n获取接口\nGet the name of interface\nTARGET=interface Target\n\n/**\n * @name Get interface name\n * @description Reports each interface declaration and its name.\n * @kind problem\n * @id java_metaop_021\n */\nimport java\n\nfrom Interface i\nselect i, i.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_021",
+    "name": "获取接口",
+    "description": "获取接口\nGet the name of interface\nTARGET=interface Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_021.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_97ac8f12f56189cb8e5bee4e3e36551665e1aefd9251e18b189e68168b730638",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_021",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7028c1c93bd0c04e7ca47360eef3d0599f0137e9b01fb9c409063f988f6967f1"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c0d62bc892cfcfceaccfba6006a0316f61af91e89827d69cf674e550bb759345",
+  "raw_text": "/**\n * @name Method call on enum receiver\n * @description Identifies method calls whose explicit receiver has enum type.\n * @kind problem\n * @id java_metaop_246\n */\nimport java\n\nfrom MethodCall call\nwhere call.getQualifier() instanceof Expr and call.getReceiverType() instanceof EnumType\nselect call, \"Method call is made on an enum-typed receiver.\"\n",
+  "text": "# 判断方法 caller为enum 类型\n\n判断方法 caller为enum 类型\nCheck whether the method caller is enum type\nTARGET=call receiver\n\n/**\n * @name Method call on enum receiver\n * @description Identifies method calls whose explicit receiver has enum type.\n * @kind problem\n * @id java_metaop_246\n */\nimport java\n\nfrom MethodCall call\nwhere call.getQualifier() instanceof Expr and call.getReceiverType() instanceof EnumType\nselect call, \"Method call is made on an enum-typed receiver.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_246",
+    "name": "判断方法 caller为enum 类型",
+    "description": "判断方法 caller为enum 类型\nCheck whether the method caller is enum type\nTARGET=call receiver",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_246.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c0d62bc892cfcfceaccfba6006a0316f61af91e89827d69cf674e550bb759345",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_246",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e3ad5174857d7f3ecbb51ebc1b2fb9b29c6dd05e8f8dfeeceb78284ff73543d8"
+  },
+  "collection": "codeql_java_metaops"
+}

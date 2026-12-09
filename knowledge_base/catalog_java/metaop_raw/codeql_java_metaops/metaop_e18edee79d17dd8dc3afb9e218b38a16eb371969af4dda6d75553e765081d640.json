@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e18edee79d17dd8dc3afb9e218b38a16eb371969af4dda6d75553e765081d640",
+  "raw_text": "/**\n * @name Methods returning long\n * @description Finds methods whose declared return type is the primitive long type.\n * @kind problem\n * @id java/077/long-return-type\n * @severity recommendation\n */\n\nimport java\n\nfrom Method m\nwhere\n  m.getReturnType() instanceof PrimitiveType and\n  m.getReturnType().(PrimitiveType).getName() = \"long\"\nselect m, \"Method returns primitive long.\"\n",
+  "text": "# 判断返回类型的方法为long 类型\n\n判断返回类型的方法为long 类型\nCheck whether the return type of method is long type\nTARGET=method target\n\n/**\n * @name Methods returning long\n * @description Finds methods whose declared return type is the primitive long type.\n * @kind problem\n * @id java/077/long-return-type\n * @severity recommendation\n */\n\nimport java\n\nfrom Method m\nwhere\n  m.getReturnType() instanceof PrimitiveType and\n  m.getReturnType().(PrimitiveType).getName() = \"long\"\nselect m, \"Method returns primitive long.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_077",
+    "name": "判断返回类型的方法为long 类型",
+    "description": "判断返回类型的方法为long 类型\nCheck whether the return type of method is long type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_077.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e18edee79d17dd8dc3afb9e218b38a16eb371969af4dda6d75553e765081d640",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_077",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4b8e3355ed9e2f217d4547cb94b36db9c0ca2f227da00bf4c916da81f9748f75"
+  },
+  "collection": "codeql_java_metaops"
+}

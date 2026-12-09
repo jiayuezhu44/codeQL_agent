@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4060bb96ce8e8052d84ea7aab55498af3ec0f4e8ab3feb227ac6309413d2a273",
+  "raw_text": "/**\n * @name Methods with array return types\n * @description Finds methods whose declared return type is an array.\n * @kind problem\n * @problem.severity warning\n * @problem.severity warning\n * @id java/metaop/082\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof Array\nselect m, \"Method returns an array type.\"\n",
+  "text": "# 判断返回类型的方法为数组类型\n\n判断返回类型的方法为数组类型\nCheck whether the return type of method is array type\nTARGET=method target\n\n/**\n * @name Methods with array return types\n * @description Finds methods whose declared return type is an array.\n * @kind problem\n * @problem.severity warning\n * @problem.severity warning\n * @id java/metaop/082\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof Array\nselect m, \"Method returns an array type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_082",
+    "name": "判断返回类型的方法为数组类型",
+    "description": "判断返回类型的方法为数组类型\nCheck whether the return type of method is array type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_082.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4060bb96ce8e8052d84ea7aab55498af3ec0f4e8ab3feb227ac6309413d2a273",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_082",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d0a71d0a60a96501f047405bf406263e735d5a1ae0c158153c32dd7f83d32ea1"
+  },
+  "collection": "codeql_java_metaops"
+}

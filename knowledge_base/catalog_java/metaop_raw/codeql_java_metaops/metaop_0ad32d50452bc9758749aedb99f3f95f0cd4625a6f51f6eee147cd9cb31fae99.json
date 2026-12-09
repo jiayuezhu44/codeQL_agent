@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0ad32d50452bc9758749aedb99f3f95f0cd4625a6f51f6eee147cd9cb31fae99",
+  "raw_text": "/**\n * @name Boxed formal parameter\n * @description Finds formal parameters declared with a boxed primitive type.\n * @kind problem\n * @id java/boxed-formal-parameter\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p, BoxedType bt\nwhere p.getType() = bt\nselect p, \"Formal parameter has a boxed primitive type.\"\n",
+  "text": "# 判断形式参数为装箱类型\n\n判断形式参数为装箱类型\nCheck whether the formal parameter is boxed type\nTARGET=parameter p\n\n/**\n * @name Boxed formal parameter\n * @description Finds formal parameters declared with a boxed primitive type.\n * @kind problem\n * @id java/boxed-formal-parameter\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p, BoxedType bt\nwhere p.getType() = bt\nselect p, \"Formal parameter has a boxed primitive type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_059",
+    "name": "判断形式参数为装箱类型",
+    "description": "判断形式参数为装箱类型\nCheck whether the formal parameter is boxed type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_059.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0ad32d50452bc9758749aedb99f3f95f0cd4625a6f51f6eee147cd9cb31fae99",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_059",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "29c4164c87746a50c6f23243f63895a80c70f2d530e85b4e03fc181c92ff4735"
+  },
+  "collection": "codeql_java_metaops"
+}

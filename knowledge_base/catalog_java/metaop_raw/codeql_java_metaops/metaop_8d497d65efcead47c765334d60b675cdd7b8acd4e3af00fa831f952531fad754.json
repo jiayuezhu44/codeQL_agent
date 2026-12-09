@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8d497d65efcead47c765334d60b675cdd7b8acd4e3af00fa831f952531fad754",
+  "raw_text": "/**\n * @name Check required between declarations\n * @description Reports a check declaration that every control-flow path from a to b passes through.\n * @kind problem\n * @id java_metaop_407\n */\nimport java\n\nfrom LocalVariableDeclExpr aExpr, LocalVariableDeclExpr checkExpr, LocalVariableDeclExpr bExpr,\n     LocalVariableDecl aDecl, LocalVariableDecl checkDecl, LocalVariableDecl bDecl,\n     IntegerLiteral aValue, IntegerLiteral checkValue, IntegerLiteral bValue,\n     ControlFlowNode aNode, ControlFlowNode checkNode, ControlFlowNode bNode\nwhere\n  aDecl = aExpr.getVariable() and checkDecl = checkExpr.getVariable() and bDecl = bExpr.getVariable() and\n  aDecl.getName() = \"a\" and checkDecl.getName() = \"check\" and bDecl.getName() = \"b\" and\n  aDecl.getInitializer() = aValue and aValue.getValue() = \"1\" and\n  checkDecl.getInitializer() = checkValue and checkValue.getValue() = \"2\" and\n  bDecl.getInitializer() = bValue and bValue.getValue() = \"3\" and\n  aNode = aExpr.getControlFlowNode() and checkNode = checkExpr.getControlFlowNode() and\n  bNode = bExpr.getControlFlowNode() and\n  aNode.getEnclosingCallable() = checkNode.getEnclosingCallable() and\n  checkNode.getEnclosingCallable() = bNode.getEnclosingCallable() and\n  aNode.dominates(checkNode) and checkNode.dominates(bNode)\nselect checkExpr, \"This declaration is required on every control-flow path from a to b.\"\n",
+  "text": "# 判断一条路径是否必须经过某节点\n\n判断一条路径是否必须经过某节点\nCheck whether every path passes through a node\nTARGET=all paths A=a=1 -> B=b=3 must pass check=2\n\n/**\n * @name Check required between declarations\n * @description Reports a check declaration that every control-flow path from a to b passes through.\n * @kind problem\n * @id java_metaop_407\n */\nimport java\n\nfrom LocalVariableDeclExpr aExpr, LocalVariableDeclExpr checkExpr, LocalVariableDeclExpr bExpr,\n     LocalVariableDecl aDecl, LocalVariableDecl checkDecl, LocalVariableDecl bDecl,\n     IntegerLiteral aValue, IntegerLiteral checkValue, IntegerLiteral bValue,\n     ControlFlowNode aNode, ControlFlowNode checkNode, ControlFlowNode bNode\nwhere\n  aDecl = aExpr.getVariable() and checkDecl = checkExpr.getVariable() and bDecl = bExpr.getVariable() and\n  aDecl.getName() = \"a\" and checkDecl.getName() = \"check\" and bDecl.getName() = \"b\" and\n  aDecl.getInitializer() = aValue and aValue.getValue() = \"1\" and\n  checkDecl.getInitializer() = checkValue and checkValue.getValue() = \"2\" and\n  bDecl.getInitializer() = bValue and bValue.getValue() = \"3\" and\n  aNode = aExpr.getControlFlowNode() and checkNode = checkExpr.getControlFlowNode() and\n  bNode = bExpr.getControlFlowNode() and\n  aNode.getEnclosingCallable() = checkNode.getEnclosingCallable() and\n  checkNode.getEnclosingCallable() = bNode.getEnclosingCallable() and\n  aNode.dominates(checkNode) and checkNode.dominates(bNode)\nselect checkExpr, \"This declaration is required on every control-flow path from a to b.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_407",
+    "name": "判断一条路径是否必须经过某节点",
+    "description": "判断一条路径是否必须经过某节点\nCheck whether every path passes through a node\nTARGET=all paths A=a=1 -> B=b=3 must pass check=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_407.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8d497d65efcead47c765334d60b675cdd7b8acd4e3af00fa831f952531fad754",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_407",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fc21bad86ebbfa514df1a7f324128231a828a318a820da52c01ae5c0b063ac7c"
+  },
+  "collection": "codeql_java_metaops"
+}

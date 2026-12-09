@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c3c3015040af49273f73ac0701132160bdd87966e09f3e2a75cea11e2418cc8c",
+  "raw_text": "/**\n * @name Get the value of a char literal\n * @description Retrieves the value of a character literal initializing a char field.\n * @kind problem\n * @id java_metaop_353\n */\nimport java\n\nfrom FieldDeclaration declaration, Field field, CharacterLiteral literal\nwhere\n  field = declaration.getAField() and\n  declaration.getTypeAccess().(TypeAccess).getType() instanceof PrimitiveType and\n  declaration.getTypeAccess().(TypeAccess).getType().(PrimitiveType).hasName(\"char\") and\n  literal = field.getInitializer() and\n  literal.getValue() = \"a\"\nselect literal, literal.getValue()\n",
+  "text": "# 获取值：char 字面量\n\n获取值：char 字面量\nGet the value of char literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=a\n\n/**\n * @name Get the value of a char literal\n * @description Retrieves the value of a character literal initializing a char field.\n * @kind problem\n * @id java_metaop_353\n */\nimport java\n\nfrom FieldDeclaration declaration, Field field, CharacterLiteral literal\nwhere\n  field = declaration.getAField() and\n  declaration.getTypeAccess().(TypeAccess).getType() instanceof PrimitiveType and\n  declaration.getTypeAccess().(TypeAccess).getType().(PrimitiveType).hasName(\"char\") and\n  literal = field.getInitializer() and\n  literal.getValue() = \"a\"\nselect literal, literal.getValue()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_353",
+    "name": "获取值：char 字面量",
+    "description": "获取值：char 字面量\nGet the value of char literal\nTARGET=字段 x 初始化字面量的值; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_353.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c3c3015040af49273f73ac0701132160bdd87966e09f3e2a75cea11e2418cc8c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_353",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0ab1dae018a2d9b31154a4fe69cc2c29acba917a17810acac16010f228e9c413"
+  },
+  "collection": "codeql_java_metaops"
+}

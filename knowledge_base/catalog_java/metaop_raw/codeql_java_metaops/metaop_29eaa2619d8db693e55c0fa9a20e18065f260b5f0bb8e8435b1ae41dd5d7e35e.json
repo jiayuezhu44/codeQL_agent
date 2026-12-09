@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_29eaa2619d8db693e55c0fa9a20e18065f260b5f0bb8e8435b1ae41dd5d7e35e",
+  "raw_text": "import java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isBarrier(DataFlow::Node node, string state) {\n  state = \"raw\" and exists(MethodCall c | c.getMethod().hasName(\"sanitize\") and c.getMethod().getDeclaringType().hasName(\"C\") and node.asExpr() = c)\n}\n\nfrom DataFlow::Node node, string state\nwhere isBarrier(node, state)\nselect node, state\n",
+  "text": "# 定义带状态的 barrier\n\n定义带状态的 barrier\nDefine stateful barrier\n配置契约：isBarrier(node,state) 只接受 C.sanitize 调用结果 且 state=raw；TARGET=(C.sanitize 调用结果,raw)\n同一配置；TARGET=(C.sanitize 调用结果,encoded)\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isBarrier(DataFlow::Node node, string state) {\n  state = \"raw\" and exists(MethodCall c | c.getMethod().hasName(\"sanitize\") and c.getMethod().getDeclaringType().hasName(\"C\") and node.asExpr() = c)\n}\n\nfrom DataFlow::Node node, string state\nwhere isBarrier(node, state)\nselect node, state\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_539",
+    "name": "定义带状态的 barrier",
+    "description": "定义带状态的 barrier\nDefine stateful barrier\n配置契约：isBarrier(node,state) 只接受 C.sanitize 调用结果 且 state=raw；TARGET=(C.sanitize 调用结果,raw)\n同一配置；TARGET=(C.sanitize 调用结果,encoded)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_539.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_29eaa2619d8db693e55c0fa9a20e18065f260b5f0bb8e8435b1ae41dd5d7e35e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_539",
+    "validation_claim": "manual_relation_review",
+    "source_sha256": "825d939483b5c430271d2bdc14f86855733519ac600419227325f54139c1b4da"
+  },
+  "collection": "codeql_java_metaops"
+}

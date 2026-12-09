@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ea21fae3045ab802e9bfd34dde2e6b394ce508531978585a5897f283889a208c",
+  "raw_text": "/**\n * @name Enum-typed formal parameter\n * @description Reports formal parameters whose declared type is an enum.\n * @kind problem\n * @problem.severity warning\n * @id java/enum-typed-formal-parameter\n */\n\nimport java\n\nfrom Parameter p, EnumType t\nwhere p.getType() = t\nselect p, \"Formal parameter has enum type.\"\n\n",
+  "text": "# 判断形式参数为enum 类型\n\n判断形式参数为enum 类型\nCheck whether the formal parameter is enum type\nTARGET=parameter p\n\n/**\n * @name Enum-typed formal parameter\n * @description Reports formal parameters whose declared type is an enum.\n * @kind problem\n * @problem.severity warning\n * @id java/enum-typed-formal-parameter\n */\n\nimport java\n\nfrom Parameter p, EnumType t\nwhere p.getType() = t\nselect p, \"Formal parameter has enum type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_062",
+    "name": "判断形式参数为enum 类型",
+    "description": "判断形式参数为enum 类型\nCheck whether the formal parameter is enum type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_062.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ea21fae3045ab802e9bfd34dde2e6b394ce508531978585a5897f283889a208c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_062",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c2f54b288070ee75da0f122702bb6d550fb1a3a3e53cbdc40d8b13b24f6ae314"
+  },
+  "collection": "codeql_java_metaops"
+}

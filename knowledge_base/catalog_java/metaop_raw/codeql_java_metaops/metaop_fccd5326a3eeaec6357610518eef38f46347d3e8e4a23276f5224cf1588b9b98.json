@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fccd5326a3eeaec6357610518eef38f46347d3e8e4a23276f5224cf1588b9b98",
+  "raw_text": "/**\n * @name Get type of thrown expression\n * @description Reports the resolved type of each thrown expression.\n * @kind problem\n * @id java_metaop_544\n */\nimport java\n\nfrom ThrowStmt throwStmt, Expr thrown\nwhere thrown = throwStmt.getExpr()\nselect thrown, \"Thrown expression has type \" + thrown.getType().toString()\n",
+  "text": "# 获取 throw 表达式的异常类型\n\n获取 throw 表达式的异常类型\nGet type of thrown expression\nTARGET=throw new IllegalArgumentException\n\n/**\n * @name Get type of thrown expression\n * @description Reports the resolved type of each thrown expression.\n * @kind problem\n * @id java_metaop_544\n */\nimport java\n\nfrom ThrowStmt throwStmt, Expr thrown\nwhere thrown = throwStmt.getExpr()\nselect thrown, \"Thrown expression has type \" + thrown.getType().toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_544",
+    "name": "获取 throw 表达式的异常类型",
+    "description": "获取 throw 表达式的异常类型\nGet type of thrown expression\nTARGET=throw new IllegalArgumentException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_544.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fccd5326a3eeaec6357610518eef38f46347d3e8e4a23276f5224cf1588b9b98",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_544",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c9786bb88d8f7e55d2686241366c03b35daf81560146e16ff48c6067d3f8a9d9"
+  },
+  "collection": "codeql_java_metaops"
+}

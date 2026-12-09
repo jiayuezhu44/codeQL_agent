@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_840421377e81e1813e1e625becc8e6fd1816ee6d008cf7b8cb591c20aea586ac",
+  "raw_text": "/**\n * @name Statement on true branch\n * @description Reports statements controlled by the true outcome of a condition.\n * @kind problem\n * @id java_metaop_392\n */\nimport java\n\nfrom IfStmt i, Stmt s, ConditionNode c, ControlFlowNode t, ControlFlowNode n\nwhere\n  c.getCondition() = i.getCondition() and\n  t = c.getATrueSuccessor() and\n  n = s.getControlFlowNode() and\n  t.dominates(n) and\n  s.getEnclosingCallable() = i.getEnclosingCallable() and\n  s != i\nselect s, \"Statement is on the true branch of a condition.\"\n",
+  "text": "# 判断节点是否位于条件为 true 的分支后\n\n判断节点是否位于条件为 true 的分支后\nCheck whether node is after true branch\nTARGET=statement x=1 lies on true branch of c\n\n/**\n * @name Statement on true branch\n * @description Reports statements controlled by the true outcome of a condition.\n * @kind problem\n * @id java_metaop_392\n */\nimport java\n\nfrom IfStmt i, Stmt s, ConditionNode c, ControlFlowNode t, ControlFlowNode n\nwhere\n  c.getCondition() = i.getCondition() and\n  t = c.getATrueSuccessor() and\n  n = s.getControlFlowNode() and\n  t.dominates(n) and\n  s.getEnclosingCallable() = i.getEnclosingCallable() and\n  s != i\nselect s, \"Statement is on the true branch of a condition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_392",
+    "name": "判断节点是否位于条件为 true 的分支后",
+    "description": "判断节点是否位于条件为 true 的分支后\nCheck whether node is after true branch\nTARGET=statement x=1 lies on true branch of c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_392.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_840421377e81e1813e1e625becc8e6fd1816ee6d008cf7b8cb591c20aea586ac",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_392",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "35a6536176c0d9ea5b84546d41f074ac6b25c07376ffcff0b6e643ece46ef0a3"
+  },
+  "collection": "codeql_java_metaops"
+}

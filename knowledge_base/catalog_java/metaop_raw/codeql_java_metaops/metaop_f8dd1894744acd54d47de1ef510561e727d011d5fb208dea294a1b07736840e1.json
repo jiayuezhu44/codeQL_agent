@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f8dd1894744acd54d47de1ef510561e727d011d5fb208dea294a1b07736840e1",
+  "raw_text": "/**\n * @name Get a declared annotation of local variable\n * @description Finds local variable declarations with at least one directly declared annotation.\n * @kind problem\n * @id java_metaop_170\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere exists(v.getADeclaredAnnotation())\nselect v, \"Local variable has a declared annotation.\"\n",
+  "text": "# 获取一个声明在局部变量\n\n获取一个声明在局部变量\nGet a declared annotation of local variable\nTARGET=local x\n\n/**\n * @name Get a declared annotation of local variable\n * @description Finds local variable declarations with at least one directly declared annotation.\n * @kind problem\n * @id java_metaop_170\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere exists(v.getADeclaredAnnotation())\nselect v, \"Local variable has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_170",
+    "name": "获取一个声明在局部变量",
+    "description": "获取一个声明在局部变量\nGet a declared annotation of local variable\nTARGET=local x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_170.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f8dd1894744acd54d47de1ef510561e727d011d5fb208dea294a1b07736840e1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_170",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0724bf6b895d052d7e38718b0373f7020c11b0abe862a5299c1d35227d962a40"
+  },
+  "collection": "codeql_java_metaops"
+}

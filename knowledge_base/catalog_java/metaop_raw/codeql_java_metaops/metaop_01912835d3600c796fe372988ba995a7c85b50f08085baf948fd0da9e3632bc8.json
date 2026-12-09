@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_01912835d3600c796fe372988ba995a7c85b50f08085baf948fd0da9e3632bc8",
+  "raw_text": "/**\n * @name Catch parameter declared as IllegalArgumentException\n * @description Finds catch parameters whose declared type is exactly java.lang.IllegalArgumentException.\n * @kind problem\n * @id java_metaop_268\n */\n\nimport java\n\nfrom CatchClause c\nwhere\n  c.getACaughtType().hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect c, \"Catch parameter is declared as java.lang.IllegalArgumentException.\"\n",
+  "text": "# 判断catch parameter为x type\n\n判断catch parameter为x type\nCheck whether the catch parameter is x type\nTARGET=catch 参数 e 的声明类型精确为 java.lang.IllegalArgumentException\n\n/**\n * @name Catch parameter declared as IllegalArgumentException\n * @description Finds catch parameters whose declared type is exactly java.lang.IllegalArgumentException.\n * @kind problem\n * @id java_metaop_268\n */\n\nimport java\n\nfrom CatchClause c\nwhere\n  c.getACaughtType().hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect c, \"Catch parameter is declared as java.lang.IllegalArgumentException.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_268",
+    "name": "判断catch parameter为x type",
+    "description": "判断catch parameter为x type\nCheck whether the catch parameter is x type\nTARGET=catch 参数 e 的声明类型精确为 java.lang.IllegalArgumentException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_268.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_01912835d3600c796fe372988ba995a7c85b50f08085baf948fd0da9e3632bc8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_268",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "11bfb61c1f0dec003ce2e091dea94825c504b8dd220dbf2c13c0df22569c0722"
+  },
+  "collection": "codeql_java_metaops"
+}

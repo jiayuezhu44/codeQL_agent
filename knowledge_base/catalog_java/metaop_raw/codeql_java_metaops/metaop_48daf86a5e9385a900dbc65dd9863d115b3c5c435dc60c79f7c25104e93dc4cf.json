@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_48daf86a5e9385a900dbc65dd9863d115b3c5c435dc60c79f7c25104e93dc4cf",
+  "raw_text": "/**\n * @name Null check dominates string length call\n * @description Detects a null equality check that dominates a length call on the same variable.\n * @kind problem\n * @id java/mandatory-null-check-before-length\n * @problem.severity warning\n */\nimport java\n\nfrom IfStmt check, MethodCall call, ReferenceEqualityTest eq, VarAccess checkedVar, VarAccess receiver\nwhere\n  check.getCondition() = eq and\n  eq.getAnOperand() = checkedVar and\n  eq.getAnOperand() instanceof NullLiteral and\n  receiver = call.getQualifier().(VarAccess) and\n  checkedVar.getVariable() = receiver.getVariable() and\n  call.getMethod().hasName(\"length\") and\n  call.getNumArgument() = 0 and\n  check.getEnclosingCallable() = call.getEnclosingCallable() and\n  check.getControlFlowNode().dominates(call.getControlFlowNode())\nselect call, \"A null check dominates this length call.\"\n",
+  "text": "# 利用支配关系识别必经检查\n\n利用支配关系识别必经检查\nIdentify mandatory check using dominance\nTARGET=条件 s==null 的 CFG 节点是否支配 s.length() 调用\n\n/**\n * @name Null check dominates string length call\n * @description Detects a null equality check that dominates a length call on the same variable.\n * @kind problem\n * @id java/mandatory-null-check-before-length\n * @problem.severity warning\n */\nimport java\n\nfrom IfStmt check, MethodCall call, ReferenceEqualityTest eq, VarAccess checkedVar, VarAccess receiver\nwhere\n  check.getCondition() = eq and\n  eq.getAnOperand() = checkedVar and\n  eq.getAnOperand() instanceof NullLiteral and\n  receiver = call.getQualifier().(VarAccess) and\n  checkedVar.getVariable() = receiver.getVariable() and\n  call.getMethod().hasName(\"length\") and\n  call.getNumArgument() = 0 and\n  check.getEnclosingCallable() = call.getEnclosingCallable() and\n  check.getControlFlowNode().dominates(call.getControlFlowNode())\nselect call, \"A null check dominates this length call.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_438",
+    "name": "利用支配关系识别必经检查",
+    "description": "利用支配关系识别必经检查\nIdentify mandatory check using dominance\nTARGET=条件 s==null 的 CFG 节点是否支配 s.length() 调用",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_438.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_48daf86a5e9385a900dbc65dd9863d115b3c5c435dc60c79f7c25104e93dc4cf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_438",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8ac2bf78c4edd15ea7c90f82c13cba24cc2576f69ee87d53cb5358121ad56dc3"
+  },
+  "collection": "codeql_java_metaops"
+}

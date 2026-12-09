@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e38f2e63fe42606fca8f64f3f28ea592bd87c8d88f7e6651bbd988d5acbf0249",
+  "raw_text": "/**\n * @name Private interface\n * @description Checks whether an interface is explicitly marked private.\n * @kind problem\n * @id java_metaop_028\n */\n\nimport java\n\nfrom Interface i\nwhere i.hasModifier(\"private\")\nselect i, \"This interface is explicitly marked private.\"\n",
+  "text": "# 判断接口为private\n\n判断接口为private\nCheck whether the interface is private\nTARGET=Target\n\n/**\n * @name Private interface\n * @description Checks whether an interface is explicitly marked private.\n * @kind problem\n * @id java_metaop_028\n */\n\nimport java\n\nfrom Interface i\nwhere i.hasModifier(\"private\")\nselect i, \"This interface is explicitly marked private.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_028",
+    "name": "判断接口为private",
+    "description": "判断接口为private\nCheck whether the interface is private\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_028.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e38f2e63fe42606fca8f64f3f28ea592bd87c8d88f7e6651bbd988d5acbf0249",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_028",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c9c4d39851849ab39184076b31312cacb3f74246dceea0fa7eaac8717930b534"
+  },
+  "collection": "codeql_java_metaops"
+}

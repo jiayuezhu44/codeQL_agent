@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c947f1fd84369da2c32f0c41da32c8370bbbbaa8c6a68570637fe90c5e8d0a5c",
+  "raw_text": "/**\n * @name Conditional expression branches flow to result\n * @description Checks whether both branch values of a conditional expression flow to its result.\n * @kind problem\n * @id java/conditional-branches-flow-to-result\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom ConditionalExpr c\nwhere\n  c.getThen() instanceof VarRead and\n  c.getElse() instanceof VarRead and\n  DataFlow::localFlow(DataFlow::exprNode(c.getThen()), DataFlow::exprNode(c)) and\n  DataFlow::localFlow(DataFlow::exprNode(c.getElse()), DataFlow::exprNode(c))\nselect c, \"Both branch values flow to the conditional expression result.\"\n",
+  "text": "# 判断三元表达式分支值是否流向结果\n\n判断三元表达式分支值是否流向结果\nCheck flow through conditional expression\nTARGET=branch values a/b -> conditional expression result\n\n/**\n * @name Conditional expression branches flow to result\n * @description Checks whether both branch values of a conditional expression flow to its result.\n * @kind problem\n * @id java/conditional-branches-flow-to-result\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom ConditionalExpr c\nwhere\n  c.getThen() instanceof VarRead and\n  c.getElse() instanceof VarRead and\n  DataFlow::localFlow(DataFlow::exprNode(c.getThen()), DataFlow::exprNode(c)) and\n  DataFlow::localFlow(DataFlow::exprNode(c.getElse()), DataFlow::exprNode(c))\nselect c, \"Both branch values flow to the conditional expression result.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_480",
+    "name": "判断三元表达式分支值是否流向结果",
+    "description": "判断三元表达式分支值是否流向结果\nCheck flow through conditional expression\nTARGET=branch values a/b -> conditional expression result",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_480.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c947f1fd84369da2c32f0c41da32c8370bbbbaa8c6a68570637fe90c5e8d0a5c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_480",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "103bf24314debed9246a103755920630f7e059833f86ae99c0c6664a4ca25e40"
+  },
+  "collection": "codeql_java_metaops"
+}

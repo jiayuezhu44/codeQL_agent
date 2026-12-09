@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8e6f3923abcf762454c5e5efe3038d21928e68de7619d68a74e811cfad4fd516",
+  "raw_text": "/**\n * @name Return enclosing callable\n * @description Gets the callable containing a return statement.\n * @kind problem\n * @id java/return-enclosing-callable\n * @problem.severity recommendation\n */\nimport java\n\nfrom ReturnStmt ret, Callable callable\nwhere ret.getEnclosingCallable() = callable and callable.getName() = \"m\"\nselect ret, \"Return is contained in callable \" + callable.getName()\n",
+  "text": "# 获取 return 所在 callable\n\n获取 return 所在 callable\nGet callable containing return\nTARGET=callable containing target return = m\n\n/**\n * @name Return enclosing callable\n * @description Gets the callable containing a return statement.\n * @kind problem\n * @id java/return-enclosing-callable\n * @problem.severity recommendation\n */\nimport java\n\nfrom ReturnStmt ret, Callable callable\nwhere ret.getEnclosingCallable() = callable and callable.getName() = \"m\"\nselect ret, \"Return is contained in callable \" + callable.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_402",
+    "name": "获取 return 所在 callable",
+    "description": "获取 return 所在 callable\nGet callable containing return\nTARGET=callable containing target return = m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_402.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8e6f3923abcf762454c5e5efe3038d21928e68de7619d68a74e811cfad4fd516",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_402",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b0f4688793ba28d55bfec5f4ca11487c4f4d6c8b995e126d133106ca6f16a58c"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,77 @@
+{
+  "seed": 20261129,
+  "original_commit": "a5ad1714f00c9f7fde980cab0ea1d6dc6d414fd2",
+  "reused": [
+    "java-jwt-decode-without-verify",
+    "jdbc-sql-formatted-string",
+    "saxparserfactory-disallow-doctype-decl-missing",
+    "use-of-aes-ecb",
+    "command-injection-process-builder",
+    "formatted-sql-string",
+    "use-of-default-aes",
+    "java-pattern-from-string-parameter",
+    "server-dangerous-class-deserialization",
+    "httpservlet-path-traversal",
+    "des-is-deprecated",
+    "java-jwt-hardcoded-secret",
+    "jjwt-none-alg",
+    "permissive-cors",
+    "cbc-padding-oracle",
+    "hibernate-sqli",
+    "dangerous-groovy-shell",
+    "tainted-sql-from-http-request",
+    "jdo-sqli",
+    "assignment-comparison",
+    "documentbuilderfactory-disallow-doctype-decl-false",
+    "tainted-url-host",
+    "weak-ssl-context",
+    "tainted-sql-string",
+    "tainted-env-from-http-request",
+    "tainted-ldapi-from-http-request",
+    "xml-decoder"
+  ],
+  "failed_original": [
+    "default-resteasy-provider-abuse",
+    "no-direct-response-writer",
+    "insecure-resteasy-deserialization"
+  ],
+  "changes": [
+    {
+      "old": "default-resteasy-provider-abuse",
+      "new": "xssrequestwrapper-is-insecure",
+      "mode": "search"
+    },
+    {
+      "old": "no-direct-response-writer",
+      "new": "transformerfactory-dtds-not-disabled",
+      "mode": "taint"
+    },
+    {
+      "old": "insecure-resteasy-deserialization",
+      "new": "servletresponse-writer-xss",
+      "mode": "search"
+    }
+  ],
+  "attempts": [
+    {
+      "rule_id": "xssrequestwrapper-is-insecure",
+      "replacing": "default-resteasy-provider-abuse",
+      "status": "success",
+      "message": "xssrequestwrapper-is-insecure: /datasets/semgrep_java_random30_v3/prepared_java_v1/xssrequestwrapper-is-insecure/database"
+    },
+    {
+      "rule_id": "transformerfactory-dtds-not-disabled",
+      "replacing": "no-direct-response-writer",
+      "status": "success",
+      "message": "transformerfactory-dtds-not-disabled: /datasets/semgrep_java_random30_v3/prepared_java_v1/transformerfactory-dtds-not-disabled/database"
+    },
+    {
+      "rule_id": "servletresponse-writer-xss",
+      "replacing": "insecure-resteasy-deserialization",
+      "status": "success",
+      "message": "servletresponse-writer-xss: /datasets/semgrep_java_random30_v3/prepared_java_v1/servletresponse-writer-xss/database"
+    }
+  ],
+  "complete": true,
+  "finalised_databases": 30
+}

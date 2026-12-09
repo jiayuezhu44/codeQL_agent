@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ddff9531542f4ead3bf9220e67700e12861109796714e09e5409196262f2b711",
+  "raw_text": "/**\n * @name Basic block strict dominance\n * @description Reports a basic block containing a local-variable declaration that is strictly dominated by another such basic block in the same callable.\n * @kind problem\n * @id java/metaop-422\n * @problem.severity warning\n */\n\nimport semmle.code.java.controlflow.Dominance\n\nfrom BasicBlock a, BasicBlock b, ControlFlowNode an, ControlFlowNode bn,\n     LocalVariableDeclStmt aDeclaration, LocalVariableDeclStmt bDeclaration\nwhere\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  a.strictlyDominates(b) and\n  an.getBasicBlock() = a and\n  an.injects(aDeclaration) and\n  bn.getBasicBlock() = b and\n  bn.injects(bDeclaration)\nselect b.getLocation(),\n  \"This basic block is strictly dominated by another basic block: \" + a.toString()\n",
+  "text": "# 判断基本块 A 是否严格支配 B\n\n判断基本块 A 是否严格支配 B\nCheck whether A strictly dominates B\nTARGET=basic block A strictly dominates basic block B\n\n/**\n * @name Basic block strict dominance\n * @description Reports a basic block containing a local-variable declaration that is strictly dominated by another such basic block in the same callable.\n * @kind problem\n * @id java/metaop-422\n * @problem.severity warning\n */\n\nimport semmle.code.java.controlflow.Dominance\n\nfrom BasicBlock a, BasicBlock b, ControlFlowNode an, ControlFlowNode bn,\n     LocalVariableDeclStmt aDeclaration, LocalVariableDeclStmt bDeclaration\nwhere\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  a.strictlyDominates(b) and\n  an.getBasicBlock() = a and\n  an.injects(aDeclaration) and\n  bn.getBasicBlock() = b and\n  bn.injects(bDeclaration)\nselect b.getLocation(),\n  \"This basic block is strictly dominated by another basic block: \" + a.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_422",
+    "name": "判断基本块 A 是否严格支配 B",
+    "description": "判断基本块 A 是否严格支配 B\nCheck whether A strictly dominates B\nTARGET=basic block A strictly dominates basic block B",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_422.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ddff9531542f4ead3bf9220e67700e12861109796714e09e5409196262f2b711",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_422",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b98d3b6a7463a821b9cdb5af45e70af34d619bc24ac9b57301651caa57917803"
+  },
+  "collection": "codeql_java_metaops"
+}

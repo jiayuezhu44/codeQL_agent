@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b3587f336ab9c46ca0d84d422b34c2d7178928d44580edc653e1c8f551030d4e",
+  "raw_text": "/**\n * @name Interface extends another interface\n * @description Finds interfaces that directly extend at least one interface.\n * @kind problem\n * @id java_metaop_034\n */\nimport java\n\nfrom Interface i, Interface supertype\nwhere i.getASourceSupertype() = supertype\nselect i, \"This interface directly extends another interface.\"\n",
+  "text": "# 判断接口具有extended x 接口\n\n判断接口具有extended x 接口\nCheck whether the interface has extended x interface\nTARGET=Target / Base\n\n/**\n * @name Interface extends another interface\n * @description Finds interfaces that directly extend at least one interface.\n * @kind problem\n * @id java_metaop_034\n */\nimport java\n\nfrom Interface i, Interface supertype\nwhere i.getASourceSupertype() = supertype\nselect i, \"This interface directly extends another interface.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_034",
+    "name": "判断接口具有extended x 接口",
+    "description": "判断接口具有extended x 接口\nCheck whether the interface has extended x interface\nTARGET=Target / Base",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_034.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b3587f336ab9c46ca0d84d422b34c2d7178928d44580edc653e1c8f551030d4e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_034",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "fab1c5160a59953ca078b8b1d8dbfc66f55c0f9ab6367c7a28ac9a5f017b04f7"
+  },
+  "collection": "codeql_java_metaops"
+}

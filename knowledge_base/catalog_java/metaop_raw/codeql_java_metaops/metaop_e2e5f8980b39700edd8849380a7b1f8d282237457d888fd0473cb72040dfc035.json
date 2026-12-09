@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e2e5f8980b39700edd8849380a7b1f8d282237457d888fd0473cb72040dfc035",
+  "raw_text": "/**\n * @name Get one direct supertype\n * @description Reports a class and its direct declared superclass.\n * @kind problem\n * @id java/metaop/372\n * @problem.severity recommendation\n */\nimport java\n\nfrom Class child, RefType parent\nwhere child.getASupertype() = parent\nselect parent, \"Direct superclass of \" + child.getName()\n",
+  "text": "# 获取类层次中的一个直接父类型\n\n获取类层次中的一个直接父类型\nGet one direct supertype\nTARGET=direct supertype of B = A\n\n/**\n * @name Get one direct supertype\n * @description Reports a class and its direct declared superclass.\n * @kind problem\n * @id java/metaop/372\n * @problem.severity recommendation\n */\nimport java\n\nfrom Class child, RefType parent\nwhere child.getASupertype() = parent\nselect parent, \"Direct superclass of \" + child.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_372",
+    "name": "获取类层次中的一个直接父类型",
+    "description": "获取类层次中的一个直接父类型\nGet one direct supertype\nTARGET=direct supertype of B = A",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_372.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e2e5f8980b39700edd8849380a7b1f8d282237457d888fd0473cb72040dfc035",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_372",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ee478f13fbbd134a7441523403410a7a39ee8421b743b4ef12c911103fb6ca6c"
+  },
+  "collection": "codeql_java_metaops"
+}

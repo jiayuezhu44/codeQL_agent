@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f489ea5a6de3c1d595b4c88bc7f02dbc2b5ad8f6ebd88594c83a879836642783",
+  "raw_text": "/**\n * @id java_metaop_215\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType().getName() = \"Widget\"\nselect call, \"Call to a method returning Widget.\"\n",
+  "text": "# 判断返回类型的被调用方法为x 类 type\n\n判断返回类型的被调用方法为x 类 type\nCheck whether the return type of called method is x class type\nTARGET=called method target\n\n/**\n * @id java_metaop_215\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType().getName() = \"Widget\"\nselect call, \"Call to a method returning Widget.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_215",
+    "name": "判断返回类型的被调用方法为x 类 type",
+    "description": "判断返回类型的被调用方法为x 类 type\nCheck whether the return type of called method is x class type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_215.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f489ea5a6de3c1d595b4c88bc7f02dbc2b5ad8f6ebd88594c83a879836642783",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_215",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4e4f5a114e419c533e76c49ef0f9a61ce83d14d9b45354e8dacb7ad493688e19"
+  },
+  "collection": "codeql_java_metaops"
+}

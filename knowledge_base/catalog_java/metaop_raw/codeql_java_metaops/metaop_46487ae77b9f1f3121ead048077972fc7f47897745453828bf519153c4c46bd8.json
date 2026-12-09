@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_46487ae77b9f1f3121ead048077972fc7f47897745453828bf519153c4c46bd8",
+  "raw_text": "import java\n\n/**\n * @id java/metaop-162-record-local\n * @kind problem\n * @problem.severity warning\n */\nfrom LocalVariableDecl l\nwhere l.getType() instanceof Record\nselect l, \"Local variable has record type.\"\n",
+  "text": "# 判断局部变量为record 类型\n\n判断局部变量为record 类型\nCheck whether the local variable is record type\nTARGET=local target\n\nimport java\n\n/**\n * @id java/metaop-162-record-local\n * @kind problem\n * @problem.severity warning\n */\nfrom LocalVariableDecl l\nwhere l.getType() instanceof Record\nselect l, \"Local variable has record type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_162",
+    "name": "判断局部变量为record 类型",
+    "description": "判断局部变量为record 类型\nCheck whether the local variable is record type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_162.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_46487ae77b9f1f3121ead048077972fc7f47897745453828bf519153c4c46bd8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_162",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b9fcb759c6a337dd1d23b19bed173c6da49638935d1340192779aec5138d9eeb"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,3 +1,6 @@
+import { realpathSync } from "node:fs";
+import { resolve, relative, isAbsolute, dirname, basename } from "node:path";
+import { fileURLToPath } from "node:url";
 import { Server } from "@modelcontextprotocol/sdk/server/index.js";
 import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
 import {
@@ -250,6 +253,23 @@ server.setRequestHandler(ListToolsRequestSchema, async () => {
 
 server.setRequestHandler(CallToolRequestSchema, async (request) => {
     const { name, arguments: args } = request.params;
+    const outputRoot = process.env.EXPERIMENT_OUTPUT_ROOT;
+    const currentOutput = process.env.EXPERIMENT_CURRENT_OUTPUT;
+    if (outputRoot && currentOutput && args) {
+        const canonical = (p: string): string => {
+            try { return realpathSync(p); }
+            catch { const parent = dirname(resolve(p)); if (parent === resolve(p)) throw new Error("Unresolvable path"); return resolve(canonical(parent), basename(p)); }
+        };
+        const inside = (p: string, root: string) => { const rel = relative(canonical(root), canonical(p)); return rel === "" || (!rel.startsWith("..") && !isAbsolute(rel)); };
+        if (name === "codeql_set_workspace") {
+            const folders = args.folders as string[];
+            if (!folders?.length || folders.some(p => canonical(p) !== canonical(currentOutput))) throw new Error("Only current results workspace is allowed");
+        }
+        if (typeof args.file_uri === "string") {
+            const path = fileURLToPath(args.file_uri);
+            if (inside(path, outputRoot) && !inside(path, currentOutput)) throw new Error("Other experiment outputs are inaccessible");
+        }
+    }
 
     if (!args) {
         return {

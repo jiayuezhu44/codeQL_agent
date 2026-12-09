@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_915b8baf84c07e57733b93a6da8aa08aefad1397f9dbe98d0498a15bb235684d",
+  "raw_text": "/**\n * @name Reads sharing an SSA definition\n * @description Finds two variable reads that share the same SSA definition.\n * @kind problem\n * @id java/reads-sharing-ssa-definition\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead r1, VarRead r2, SsaDefinition d\nwhere\n  r1 != r2 and\n  r1.getEnclosingCallable() = r2.getEnclosingCallable() and\n  d.getARead() = r1 and\n  d.getARead() = r2\nselect r1, \"This read shares an SSA definition with another read.\", r2, \"The other read shares this SSA definition.\"\n",
+  "text": "# 判断两个变量访问是否具有同一 SSA 定义\n\n判断两个变量访问是否具有同一 SSA 定义\nCheck whether two accesses share same SSA definition\nTARGET=uses x in a=x and b=x share same SSA definition\n\n/**\n * @name Reads sharing an SSA definition\n * @description Finds two variable reads that share the same SSA definition.\n * @kind problem\n * @id java/reads-sharing-ssa-definition\n * @problem.severity warning\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead r1, VarRead r2, SsaDefinition d\nwhere\n  r1 != r2 and\n  r1.getEnclosingCallable() = r2.getEnclosingCallable() and\n  d.getARead() = r1 and\n  d.getARead() = r2\nselect r1, \"This read shares an SSA definition with another read.\", r2, \"The other read shares this SSA definition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_450",
+    "name": "判断两个变量访问是否具有同一 SSA 定义",
+    "description": "判断两个变量访问是否具有同一 SSA 定义\nCheck whether two accesses share same SSA definition\nTARGET=uses x in a=x and b=x share same SSA definition",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_450.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_915b8baf84c07e57733b93a6da8aa08aefad1397f9dbe98d0498a15bb235684d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_450",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3792cf206639822591862fd21dac8cb4770c40df82bc9803bb486c87f05a4977"
+  },
+  "collection": "codeql_java_metaops"
+}

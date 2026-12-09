@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3491c843548069f39375fc75835a9acdb316e83c1ddceff82f440b36abe9299a",
+  "raw_text": "/**\n * @name Resource declared in try-with-resources\n * @description Identify resource declarations that are automatically closed by try-with-resources.\n * @kind problem\n * @id java_metaop_554\n */\nimport java\n\nfrom TryStmt t, LocalVariableDeclStmt d\nwhere t.getAResourceDecl() = d\nselect d, \"Resource is automatically closed by try-with-resources.\"\n\n",
+  "text": "# 判断资源关闭是否发生在 try-with-resources\n\n判断资源关闭是否发生在 try-with-resources\nCheck resource close in try-with-resources\nTARGET=resource in is auto-closed by try-with-resources\n\n/**\n * @name Resource declared in try-with-resources\n * @description Identify resource declarations that are automatically closed by try-with-resources.\n * @kind problem\n * @id java_metaop_554\n */\nimport java\n\nfrom TryStmt t, LocalVariableDeclStmt d\nwhere t.getAResourceDecl() = d\nselect d, \"Resource is automatically closed by try-with-resources.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_554",
+    "name": "判断资源关闭是否发生在 try-with-resources",
+    "description": "判断资源关闭是否发生在 try-with-resources\nCheck resource close in try-with-resources\nTARGET=resource in is auto-closed by try-with-resources",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_554.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3491c843548069f39375fc75835a9acdb316e83c1ddceff82f440b36abe9299a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_554",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5f71955909610e9115e1c1b626ffae8f96bb0650bc90f2fb21dfad37dd2e5084"
+  },
+  "collection": "codeql_java_metaops"
+}

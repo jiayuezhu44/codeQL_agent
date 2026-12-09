@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cb1cb80d2d30989b3be8ce1590422b9755581d3600fbf14c188af69558cfb55d",
+  "raw_text": "/**\n * @name Get called method name\n * @description Gets the name of each method called inside method m.\n * @kind problem\n * @id java_metaop_203\n */\nimport java\n\nfrom Method m, MethodCall call, Method targetMethod\nwhere\n  m.getName() = \"m\" and\n  call.getEnclosingCallable() = m and\n  targetMethod = call.getMethod() and\n  targetMethod.getName() = \"target\"\nselect call, targetMethod.getName() as target\n",
+  "text": "# 获取被调用方法名称\n\n获取被调用方法名称\nGet the name of called method\nTARGET=m 内调用的目标方法名称; 断言返回值/关系=target\n\n/**\n * @name Get called method name\n * @description Gets the name of each method called inside method m.\n * @kind problem\n * @id java_metaop_203\n */\nimport java\n\nfrom Method m, MethodCall call, Method targetMethod\nwhere\n  m.getName() = \"m\" and\n  call.getEnclosingCallable() = m and\n  targetMethod = call.getMethod() and\n  targetMethod.getName() = \"target\"\nselect call, targetMethod.getName() as target\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_203",
+    "name": "获取被调用方法名称",
+    "description": "获取被调用方法名称\nGet the name of called method\nTARGET=m 内调用的目标方法名称; 断言返回值/关系=target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_203.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cb1cb80d2d30989b3be8ce1590422b9755581d3600fbf14c188af69558cfb55d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_203",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "61114b891dd27c8fc1c9b08c07de205ac2d4de120603ea37e31bdd21bbaf02ac"
+  },
+  "collection": "codeql_java_metaops"
+}

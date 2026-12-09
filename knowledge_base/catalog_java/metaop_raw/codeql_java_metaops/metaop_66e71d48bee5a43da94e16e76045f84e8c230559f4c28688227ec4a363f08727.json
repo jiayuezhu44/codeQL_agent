@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_66e71d48bee5a43da94e16e76045f84e8c230559f4c28688227ec4a363f08727",
+  "raw_text": "/**\n * @name Method call qualified by super\n * @description Identifies method calls whose explicit caller is super.\n * @kind problem\n * @problem.severity warning\n * @id java/super-qualified-method-call\n */\nimport java\n\nfrom SuperMethodCall call\nselect call, \"Method call is qualified by super.\"\n",
+  "text": "# 判断方法 caller为super\n\n判断方法 caller为super\nCheck whether the method caller is super\nTARGET=qualifier super\n\n/**\n * @name Method call qualified by super\n * @description Identifies method calls whose explicit caller is super.\n * @kind problem\n * @problem.severity warning\n * @id java/super-qualified-method-call\n */\nimport java\n\nfrom SuperMethodCall call\nselect call, \"Method call is qualified by super.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_241",
+    "name": "判断方法 caller为super",
+    "description": "判断方法 caller为super\nCheck whether the method caller is super\nTARGET=qualifier super",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_241.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_66e71d48bee5a43da94e16e76045f84e8c230559f4c28688227ec4a363f08727",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_241",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4a217c3b61d01c4f7589f185909f4cc4ada9e5b3645e6f85cb7170653061694a"
+  },
+  "collection": "codeql_java_metaops"
+}

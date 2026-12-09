@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5fa89146dde233ad0c6787a563af19005d5e9d93f42164712f57d328fdcc3ac6",
+  "raw_text": "/**\n * @name Method parameter annotated with Mark\n * @description Finds formal parameters with a declaration annotation of type Mark.\n * @kind problem\n * @id java/java_metaop_066\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p, Annotation a\nwhere\n  a = p.getAnAnnotation() and\n  a.getType().getName() = \"Mark\"\nselect p, \"This parameter has a Mark annotation.\"\n",
+  "text": "# 判断形式参数具有x 注解\n\n判断形式参数具有x 注解\nCheck whether the formal parameter has x annotation\nTARGET=方法 m 的形式参数 p；具有参数声明注解 Mark\n\n/**\n * @name Method parameter annotated with Mark\n * @description Finds formal parameters with a declaration annotation of type Mark.\n * @kind problem\n * @id java/java_metaop_066\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p, Annotation a\nwhere\n  a = p.getAnAnnotation() and\n  a.getType().getName() = \"Mark\"\nselect p, \"This parameter has a Mark annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_066",
+    "name": "判断形式参数具有x 注解",
+    "description": "判断形式参数具有x 注解\nCheck whether the formal parameter has x annotation\nTARGET=方法 m 的形式参数 p；具有参数声明注解 Mark",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_066.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5fa89146dde233ad0c6787a563af19005d5e9d93f42164712f57d328fdcc3ac6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_066",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6a300a924af78a737d9040dd2ed1e9816b97f9ec175b644ed331a9e0a5fcc304"
+  },
+  "collection": "codeql_java_metaops"
+}

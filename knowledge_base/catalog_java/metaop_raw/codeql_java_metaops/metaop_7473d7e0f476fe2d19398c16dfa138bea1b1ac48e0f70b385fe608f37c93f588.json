@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7473d7e0f476fe2d19398c16dfa138bea1b1ac48e0f70b385fe608f37c93f588",
+  "raw_text": "/**\n * @name Calls to methods returning short\n * @description Reports method calls whose resolved target declares a short return type.\n * @kind problem\n * @id java_metaop_209\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType().toString() = \"short\"\nselect call, \"This call invokes a method that returns short.\"\n",
+  "text": "# 判断返回类型的被调用方法为short 类型\n\n判断返回类型的被调用方法为short 类型\nCheck whether the return type of called method is short type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning short\n * @description Reports method calls whose resolved target declares a short return type.\n * @kind problem\n * @id java_metaop_209\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType().toString() = \"short\"\nselect call, \"This call invokes a method that returns short.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_209",
+    "name": "判断返回类型的被调用方法为short 类型",
+    "description": "判断返回类型的被调用方法为short 类型\nCheck whether the return type of called method is short type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_209.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7473d7e0f476fe2d19398c16dfa138bea1b1ac48e0f70b385fe608f37c93f588",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_209",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3dd1d38448d53d7164d1fd3de7b26d2cee541666b2fa26e3ac59f442730f4c67"
+  },
+  "collection": "codeql_java_metaops"
+}

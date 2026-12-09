@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fa3db7c2025b15ee31956979753f8b35aee9b0b5f074a2c80ea21eac4aa77602",
+  "raw_text": "/**\n * @name Check whether a call argument has primitive long type\n * @description Identifies call argument expressions whose static type is primitive long.\n * @kind problem\n * @id java_metaop_232\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof PrimitiveType and arg.getType().(PrimitiveType).hasName(\"long\")\nselect arg, \"Argument has primitive long type.\"\n\n",
+  "text": "# 判断argument为long 类型\n\n判断argument为long 类型\nCheck whether the argument is long type\nTARGET=argument\n\n/**\n * @name Check whether a call argument has primitive long type\n * @description Identifies call argument expressions whose static type is primitive long.\n * @kind problem\n * @id java_metaop_232\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof PrimitiveType and arg.getType().(PrimitiveType).hasName(\"long\")\nselect arg, \"Argument has primitive long type.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_232",
+    "name": "判断argument为long 类型",
+    "description": "判断argument为long 类型\nCheck whether the argument is long type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_232.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fa3db7c2025b15ee31956979753f8b35aee9b0b5f074a2c80ea21eac4aa77602",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_232",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c3237f679d471c13721aeda16d89fd31783e95f01ef358a1e46e3e526347bdeb"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9219c1cd5a198c155aeacda338e931d09f19d9bb1bb1fbba5dccd3e0d24df769",
+  "raw_text": "/**\n * @name Access to a Widget variable\n * @description Reports reads of variables whose static class type is Widget.\n * @kind problem\n * @id java_metaop_185\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getType() instanceof RefType and\n  access.getType().(RefType).hasQualifiedName(\"\", \"Widget\")\nselect access, \"Access to a variable of class type Widget.\"\n",
+  "text": "# 判断被访问变量为x 类 type\n\n判断被访问变量为x 类 type\nCheck whether the accessed variable is x class type\nTARGET=variable access target\n\n/**\n * @name Access to a Widget variable\n * @description Reports reads of variables whose static class type is Widget.\n * @kind problem\n * @id java_metaop_185\n */\n\nimport java\n\nfrom VarRead access\nwhere access.getType() instanceof RefType and\n  access.getType().(RefType).hasQualifiedName(\"\", \"Widget\")\nselect access, \"Access to a variable of class type Widget.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_185",
+    "name": "判断被访问变量为x 类 type",
+    "description": "判断被访问变量为x 类 type\nCheck whether the accessed variable is x class type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_185.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9219c1cd5a198c155aeacda338e931d09f19d9bb1bb1fbba5dccd3e0d24df769",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_185",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "acabcaf45ad7275d11c5f77fb525461d558857bef034458fab2fcf83a12c0986"
+  },
+  "collection": "codeql_java_metaops"
+}

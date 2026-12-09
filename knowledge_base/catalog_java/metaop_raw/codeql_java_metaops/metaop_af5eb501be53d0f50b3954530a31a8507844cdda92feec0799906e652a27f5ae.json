@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_af5eb501be53d0f50b3954530a31a8507844cdda92feec0799906e652a27f5ae",
+  "raw_text": "/**\n * @name Private field\n * @description Checks whether a field is declared private.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop/116\n */\n\nimport java\n\nfrom Field f\nwhere f.isPrivate()\nselect f, \"This field is private.\"\n\n",
+  "text": "# 判断字段是否为 private\n\n判断字段是否为 private\nCheck whether the field is private\nTARGET=field target\n\n/**\n * @name Private field\n * @description Checks whether a field is declared private.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop/116\n */\n\nimport java\n\nfrom Field f\nwhere f.isPrivate()\nselect f, \"This field is private.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_116",
+    "name": "判断字段是否为 private",
+    "description": "判断字段是否为 private\nCheck whether the field is private\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_116.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_af5eb501be53d0f50b3954530a31a8507844cdda92feec0799906e652a27f5ae",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_116",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cb873ac54b26dc43735f4857e530e6a84d4f05662e3e3d2fc6c0e0d53fef38ac"
+  },
+  "collection": "codeql_java_metaops"
+}

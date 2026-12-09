@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a7d1fb0655c8a64dde9c3e9b5b76f46dcc64624d9f1eb7ff2d7309814343487f",
+  "raw_text": "/**\n * @name Synchronization on a class object\n * @description Identifies synchronized statements using a class literal as the lock.\n * @kind problem\n * @id java_metaop_563\n */\nimport java\n\nfrom SynchronizedStmt stmt, TypeLiteral literal\nwhere stmt.getExpr() = literal\nselect stmt, \"Synchronization uses a class object as its lock.\"\n",
+  "text": "# 判断代码位置是否同步于类对象\n\n判断代码位置是否同步于类对象\nCheck synchronization on class object\nTARGET=synchronized lock\n\n/**\n * @name Synchronization on a class object\n * @description Identifies synchronized statements using a class literal as the lock.\n * @kind problem\n * @id java_metaop_563\n */\nimport java\n\nfrom SynchronizedStmt stmt, TypeLiteral literal\nwhere stmt.getExpr() = literal\nselect stmt, \"Synchronization uses a class object as its lock.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_563",
+    "name": "判断代码位置是否同步于类对象",
+    "description": "判断代码位置是否同步于类对象\nCheck synchronization on class object\nTARGET=synchronized lock",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_563.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a7d1fb0655c8a64dde9c3e9b5b76f46dcc64624d9f1eb7ff2d7309814343487f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_563",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d3ce01a19bbd9e34185df176c596c213bcb19f1fa04c9d4ec96de8f14072e784"
+  },
+  "collection": "codeql_java_metaops"
+}

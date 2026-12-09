@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_df0e96e6db19425d8b25204e07622f7b6142e3e79957f255044b928665dbaccc",
+  "raw_text": "/**\n * @name Get first formal parameter named p\n * @description Finds a method whose first formal parameter is named p.\n * @id java/metaop-046\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom Method m, Parameter p\nwhere p = m.getParameter(0) and p.getName() = \"p\"\nselect p, \"First formal parameter of method $@ is named p.\", m, m.getName()\n",
+  "text": "# 获取一个形式参数的方法\n\n获取一个形式参数的方法\nGet a formal parameter of method\nTARGET=m 的第 0 个形式参数；断言名称 p\n\n/**\n * @name Get first formal parameter named p\n * @description Finds a method whose first formal parameter is named p.\n * @id java/metaop-046\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom Method m, Parameter p\nwhere p = m.getParameter(0) and p.getName() = \"p\"\nselect p, \"First formal parameter of method $@ is named p.\", m, m.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_046",
+    "name": "获取一个形式参数的方法",
+    "description": "获取一个形式参数的方法\nGet a formal parameter of method\nTARGET=m 的第 0 个形式参数；断言名称 p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_046.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_df0e96e6db19425d8b25204e07622f7b6142e3e79957f255044b928665dbaccc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_046",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8e74933ccc474028cde9f0d9c6d2e25b4c0b43bd5dd97784e8e337ffcdc0ae54"
+  },
+  "collection": "codeql_java_metaops"
+}

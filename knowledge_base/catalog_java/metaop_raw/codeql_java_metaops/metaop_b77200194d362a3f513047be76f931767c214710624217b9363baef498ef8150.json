@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b77200194d362a3f513047be76f931767c214710624217b9363baef498ef8150",
+  "raw_text": "/**\n * @name Resolve constructor call\n * @description Resolves a class instance creation expression to its constructor.\n * @kind problem\n * @problem.severity recommendation\n * @id java/resolve-constructor-call\n */\nimport java\n\nfrom ClassInstanceExpr creation, Constructor target\nwhere\n  target = creation.getConstructor() and\n  exists(IntegerLiteral argument | argument = creation.getArgument(_))\nselect creation, \"Resolves to constructor \" + target.getName()\n",
+  "text": "# 获取构造器调用对应构造器\n\n获取构造器调用对应构造器\nResolve constructor call to constructor\nTARGET=new A(1) -> A(int)\n\n/**\n * @name Resolve constructor call\n * @description Resolves a class instance creation expression to its constructor.\n * @kind problem\n * @problem.severity recommendation\n * @id java/resolve-constructor-call\n */\nimport java\n\nfrom ClassInstanceExpr creation, Constructor target\nwhere\n  target = creation.getConstructor() and\n  exists(IntegerLiteral argument | argument = creation.getArgument(_))\nselect creation, \"Resolves to constructor \" + target.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_378",
+    "name": "获取构造器调用对应构造器",
+    "description": "获取构造器调用对应构造器\nResolve constructor call to constructor\nTARGET=new A(1) -> A(int)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_378.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b77200194d362a3f513047be76f931767c214710624217b9363baef498ef8150",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_378",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0d77efe34a5df40d433b1850fa74e8f6fa4b1b05c8785e944fc4b6fabd2db0f0"
+  },
+  "collection": "codeql_java_metaops"
+}

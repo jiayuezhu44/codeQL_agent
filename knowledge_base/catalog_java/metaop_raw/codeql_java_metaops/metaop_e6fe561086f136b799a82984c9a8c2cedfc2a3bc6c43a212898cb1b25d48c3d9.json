@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e6fe561086f136b799a82984c9a8c2cedfc2a3bc6c43a212898cb1b25d48c3d9",
+  "raw_text": "/**\n * @name Access to a record-typed variable\n * @description Reports variable reads whose declared type is a record.\n * @kind problem\n * @id java/record-variable-access\n * @problem.severity warning\n */\n\nimport java\n\nfrom VarRead access, Record record\nwhere access.getVariable().getType() = record\nselect access, \"This variable access reads a record-typed variable.\"\n\n",
+  "text": "# 判断被访问变量为record 类型\n\n判断被访问变量为record 类型\nCheck whether the accessed variable is record type\nTARGET=variable access target\n\n/**\n * @name Access to a record-typed variable\n * @description Reports variable reads whose declared type is a record.\n * @kind problem\n * @id java/record-variable-access\n * @problem.severity warning\n */\n\nimport java\n\nfrom VarRead access, Record record\nwhere access.getVariable().getType() = record\nselect access, \"This variable access reads a record-typed variable.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_188",
+    "name": "判断被访问变量为record 类型",
+    "description": "判断被访问变量为record 类型\nCheck whether the accessed variable is record type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_188.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e6fe561086f136b799a82984c9a8c2cedfc2a3bc6c43a212898cb1b25d48c3d9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_188",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6f26f2b91766e17a4427b5f08dfa1bb0f1c581a9b695a928bfbda226827f8319"
+  },
+  "collection": "codeql_java_metaops"
+}

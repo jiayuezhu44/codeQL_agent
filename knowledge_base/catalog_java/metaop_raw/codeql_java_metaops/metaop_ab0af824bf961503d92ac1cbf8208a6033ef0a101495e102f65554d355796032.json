@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ab0af824bf961503d92ac1cbf8208a6033ef0a101495e102f65554d355796032",
+  "raw_text": "/**\n * @name Shared field write outside synchronization\n * @description Reports writes to instance fields outside synchronized regions.\n * @kind problem\n * @id java_metaop_571\n */\nimport java\n\nfrom FieldWrite write, InstanceField field\nwhere write.getField() = field and\n  not exists(SynchronizedStmt sync |\n    sync.getBlock().getParent*() = write.getEnclosingStmt().getParent()\n  )\nselect write, \"Shared field is written outside synchronization.\"\n\n",
+  "text": "# 判断共享字段在同步块外被写入\n\n判断共享字段在同步块外被写入\nCheck shared-field write outside synchronization\nTARGET=write shared=1\n\n/**\n * @name Shared field write outside synchronization\n * @description Reports writes to instance fields outside synchronized regions.\n * @kind problem\n * @id java_metaop_571\n */\nimport java\n\nfrom FieldWrite write, InstanceField field\nwhere write.getField() = field and\n  not exists(SynchronizedStmt sync |\n    sync.getBlock().getParent*() = write.getEnclosingStmt().getParent()\n  )\nselect write, \"Shared field is written outside synchronization.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_571",
+    "name": "判断共享字段在同步块外被写入",
+    "description": "判断共享字段在同步块外被写入\nCheck shared-field write outside synchronization\nTARGET=write shared=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_571.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ab0af824bf961503d92ac1cbf8208a6033ef0a101495e102f65554d355796032",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_571",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1bd4bcde27f04ef15057449e7e45b2ed4048ecd729a4c85fdc1311ae07ef3024"
+  },
+  "collection": "codeql_java_metaops"
+}

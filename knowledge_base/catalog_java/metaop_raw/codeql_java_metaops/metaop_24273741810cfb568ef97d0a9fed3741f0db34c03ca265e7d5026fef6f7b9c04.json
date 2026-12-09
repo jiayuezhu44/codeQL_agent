@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_24273741810cfb568ef97d0a9fed3741f0db34c03ca265e7d5026fef6f7b9c04",
+  "raw_text": "/**\n * @name Local variables with declared annotations\n * @description Finds local variable declarations with at least one declared annotation.\n * @kind problem\n * @id java_metaop_169\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.hasDeclaredAnnotation()\nselect v, \"Local variable has a declared annotation.\"\n",
+  "text": "# 判断局部变量具有declared 注解s\n\n判断局部变量具有declared 注解s\nCheck whether local variable has declared annotations\nTARGET=local x\n\n/**\n * @name Local variables with declared annotations\n * @description Finds local variable declarations with at least one declared annotation.\n * @kind problem\n * @id java_metaop_169\n */\nimport java\n\nfrom LocalVariableDecl v\nwhere v.hasDeclaredAnnotation()\nselect v, \"Local variable has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_169",
+    "name": "判断局部变量具有declared 注解s",
+    "description": "判断局部变量具有declared 注解s\nCheck whether local variable has declared annotations\nTARGET=local x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_169.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_24273741810cfb568ef97d0a9fed3741f0db34c03ca265e7d5026fef6f7b9c04",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_169",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "99ef813c830d85d85ceb01d502fbdbd96c95d3edd491086002ac77f8a4fcba99"
+  },
+  "collection": "codeql_java_metaops"
+}

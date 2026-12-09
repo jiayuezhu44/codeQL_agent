@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f96f7836a59f28f1c3dd947d909039a0939f64f52ab19963e9725f778317e0cf",
+  "raw_text": "/**\n * @name Get package containing enum\n * @description Reports the package name containing each enum declaration in demo.\n * @kind problem\n * @problem.severity recommendation\n * @id java/java-metaop-315\n */\n\nimport java\n\nfrom EnumType e\nwhere e.getPackage().getName() = \"demo\"\nselect e, e.getPackage().getName()\n",
+  "text": "# 获取包 where enum为located\n\n获取包 where enum为located\nGet the name of the package where the enum is located\nTARGET=Target 所属包名; 断言返回值/关系=demo\n\n/**\n * @name Get package containing enum\n * @description Reports the package name containing each enum declaration in demo.\n * @kind problem\n * @problem.severity recommendation\n * @id java/java-metaop-315\n */\n\nimport java\n\nfrom EnumType e\nwhere e.getPackage().getName() = \"demo\"\nselect e, e.getPackage().getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_315",
+    "name": "获取包 where enum为located",
+    "description": "获取包 where enum为located\nGet the name of the package where the enum is located\nTARGET=Target 所属包名; 断言返回值/关系=demo",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_315.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f96f7836a59f28f1c3dd947d909039a0939f64f52ab19963e9725f778317e0cf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_315",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "28fe6e675ec99022cede1272d874572dddced363e87a6deaf79b2814240e8cef"
+  },
+  "collection": "codeql_java_metaops"
+}

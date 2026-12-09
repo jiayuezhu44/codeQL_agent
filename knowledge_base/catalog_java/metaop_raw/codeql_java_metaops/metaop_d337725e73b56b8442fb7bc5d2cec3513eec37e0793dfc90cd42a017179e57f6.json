@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d337725e73b56b8442fb7bc5d2cec3513eec37e0793dfc90cd42a017179e57f6",
+  "raw_text": "/**\n * @name Runnable execution entry\n * @description Identifies implementations of Runnable.run.\n * @kind problem\n * @id java/runnable-execution-entry\n * @problem.severity recommendation\n */\nimport java\n\nfrom Method m, RefType runnable\nwhere\n  runnable.hasQualifiedName(\"java.lang\", \"Runnable\") and\n  m.getName() = \"run\" and\n  m.getDeclaringType().getAnAncestor() = runnable and\n  exists(Method overridden |\n    overridden = m.getAnOverride() and\n    overridden.getDeclaringType() = runnable and\n    overridden.getName() = \"run\"\n  )\nselect m, \"This method is a Runnable execution entry.\"\n",
+  "text": "# 判断 Runnable/Callable 执行入口\n\n判断 Runnable/Callable 执行入口\nIdentify Runnable/Callable execution entry\nTARGET=Task.run\n\n/**\n * @name Runnable execution entry\n * @description Identifies implementations of Runnable.run.\n * @kind problem\n * @id java/runnable-execution-entry\n * @problem.severity recommendation\n */\nimport java\n\nfrom Method m, RefType runnable\nwhere\n  runnable.hasQualifiedName(\"java.lang\", \"Runnable\") and\n  m.getName() = \"run\" and\n  m.getDeclaringType().getAnAncestor() = runnable and\n  exists(Method overridden |\n    overridden = m.getAnOverride() and\n    overridden.getDeclaringType() = runnable and\n    overridden.getName() = \"run\"\n  )\nselect m, \"This method is a Runnable execution entry.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_568",
+    "name": "判断 Runnable/Callable 执行入口",
+    "description": "判断 Runnable/Callable 执行入口\nIdentify Runnable/Callable execution entry\nTARGET=Task.run",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_568.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d337725e73b56b8442fb7bc5d2cec3513eec37e0793dfc90cd42a017179e57f6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_568",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3edcacea3bd75f027e465abbf6d11090c97b571520b1472302461686f00672c4"
+  },
+  "collection": "codeql_java_metaops"
+}

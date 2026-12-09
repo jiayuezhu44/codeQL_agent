@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e5492efe415d9181033d7eee52d37578002401a0ea197dab341011dd8aa21be2",
+  "raw_text": "/**\n * @id java/char-array-field\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldDeclaration field, ArrayTypeAccess arrayType\nwhere\n  field.getTypeAccess() = arrayType and\n  arrayType.getComponentName().(TypeAccess).getType().hasName(\"char\")\nselect field, \"Array has char component type\"\n",
+  "text": "# 判断数组为char 类型\n\n判断数组为char 类型\nCheck whether the array is char type\nTARGET=array target\n\n/**\n * @id java/char-array-field\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom FieldDeclaration field, ArrayTypeAccess arrayType\nwhere\n  field.getTypeAccess() = arrayType and\n  arrayType.getComponentName().(TypeAccess).getType().hasName(\"char\")\nselect field, \"Array has char component type\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_328",
+    "name": "判断数组为char 类型",
+    "description": "判断数组为char 类型\nCheck whether the array is char type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_328.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e5492efe415d9181033d7eee52d37578002401a0ea197dab341011dd8aa21be2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_328",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "df63781efb8e4d020bf16f287187f940d740891e121ab61acdf82b5a673dce45"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2444e10af6cdbeb336b98b339f6319e56f618d0ea048954db64d65e2a63a183c",
+  "raw_text": "/**\n * @name Field has array type\n * @description Identifies fields declared with an array type.\n * @kind problem\n * @problem.severity warning\n * @id java/field-array-type\n */\n\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess() instanceof ArrayTypeAccess\nselect field, \"Field is declared with an array type.\"\n",
+  "text": "# 判断字段为数组类型\n\n判断字段为数组类型\nCheck whether the field is array type\nTARGET=field target\n\n/**\n * @name Field has array type\n * @description Identifies fields declared with an array type.\n * @kind problem\n * @problem.severity warning\n * @id java/field-array-type\n */\n\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess() instanceof ArrayTypeAccess\nselect field, \"Field is declared with an array type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_136",
+    "name": "判断字段为数组类型",
+    "description": "判断字段为数组类型\nCheck whether the field is array type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_136.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2444e10af6cdbeb336b98b339f6319e56f618d0ea048954db64d65e2a63a183c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_136",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "06814541409c3a33dc327a3abe6e20e6698a09472f9e8984b33f352741be0760"
+  },
+  "collection": "codeql_java_metaops"
+}

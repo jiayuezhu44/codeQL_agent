@@ -8,6 +8,7 @@
 
 # Installed dependencies and caches
 /.runtime/
+/runtime/
 /codeql_runtime/
 .venv/
 venv/
@@ -35,3 +36,20 @@ __pycache__/
 /knowledge_base/reports_java/
 /datasets/**/database_build.json
 /datasets/**/database_build.log
+
+# Large local experiment inputs and generated workspaces
+/.ppt-edit/
+/cves/
+/metaop_java_smoke_retry3/
+/datasets/autochecker_pmd_java/java/
+/datasets/autochecker_pmd_java/raw/
+/datasets/autochecker_pmd_java/prepared/
+/datasets/autochecker_property17/prepared/
+/datasets/metaop_java_all/prepared/
+/datasets/metaop_java_smoke/prepared/
+/datasets/semgrep_java_random30*/all/
+/datasets/semgrep_java_random30*/selected/
+/datasets/semgrep_java_random30*/prepared_java_v1/
+/datasets/semgrep_java_random30*/candidate_validation/
+/datasets/semgrep_rules_source_20261129/
+/knowledge_base/java_metaops/

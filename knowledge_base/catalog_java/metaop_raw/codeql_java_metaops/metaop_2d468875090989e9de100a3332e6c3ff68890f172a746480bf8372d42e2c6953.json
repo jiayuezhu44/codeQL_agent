@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2d468875090989e9de100a3332e6c3ff68890f172a746480bf8372d42e2c6953",
+  "raw_text": "/**\n * @name Float array declarations\n * @description Checks whether an array declaration has primitive float elements.\n * @kind problem\n * @id java_metaop_333\n */\nimport java\n\nfrom Field f, Array t, PrimitiveType p\nwhere f.getType() = t and t.getElementType() = p and p.hasName(\"float\")\nselect f, \"Array has primitive float elements.\"\n",
+  "text": "# 判断数组为float 类型\n\n判断数组为float 类型\nCheck whether the array is float type\nTARGET=array target\n\n/**\n * @name Float array declarations\n * @description Checks whether an array declaration has primitive float elements.\n * @kind problem\n * @id java_metaop_333\n */\nimport java\n\nfrom Field f, Array t, PrimitiveType p\nwhere f.getType() = t and t.getElementType() = p and p.hasName(\"float\")\nselect f, \"Array has primitive float elements.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_333",
+    "name": "判断数组为float 类型",
+    "description": "判断数组为float 类型\nCheck whether the array is float type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_333.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2d468875090989e9de100a3332e6c3ff68890f172a746480bf8372d42e2c6953",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_333",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c394028d2a2218a476a50ac35964641d6855429f235eb965d59edf80913fe853"
+  },
+  "collection": "codeql_java_metaops"
+}

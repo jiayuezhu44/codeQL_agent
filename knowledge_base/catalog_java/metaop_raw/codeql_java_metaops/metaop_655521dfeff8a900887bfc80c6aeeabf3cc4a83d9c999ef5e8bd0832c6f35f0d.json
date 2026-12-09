@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_655521dfeff8a900887bfc80c6aeeabf3cc4a83d9c999ef5e8bd0832c6f35f0d",
+  "raw_text": "/**\n * @name Short formal parameter\n * @description Finds formal parameters declared with primitive short type.\n * @kind problem\n * @id java_metaop_054\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"short\")\nselect p, \"Formal parameter is declared as short.\"\n",
+  "text": "# 判断形式参数为short 类型\n\n判断形式参数为short 类型\nCheck whether the formal parameter is short type\nTARGET=parameter p\n\n/**\n * @name Short formal parameter\n * @description Finds formal parameters declared with primitive short type.\n * @kind problem\n * @id java_metaop_054\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"short\")\nselect p, \"Formal parameter is declared as short.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_054",
+    "name": "判断形式参数为short 类型",
+    "description": "判断形式参数为short 类型\nCheck whether the formal parameter is short type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_054.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_655521dfeff8a900887bfc80c6aeeabf3cc4a83d9c999ef5e8bd0832c6f35f0d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_054",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "41676ff26a26b0a0c0a251b1457800861635f4b7b1b6304ea838c8b68ac58972"
+  },
+  "collection": "codeql_java_metaops"
+}

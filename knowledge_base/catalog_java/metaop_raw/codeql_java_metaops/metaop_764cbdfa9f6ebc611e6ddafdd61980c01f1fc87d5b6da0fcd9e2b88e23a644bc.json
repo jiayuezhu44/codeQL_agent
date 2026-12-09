@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_764cbdfa9f6ebc611e6ddafdd61980c01f1fc87d5b6da0fcd9e2b88e23a644bc",
+  "raw_text": "/**\n * @name Overridable method\n * @description Check whether the method is overridable.\n * @kind problem\n * @id java_metaop_108\n */\n\nimport java\n\nfrom Method m\nwhere\n  m.isInheritable()\n  and not m.isFinal()\n  and not m.isStatic()\n  and not m.getDeclaringType().isFinal()\nselect m, \"This method can be overridden.\"\n",
+  "text": "# 判断方法为overridable\n\n判断方法为overridable\nCheck whether the method is overridable\nTARGET=method target\n\n/**\n * @name Overridable method\n * @description Check whether the method is overridable.\n * @kind problem\n * @id java_metaop_108\n */\n\nimport java\n\nfrom Method m\nwhere\n  m.isInheritable()\n  and not m.isFinal()\n  and not m.isStatic()\n  and not m.getDeclaringType().isFinal()\nselect m, \"This method can be overridden.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_108",
+    "name": "判断方法为overridable",
+    "description": "判断方法为overridable\nCheck whether the method is overridable\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_108.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_764cbdfa9f6ebc611e6ddafdd61980c01f1fc87d5b6da0fcd9e2b88e23a644bc",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_108",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5214406da2178e9249176029b94ac2ee13ea59693f4380cbed40f7b0aef2aa04"
+  },
+  "collection": "codeql_java_metaops"
+}

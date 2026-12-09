@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_53ea4e9b134175714c8ea27709ce981299f731830d0bed3c5009474f5d6af867",
+  "raw_text": "/**\n * @name Detect int literals\n * @description Reports Java integer literals that are not long literals.\n * @kind problem\n * @id java/int-literal-detection\n * @problem.severity warning\n */\nimport java\n\nfrom IntegerLiteral literal\nselect literal, \"This is an int literal.\"\n\n",
+  "text": "# 判断numeric 字面量为int 字面量\n\n判断numeric 字面量为int 字面量\nCheck whether the numeric literal is int literal\nTARGET=42\n\n/**\n * @name Detect int literals\n * @description Reports Java integer literals that are not long literals.\n * @kind problem\n * @id java/int-literal-detection\n * @problem.severity warning\n */\nimport java\n\nfrom IntegerLiteral literal\nselect literal, \"This is an int literal.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_344",
+    "name": "判断numeric 字面量为int 字面量",
+    "description": "判断numeric 字面量为int 字面量\nCheck whether the numeric literal is int literal\nTARGET=42",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_344.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_53ea4e9b134175714c8ea27709ce981299f731830d0bed3c5009474f5d6af867",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_344",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ec25356cd2f9f4d045d8935a97042840d07a8e9643616355696a7787fd2e7602"
+  },
+  "collection": "codeql_java_metaops"
+}

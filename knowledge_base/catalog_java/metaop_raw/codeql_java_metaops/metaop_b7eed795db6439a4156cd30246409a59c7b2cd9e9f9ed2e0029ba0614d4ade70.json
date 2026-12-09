@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b7eed795db6439a4156cd30246409a59c7b2cd9e9f9ed2e0029ba0614d4ade70",
+  "raw_text": "/**\n * @id java_metaop_058\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"double\")\nselect p, \"Formal parameter has type double.\"\n",
+  "text": "# 判断形式参数为double 类型\n\n判断形式参数为double 类型\nCheck whether the formal parameter is double type\nTARGET=parameter p\n\n/**\n * @id java_metaop_058\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"double\")\nselect p, \"Formal parameter has type double.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_058",
+    "name": "判断形式参数为double 类型",
+    "description": "判断形式参数为double 类型\nCheck whether the formal parameter is double type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_058.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b7eed795db6439a4156cd30246409a59c7b2cd9e9f9ed2e0029ba0614d4ade70",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_058",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a2495867ba446c19daee52888350f1bb57be696e5afdb7e2a389e5c9cc7605c7"
+  },
+  "collection": "codeql_java_metaops"
+}

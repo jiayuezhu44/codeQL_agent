@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c69c094f6db3e01aa3302c49618a413fdd0aaecee9e0c4d9fed0504b624d2eca",
+  "raw_text": "/**\n * @name Fields declared as double\n * @description Identifies fields whose declared type is the primitive double type.\n * @kind problem\n * @id java/metaop-133\n */\nimport java\n\nfrom FieldDeclaration field, TypeAccess type\nwhere field.getTypeAccess() = type and type.getType().(PrimitiveType).hasName(\"double\")\nselect field, \"Field is declared as double.\"\n",
+  "text": "# 判断字段为double 类型\n\n判断字段为double 类型\nCheck whether the field is double type\nTARGET=field target\n\n/**\n * @name Fields declared as double\n * @description Identifies fields whose declared type is the primitive double type.\n * @kind problem\n * @id java/metaop-133\n */\nimport java\n\nfrom FieldDeclaration field, TypeAccess type\nwhere field.getTypeAccess() = type and type.getType().(PrimitiveType).hasName(\"double\")\nselect field, \"Field is declared as double.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_133",
+    "name": "判断字段为double 类型",
+    "description": "判断字段为double 类型\nCheck whether the field is double type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_133.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c69c094f6db3e01aa3302c49618a413fdd0aaecee9e0c4d9fed0504b624d2eca",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_133",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0b5806cf24189a1b08aee7d1bc1bb5d8c42288822d52a03157213225c4b8ab00"
+  },
+  "collection": "codeql_java_metaops"
+}

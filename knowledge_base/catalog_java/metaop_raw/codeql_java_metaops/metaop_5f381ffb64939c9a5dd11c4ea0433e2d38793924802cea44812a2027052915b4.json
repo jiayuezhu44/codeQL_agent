@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5f381ffb64939c9a5dd11c4ea0433e2d38793924802cea44812a2027052915b4",
+  "raw_text": "/**\n * @name Get basic block of an expression\n * @description Reports each expression with its corresponding control-flow node and basic block.\n * @kind problem\n * @id java_metaop_385\n */\nimport java\n\nfrom Expr e, ControlFlowNode node, BasicBlock block\nwhere node = e.getControlFlowNode() and block = node.getBasicBlock()\nselect e, \"Expression belongs to this basic block: \" + block.toString()\n",
+  "text": "# 获取表达式对应的基本块\n\n获取表达式对应的基本块\nGet basic block of an expression\nTARGET=expression x+1 -> basic block\n\n/**\n * @name Get basic block of an expression\n * @description Reports each expression with its corresponding control-flow node and basic block.\n * @kind problem\n * @id java_metaop_385\n */\nimport java\n\nfrom Expr e, ControlFlowNode node, BasicBlock block\nwhere node = e.getControlFlowNode() and block = node.getBasicBlock()\nselect e, \"Expression belongs to this basic block: \" + block.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_385",
+    "name": "获取表达式对应的基本块",
+    "description": "获取表达式对应的基本块\nGet basic block of an expression\nTARGET=expression x+1 -> basic block",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_385.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5f381ffb64939c9a5dd11c4ea0433e2d38793924802cea44812a2027052915b4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_385",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c6bfbb248dc3c46e702aabb20abb01f29442cd870cf3ab1a49a2b5859ad0a928"
+  },
+  "collection": "codeql_java_metaops"
+}

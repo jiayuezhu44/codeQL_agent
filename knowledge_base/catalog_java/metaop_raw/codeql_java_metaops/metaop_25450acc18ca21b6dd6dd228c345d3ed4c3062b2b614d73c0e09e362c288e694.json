@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_25450acc18ca21b6dd6dd228c345d3ed4c3062b2b614d73c0e09e362c288e694",
+  "raw_text": "/**\n * @name Two synchronized blocks use the same lock\n * @description Finds distinct synchronized blocks in one callable that use the same local lock variable.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_561\n */\n\nimport java\n\nfrom SynchronizedStmt first, SynchronizedStmt second, VarAccess firstLock, VarAccess secondLock\nwhere\n  first != second and\n  first.getEnclosingCallable() = second.getEnclosingCallable() and\n  first.getExpr() = firstLock and\n  second.getExpr() = secondLock and\n  firstLock.getVariable() = secondLock.getVariable()\nselect first, \"Another synchronized block in this callable uses the same lock.\"\n",
+  "text": "# 判断两个代码位置是否局部同步于同一锁\n\n判断两个代码位置是否局部同步于同一锁\nCheck local synchronization on same lock\nTARGET=同一次 m 执行中两个同步块内的位置 a/b 是否使用同一锁对象\n\n/**\n * @name Two synchronized blocks use the same lock\n * @description Finds distinct synchronized blocks in one callable that use the same local lock variable.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_561\n */\n\nimport java\n\nfrom SynchronizedStmt first, SynchronizedStmt second, VarAccess firstLock, VarAccess secondLock\nwhere\n  first != second and\n  first.getEnclosingCallable() = second.getEnclosingCallable() and\n  first.getExpr() = firstLock and\n  second.getExpr() = secondLock and\n  firstLock.getVariable() = secondLock.getVariable()\nselect first, \"Another synchronized block in this callable uses the same lock.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_561",
+    "name": "判断两个代码位置是否局部同步于同一锁",
+    "description": "判断两个代码位置是否局部同步于同一锁\nCheck local synchronization on same lock\nTARGET=同一次 m 执行中两个同步块内的位置 a/b 是否使用同一锁对象",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_561.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_25450acc18ca21b6dd6dd228c345d3ed4c3062b2b614d73c0e09e362c288e694",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_561",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8139007a29a65ac17614daa75b23f5caf32e749ceeb1973fc92c42d5fd916a9a"
+  },
+  "collection": "codeql_java_metaops"
+}

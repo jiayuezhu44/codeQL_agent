@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_35fe7bcca70a2ee1721c11fe13163695f6249daea5831d61bbe4cf509bdd6841",
+  "raw_text": "/**\n * @name Access to boxed variable\n * @description Reports accesses to variables declared with a boxed primitive type.\n * @kind problem\n * @id java_metaop_184\n */\n\nimport java\n\nfrom VarAccess access, Variable variable, BoxedType boxed\nwhere\n  access.getVariable() = variable and\n  variable.getType() = boxed\nselect access, \"Access to a boxed variable.\"\n\n",
+  "text": "# 判断被访问变量为装箱类型\n\n判断被访问变量为装箱类型\nCheck whether the accessed variable is boxed type\nTARGET=variable access target\n\n/**\n * @name Access to boxed variable\n * @description Reports accesses to variables declared with a boxed primitive type.\n * @kind problem\n * @id java_metaop_184\n */\n\nimport java\n\nfrom VarAccess access, Variable variable, BoxedType boxed\nwhere\n  access.getVariable() = variable and\n  variable.getType() = boxed\nselect access, \"Access to a boxed variable.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_184",
+    "name": "判断被访问变量为装箱类型",
+    "description": "判断被访问变量为装箱类型\nCheck whether the accessed variable is boxed type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_184.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_35fe7bcca70a2ee1721c11fe13163695f6249daea5831d61bbe4cf509bdd6841",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_184",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9551c1e08b360360d5b593a40e4a098bb0d914bc4d658e3708f8c4e3dc1b4037"
+  },
+  "collection": "codeql_java_metaops"
+}

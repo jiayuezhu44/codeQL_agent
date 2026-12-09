@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fb193fd3effa9f2a96a3861de5fb4425f30a8259a0745d53b6183bd2d783aa7e",
+  "raw_text": "/**\n * @name Record has annotation x\n * @description Checks whether a record declaration has the specified annotation.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_312\n * @type relationship\n */\nimport java\n\nfrom Record r, Annotation a\nwhere\n  a = r.getADeclaredAnnotation() and\n  a.getType().hasName(\"Mark\")\nselect r, \"Record has annotation x\"\n",
+  "text": "# 判断record具有x 注解\n\n判断record具有x 注解\nCheck whether the record has x annotation\nTARGET=record Target\n\n/**\n * @name Record has annotation x\n * @description Checks whether a record declaration has the specified annotation.\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_312\n * @type relationship\n */\nimport java\n\nfrom Record r, Annotation a\nwhere\n  a = r.getADeclaredAnnotation() and\n  a.getType().hasName(\"Mark\")\nselect r, \"Record has annotation x\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_312",
+    "name": "判断record具有x 注解",
+    "description": "判断record具有x 注解\nCheck whether the record has x annotation\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_312.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fb193fd3effa9f2a96a3861de5fb4425f30a8259a0745d53b6183bd2d783aa7e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_312",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "292f29e13948f42930542f29a93a9caec0912189bfda9bef3a90ad3f480c4036"
+  },
+  "collection": "codeql_java_metaops"
+}

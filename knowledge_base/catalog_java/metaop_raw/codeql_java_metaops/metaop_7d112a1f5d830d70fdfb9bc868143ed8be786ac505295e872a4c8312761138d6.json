@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7d112a1f5d830d70fdfb9bc868143ed8be786ac505295e872a4c8312761138d6",
+  "raw_text": "/**\n * @name Native method declaration\n * @description Reports methods declared with the native modifier.\n * @kind problem\n * @id java_metaop_107\n */\n\nimport java\n\nfrom Method method\nwhere method.isNative()\nselect method, \"This method is native.\"\n",
+  "text": "# 判断方法为native\n\n判断方法为native\nCheck whether the method is native\nTARGET=method target\n\n/**\n * @name Native method declaration\n * @description Reports methods declared with the native modifier.\n * @kind problem\n * @id java_metaop_107\n */\n\nimport java\n\nfrom Method method\nwhere method.isNative()\nselect method, \"This method is native.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_107",
+    "name": "判断方法为native",
+    "description": "判断方法为native\nCheck whether the method is native\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_107.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7d112a1f5d830d70fdfb9bc868143ed8be786ac505295e872a4c8312761138d6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_107",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ce728bd78be02ae8388754ca705be743094e8afbb8a9816ddcc3ad2e25360270"
+  },
+  "collection": "codeql_java_metaops"
+}

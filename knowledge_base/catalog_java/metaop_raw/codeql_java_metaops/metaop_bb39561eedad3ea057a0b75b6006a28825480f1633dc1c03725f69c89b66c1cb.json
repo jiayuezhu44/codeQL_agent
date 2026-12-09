@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bb39561eedad3ea057a0b75b6006a28825480f1633dc1c03725f69c89b66c1cb",
+  "raw_text": "/**\n * @name Nodes in the same basic block\n * @description Reports pairs of distinct local variable declaration statements in the same callable and basic block.\n * @kind problem\n * @id java/nodes-same-basic-block\n * @problem.severity recommendation\n */\nimport java\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b, Callable c\nwhere\n  a != b and\n  a.getBasicBlock() = b.getBasicBlock() and\n  a.getEnclosingCallable() = c and\n  b.getEnclosingCallable() = c and\n  a.getLocation().getStartLine() <= b.getLocation().getStartLine()\nselect a, \"This node is in the same basic block as the other node.\", b,\n  \"This node is in the same basic block as the other node.\"\n",
+  "text": "# 判断两节点是否属于同一基本块\n\n判断两节点是否属于同一基本块\nCheck whether two nodes are in same basic block\nTARGET=nodes a,b in same basic block\n\n/**\n * @name Nodes in the same basic block\n * @description Reports pairs of distinct local variable declaration statements in the same callable and basic block.\n * @kind problem\n * @id java/nodes-same-basic-block\n * @problem.severity recommendation\n */\nimport java\n\nfrom LocalVariableDeclStmt a, LocalVariableDeclStmt b, Callable c\nwhere\n  a != b and\n  a.getBasicBlock() = b.getBasicBlock() and\n  a.getEnclosingCallable() = c and\n  b.getEnclosingCallable() = c and\n  a.getLocation().getStartLine() <= b.getLocation().getStartLine()\nselect a, \"This node is in the same basic block as the other node.\", b,\n  \"This node is in the same basic block as the other node.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_436",
+    "name": "判断两节点是否属于同一基本块",
+    "description": "判断两节点是否属于同一基本块\nCheck whether two nodes are in same basic block\nTARGET=nodes a,b in same basic block",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_436.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bb39561eedad3ea057a0b75b6006a28825480f1633dc1c03725f69c89b66c1cb",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_436",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1dacee1dbd00351c4a9de623b3a0722dad68f8ce86896bbae0d24d011b0a9726"
+  },
+  "collection": "codeql_java_metaops"
+}

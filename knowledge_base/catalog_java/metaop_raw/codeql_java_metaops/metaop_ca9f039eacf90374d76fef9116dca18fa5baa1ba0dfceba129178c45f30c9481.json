@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ca9f039eacf90374d76fef9116dca18fa5baa1ba0dfceba129178c45f30c9481",
+  "raw_text": "/**\n * @name Annotation declaration has Javadoc\n * @description Gets the Javadoc comment of an annotation declaration.\n * @kind problem\n * @id java/annotation-declaration-javadoc\n * @problem.severity recommendation\n * @precision high\n * @tags maintainability\n */\nimport java\n\nfrom AnnotationType a, Javadoc j\nwhere j.getCommentedElement() = a\nselect a, \"Annotation declaration has Javadoc.\"\n",
+  "text": "# 获取注解 declaration\n\n获取注解 declaration\nGet the javadoc comment of annotation declaration\nTARGET=annotation declaration Mark\n\n/**\n * @name Annotation declaration has Javadoc\n * @description Gets the Javadoc comment of an annotation declaration.\n * @kind problem\n * @id java/annotation-declaration-javadoc\n * @problem.severity recommendation\n * @precision high\n * @tags maintainability\n */\nimport java\n\nfrom AnnotationType a, Javadoc j\nwhere j.getCommentedElement() = a\nselect a, \"Annotation declaration has Javadoc.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_298",
+    "name": "获取注解 declaration",
+    "description": "获取注解 declaration\nGet the javadoc comment of annotation declaration\nTARGET=annotation declaration Mark",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_298.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ca9f039eacf90374d76fef9116dca18fa5baa1ba0dfceba129178c45f30c9481",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_298",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d15e5d46db53506def425bdeea36db89b181b4e2559cf3fc0794d566eed8e1bc"
+  },
+  "collection": "codeql_java_metaops"
+}

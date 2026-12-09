@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e7edc053fbd61bd7bc94bea8a048f1b76a38d00fb0a22541199f92e842410389",
+  "raw_text": "/**\n * @name Get one taint path\n * @description Reports a taint path from args[0] to an argument passed to sink.\n * @kind path-problem\n * @problem.severity warning\n * @id java_metaop_520\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(ArrayAccess access |\n      access.getIndex() = 0 and\n      source = DataFlow::exprNode(access)\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().hasName(\"sink\") and\n      sink = DataFlow::exprNode(call.getArgument(0))\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Taint flows from $@.\", source.getNode(), \"source\"\n\n",
+  "text": "# 获取一条 source 到 sink 的污点路径\n\n获取一条 source 到 sink 的污点路径\nGet one taint path\nTARGET=taint path; args[0] -> x -> y -> sink\n\n/**\n * @name Get one taint path\n * @description Reports a taint path from args[0] to an argument passed to sink.\n * @kind path-problem\n * @problem.severity warning\n * @id java_metaop_520\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(ArrayAccess access |\n      access.getIndex() = 0 and\n      source = DataFlow::exprNode(access)\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().hasName(\"sink\") and\n      sink = DataFlow::exprNode(call.getArgument(0))\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\nimport Flow::PathGraph\n\nfrom Flow::PathNode source, Flow::PathNode sink\nwhere Flow::flowPath(source, sink)\nselect sink.getNode(), source, sink, \"Taint flows from $@.\", source.getNode(), \"source\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_520",
+    "name": "获取一条 source 到 sink 的污点路径",
+    "description": "获取一条 source 到 sink 的污点路径\nGet one taint path\nTARGET=taint path; args[0] -> x -> y -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_520.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e7edc053fbd61bd7bc94bea8a048f1b76a38d00fb0a22541199f92e842410389",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_520",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "82936e80f6335ea98df9ead7494543eb965bf736f019cd72ec0ce5801df4b2ef"
+  },
+  "collection": "codeql_java_metaops"
+}

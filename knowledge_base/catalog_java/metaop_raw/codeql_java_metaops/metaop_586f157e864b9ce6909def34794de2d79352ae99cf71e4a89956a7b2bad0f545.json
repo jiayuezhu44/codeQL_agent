@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_586f157e864b9ce6909def34794de2d79352ae99cf71e4a89956a7b2bad0f545",
+  "raw_text": "/**\n * @name Tainted input through array element\n * @description Detects input-derived values passed to a sink after array storage and read.\n * @kind problem\n * @id java_metaop_531\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asParameter() = p and p.getName() = \"input\")\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node sink\nwhere Flow::flowTo(sink)\nselect sink, \"Input taint reaches this sink through an array element.\"\n",
+  "text": "# 判断污点是否经数组元素传播\n\n判断污点是否经数组元素传播\nCheck taint through array content\nTARGET=input taint -> array element -> sink\n\n/**\n * @name Tainted input through array element\n * @description Detects input-derived values passed to a sink after array storage and read.\n * @kind problem\n * @id java_metaop_531\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source.asParameter() = p and p.getName() = \"input\")\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node sink\nwhere Flow::flowTo(sink)\nselect sink, \"Input taint reaches this sink through an array element.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_531",
+    "name": "判断污点是否经数组元素传播",
+    "description": "判断污点是否经数组元素传播\nCheck taint through array content\nTARGET=input taint -> array element -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_531.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_586f157e864b9ce6909def34794de2d79352ae99cf71e4a89956a7b2bad0f545",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_531",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "454c5ce972b0cbabeba9e8d054ee55ead898fe958fc1fdf5d8e1b758105a5d02"
+  },
+  "collection": "codeql_java_metaops"
+}

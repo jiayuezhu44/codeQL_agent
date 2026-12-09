@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_9c68418da7df16de71d6c234cc2112dd74b9f7c15685ac960657375a68951db2",
+  "raw_text": "/**\n * @name Initial SSA value for parameter\n * @description Gets the initial SSA value for each parameter.\n * @kind problem\n * @id java/initial-ssa-value-for-parameter\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaParameterInit init\nselect init, \"Initial SSA value for parameter.\"\n",
+  "text": "# 获取参数对应的 SSA 初始值\n\n获取参数对应的 SSA 初始值\nGet SSA initial value for parameter\nTARGET=initial SSA value for parameter p\n\n/**\n * @name Initial SSA value for parameter\n * @description Gets the initial SSA value for each parameter.\n * @kind problem\n * @id java/initial-ssa-value-for-parameter\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom SsaParameterInit init\nselect init, \"Initial SSA value for parameter.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_456",
+    "name": "获取参数对应的 SSA 初始值",
+    "description": "获取参数对应的 SSA 初始值\nGet SSA initial value for parameter\nTARGET=initial SSA value for parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_456.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_9c68418da7df16de71d6c234cc2112dd74b9f7c15685ac960657375a68951db2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_456",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ba682c4b5bdf4c0a206c0cc75bf58aa51b64227021a40d146d83444486cb24ae"
+  },
+  "collection": "codeql_java_metaops"
+}

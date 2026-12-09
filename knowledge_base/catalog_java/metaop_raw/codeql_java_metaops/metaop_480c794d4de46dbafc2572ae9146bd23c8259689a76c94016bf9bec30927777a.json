@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_480c794d4de46dbafc2572ae9146bd23c8259689a76c94016bf9bec30927777a",
+  "raw_text": "/**\n * @name Final class\n * @description Identifies class declarations that are final.\n * @kind problem\n * @id java_metaop_011\n */\n\nimport java\n\nfrom Class c\nwhere c.isFinal()\nselect c, \"This class is final.\"\n\n",
+  "text": "# 判断类是否为 final\n\n判断类是否为 final\nCheck whether the class is final\nTARGET=Target\n\n/**\n * @name Final class\n * @description Identifies class declarations that are final.\n * @kind problem\n * @id java_metaop_011\n */\n\nimport java\n\nfrom Class c\nwhere c.isFinal()\nselect c, \"This class is final.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_011",
+    "name": "判断类是否为 final",
+    "description": "判断类是否为 final\nCheck whether the class is final\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_011.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_480c794d4de46dbafc2572ae9146bd23c8259689a76c94016bf9bec30927777a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_011",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1ded1d2664f3e5ce710c70ec57d1142442b1f33ebb7e5d66958d46479a7de83f"
+  },
+  "collection": "codeql_java_metaops"
+}

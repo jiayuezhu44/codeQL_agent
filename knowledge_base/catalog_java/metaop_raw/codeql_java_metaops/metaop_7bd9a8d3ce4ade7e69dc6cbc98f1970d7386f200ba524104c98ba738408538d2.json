@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7bd9a8d3ce4ade7e69dc6cbc98f1970d7386f200ba524104c98ba738408538d2",
+  "raw_text": "/**\n * @name Field has boolean type\n * @description Identifies fields declared with the primitive boolean type.\n * @kind problem\n * @id java_metaop_126\n */\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().getType().hasName(\"boolean\")\nselect field, \"Field is declared with primitive boolean type.\"\n",
+  "text": "# 判断字段为boolean 类型\n\n判断字段为boolean 类型\nCheck whether the field is boolean type\nTARGET=field target\n\n/**\n * @name Field has boolean type\n * @description Identifies fields declared with the primitive boolean type.\n * @kind problem\n * @id java_metaop_126\n */\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().getType().hasName(\"boolean\")\nselect field, \"Field is declared with primitive boolean type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_126",
+    "name": "判断字段为boolean 类型",
+    "description": "判断字段为boolean 类型\nCheck whether the field is boolean type\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_126.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7bd9a8d3ce4ade7e69dc6cbc98f1970d7386f200ba524104c98ba738408538d2",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_126",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ae35cf7c05cb86638d348e61d2dcef9f1afa0934936d92ba0cc802e08ba21104"
+  },
+  "collection": "codeql_java_metaops"
+}

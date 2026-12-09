@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7f0f14936f79cecb1c377de8b708861b23aa148cb37731f5b81b4ed5c575dd8d",
+  "raw_text": "/**\n * @name Record has declared annotations\n * @description Check whether a record has annotations declared directly on it.\n * @kind problem\n * @id java_metaop_310\n */\n\nimport java\n\nfrom Record r\nwhere r.hasDeclaredAnnotation()\nselect r, \"Record has a declared annotation.\"\n\n",
+  "text": "# 判断record具有declared 注解s\n\n判断record具有declared 注解s\nCheck whether record has declared annotations\nTARGET=record Target\n\n/**\n * @name Record has declared annotations\n * @description Check whether a record has annotations declared directly on it.\n * @kind problem\n * @id java_metaop_310\n */\n\nimport java\n\nfrom Record r\nwhere r.hasDeclaredAnnotation()\nselect r, \"Record has a declared annotation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_310",
+    "name": "判断record具有declared 注解s",
+    "description": "判断record具有declared 注解s\nCheck whether record has declared annotations\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_310.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7f0f14936f79cecb1c377de8b708861b23aa148cb37731f5b81b4ed5c575dd8d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_310",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3c030c50c5ee98ff49caf32162e78322790298cf3f543950f9e544e5f083e152"
+  },
+  "collection": "codeql_java_metaops"
+}

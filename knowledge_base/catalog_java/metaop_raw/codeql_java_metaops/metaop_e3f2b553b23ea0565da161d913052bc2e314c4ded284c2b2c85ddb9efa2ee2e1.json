@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e3f2b553b23ea0565da161d913052bc2e314c4ded284c2b2c85ddb9efa2ee2e1",
+  "raw_text": "/**\n * @name Get the type of field\n * @description Reports fields declared with type int.\n * @kind problem\n * @id java_metaop_124\n */\n\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().getType() instanceof PrimitiveType and\n  field.getTypeAccess().getType().(PrimitiveType).hasName(\"int\")\nselect field, \"Field is declared with type int.\"\n",
+  "text": "# 获取类型：字段\n\n获取类型：字段\nGet the type of field\nTARGET=字段 target 类型; 断言返回值/关系=int\n\n/**\n * @name Get the type of field\n * @description Reports fields declared with type int.\n * @kind problem\n * @id java_metaop_124\n */\n\nimport java\n\nfrom FieldDeclaration field\nwhere field.getTypeAccess().getType() instanceof PrimitiveType and\n  field.getTypeAccess().getType().(PrimitiveType).hasName(\"int\")\nselect field, \"Field is declared with type int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_124",
+    "name": "获取类型：字段",
+    "description": "获取类型：字段\nGet the type of field\nTARGET=字段 target 类型; 断言返回值/关系=int",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_124.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e3f2b553b23ea0565da161d913052bc2e314c4ded284c2b2c85ddb9efa2ee2e1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_124",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1718b7cc409f40bf15b481f1671d495779edc1b7ae4640a3fbbcb1e56380766a"
+  },
+  "collection": "codeql_java_metaops"
+}

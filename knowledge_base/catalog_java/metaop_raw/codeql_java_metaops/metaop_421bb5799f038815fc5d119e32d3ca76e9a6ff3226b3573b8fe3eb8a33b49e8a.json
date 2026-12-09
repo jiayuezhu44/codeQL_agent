@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_421bb5799f038815fc5d119e32d3ca76e9a6ff3226b3573b8fe3eb8a33b49e8a",
+  "raw_text": "/**\n * @name Get one transitive descendant\n * @description Identifies a source class that is a transitive descendant of another source class.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-374\n */\n\nimport java\n\nfrom Class descendant, Class ancestor\nwhere\n  descendant.fromSource() and\n  ancestor.fromSource() and\n  descendant != ancestor and\n  descendant.getASupertype().getASupertype+() = ancestor\nselect descendant, \"This class is a transitive descendant of \" + ancestor.getName() + \".\"\n",
+  "text": "# 获取类层次中的一个传递后代\n\n获取类层次中的一个传递后代\nGet one transitive descendant\nTARGET=transitive descendant of A includes C\n\n/**\n * @name Get one transitive descendant\n * @description Identifies a source class that is a transitive descendant of another source class.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-374\n */\n\nimport java\n\nfrom Class descendant, Class ancestor\nwhere\n  descendant.fromSource() and\n  ancestor.fromSource() and\n  descendant != ancestor and\n  descendant.getASupertype().getASupertype+() = ancestor\nselect descendant, \"This class is a transitive descendant of \" + ancestor.getName() + \".\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_374",
+    "name": "获取类层次中的一个传递后代",
+    "description": "获取类层次中的一个传递后代\nGet one transitive descendant\nTARGET=transitive descendant of A includes C",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_374.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_421bb5799f038815fc5d119e32d3ca76e9a6ff3226b3573b8fe3eb8a33b49e8a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_374",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "798ca2a3cb66150749b36e3aafe168b765c35780e168930947585c4a0c26371c"
+  },
+  "collection": "codeql_java_metaops"
+}

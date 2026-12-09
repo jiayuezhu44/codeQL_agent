@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3fa06614bfd1d2d72edccdacf5aa3160a42697ab36707607d6aaae6aced5b832",
+  "raw_text": "/**\n * @name Get expression represented by a data-flow node\n * @description Gets the expression corresponding to a data-flow node.\n * @kind problem\n * @id java_metaop_465\n * @problem.severity warning\n */\n\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::Node n, Expr e\nwhere n.asExpr() = e\nselect e, \"Expression represented by this data-flow node.\"\n\n",
+  "text": "# 获取数据流节点对应表达式\n\n获取数据流节点对应表达式\nGet expression represented by a data-flow node\nTARGET=data-flow node corresponding to expression s\n\n/**\n * @name Get expression represented by a data-flow node\n * @description Gets the expression corresponding to a data-flow node.\n * @kind problem\n * @id java_metaop_465\n * @problem.severity warning\n */\n\nimport semmle.code.java.dataflow.DataFlow\n\nfrom DataFlow::Node n, Expr e\nwhere n.asExpr() = e\nselect e, \"Expression represented by this data-flow node.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_465",
+    "name": "获取数据流节点对应表达式",
+    "description": "获取数据流节点对应表达式\nGet expression represented by a data-flow node\nTARGET=data-flow node corresponding to expression s",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_465.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3fa06614bfd1d2d72edccdacf5aa3160a42697ab36707607d6aaae6aced5b832",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_465",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ff157a1711211908588278fbad3e7e2c4fdbc0729aac1d20cc9b476cac687d1e"
+  },
+  "collection": "codeql_java_metaops"
+}

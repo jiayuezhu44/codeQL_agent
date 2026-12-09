@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_41235408fb24964c02da349a4d21573beae8177bbfdb7f74ef99d69d36105e06",
+  "raw_text": "/**\n * @name Calls to methods returning boolean\n * @description Reports calls whose resolved target method returns primitive boolean.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-206\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof BooleanType\nselect call, \"The called method returns boolean.\"\n\n",
+  "text": "# 判断返回类型的被调用方法为boolean 类型\n\n判断返回类型的被调用方法为boolean 类型\nCheck whether the return type of called method is boolean type\nTARGET=called method target\n\n/**\n * @name Calls to methods returning boolean\n * @description Reports calls whose resolved target method returns primitive boolean.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-206\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().getReturnType() instanceof BooleanType\nselect call, \"The called method returns boolean.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_206",
+    "name": "判断返回类型的被调用方法为boolean 类型",
+    "description": "判断返回类型的被调用方法为boolean 类型\nCheck whether the return type of called method is boolean type\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_206.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_41235408fb24964c02da349a4d21573beae8177bbfdb7f74ef99d69d36105e06",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_206",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4ffdcbbd45fbcf5d11d0e95e747ddcf294b1f6943bdb481f4f838773fb62f610"
+  },
+  "collection": "codeql_java_metaops"
+}

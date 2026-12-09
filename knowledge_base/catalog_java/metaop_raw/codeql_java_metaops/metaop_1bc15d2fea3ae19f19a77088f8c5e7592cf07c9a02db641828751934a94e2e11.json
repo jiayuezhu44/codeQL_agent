@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1bc15d2fea3ae19f19a77088f8c5e7592cf07c9a02db641828751934a94e2e11",
+  "raw_text": "/**\n * @kind problem\n * @id java-metaop-273\n * @severity warning\n */\nimport java\n\nfrom ThrowStmt stmt\nwhere\n  stmt.getExpr().getType() instanceof RefType and\n  stmt.getExpr().getType().(RefType).hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect stmt, \"This throw statement throws an IllegalArgumentException.\"\n\n",
+  "text": "# 判断异常 type thrown被throw 语句为x\n\n判断异常 type thrown被throw 语句为x\nCheck whether the exception type thrown by the throw statement is x\nTARGET=throw 表达式的静态类型精确为 java.lang.IllegalArgumentException\n\n/**\n * @kind problem\n * @id java-metaop-273\n * @severity warning\n */\nimport java\n\nfrom ThrowStmt stmt\nwhere\n  stmt.getExpr().getType() instanceof RefType and\n  stmt.getExpr().getType().(RefType).hasQualifiedName(\"java.lang\", \"IllegalArgumentException\")\nselect stmt, \"This throw statement throws an IllegalArgumentException.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_273",
+    "name": "判断异常 type thrown被throw 语句为x",
+    "description": "判断异常 type thrown被throw 语句为x\nCheck whether the exception type thrown by the throw statement is x\nTARGET=throw 表达式的静态类型精确为 java.lang.IllegalArgumentException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_273.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1bc15d2fea3ae19f19a77088f8c5e7592cf07c9a02db641828751934a94e2e11",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_273",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0cd5a796bdfa8dde0a2a29d9281aafb39dcf802fafc5be8f9cf979cce500a59a"
+  },
+  "collection": "codeql_java_metaops"
+}

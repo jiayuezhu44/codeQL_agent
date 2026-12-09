@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5d404afcea6d0d220f9e9c19ec9a0cd341ee90af26d3b43260630198effeff71",
+  "raw_text": "/** @name Package-private field\n * @description Identifies fields with default package-private visibility.\n * @kind problem\n * @id java_metaop_118\n */\nimport java\n\nfrom Field f\nwhere not f.isPublic() and not f.isProtected() and not f.isPrivate()\nselect f, \"Field is package-private.\"\n\n",
+  "text": "# 判断字段是否为包级可见\n\n判断字段是否为包级可见\nCheck whether the field is default package-private\nTARGET=field target\n\n/** @name Package-private field\n * @description Identifies fields with default package-private visibility.\n * @kind problem\n * @id java_metaop_118\n */\nimport java\n\nfrom Field f\nwhere not f.isPublic() and not f.isProtected() and not f.isPrivate()\nselect f, \"Field is package-private.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_118",
+    "name": "判断字段是否为包级可见",
+    "description": "判断字段是否为包级可见\nCheck whether the field is default package-private\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_118.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5d404afcea6d0d220f9e9c19ec9a0cd341ee90af26d3b43260630198effeff71",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_118",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7cc3a327289d0713125c2e774b4d033149bce4820fddcea7528547fd0170853b"
+  },
+  "collection": "codeql_java_metaops"
+}

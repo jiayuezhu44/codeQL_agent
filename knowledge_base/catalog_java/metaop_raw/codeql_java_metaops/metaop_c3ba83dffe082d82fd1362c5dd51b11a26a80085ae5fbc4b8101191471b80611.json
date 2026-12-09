@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c3ba83dffe082d82fd1362c5dd51b11a26a80085ae5fbc4b8101191471b80611",
+  "raw_text": "/**\n * @name Nodes in the same callable\n * @description Checks whether two flow nodes belong to the same callable CFG.\n * @kind problem\n * @problem.severity warning\n * @id java/nodes-same-callable-cfg\n */\nimport java\n\nfrom IntegerLiteral x, IntegerLiteral y, Callable c\nwhere\n  x.toString() = \"1\" and\n  y.toString() = \"2\" and\n  x.getEnclosingCallable() = c and\n  y.getEnclosingCallable() = c\nselect x, \"Node 1 and node 2 belong to the same callable CFG.\"\n",
+  "text": "# 判断两个节点是否处于同一 callable 的 CFG\n\n判断两个节点是否处于同一 callable 的 CFG\nCheck whether two nodes belong to same callable CFG\nTARGET=nodes x=1,y=2 in same callable\n\n/**\n * @name Nodes in the same callable\n * @description Checks whether two flow nodes belong to the same callable CFG.\n * @kind problem\n * @problem.severity warning\n * @id java/nodes-same-callable-cfg\n */\nimport java\n\nfrom IntegerLiteral x, IntegerLiteral y, Callable c\nwhere\n  x.toString() = \"1\" and\n  y.toString() = \"2\" and\n  x.getEnclosingCallable() = c and\n  y.getEnclosingCallable() = c\nselect x, \"Node 1 and node 2 belong to the same callable CFG.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_398",
+    "name": "判断两个节点是否处于同一 callable 的 CFG",
+    "description": "判断两个节点是否处于同一 callable 的 CFG\nCheck whether two nodes belong to same callable CFG\nTARGET=nodes x=1,y=2 in same callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_398.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c3ba83dffe082d82fd1362c5dd51b11a26a80085ae5fbc4b8101191471b80611",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_398",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b6cb0d1058b80a2631e72b4931cb69e36ab70497d85417ac71a720f48bbbbb9e"
+  },
+  "collection": "codeql_java_metaops"
+}

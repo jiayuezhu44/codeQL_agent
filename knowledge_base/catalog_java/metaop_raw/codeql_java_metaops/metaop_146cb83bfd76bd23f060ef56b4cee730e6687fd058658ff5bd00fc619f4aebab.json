@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_146cb83bfd76bd23f060ef56b4cee730e6687fd058658ff5bd00fc619f4aebab",
+  "raw_text": "/**\n * @name Package-private annotation type\n * @description Finds annotation type declarations with package-level visibility.\n * @id java/package-private-annotation-type\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom AnnotationType a\nwhere not a.isPublic() and not a.isProtected() and not a.isPrivate()\nselect a, \"Annotation type declaration is package private.\"\n",
+  "text": "# 判断注解 declaration为包 private\n\n判断注解 declaration为包 private\nCheck whether the annotation declaration is package private\nTARGET=注解类型声明；包级可见性（无 public/protected/private）\n\n/**\n * @name Package-private annotation type\n * @description Finds annotation type declarations with package-level visibility.\n * @id java/package-private-annotation-type\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom AnnotationType a\nwhere not a.isPublic() and not a.isProtected() and not a.isPrivate()\nselect a, \"Annotation type declaration is package private.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_302",
+    "name": "判断注解 declaration为包 private",
+    "description": "判断注解 declaration为包 private\nCheck whether the annotation declaration is package private\nTARGET=注解类型声明；包级可见性（无 public/protected/private）",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_302.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_146cb83bfd76bd23f060ef56b4cee730e6687fd058658ff5bd00fc619f4aebab",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_302",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "024a08812eeb916e60fa4df6c31bcc4c569fe27b04a6f67d4e57d90fc6423083"
+  },
+  "collection": "codeql_java_metaops"
+}

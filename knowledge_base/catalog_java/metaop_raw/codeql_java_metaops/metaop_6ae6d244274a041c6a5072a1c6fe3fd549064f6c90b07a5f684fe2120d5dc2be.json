@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6ae6d244274a041c6a5072a1c6fe3fd549064f6c90b07a5f684fe2120d5dc2be",
+  "raw_text": "/**\n * @name Read of a transient field\n * @description Identifies reads of instance fields declared transient.\n * @kind problem\n * @id java_metaop_197\n */\n\nimport java\n\nfrom FieldRead read\nwhere read.getField().isTransient()\nselect read, \"Read of a transient field.\"\n\n",
+  "text": "# 判断被访问变量为transient\n\n判断被访问变量为transient\nCheck whether the accessed variable is transient\nTARGET=field access target\n\n/**\n * @name Read of a transient field\n * @description Identifies reads of instance fields declared transient.\n * @kind problem\n * @id java_metaop_197\n */\n\nimport java\n\nfrom FieldRead read\nwhere read.getField().isTransient()\nselect read, \"Read of a transient field.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_197",
+    "name": "判断被访问变量为transient",
+    "description": "判断被访问变量为transient\nCheck whether the accessed variable is transient\nTARGET=field access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_197.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6ae6d244274a041c6a5072a1c6fe3fd549064f6c90b07a5f684fe2120d5dc2be",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_197",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7be036dff6fb11b58f8556bbfa9cf02c31396a2737d36944905206ca06b2b1e1"
+  },
+  "collection": "codeql_java_metaops"
+}

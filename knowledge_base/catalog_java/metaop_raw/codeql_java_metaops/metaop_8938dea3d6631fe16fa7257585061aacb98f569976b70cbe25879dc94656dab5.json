@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_8938dea3d6631fe16fa7257585061aacb98f569976b70cbe25879dc94656dab5",
+  "raw_text": "/**\n * @id java_metaop_290\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom LambdaExpr lambda, Parameter p\nwhere\n  p.getCallable() = lambda.asMethod() and\n  not exists(Parameter earlier |\n    earlier.getCallable() = lambda.asMethod() and\n    earlier.getLocation().getStartColumn() < p.getLocation().getStartColumn()\n  )\nselect p, \"First formal parameter of this lambda expression\"\n",
+  "text": "# 获取一个形式参数的lambda 表达式\n\n获取一个形式参数的lambda 表达式\nGet a formal parameter of lambda expression\nTARGET=lambda 的第 0 个参数 p\n\n/**\n * @id java_metaop_290\n * @kind problem\n * @problem.severity recommendation\n */\nimport java\n\nfrom LambdaExpr lambda, Parameter p\nwhere\n  p.getCallable() = lambda.asMethod() and\n  not exists(Parameter earlier |\n    earlier.getCallable() = lambda.asMethod() and\n    earlier.getLocation().getStartColumn() < p.getLocation().getStartColumn()\n  )\nselect p, \"First formal parameter of this lambda expression\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_290",
+    "name": "获取一个形式参数的lambda 表达式",
+    "description": "获取一个形式参数的lambda 表达式\nGet a formal parameter of lambda expression\nTARGET=lambda 的第 0 个参数 p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_290.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_8938dea3d6631fe16fa7257585061aacb98f569976b70cbe25879dc94656dab5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_290",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e29bf3968ca6361f6b8b6720b3822523debf9670935af0cd21f4873b769a81f3"
+  },
+  "collection": "codeql_java_metaops"
+}

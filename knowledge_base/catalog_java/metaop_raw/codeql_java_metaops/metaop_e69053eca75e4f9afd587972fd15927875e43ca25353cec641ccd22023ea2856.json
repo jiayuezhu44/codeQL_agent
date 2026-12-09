@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e69053eca75e4f9afd587972fd15927875e43ca25353cec641ccd22023ea2856",
+  "raw_text": "/**\n * @name Local variable declared as char\n * @description Finds local variable declarations whose declared type is primitive char.\n * @kind problem\n * @id java/char-local-variable\n * @severity warning\n */\n\nimport java\n\nfrom LocalVariableDecl decl\nwhere\n  decl.getType() instanceof PrimitiveType and\n  decl.getType().(PrimitiveType).getName() = \"char\"\nselect decl, \"Local variable is declared as char.\"\n\n",
+  "text": "# 判断局部变量为char 类型\n\n判断局部变量为char 类型\nCheck whether the local variable is char type\nTARGET=local target\n\n/**\n * @name Local variable declared as char\n * @description Finds local variable declarations whose declared type is primitive char.\n * @kind problem\n * @id java/char-local-variable\n * @severity warning\n */\n\nimport java\n\nfrom LocalVariableDecl decl\nwhere\n  decl.getType() instanceof PrimitiveType and\n  decl.getType().(PrimitiveType).getName() = \"char\"\nselect decl, \"Local variable is declared as char.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_151",
+    "name": "判断局部变量为char 类型",
+    "description": "判断局部变量为char 类型\nCheck whether the local variable is char type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_151.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e69053eca75e4f9afd587972fd15927875e43ca25353cec641ccd22023ea2856",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_151",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "49942e8ea4a0d6c635d59f603e337eecf6c1047e80216b05361e15e11884b376"
+  },
+  "collection": "codeql_java_metaops"
+}

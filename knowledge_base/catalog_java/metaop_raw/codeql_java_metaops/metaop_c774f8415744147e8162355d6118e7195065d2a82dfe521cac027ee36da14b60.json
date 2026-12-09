@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c774f8415744147e8162355d6118e7195065d2a82dfe521cac027ee36da14b60",
+  "raw_text": "/**\n * @name Private constructor\n * @description Check whether a constructor is private.\n * @kind problem\n * @id java/private-constructor\n * @problem.severity warning\n */\n\nimport java\n\nfrom Constructor c\nwhere c.hasModifier(\"private\")\nselect c, \"This constructor is private.\"\n",
+  "text": "# 判断constructor为private\n\n判断constructor为private\nCheck whether the constructor is private\nTARGET=constructor\n\n/**\n * @name Private constructor\n * @description Check whether a constructor is private.\n * @kind problem\n * @id java/private-constructor\n * @problem.severity warning\n */\n\nimport java\n\nfrom Constructor c\nwhere c.hasModifier(\"private\")\nselect c, \"This constructor is private.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_093",
+    "name": "判断constructor为private",
+    "description": "判断constructor为private\nCheck whether the constructor is private\nTARGET=constructor",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_093.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c774f8415744147e8162355d6118e7195065d2a82dfe521cac027ee36da14b60",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_093",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e1fdbc0a22eaec187c70c8ba6aedfc96e642d260d22b946c79fe0951d6aae336"
+  },
+  "collection": "codeql_java_metaops"
+}

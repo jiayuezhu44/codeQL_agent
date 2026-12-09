@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_42a213d502b6e9b99ce2d7370661a3c244af631b547e356b8c245be0cc0a9408",
+  "raw_text": "/**\n * @name Assignment CFG reachability\n * @description Finds assignments to b = 2 that are reachable from a = 1 in the same callable.\n * @kind problem\n * @id java_metaop_388\n */\nimport java\n\nfrom LocalVariableDeclExpr a, LocalVariableDeclExpr b, IntegerLiteral ai, IntegerLiteral bi, ControlFlowNode an, ControlFlowNode bn\nwhere\n  a.getVariable().getName() = \"a\" and\n  ai = a.getInit() and ai.getIntValue() = 1 and\n  b.getVariable().getName() = \"b\" and\n  bi = b.getInit() and bi.getIntValue() = 2 and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  an.getAstNode() = a and\n  bn.getAstNode() = b and\n  an.getASuccessor*() = bn\nselect b, \"Assignment to b = 2 is reachable from a = 1.\"\n",
+  "text": "# 判断控制流节点 A 是否可到达 B\n\n判断控制流节点 A 是否可到达 B\nCheck CFG reachability from A to B\nTARGET=CFG reachability A=a=1 -> B=b=2\n\n/**\n * @name Assignment CFG reachability\n * @description Finds assignments to b = 2 that are reachable from a = 1 in the same callable.\n * @kind problem\n * @id java_metaop_388\n */\nimport java\n\nfrom LocalVariableDeclExpr a, LocalVariableDeclExpr b, IntegerLiteral ai, IntegerLiteral bi, ControlFlowNode an, ControlFlowNode bn\nwhere\n  a.getVariable().getName() = \"a\" and\n  ai = a.getInit() and ai.getIntValue() = 1 and\n  b.getVariable().getName() = \"b\" and\n  bi = b.getInit() and bi.getIntValue() = 2 and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  an.getAstNode() = a and\n  bn.getAstNode() = b and\n  an.getASuccessor*() = bn\nselect b, \"Assignment to b = 2 is reachable from a = 1.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_388",
+    "name": "判断控制流节点 A 是否可到达 B",
+    "description": "判断控制流节点 A 是否可到达 B\nCheck CFG reachability from A to B\nTARGET=CFG reachability A=a=1 -> B=b=2",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_388.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_42a213d502b6e9b99ce2d7370661a3c244af631b547e356b8c245be0cc0a9408",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_388",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9753e4ce4804f8a15bfbbb46de2d2304bdb163907529ef78c3b9e0eaef291b86"
+  },
+  "collection": "codeql_java_metaops"
+}

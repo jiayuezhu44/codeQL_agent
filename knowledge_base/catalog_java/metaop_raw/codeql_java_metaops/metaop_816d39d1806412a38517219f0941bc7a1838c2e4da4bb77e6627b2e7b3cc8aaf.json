@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_816d39d1806412a38517219f0941bc7a1838c2e4da4bb77e6627b2e7b3cc8aaf",
+  "raw_text": "/**\n * @name Get operand type before cast\n * @description Gets cast expressions whose operand has static type java.lang.Object.\n * @kind problem\n * @id java_metaop_283\n * @problem.severity warning\n */\nimport java\n\nfrom CastingExpr cast, RefType t\nwhere cast.getExpr().getType() = t and t.getName() = \"Object\" and t.getPackage().getName() = \"java.lang\"\nselect cast, \"Cast operand has type \" + t.getName()\n",
+  "text": "# 获取type before casting中的类型转换表达式\n\n获取type before casting中的类型转换表达式\nGet the type before casting in cast expression\nTARGET=cast 操作数的静态类型; 断言返回值/关系=java.lang.Object\n\n/**\n * @name Get operand type before cast\n * @description Gets cast expressions whose operand has static type java.lang.Object.\n * @kind problem\n * @id java_metaop_283\n * @problem.severity warning\n */\nimport java\n\nfrom CastingExpr cast, RefType t\nwhere cast.getExpr().getType() = t and t.getName() = \"Object\" and t.getPackage().getName() = \"java.lang\"\nselect cast, \"Cast operand has type \" + t.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_283",
+    "name": "获取type before casting中的类型转换表达式",
+    "description": "获取type before casting中的类型转换表达式\nGet the type before casting in cast expression\nTARGET=cast 操作数的静态类型; 断言返回值/关系=java.lang.Object",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_283.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_816d39d1806412a38517219f0941bc7a1838c2e4da4bb77e6627b2e7b3cc8aaf",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_283",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1f3addd911c74ab7ae0c6cf199d053f7e5799a74df1f19fb83645e3b1cef805e"
+  },
+  "collection": "codeql_java_metaops"
+}

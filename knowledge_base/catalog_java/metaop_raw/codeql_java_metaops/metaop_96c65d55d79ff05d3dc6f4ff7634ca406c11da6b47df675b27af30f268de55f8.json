@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_96c65d55d79ff05d3dc6f4ff7634ca406c11da6b47df675b27af30f268de55f8",
+  "raw_text": "/**\n * @name String formal parameter\n * @description Reports formal parameters declared with type String.\n * @kind problem\n * @id java/metaop_050\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof TypeString\nselect p, \"Formal parameter has type String.\"\n",
+  "text": "# 判断形式参数为String 类型\n\n判断形式参数为String 类型\nCheck whether the formal parameter is string type\nTARGET=parameter p\n\n/**\n * @name String formal parameter\n * @description Reports formal parameters declared with type String.\n * @kind problem\n * @id java/metaop_050\n * @problem.severity warning\n */\nimport java\n\nfrom Parameter p\nwhere p.getType() instanceof TypeString\nselect p, \"Formal parameter has type String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_050",
+    "name": "判断形式参数为String 类型",
+    "description": "判断形式参数为String 类型\nCheck whether the formal parameter is string type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_050.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_96c65d55d79ff05d3dc6f4ff7634ca406c11da6b47df675b27af30f268de55f8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_050",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7840f4f21e60c3db3709a34795ce10515f3ea7750b4d358f4e2005988d234591"
+  },
+  "collection": "codeql_java_metaops"
+}

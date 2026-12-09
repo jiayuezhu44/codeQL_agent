@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3872818ee9a29f048c296b8a3a501760688b37fddb520178804877115c0a4da8",
+  "raw_text": "/**\n * @name Map expressions to data-flow nodes\n * @description Selects addition expressions and their corresponding data-flow nodes.\n * @kind problem\n * @id java_metaop_463\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom AddExpr e, DataFlow::Node n\nwhere n.asExpr() = e\nselect e, \"Expression mapped to data-flow node: \" + e.toString()\n",
+  "text": "# 将表达式映射为数据流节点\n\n将表达式映射为数据流节点\nMap expression to data-flow node\nTARGET=expression x+1 -> DataFlow::Node\n\n/**\n * @name Map expressions to data-flow nodes\n * @description Selects addition expressions and their corresponding data-flow nodes.\n * @kind problem\n * @id java_metaop_463\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom AddExpr e, DataFlow::Node n\nwhere n.asExpr() = e\nselect e, \"Expression mapped to data-flow node: \" + e.toString()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_463",
+    "name": "将表达式映射为数据流节点",
+    "description": "将表达式映射为数据流节点\nMap expression to data-flow node\nTARGET=expression x+1 -> DataFlow::Node",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_463.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3872818ee9a29f048c296b8a3a501760688b37fddb520178804877115c0a4da8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_463",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9d0b97d9536f86d25fc4092a6bbd939595091af74bdb3c8260cd797deb168c26"
+  },
+  "collection": "codeql_java_metaops"
+}

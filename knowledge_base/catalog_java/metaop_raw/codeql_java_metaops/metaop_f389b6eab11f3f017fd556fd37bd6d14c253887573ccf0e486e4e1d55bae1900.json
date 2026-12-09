@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f389b6eab11f3f017fd556fd37bd6d14c253887573ccf0e486e4e1d55bae1900",
+  "raw_text": "import java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isSource(DataFlow::Node node, string state) {\n  state = \"raw\" and exists(Parameter p | p = node.asParameter() and p.getName() = \"input\" and p.getCallable().getName() = \"m\" and p.getCallable().getDeclaringType().hasName(\"C\"))\n}\n\nfrom DataFlow::Node node, string state\nwhere isSource(node, state)\nselect node, state\n",
+  "text": "# 定义带状态的污点 source\n\n定义带状态的污点 source\nDefine stateful taint source\n配置契约：isSource(node,state) 只接受 C.m 的 input 参数 且 state=raw；TARGET=(C.m 的 input 参数,raw)\n同一配置；TARGET=(C.m 的 input 参数,encoded)\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\npredicate isSource(DataFlow::Node node, string state) {\n  state = \"raw\" and exists(Parameter p | p = node.asParameter() and p.getName() = \"input\" and p.getCallable().getName() = \"m\" and p.getCallable().getDeclaringType().hasName(\"C\"))\n}\n\nfrom DataFlow::Node node, string state\nwhere isSource(node, state)\nselect node, state\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_536",
+    "name": "定义带状态的污点 source",
+    "description": "定义带状态的污点 source\nDefine stateful taint source\n配置契约：isSource(node,state) 只接受 C.m 的 input 参数 且 state=raw；TARGET=(C.m 的 input 参数,raw)\n同一配置；TARGET=(C.m 的 input 参数,encoded)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_536.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f389b6eab11f3f017fd556fd37bd6d14c253887573ccf0e486e4e1d55bae1900",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_536",
+    "validation_claim": "manual_relation_review",
+    "source_sha256": "2e86b6e34d68b19f1b49c2f693ab253a70a81e0468ea4901b40c12cdcffd5399"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ac25ca946d453d98ad0e7b77e2574bb67bc2d1a4bf3ab23e947c0d51a1419c7d",
+  "raw_text": "/**\n * @name Enum has declared annotations\n * @id java_metaop_321\n * @description Checks whether an enum has annotations declared directly on it.\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom EnumType e\nwhere e.hasDeclaredAnnotation()\nselect e, \"Enum has a declared annotation.\"\n",
+  "text": "# 判断enum具有declared 注解s\n\n判断enum具有declared 注解s\nCheck whether enum has declared annotations\nTARGET=enum Target\n\n/**\n * @name Enum has declared annotations\n * @id java_metaop_321\n * @description Checks whether an enum has annotations declared directly on it.\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom EnumType e\nwhere e.hasDeclaredAnnotation()\nselect e, \"Enum has a declared annotation.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_321",
+    "name": "判断enum具有declared 注解s",
+    "description": "判断enum具有declared 注解s\nCheck whether enum has declared annotations\nTARGET=enum Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_321.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ac25ca946d453d98ad0e7b77e2574bb67bc2d1a4bf3ab23e947c0d51a1419c7d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_321",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c7eb10c39e4ea1d5bea104b3a6124eb41dd400d69114a640d0092a976cc919ef"
+  },
+  "collection": "codeql_java_metaops"
+}

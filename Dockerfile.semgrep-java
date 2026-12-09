@@ -1,0 +1,5 @@
+FROM codeql_agent-app
+USER root
+COPY scripts/requirements-semgrep-java.txt /tmp/requirements-semgrep-java.txt
+RUN /opt/venv/bin/python -m pip install --no-cache-dir -r /tmp/requirements-semgrep-java.txt
+USER appuser

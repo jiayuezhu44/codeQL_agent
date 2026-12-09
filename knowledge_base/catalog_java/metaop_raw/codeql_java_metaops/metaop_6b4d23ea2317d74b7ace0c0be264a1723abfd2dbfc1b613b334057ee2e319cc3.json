@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6b4d23ea2317d74b7ace0c0be264a1723abfd2dbfc1b613b334057ee2e319cc3",
+  "raw_text": "/**\n * @name Formal parameter of char type\n * @description Reports formal parameters declared with primitive char type.\n * @kind problem\n * @id java_metaop_052\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"char\")\nselect p, \"Formal parameter has primitive char type.\"\n",
+  "text": "# 判断形式参数为char 类型\n\n判断形式参数为char 类型\nCheck whether the formal parameter is char type\nTARGET=parameter p\n\n/**\n * @name Formal parameter of char type\n * @description Reports formal parameters declared with primitive char type.\n * @kind problem\n * @id java_metaop_052\n */\n\nimport java\n\nfrom Parameter p\nwhere p.getType().hasName(\"char\")\nselect p, \"Formal parameter has primitive char type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_052",
+    "name": "判断形式参数为char 类型",
+    "description": "判断形式参数为char 类型\nCheck whether the formal parameter is char type\nTARGET=parameter p",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_052.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6b4d23ea2317d74b7ace0c0be264a1723abfd2dbfc1b613b334057ee2e319cc3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_052",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3b66f04d5c1c73165f287d3595824475a1c6350340c26e64ed7643c153684629"
+  },
+  "collection": "codeql_java_metaops"
+}

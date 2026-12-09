@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_eebe228b861829a6e3746ebac4a630fd6e96814da88a66e120ac5ba365920a78",
+  "raw_text": "/**\n * @name Get monitor lock expression\n * @description Reports the field-access monitor expression of each synchronized statement.\n * @kind problem\n * @id java/monitor-lock-expression\n * @problem.severity recommendation\n */\nimport java\n\nfrom SynchronizedStmt sync, FieldAccess monitor\nwhere sync.getExpr() = monitor\nselect monitor, \"Monitor lock expression.\"\n",
+  "text": "# 获取 monitor 对应的锁表达式\n\n获取 monitor 对应的锁表达式\nGet monitor lock expression\nTARGET=monitor expression of synchronized statement = monitor\n\n/**\n * @name Get monitor lock expression\n * @description Reports the field-access monitor expression of each synchronized statement.\n * @kind problem\n * @id java/monitor-lock-expression\n * @problem.severity recommendation\n */\nimport java\n\nfrom SynchronizedStmt sync, FieldAccess monitor\nwhere sync.getExpr() = monitor\nselect monitor, \"Monitor lock expression.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_564",
+    "name": "获取 monitor 对应的锁表达式",
+    "description": "获取 monitor 对应的锁表达式\nGet monitor lock expression\nTARGET=monitor expression of synchronized statement = monitor",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_564.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_eebe228b861829a6e3746ebac4a630fd6e96814da88a66e120ac5ba365920a78",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_564",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "eff6c1e5f485ea250f967e7dad76e75961a41b4c7d1511bbbb7c22dea8a88cac"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fb46b377997f1baf422a2f04268738afcf8d189ba87c34f6c06a7a9a0ee736f5",
+  "raw_text": "/**\n * @name Call to a protected method\n * @description Reports calls whose resolved method target is declared protected.\n * @kind problem\n * @id java/java_metaop_221\n * @problem.severity warning\n */\n\nimport java\n\nfrom VirtualMethodCall call, Method target\nwhere\n  target = call.getMethod() and\n  target.isProtected()\nselect call, \"Call to protected method.\"\n",
+  "text": "# 判断called 方法是否为 protected\n\n判断called 方法是否为 protected\nCheck whether the called method is protected\nTARGET=called method target\n\n/**\n * @name Call to a protected method\n * @description Reports calls whose resolved method target is declared protected.\n * @kind problem\n * @id java/java_metaop_221\n * @problem.severity warning\n */\n\nimport java\n\nfrom VirtualMethodCall call, Method target\nwhere\n  target = call.getMethod() and\n  target.isProtected()\nselect call, \"Call to protected method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_221",
+    "name": "判断called 方法是否为 protected",
+    "description": "判断called 方法是否为 protected\nCheck whether the called method is protected\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_221.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fb46b377997f1baf422a2f04268738afcf8d189ba87c34f6c06a7a9a0ee736f5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_221",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "322f38b5a54dda0629ccc2f85368976361a177d4097f87ba78f70d716a2cccb6"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f6c2131a79fbd0d5a53c415be368991ba6f833fb6cd3b2d377503e76c1e4827d",
+  "raw_text": "/**\n * @name Local initializer value flows to a later read\n * @description Reports a local variable read that receives a local initializer's value.\n * @kind problem\n * @id java/metaop-473\n * @severity recommendation\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl v, Expr init, VarRead read\nwhere\n  init = v.getInitializer() and\n  read.getVariable() = v and\n  DataFlow::localExprFlow(init, read)\nselect read, \"This read receives the value initialized here.\"\n\n",
+  "text": "# 判断局部变量初始化值是否流到变量读取\n\n判断局部变量初始化值是否流到变量读取\nCheck initializer-to-read flow\nTARGET=initializer 1 -> later read x\n\n/**\n * @name Local initializer value flows to a later read\n * @description Reports a local variable read that receives a local initializer's value.\n * @kind problem\n * @id java/metaop-473\n * @severity recommendation\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl v, Expr init, VarRead read\nwhere\n  init = v.getInitializer() and\n  read.getVariable() = v and\n  DataFlow::localExprFlow(init, read)\nselect read, \"This read receives the value initialized here.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_473",
+    "name": "判断局部变量初始化值是否流到变量读取",
+    "description": "判断局部变量初始化值是否流到变量读取\nCheck initializer-to-read flow\nTARGET=initializer 1 -> later read x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_473.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f6c2131a79fbd0d5a53c415be368991ba6f833fb6cd3b2d377503e76c1e4827d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_473",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3c53666a996db087c277f1af1b204024ad499d2886499583ba02e9b50f17c780"
+  },
+  "collection": "codeql_java_metaops"
+}

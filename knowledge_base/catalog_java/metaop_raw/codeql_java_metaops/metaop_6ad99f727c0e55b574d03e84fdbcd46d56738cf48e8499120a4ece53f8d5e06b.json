@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6ad99f727c0e55b574d03e84fdbcd46d56738cf48e8499120a4ece53f8d5e06b",
+  "raw_text": "/**\n * @name Formal parameter has type int\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_049\n */\n\nimport java\n\nfrom Method m, Parameter p\nwhere\n  m.getName() = \"m\" and\n  m.getParameter(_) = p and\n  p.getType().getName() = \"int\"\nselect p, \"Formal parameter has type int.\"\n",
+  "text": "# 获取类型：形式参数\n\n获取类型：形式参数\nGet the type of formal parameter\nTARGET=m 的参数 p 类型; 断言返回值/关系=int\n\n/**\n * @name Formal parameter has type int\n * @kind problem\n * @problem.severity warning\n * @id java_metaop_049\n */\n\nimport java\n\nfrom Method m, Parameter p\nwhere\n  m.getName() = \"m\" and\n  m.getParameter(_) = p and\n  p.getType().getName() = \"int\"\nselect p, \"Formal parameter has type int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_049",
+    "name": "获取类型：形式参数",
+    "description": "获取类型：形式参数\nGet the type of formal parameter\nTARGET=m 的参数 p 类型; 断言返回值/关系=int",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_049.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6ad99f727c0e55b574d03e84fdbcd46d56738cf48e8499120a4ece53f8d5e06b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_049",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3586ff6cb16db4a4c9a54b7a90e1f2e3a6dfe21af89f6c2b0b2a679bbd6d274f"
+  },
+  "collection": "codeql_java_metaops"
+}

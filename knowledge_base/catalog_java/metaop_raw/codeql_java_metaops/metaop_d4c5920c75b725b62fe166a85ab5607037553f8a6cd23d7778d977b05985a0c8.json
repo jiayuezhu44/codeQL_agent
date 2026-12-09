@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_d4c5920c75b725b62fe166a85ab5607037553f8a6cd23d7778d977b05985a0c8",
+  "raw_text": "/**\n * @name Check propagation without redefinition\n * @description Reports a local-variable use reached by its initial definition without an intervening write.\n * @kind problem\n * @id java_metaop_461\n */\nimport java\n\nfrom LocalVariableDeclExpr definition, VarAccess use\nwhere\n  definition.getInit() = definition.getInit() and\n  definition.getVariable() = use.getVariable() and\n  use.getEnclosingCallable() = definition.getEnclosingCallable() and\n  definition.getLocation().getEndLine() <= use.getLocation().getStartLine() and\n  not exists(VarWrite write |\n    write.getVariable() = use.getVariable() and\n    write.getEnclosingCallable() = use.getEnclosingCallable() and\n    definition.getLocation().getEndLine() <= write.getLocation().getStartLine() and\n    write.getLocation().getStartLine() <= use.getLocation().getStartLine()\n  )\nselect use, \"This use receives the value from the original definition without an intervening redefinition.\"\n",
+  "text": "# 判断值是否在未重新定义情况下传播到使用点\n\n判断值是否在未重新定义情况下传播到使用点\nCheck propagation without redefinition\nTARGET=value from x=1 reaches use without redefinition\n\n/**\n * @name Check propagation without redefinition\n * @description Reports a local-variable use reached by its initial definition without an intervening write.\n * @kind problem\n * @id java_metaop_461\n */\nimport java\n\nfrom LocalVariableDeclExpr definition, VarAccess use\nwhere\n  definition.getInit() = definition.getInit() and\n  definition.getVariable() = use.getVariable() and\n  use.getEnclosingCallable() = definition.getEnclosingCallable() and\n  definition.getLocation().getEndLine() <= use.getLocation().getStartLine() and\n  not exists(VarWrite write |\n    write.getVariable() = use.getVariable() and\n    write.getEnclosingCallable() = use.getEnclosingCallable() and\n    definition.getLocation().getEndLine() <= write.getLocation().getStartLine() and\n    write.getLocation().getStartLine() <= use.getLocation().getStartLine()\n  )\nselect use, \"This use receives the value from the original definition without an intervening redefinition.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_461",
+    "name": "判断值是否在未重新定义情况下传播到使用点",
+    "description": "判断值是否在未重新定义情况下传播到使用点\nCheck propagation without redefinition\nTARGET=value from x=1 reaches use without redefinition",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_461.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_d4c5920c75b725b62fe166a85ab5607037553f8a6cd23d7778d977b05985a0c8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_461",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cf185506d0b4ef28e2987dffc8d5bd8ae1f2e39d50d9a5477d65a5855e052ac0"
+  },
+  "collection": "codeql_java_metaops"
+}

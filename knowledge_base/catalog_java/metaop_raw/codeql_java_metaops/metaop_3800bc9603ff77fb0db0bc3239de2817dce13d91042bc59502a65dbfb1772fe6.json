@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3800bc9603ff77fb0db0bc3239de2817dce13d91042bc59502a65dbfb1772fe6",
+  "raw_text": "/**\n * @name Class has x annotation\n * @description Finds classes annotated with x.\n * @kind problem\n * @id java/metaop_004\n * @problem.severity warning\n */\nimport java\n\nfrom Class c\nwhere exists(Annotation a | a = c.getAnAnnotation())\nselect c, \"Class has x annotation.\"\n\n",
+  "text": "# 判断类具有x 注解\n\n判断类具有x 注解\nCheck whether the class has x annotation\nTARGET=class Target\n\n/**\n * @name Class has x annotation\n * @description Finds classes annotated with x.\n * @kind problem\n * @id java/metaop_004\n * @problem.severity warning\n */\nimport java\n\nfrom Class c\nwhere exists(Annotation a | a = c.getAnAnnotation())\nselect c, \"Class has x annotation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_004",
+    "name": "判断类具有x 注解",
+    "description": "判断类具有x 注解\nCheck whether the class has x annotation\nTARGET=class Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_004.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3800bc9603ff77fb0db0bc3239de2817dce13d91042bc59502a65dbfb1772fe6",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_004",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a9f95ae226347b357d752162f11edf060a72b7d0eafa5a9a0bf8b805458e28b1"
+  },
+  "collection": "codeql_java_metaops"
+}

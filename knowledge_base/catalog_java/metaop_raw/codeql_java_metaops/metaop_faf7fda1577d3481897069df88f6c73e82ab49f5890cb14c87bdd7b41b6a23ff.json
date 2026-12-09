@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_faf7fda1577d3481897069df88f6c73e82ab49f5890cb14c87bdd7b41b6a23ff",
+  "raw_text": "/**\n * @name Executor task submission\n * @description Identifies calls to ExecutorService.submit with a task argument.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-569\n */\nimport java\n\nfrom MethodCall call, Method method\nwhere\n  call.getMethod() = method and\n  method.getName() = \"submit\" and\n  method.getDeclaringType().hasQualifiedName(\"java.util.concurrent\", \"ExecutorService\") and\n  call.getNumArgument() = 1\nselect call, \"ExecutorService task submission\"\n",
+  "text": "# 判断 Executor 提交任务调用\n\n判断 Executor 提交任务调用\nIdentify Executor task submission\nTARGET=ExecutorService.submit(task) call\n\n/**\n * @name Executor task submission\n * @description Identifies calls to ExecutorService.submit with a task argument.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-569\n */\nimport java\n\nfrom MethodCall call, Method method\nwhere\n  call.getMethod() = method and\n  method.getName() = \"submit\" and\n  method.getDeclaringType().hasQualifiedName(\"java.util.concurrent\", \"ExecutorService\") and\n  call.getNumArgument() = 1\nselect call, \"ExecutorService task submission\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_569",
+    "name": "判断 Executor 提交任务调用",
+    "description": "判断 Executor 提交任务调用\nIdentify Executor task submission\nTARGET=ExecutorService.submit(task) call",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_569.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_faf7fda1577d3481897069df88f6c73e82ab49f5890cb14c87bdd7b41b6a23ff",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_569",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "37afda259b801f7a32d5b8ebe2d2dc2b81e308fd2208644882fea75560d514b0"
+  },
+  "collection": "codeql_java_metaops"
+}

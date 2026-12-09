@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_023686e9edf12e8b9ff412ef880be008c6b2b85ee338219105feb888e6a16aea",
+  "raw_text": "/**\n * @name String literal has value abc\n * @description Finds string literals whose contents are exactly \"abc\".\n * @kind problem\n * @id java/metaop-341\n * @problem.severity warning\n */\n\nimport java\n\nfrom StringLiteral literal\nwhere literal.getValue() = \"abc\"\nselect literal, \"String literal has value abc.\"\n",
+  "text": "# 获取值：string 字面量\n\n获取值：string 字面量\nGet the value of string literal\nTARGET=字符串字面量 x 的内容; 断言返回值/关系=abc\n\n/**\n * @name String literal has value abc\n * @description Finds string literals whose contents are exactly \"abc\".\n * @kind problem\n * @id java/metaop-341\n * @problem.severity warning\n */\n\nimport java\n\nfrom StringLiteral literal\nwhere literal.getValue() = \"abc\"\nselect literal, \"String literal has value abc.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_341",
+    "name": "获取值：string 字面量",
+    "description": "获取值：string 字面量\nGet the value of string literal\nTARGET=字符串字面量 x 的内容; 断言返回值/关系=abc",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_341.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_023686e9edf12e8b9ff412ef880be008c6b2b85ee338219105feb888e6a16aea",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_341",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a0541650d38592102fe31f18c9f9831c00d70fc173c5e19191933e6a3eb1073d"
+  },
+  "collection": "codeql_java_metaops"
+}

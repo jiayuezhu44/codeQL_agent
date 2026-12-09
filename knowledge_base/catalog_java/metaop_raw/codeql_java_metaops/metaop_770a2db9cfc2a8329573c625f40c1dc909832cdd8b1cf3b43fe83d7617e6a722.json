@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_770a2db9cfc2a8329573c625f40c1dc909832cdd8b1cf3b43fe83d7617e6a722",
+  "raw_text": "/**\n * @name Get dominance frontier\n * @kind problem\n * @id java/dominance-frontier\n */\n\nimport java\n\nfrom BasicBlock source, BasicBlock join\nwhere source.inDominanceFrontier(join)\nselect join, \"This block is in a dominance frontier.\"\n",
+  "text": "# 获取节点的支配边界\n\n获取节点的支配边界\nGet dominance frontier\nTARGET=dominance frontier of true-branch block includes join y block\n\n/**\n * @name Get dominance frontier\n * @kind problem\n * @id java/dominance-frontier\n */\n\nimport java\n\nfrom BasicBlock source, BasicBlock join\nwhere source.inDominanceFrontier(join)\nselect join, \"This block is in a dominance frontier.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_432",
+    "name": "获取节点的支配边界",
+    "description": "获取节点的支配边界\nGet dominance frontier\nTARGET=dominance frontier of true-branch block includes join y block",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_432.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_770a2db9cfc2a8329573c625f40c1dc909832cdd8b1cf3b43fe83d7617e6a722",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_432",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5335f59ef1ff89b4ea57cc37f438de79b40e950302c031ad2464d24253d19379"
+  },
+  "collection": "codeql_java_metaops"
+}

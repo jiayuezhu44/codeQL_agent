@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fbd74a8be67728d231f2e2c1ef9589fa11b854945eea3bd7976154cfa5015346",
+  "raw_text": "/**\n * @name Public method\n * @description Check whether the method is public.\n * @kind problem\n * @problem.severity recommendation\n * @id java/public-method-metaop-042\n */\n\nimport java\n\nfrom Method method\nwhere method.isPublic()\nselect method, \"This method is public.\"\n",
+  "text": "# 判断方法是否为 public\n\n判断方法是否为 public\nCheck whether the method is public\nTARGET=method target\n\n/**\n * @name Public method\n * @description Check whether the method is public.\n * @kind problem\n * @problem.severity recommendation\n * @id java/public-method-metaop-042\n */\n\nimport java\n\nfrom Method method\nwhere method.isPublic()\nselect method, \"This method is public.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_042",
+    "name": "判断方法是否为 public",
+    "description": "判断方法是否为 public\nCheck whether the method is public\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_042.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fbd74a8be67728d231f2e2c1ef9589fa11b854945eea3bd7976154cfa5015346",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_042",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "15cfd3c96027a9931198dcdb64cf233ab57ba1c39e30d83a32bc312e63a82f59"
+  },
+  "collection": "codeql_java_metaops"
+}

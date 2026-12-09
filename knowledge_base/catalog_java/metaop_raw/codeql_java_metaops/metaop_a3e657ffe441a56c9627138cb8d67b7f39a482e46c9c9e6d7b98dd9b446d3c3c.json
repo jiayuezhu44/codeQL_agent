@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a3e657ffe441a56c9627138cb8d67b7f39a482e46c9c9e6d7b98dd9b446d3c3c",
+  "raw_text": "/**\n * @name Default package-private class\n * @description Identifies class declarations with no explicit access modifier.\n * @kind problem\n * @id java_metaop_010\n */\nimport java\n\nfrom Class c\nwhere not c.isPublic() and not c.isProtected() and not c.isPrivate()\nselect c, \"Class is package-private by default.\"\n",
+  "text": "# 判断类是否为包级可见\n\n判断类是否为包级可见\nCheck whether the class is default package-private\nTARGET=Target\n\n/**\n * @name Default package-private class\n * @description Identifies class declarations with no explicit access modifier.\n * @kind problem\n * @id java_metaop_010\n */\nimport java\n\nfrom Class c\nwhere not c.isPublic() and not c.isProtected() and not c.isPrivate()\nselect c, \"Class is package-private by default.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_010",
+    "name": "判断类是否为包级可见",
+    "description": "判断类是否为包级可见\nCheck whether the class is default package-private\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_010.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a3e657ffe441a56c9627138cb8d67b7f39a482e46c9c9e6d7b98dd9b446d3c3c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_010",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "cefca3b2a3c07774c03c8b9fe89d3b477e8d9546d33b471ddb68b94f134b3ac0"
+  },
+  "collection": "codeql_java_metaops"
+}

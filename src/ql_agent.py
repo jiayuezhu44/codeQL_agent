@@ -50,7 +50,7 @@ def phase2_requires_path_query(phase2_output: str) -> bool:
 class QLAgentIterative:
 
     def __init__(self, working_dir: str = None, agent_type: str = "codex", model: str = "sonnet-4",
-                 ablation_mode: str = "full", use_codeql_compile_mcp: bool = False):
+                 ablation_mode: str = "full", use_codeql_compile_mcp: bool = True):
         if working_dir:
             self.working_dir = working_dir
         else:
@@ -100,13 +100,19 @@ class QLAgentIterative:
         start_time = datetime.now()
         self.setup_chroma_db()
         
-        # Setup output directory
-        output_base = os.path.join(self.working_dir, task.output_dir)
-        os.makedirs(output_base, exist_ok=True)
-        timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-        dir_name = f"ql_agent_{task.rule_id}_{timestamp}_{task.max_iteration}-iterations_{task.model}_{self.backend.ablation_mode}"
-        self.temp_dir = os.path.join(output_base, dir_name)
-        os.makedirs(self.temp_dir, exist_ok=True)
+        resume_results_dir = getattr(task, "resume_results_dir", None)
+        if resume_results_dir:
+            output_dir = os.path.abspath(resume_results_dir)
+            self.temp_dir = os.path.dirname(output_dir)
+            if not os.path.isdir(output_dir):
+                raise FileNotFoundError(f"Continuation results directory missing: {output_dir}")
+        else:
+            output_base = os.path.join(self.working_dir, task.output_dir)
+            os.makedirs(output_base, exist_ok=True)
+            timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
+            dir_name = f"ql_agent_{task.rule_id}_{timestamp}_{task.max_iteration}-iterations_{task.model}_{self.backend.ablation_mode}"
+            self.temp_dir = os.path.join(output_base, dir_name)
+            os.makedirs(self.temp_dir, exist_ok=True)
         
         # Create collection name for ChromaDB if caching is enabled
         collection_name = None
@@ -118,7 +124,7 @@ class QLAgentIterative:
             self.logger.info(f"Starting iterative analysis for {task.rule_id}")
             self.logger.info(f"Max iterations: {task.max_iteration}")
              
-            output_dir = os.path.join(self.temp_dir, "results")
+            output_dir = output_dir if resume_results_dir else os.path.join(self.temp_dir, "results")
             self.output_dir = output_dir
             os.makedirs(output_dir, exist_ok=True)
             self.setup_logging(output_dir)
@@ -133,21 +139,34 @@ class QLAgentIterative:
                     "dependencies:\n"
                     '  codeql/python-all: "*"\n'
                 )
-            self.logger.info(f"Created Python qlpack.yml at {qlpack_dest}")
+            if getattr(task, "language", "python") == "java":
+                Path(qlpack_dest).write_text(Path(qlpack_dest).read_text().replace("python", "java"))
             # agent backend specific workspace setup (MCP config, project scoped servers) 
             config_path = self.backend.setup_workspace(output_dir, task)
-            # Phase 1 (AST) & Phase 2 (planning): Run once (context setup)
-            self.logger.info("Running Phase 1 (AST) & Phase 2 (planning) (one-time setup)")
-            phase1_result, phase2_result = await self._run_setup_phases(
-                task, config_path, output_dir, use_cache, collection_name
-            )
-            
-            if not phase1_result["success"] or not phase2_result["success"]:
-                return {"success": False, "error": "Setup phases failed"}
-            
-            # Phase 3: Iterative query refinement
+            if resume_results_dir:
+                start_iteration = int(getattr(task, "resume_after_iteration", 0)) + 1
+                if start_iteration < 2 or start_iteration > task.max_iteration:
+                    raise ValueError(
+                        f"Invalid continuation range: start={start_iteration}, max={task.max_iteration}"
+                    )
+                phase2_text = Path(output_dir, "analysis_plan.txt").read_text(encoding="utf-8")
+                phase1_result = {"success": True, "output": "continued from saved trajectory"}
+                phase2_result = {"success": True, "output": phase2_text}
+                self.logger.info(
+                    "Continuing saved Phase 3 trajectory at iteration %s/%s",
+                    start_iteration, task.max_iteration,
+                )
+            else:
+                start_iteration = 1
+                self.logger.info("Running Phase 1 (AST) & Phase 2 (planning) (one-time setup)")
+                phase1_result, phase2_result = await self._run_setup_phases(
+                    task, config_path, output_dir, use_cache, collection_name
+                )
+                if not phase1_result["success"] or not phase2_result["success"]:
+                    return {"success": False, "error": "Setup phases failed"}
+                phase2_text = extract_initial_plan(phase2_result.get("output", ""))
+
             self.logger.info("Starting iterative Phase 3")
-            phase2_text = extract_initial_plan(phase2_result.get("output", ""))
             if self.backend.ablation_mode in ("no_rag", "no_rag_no_feedback"):
                 include_dataflow_skeleton = False
             else:
@@ -158,10 +177,14 @@ class QLAgentIterative:
                 )
 
             phase2_output = phase2_text
-            Path(output_dir, "analysis_plan.txt").write_text(phase2_output, encoding="utf-8")
+            if not resume_results_dir:
+                Path(output_dir, "analysis_plan.txt").write_text(phase2_output, encoding="utf-8")
 
             ast_context = ""
-            ast_csv_path = phase1_result.get("output_files", {}).get("ast_csv")
+            ast_csv_path = (
+                str(Path(output_dir, "ast_nodes.csv")) if resume_results_dir
+                else phase1_result.get("output_files", {}).get("ast_csv")
+            )
             if ast_csv_path:
                 with open(ast_csv_path, "r", encoding="utf-8") as ast_file:
                     ast_context = (
@@ -172,10 +195,16 @@ class QLAgentIterative:
                         + ast_file.read()
                     )
 
+            phase3_kwargs = dict(
+                phase2_output=phase2_output,
+                ast_context=ast_context,
+                include_dataflow_skeleton=include_dataflow_skeleton,
+            )
+            if resume_results_dir:
+                phase3_kwargs["start_iteration"] = start_iteration
             final_result = await self._run_iterative_phase3(
                 task, config_path, output_dir, use_cache, collection_name,
-                phase2_output=phase2_output, ast_context=ast_context,
-                include_dataflow_skeleton=include_dataflow_skeleton,
+                **phase3_kwargs,
             )
             
             # Combine results
@@ -187,7 +216,7 @@ class QLAgentIterative:
                 "phase2_output": phase2_result["output"],
                 "phase3_iterations": self.iteration_results,
                 "final_query": final_result.get("final_query"),
-                "total_iterations": len(self.iteration_results),
+                "total_iterations": final_result.get("iterations_used", len(self.iteration_results)),
                 "error": final_result.get("error")
             }
             
@@ -262,14 +291,36 @@ class QLAgentIterative:
     async def _run_iterative_phase3(self, task, config_path: str,
                                    output_dir: str, use_cache: bool, collection_name: str,
                                    phase2_output: str = "", ast_context: str = "",
-                                   include_dataflow_skeleton: bool = False) -> Dict:
+                                   include_dataflow_skeleton: bool = False,
+                                   start_iteration: int = 1) -> Dict:
         """Run Phase 3 with iterative context windows"""
 
         previous_feedback = None
         feedback_history = []
         current_plan = phase2_output
 
-        for iteration in range(1, task.max_iteration + 1):
+        if start_iteration > 1:
+            for previous_iteration in range(1, start_iteration):
+                feedback_path = Path(output_dir, f"feedback_iter_{previous_iteration}.txt")
+                if not feedback_path.is_file():
+                    raise FileNotFoundError(f"Missing continuation feedback: {feedback_path}")
+                feedback_history.append(feedback_path.read_text(encoding="utf-8"))
+            previous_feedback = feedback_history[-1]
+            plan_path = Path(output_dir, f"plan_iter_{start_iteration - 1}.txt")
+            query_path = Path(output_dir, f"{task.rule_id}-query-iter-{start_iteration - 1}.ql")
+            if not plan_path.is_file() or not query_path.is_file():
+                raise FileNotFoundError(
+                    f"Missing continuation plan/query for iteration {start_iteration - 1}"
+                )
+            current_plan = plan_path.read_text(encoding="utf-8")
+            self.iteration_results.append(IterationResult(
+                iteration_number=start_iteration - 1,
+                query_path=str(query_path),
+                plan=current_plan,
+                plan_status="restored",
+            ))
+
+        for iteration in range(start_iteration, task.max_iteration + 1):
             self.logger.info(f"Starting iteration {iteration}/{task.max_iteration}")
 
             # Create iteration-specific prompt
@@ -486,7 +537,12 @@ class QLAgentIterative:
             if "COMPILATION SUCCESS" in compilation_summary:
                 iteration_result.compilation_successful = True
                 
-                execution_summary, evaluation, execution_successful = await run_query_with_evaluation_results(
+                try:
+                    from .java_autochecker import run_task_evaluation
+                except ImportError:
+                    from java_autochecker import run_task_evaluation
+                execution_summary, evaluation, execution_successful = await run_task_evaluation(
+                    task=task, runner=run_query_with_evaluation_results,
                     query_path=query_path,
                     database_path=task.database_path,
                     annotations_path=task.annotations_path,
@@ -521,7 +577,7 @@ class QLAgentIterative:
             iteration_result.compilation_successful
             and iteration_result.success
             and evaluation
-            and evaluation["num_positive_samples"] > 0
+            and (evaluation["num_positive_samples"] > 0 or evaluation.get("case_count", 0) > 0)
             and evaluation["fp"] == 0
             and evaluation["fn"] == 0
             and evaluation["num_unmatched_results"] == 0
@@ -1072,20 +1128,25 @@ class QLAgentIterative:
 
 class QLAgentIterativeCLI:
     def __init__(self, working_dir: str = None, agent_type: str = "codex", model: str = "sonnet-4",
-                 ablation_mode: str = "full", use_codeql_compile_mcp: bool = False):
+                 ablation_mode: str = "full", use_codeql_compile_mcp: bool = True):
         self.agent = QLAgentIterative(working_dir, agent_type=agent_type, model=model,
                                       ablation_mode=ablation_mode, use_codeql_compile_mcp=use_codeql_compile_mcp)
     
     async def analyze_task(self, task_path: str, output_dir: str = None,
                            max_iteration: int = 5,
                            cache_phase_output: bool = True,
-                           model: str = "sonnet-4") -> bool:
+                           model: str = "sonnet-4",
+                           resume_results_dir: str = None,
+                           resume_after_iteration: int = 0) -> bool:
         task_file = Path(task_path).resolve()
         data = json.loads(task_file.read_text(encoding="utf-8"))
-        if data.get("schema_version") != 1 or data.get("language") != "python":
-            raise ValueError("Expected task schema_version=1 and language=python")
+        if data.get("schema_version") != 1 or data.get("language") not in ("python", "java"):
+            raise ValueError("Expected task schema_version=1 and language=python/java")
         task_root = task_file.parent
         task = SimpleNamespace(
+            language=data["language"],
+            cases=data.get("cases", []),
+            task_root=str(task_root),
             rule_id=data["rule_id"],
             description=data["description"],
             source_dir=str((task_root / data["source_dir"]).resolve()),
@@ -1102,9 +1163,12 @@ class QLAgentIterativeCLI:
             guides_collection=data.get("guides_collection"),
             reference_collection=data.get("reference_collection"),
             python_stdlib_collection=data.get("python_stdlib_collection"),
+            catalog_collection=data.get("catalog_collection"),
             local_queries_collection=data.get("local_queries_collection"),
             qll_collection=data.get("qll_collection"),
             metaop_collection=data.get("metaop_collection"),
+            resume_results_dir=resume_results_dir,
+            resume_after_iteration=resume_after_iteration,
         )
 
         print("Starting iterative rule analysis")
@@ -1148,7 +1212,7 @@ async def main():
     parser.add_argument("--max-iteration", default=5, type=int, help="Max iterations")
     parser.add_argument("--cache-phase-output", action="store_true", default=True)
     parser.add_argument("--no-cache-phase-output", dest="cache_phase_output", action="store_false")
-    parser.add_argument("--model", default="gpt-6-luna",
+    parser.add_argument("--model", default="gpt-5.6-luna",
                         help="Model ID supported by the configured agent/provider")
     parser.add_argument("--agent", default="codex", choices=["claude", "gemini", "codex"],
                         help="Agent backend to use")
@@ -1156,7 +1220,8 @@ async def main():
                         choices=ABLATION_MODES,
                         help="Ablation mode (default: full)")
 
-    parser.add_argument("--use-codeql-compile-mcp", action="store_true")
+    parser.add_argument("--use-codeql-compile-mcp", action="store_true",
+                        default=True, help=argparse.SUPPRESS)
     args = parser.parse_args()
 
     cli = QLAgentIterativeCLI(agent_type=args.agent, model=args.model,

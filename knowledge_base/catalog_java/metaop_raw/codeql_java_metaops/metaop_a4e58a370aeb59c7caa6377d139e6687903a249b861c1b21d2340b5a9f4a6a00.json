@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a4e58a370aeb59c7caa6377d139e6687903a249b861c1b21d2340b5a9f4a6a00",
+  "raw_text": "/**\n * @name Methods with declared annotations\n * @description Reports methods that have at least one annotation declared directly on the method.\n * @kind problem\n * @id java_metaop_087\n */\n\nimport java\n\nfrom Method method, Annotation annotation\nwhere method.getADeclaredAnnotation() = annotation\nselect method, \"Method has a declared annotation.\"\n\n",
+  "text": "# 判断方法具有declared 注解s\n\n判断方法具有declared 注解s\nCheck whether method has declared annotations\nTARGET=callable\n\n/**\n * @name Methods with declared annotations\n * @description Reports methods that have at least one annotation declared directly on the method.\n * @kind problem\n * @id java_metaop_087\n */\n\nimport java\n\nfrom Method method, Annotation annotation\nwhere method.getADeclaredAnnotation() = annotation\nselect method, \"Method has a declared annotation.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_087",
+    "name": "判断方法具有declared 注解s",
+    "description": "判断方法具有declared 注解s\nCheck whether method has declared annotations\nTARGET=callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_087.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a4e58a370aeb59c7caa6377d139e6687903a249b861c1b21d2340b5a9f4a6a00",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_087",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c6d82f07585514558c7494998e9ec376bf5ac45d255c49ba53a5f5f87791126f"
+  },
+  "collection": "codeql_java_metaops"
+}

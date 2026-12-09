@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_38c5cd55a2f0a43b0310113f01f4a58d1dae4e0475b258c42c4ef25000d85877",
+  "raw_text": "/**\n * @name Switch case label with value one\n * @description Finds an integer-valued switch case label whose value is 1.\n * @kind problem\n * @id java_metaop_258\n */\nimport java\n\nfrom ConstCase c, IntegerLiteral e\nwhere c.getValue() = e and e.getValue() = \"1\"\nselect e, \"This switch case label has integer value 1.\"\n",
+  "text": "# 获取expression的switch label\n\n获取expression的switch label\nGet the expression of switch label\nTARGET=case 标签表达式的整数值; 断言返回值/关系=1\n\n/**\n * @name Switch case label with value one\n * @description Finds an integer-valued switch case label whose value is 1.\n * @kind problem\n * @id java_metaop_258\n */\nimport java\n\nfrom ConstCase c, IntegerLiteral e\nwhere c.getValue() = e and e.getValue() = \"1\"\nselect e, \"This switch case label has integer value 1.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_258",
+    "name": "获取expression的switch label",
+    "description": "获取expression的switch label\nGet the expression of switch label\nTARGET=case 标签表达式的整数值; 断言返回值/关系=1",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_258.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_38c5cd55a2f0a43b0310113f01f4a58d1dae4e0475b258c42c4ef25000d85877",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_258",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bfde71be05dbee575f15839cfc52141cc122bfb78c72bf592a8eede8ca0fbd16"
+  },
+  "collection": "codeql_java_metaops"
+}

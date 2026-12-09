@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3687080e55736e00c24919986c56f543e982ac6013dae6b7578c881275df215e",
+  "raw_text": "/**\n * @name Access to boolean variable\n * @description Checks whether an accessed variable has primitive boolean type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/176\n */\nimport java\n\nfrom VarRead access\nwhere access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).getName() = \"boolean\"\nselect access, \"Access to a boolean variable.\"\n\n",
+  "text": "# 判断被访问变量为boolean 类型\n\n判断被访问变量为boolean 类型\nCheck whether the accessed variable is boolean type\nTARGET=variable access target\n\n/**\n * @name Access to boolean variable\n * @description Checks whether an accessed variable has primitive boolean type.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop/176\n */\nimport java\n\nfrom VarRead access\nwhere access.getVariable().getType() instanceof PrimitiveType and\n  access.getVariable().getType().(PrimitiveType).getName() = \"boolean\"\nselect access, \"Access to a boolean variable.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_176",
+    "name": "判断被访问变量为boolean 类型",
+    "description": "判断被访问变量为boolean 类型\nCheck whether the accessed variable is boolean type\nTARGET=variable access target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_176.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3687080e55736e00c24919986c56f543e982ac6013dae6b7578c881275df215e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_176",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b8720ffec553587d023405d8b3fc797bed0f8a08103837c0c29883aa7cf3579e"
+  },
+  "collection": "codeql_java_metaops"
+}

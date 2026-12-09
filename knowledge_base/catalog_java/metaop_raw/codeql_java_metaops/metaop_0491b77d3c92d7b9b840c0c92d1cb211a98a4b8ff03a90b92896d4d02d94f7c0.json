@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0491b77d3c92d7b9b840c0c92d1cb211a98a4b8ff03a90b92896d4d02d94f7c0",
+  "raw_text": "/**\n * @name Get one direct subtype\n * @description Identifies a class that directly extends another declared class.\n * @kind problem\n * @id java_metaop_371\n */\nimport java\n\nfrom Class subclass, ClassOrInterface superclass, TypeAccess extendsType\nwhere\n  subclass.getASourceSupertype() = superclass and\n  extendsType.getParent() = subclass and\n  extendsType.getType() = superclass\nselect subclass, \"This class is a direct subtype of \" + superclass.getName() + \".\"\n",
+  "text": "# 获取类层次中的一个直接子类型\n\n获取类层次中的一个直接子类型\nGet one direct subtype\nTARGET=direct subtype of A = B\n\n/**\n * @name Get one direct subtype\n * @description Identifies a class that directly extends another declared class.\n * @kind problem\n * @id java_metaop_371\n */\nimport java\n\nfrom Class subclass, ClassOrInterface superclass, TypeAccess extendsType\nwhere\n  subclass.getASourceSupertype() = superclass and\n  extendsType.getParent() = subclass and\n  extendsType.getType() = superclass\nselect subclass, \"This class is a direct subtype of \" + superclass.getName() + \".\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_371",
+    "name": "获取类层次中的一个直接子类型",
+    "description": "获取类层次中的一个直接子类型\nGet one direct subtype\nTARGET=direct subtype of A = B",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_371.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0491b77d3c92d7b9b840c0c92d1cb211a98a4b8ff03a90b92896d4d02d94f7c0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_371",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3d631ac5c09a3af2c0fc0e6c44a8a1aee9fad949440a9aba4dd06dd8f64a2774"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_962cbb1f1011ad47b7755a9a992aa311bbe5108ead0dbb6e8ec3f57dd96a473f",
+  "raw_text": "/**\n * @name Static nested Target class\n * @description Identifies nested classes named Target that are static.\n * @kind problem\n * @id java_metaop_012\n */\n\nimport java\n\nfrom NestedClass target\nwhere target.hasName(\"Target\") and target.isStatic()\nselect target, \"This nested class is static.\"\n",
+  "text": "# 判断类是否为 static\n\n判断类是否为 static\nCheck whether the class is static\nTARGET=Target\n\n/**\n * @name Static nested Target class\n * @description Identifies nested classes named Target that are static.\n * @kind problem\n * @id java_metaop_012\n */\n\nimport java\n\nfrom NestedClass target\nwhere target.hasName(\"Target\") and target.isStatic()\nselect target, \"This nested class is static.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_012",
+    "name": "判断类是否为 static",
+    "description": "判断类是否为 static\nCheck whether the class is static\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_012.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_962cbb1f1011ad47b7755a9a992aa311bbe5108ead0dbb6e8ec3f57dd96a473f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_012",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f5e706abbe9328c60e6a15ffbb2573a9a10122b8efd041cd5901ab500699f844"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_5109829bf60e6aed5871f6815e1dde6ed80b3ebd8064794a29bb7cee6ab8175a",
+  "raw_text": "/**\n * @name String-valued method call argument\n * @description Reports method-call arguments whose expression type is java.lang.String.\n * @kind problem\n * @id java_metaop_226\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof Class and arg.getType().hasName(\"String\")\nselect arg, \"This method-call argument has type String.\"\n",
+  "text": "# 判断argument为String 类型\n\n判断argument为String 类型\nCheck whether the argument is string type\nTARGET=argument\n\n/**\n * @name String-valued method call argument\n * @description Reports method-call arguments whose expression type is java.lang.String.\n * @kind problem\n * @id java_metaop_226\n */\nimport java\n\nfrom Argument arg\nwhere arg.getType() instanceof Class and arg.getType().hasName(\"String\")\nselect arg, \"This method-call argument has type String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_226",
+    "name": "判断argument为String 类型",
+    "description": "判断argument为String 类型\nCheck whether the argument is string type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_226.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_5109829bf60e6aed5871f6815e1dde6ed80b3ebd8064794a29bb7cee6ab8175a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_226",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d51cfb8976c2c0836fa11786d41cb34837c0eb389d5d8ad3f50721196bbbcbbf"
+  },
+  "collection": "codeql_java_metaops"
+}

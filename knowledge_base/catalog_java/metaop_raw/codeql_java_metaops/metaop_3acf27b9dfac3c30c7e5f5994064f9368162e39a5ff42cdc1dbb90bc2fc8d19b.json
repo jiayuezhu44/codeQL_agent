@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3acf27b9dfac3c30c7e5f5994064f9368162e39a5ff42cdc1dbb90bc2fc8d19b",
+  "raw_text": "/**\n * @name Get control-flow nodes in a basic block\n * @description Finds control-flow nodes for declarations of a=1 and b=2 in the same basic block.\n * @kind problem\n * @id java_metaop_415\n */\nimport java\n\nfrom ControlFlowNode aNode, ControlFlowNode bNode, LocalVariableDeclExpr aDecl, LocalVariableDeclExpr bDecl\nwhere\n  aNode.getAstNode() = aDecl and\n  bNode.getAstNode() = bDecl and\n  aDecl.getVariable().getName() = \"a\" and\n  aDecl.getInit().(IntegerLiteral).getValue() = \"1\" and\n  bDecl.getVariable().getName() = \"b\" and\n  bDecl.getInit().(IntegerLiteral).getValue() = \"2\" and\n  aNode.getBasicBlock() = bNode.getBasicBlock() and\n  aDecl.getEnclosingCallable() = bDecl.getEnclosingCallable()\nselect aNode, \"Control-flow node for a=1 shares a basic block with b=2.\"\n",
+  "text": "# 获取一个基本块中的控制流节点\n\n获取一个基本块中的控制流节点\nGet a control-flow node in a basic block\nTARGET=nodes a=1,b=2 inside one basic block\n\n/**\n * @name Get control-flow nodes in a basic block\n * @description Finds control-flow nodes for declarations of a=1 and b=2 in the same basic block.\n * @kind problem\n * @id java_metaop_415\n */\nimport java\n\nfrom ControlFlowNode aNode, ControlFlowNode bNode, LocalVariableDeclExpr aDecl, LocalVariableDeclExpr bDecl\nwhere\n  aNode.getAstNode() = aDecl and\n  bNode.getAstNode() = bDecl and\n  aDecl.getVariable().getName() = \"a\" and\n  aDecl.getInit().(IntegerLiteral).getValue() = \"1\" and\n  bDecl.getVariable().getName() = \"b\" and\n  bDecl.getInit().(IntegerLiteral).getValue() = \"2\" and\n  aNode.getBasicBlock() = bNode.getBasicBlock() and\n  aDecl.getEnclosingCallable() = bDecl.getEnclosingCallable()\nselect aNode, \"Control-flow node for a=1 shares a basic block with b=2.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_415",
+    "name": "获取一个基本块中的控制流节点",
+    "description": "获取一个基本块中的控制流节点\nGet a control-flow node in a basic block\nTARGET=nodes a=1,b=2 inside one basic block",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_415.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3acf27b9dfac3c30c7e5f5994064f9368162e39a5ff42cdc1dbb90bc2fc8d19b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_415",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "b28f915ad75bbe391f957dba0ff4032bb77644ef1e9787ba188d8468687e68a7"
+  },
+  "collection": "codeql_java_metaops"
+}

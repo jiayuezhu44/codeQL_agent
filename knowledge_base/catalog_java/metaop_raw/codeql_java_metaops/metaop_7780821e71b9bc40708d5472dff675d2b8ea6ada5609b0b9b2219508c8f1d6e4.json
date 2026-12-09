@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7780821e71b9bc40708d5472dff675d2b8ea6ada5609b0b9b2219508c8f1d6e4",
+  "raw_text": "/**\n * @name Taint barrier-in for C.sanitize\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-540\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom MethodCall call\nwhere\n  call.getMethod().getName() = \"sanitize\" and\n  call.getMethod().getDeclaringType().getName() = \"C\"\nselect call, \"This call result is a taint barrier.\"\n",
+  "text": "# 定义只阻止污点流入的 barrier\n\n定义只阻止污点流入的 barrier\nDefine taint barrier-in\n配置契约：isBarrierIn(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式\n\n/**\n * @name Taint barrier-in for C.sanitize\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-540\n */\n\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom MethodCall call\nwhere\n  call.getMethod().getName() = \"sanitize\" and\n  call.getMethod().getDeclaringType().getName() = \"C\"\nselect call, \"This call result is a taint barrier.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_540",
+    "name": "定义只阻止污点流入的 barrier",
+    "description": "定义只阻止污点流入的 barrier\nDefine taint barrier-in\n配置契约：isBarrierIn(node) 仅匹配 C.sanitize 调用结果；TARGET=sink 实参的调用表达式",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_540.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7780821e71b9bc40708d5472dff675d2b8ea6ada5609b0b9b2219508c8f1d6e4",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_540",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7295a6ffaf68e78151354b1d16cbb28d6def5b529c1a648b268851252e1ead6b"
+  },
+  "collection": "codeql_java_metaops"
+}

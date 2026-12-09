@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_ee2494e9e112ee91b42ab2b8743e22e64007f010dae00c9584af2efd93db8b53",
+  "raw_text": "/**\n * @id java_metaop_073\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof PrimitiveType and\n  m.getReturnType().(PrimitiveType).hasName(\"char\")\nselect m, \"Method returns char\"\n",
+  "text": "# 判断返回类型的方法为char 类型\n\n判断返回类型的方法为char 类型\nCheck whether the return type of method is char type\nTARGET=method target\n\n/**\n * @id java_metaop_073\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom Method m\nwhere m.getReturnType() instanceof PrimitiveType and\n  m.getReturnType().(PrimitiveType).hasName(\"char\")\nselect m, \"Method returns char\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_073",
+    "name": "判断返回类型的方法为char 类型",
+    "description": "判断返回类型的方法为char 类型\nCheck whether the return type of method is char type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_073.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_ee2494e9e112ee91b42ab2b8743e22e64007f010dae00c9584af2efd93db8b53",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_073",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7abe655be81634863224d2828c0e60b7d7244b6dc58f5d56f2771d6feaec6475"
+  },
+  "collection": "codeql_java_metaops"
+}

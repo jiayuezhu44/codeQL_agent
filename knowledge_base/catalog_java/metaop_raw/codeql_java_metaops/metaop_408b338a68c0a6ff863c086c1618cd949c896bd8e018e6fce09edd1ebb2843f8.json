@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_408b338a68c0a6ff863c086c1618cd949c896bd8e018e6fce09edd1ebb2843f8",
+  "raw_text": "/**\n * @name Get one direct caller of a method\n * @description Reports a method that directly calls another method.\n * @kind problem\n * @id java_metaop_362\n */\nimport java\n\nfrom MethodCall call, Callable caller, Callable callee\nwhere\n  call.getEnclosingCallable() = caller and\n  call.getMethod() = callee\nselect caller, \"Directly calls $@.\", callee, callee.getName()\n",
+  "text": "# 获取方法的一个直接 caller\n\n获取方法的一个直接 caller\nGet one direct caller of a method\nTARGET=direct caller of b = a\n\n/**\n * @name Get one direct caller of a method\n * @description Reports a method that directly calls another method.\n * @kind problem\n * @id java_metaop_362\n */\nimport java\n\nfrom MethodCall call, Callable caller, Callable callee\nwhere\n  call.getEnclosingCallable() = caller and\n  call.getMethod() = callee\nselect caller, \"Directly calls $@.\", callee, callee.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_362",
+    "name": "获取方法的一个直接 caller",
+    "description": "获取方法的一个直接 caller\nGet one direct caller of a method\nTARGET=direct caller of b = a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_362.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_408b338a68c0a6ff863c086c1618cd949c896bd8e018e6fce09edd1ebb2843f8",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_362",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "d379d7202dbe571e43f75478c59646a0b0f4e4ff32b3dcb156b38c8da5537441"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7918885772ae8fb5aacb4cc16fc7df2e2cf88ed83d3e43ba52d855ceea608880",
+  "raw_text": "/**\n * @name Definition reaches use\n * @description Reports a read of a local variable that may consume its initial definition before any intervening write.\n * @kind problem\n * @id java_metaop_447\n */\nimport java\n\nfrom LocalVariableDeclExpr def, VarRead use\nwhere\n  use.getVariable() = def.getVariable() and\n  def.getEnclosingCallable() = use.getEnclosingCallable() and\n  def.getControlFlowNode().getASuccessor*() = use.getControlFlowNode() and\n  not exists(VarWrite write |\n    write.getVariable() = def.getVariable() and\n    def.getControlFlowNode().getASuccessor*() = write.getControlFlowNode() and\n    write.getControlFlowNode().getASuccessor*() = use.getControlFlowNode()\n  )\nselect use, \"Definition of this variable reaches this use.\"\n\n",
+  "text": "# 判断定义 D 是否到达使用 U\n\n判断定义 D 是否到达使用 U\nCheck whether definition reaches use\nTARGET=definition D:x=1 reaches use U:x in y=x\n\n/**\n * @name Definition reaches use\n * @description Reports a read of a local variable that may consume its initial definition before any intervening write.\n * @kind problem\n * @id java_metaop_447\n */\nimport java\n\nfrom LocalVariableDeclExpr def, VarRead use\nwhere\n  use.getVariable() = def.getVariable() and\n  def.getEnclosingCallable() = use.getEnclosingCallable() and\n  def.getControlFlowNode().getASuccessor*() = use.getControlFlowNode() and\n  not exists(VarWrite write |\n    write.getVariable() = def.getVariable() and\n    def.getControlFlowNode().getASuccessor*() = write.getControlFlowNode() and\n    write.getControlFlowNode().getASuccessor*() = use.getControlFlowNode()\n  )\nselect use, \"Definition of this variable reaches this use.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_447",
+    "name": "判断定义 D 是否到达使用 U",
+    "description": "判断定义 D 是否到达使用 U\nCheck whether definition reaches use\nTARGET=definition D:x=1 reaches use U:x in y=x",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_447.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7918885772ae8fb5aacb4cc16fc7df2e2cf88ed83d3e43ba52d855ceea608880",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_447",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c05589be6f5ca3ccec99381a5e82594675d59329d40edcba98cafc257647574c"
+  },
+  "collection": "codeql_java_metaops"
+}

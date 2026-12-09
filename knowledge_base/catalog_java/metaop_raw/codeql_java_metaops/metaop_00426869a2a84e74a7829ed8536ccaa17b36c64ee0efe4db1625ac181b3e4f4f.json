@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_00426869a2a84e74a7829ed8536ccaa17b36c64ee0efe4db1625ac181b3e4f4f",
+  "raw_text": "/**\n * @name Transient field\n * @description Check whether the field is transient.\n * @kind problem\n * @id java_metaop_123\n */\n\nimport java\n\nfrom Field field\nwhere field.isTransient()\nselect field.getDeclaration(), \"This field is transient.\"\n",
+  "text": "# 判断字段是否为 transient\n\n判断字段是否为 transient\nCheck whether the field is transient\nTARGET=field target\n\n/**\n * @name Transient field\n * @description Check whether the field is transient.\n * @kind problem\n * @id java_metaop_123\n */\n\nimport java\n\nfrom Field field\nwhere field.isTransient()\nselect field.getDeclaration(), \"This field is transient.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_123",
+    "name": "判断字段是否为 transient",
+    "description": "判断字段是否为 transient\nCheck whether the field is transient\nTARGET=field target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_123.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_00426869a2a84e74a7829ed8536ccaa17b36c64ee0efe4db1625ac181b3e4f4f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_123",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0ec7a22c9f09c8ff2dd99e6255823594c545f2e2215dc8ca60281ed498554554"
+  },
+  "collection": "codeql_java_metaops"
+}

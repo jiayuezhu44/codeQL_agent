@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f72d5ed61df843a18ec3af42684ced3224216c068b8303fb89d011e664bc848b",
+  "raw_text": "/**\n * @name Input stored in array reaches sink\n * @description Detects input written to an array and later read into a sink across methods.\n * @kind problem\n * @id java_metaop_499\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source = DataFlow::parameterNode(p))\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Input reaches this sink through an array element.\"\n\n",
+  "text": "# 判断数组写入是否跨方法流到数组读取\n\n判断数组写入是否跨方法流到数组读取\nCheck array write-to-read across methods\nTARGET=input -> array write -> array read -> sink\n\n/**\n * @name Input stored in array reaches sink\n * @description Detects input written to an array and later read into a sink across methods.\n * @kind problem\n * @id java_metaop_499\n */\nimport java\nimport semmle.code.java.dataflow.TaintTracking\n\nmodule Config implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(Parameter p | source = DataFlow::parameterNode(p))\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall call |\n      call.getMethod().getName() = \"sink\" and\n      sink.asExpr() = call.getArgument(0)\n    )\n  }\n}\n\nmodule Flow = TaintTracking::Global<Config>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere Flow::flow(source, sink)\nselect sink, \"Input reaches this sink through an array element.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_499",
+    "name": "判断数组写入是否跨方法流到数组读取",
+    "description": "判断数组写入是否跨方法流到数组读取\nCheck array write-to-read across methods\nTARGET=input -> array write -> array read -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_499.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f72d5ed61df843a18ec3af42684ced3224216c068b8303fb89d011e664bc848b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_499",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5fcc8395fa8ee522ecbb07efa9c5ec4d713e27b84a91e05dc5f0d187c0dd1dbc"
+  },
+  "collection": "codeql_java_metaops"
+}

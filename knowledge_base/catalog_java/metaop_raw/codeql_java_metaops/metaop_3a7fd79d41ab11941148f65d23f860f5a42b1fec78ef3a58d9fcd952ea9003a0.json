@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3a7fd79d41ab11941148f65d23f860f5a42b1fec78ef3a58d9fcd952ea9003a0",
+  "raw_text": "/**\n * @id java_metaop_337\n * @kind problem\n * @problem.severity warning\n * @name Array has enum component type\n * @description Detects arrays whose component type is an enum.\n */\nimport java\n\nfrom Field f, Array a\nwhere\n  a = f.getType() and\n  a.getComponentType() instanceof EnumType\nselect f, \"Array field has an enum component type.\"\n",
+  "text": "# 判断数组为enum 类型\n\n判断数组为enum 类型\nCheck whether the array is enum type\nTARGET=target array component enum Mode\n\n/**\n * @id java_metaop_337\n * @kind problem\n * @problem.severity warning\n * @name Array has enum component type\n * @description Detects arrays whose component type is an enum.\n */\nimport java\n\nfrom Field f, Array a\nwhere\n  a = f.getType() and\n  a.getComponentType() instanceof EnumType\nselect f, \"Array field has an enum component type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_337",
+    "name": "判断数组为enum 类型",
+    "description": "判断数组为enum 类型\nCheck whether the array is enum type\nTARGET=target array component enum Mode",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_337.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3a7fd79d41ab11941148f65d23f860f5a42b1fec78ef3a58d9fcd952ea9003a0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_337",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9566a4f0bd30185cea10c61a34496928878ea143470b0f186841972edc8f429e"
+  },
+  "collection": "codeql_java_metaops"
+}

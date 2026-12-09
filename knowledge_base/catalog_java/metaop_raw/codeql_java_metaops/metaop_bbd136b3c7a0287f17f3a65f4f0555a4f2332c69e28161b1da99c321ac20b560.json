@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_bbd136b3c7a0287f17f3a65f4f0555a4f2332c69e28161b1da99c321ac20b560",
+  "raw_text": "/**\n * @name Record-typed argument\n * @description Reports arguments whose static type is a record.\n * @kind problem\n * @id java_metaop_239\n */\nimport java\n\nfrom Argument arg, Record record\nwhere arg.getType() = record\nselect arg, \"This argument has record type.\"\n",
+  "text": "# 判断argument为record 类型\n\n判断argument为record 类型\nCheck whether the argument is record type\nTARGET=argument\n\n/**\n * @name Record-typed argument\n * @description Reports arguments whose static type is a record.\n * @kind problem\n * @id java_metaop_239\n */\nimport java\n\nfrom Argument arg, Record record\nwhere arg.getType() = record\nselect arg, \"This argument has record type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_239",
+    "name": "判断argument为record 类型",
+    "description": "判断argument为record 类型\nCheck whether the argument is record type\nTARGET=argument",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_239.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_bbd136b3c7a0287f17f3a65f4f0555a4f2332c69e28161b1da99c321ac20b560",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_239",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4da417d36206b7a4fbbecc43e16f8dadecc838cddd7fee109452af195384b093"
+  },
+  "collection": "codeql_java_metaops"
+}

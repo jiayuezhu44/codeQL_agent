@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_98adafa822821381f092e4da166d56fc62eb7e3f212916f4a1e374c5b2b303d3",
+  "raw_text": "/**\n * @name String array type\n * @description Checks whether an array type has String as its component type.\n * @kind problem\n * @id java/string-array-type\n */\nimport java\n\nfrom ArrayTypeAccess a, TypeAccess c\nwhere a.getComponentName() = c and c.getType().hasName(\"String\")\nselect a, \"Array has String component type.\"\n",
+  "text": "# 判断数组为String 类型\n\n判断数组为String 类型\nCheck whether the array is string type\nTARGET=array target\n\n/**\n * @name String array type\n * @description Checks whether an array type has String as its component type.\n * @kind problem\n * @id java/string-array-type\n */\nimport java\n\nfrom ArrayTypeAccess a, TypeAccess c\nwhere a.getComponentName() = c and c.getType().hasName(\"String\")\nselect a, \"Array has String component type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_326",
+    "name": "判断数组为String 类型",
+    "description": "判断数组为String 类型\nCheck whether the array is string type\nTARGET=array target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_326.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_98adafa822821381f092e4da166d56fc62eb7e3f212916f4a1e374c5b2b303d3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_326",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "7f77bc08060d07ad95a574aa4bfc6cb35722d1e7349ad9f63e29bda80505364b"
+  },
+  "collection": "codeql_java_metaops"
+}

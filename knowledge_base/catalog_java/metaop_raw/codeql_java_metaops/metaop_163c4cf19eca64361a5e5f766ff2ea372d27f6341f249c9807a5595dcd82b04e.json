@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_163c4cf19eca64361a5e5f766ff2ea372d27f6341f249c9807a5595dcd82b04e",
+  "raw_text": "/**\n * @name Get one call path between methods\n * @description Gets a call path between methods.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-366\n */\nimport java\n\nfrom Callable a, Callable b, Callable c, Call ab, Call bc\nwhere\n  ab.getCaller() = a and ab.getCallee() = b and\n  bc.getCaller() = b and bc.getCallee() = c\nselect a, \"Call path: \" + a.getName() + \" -> \" + b.getName() + \" -> \" + c.getName()\n",
+  "text": "# 获取调用链上的一条路径\n\n获取调用链上的一条路径\nGet one call path between methods\nTARGET=path a -> b -> c\n\n/**\n * @name Get one call path between methods\n * @description Gets a call path between methods.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-366\n */\nimport java\n\nfrom Callable a, Callable b, Callable c, Call ab, Call bc\nwhere\n  ab.getCaller() = a and ab.getCallee() = b and\n  bc.getCaller() = b and bc.getCallee() = c\nselect a, \"Call path: \" + a.getName() + \" -> \" + b.getName() + \" -> \" + c.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_366",
+    "name": "获取调用链上的一条路径",
+    "description": "获取调用链上的一条路径\nGet one call path between methods\nTARGET=path a -> b -> c",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_366.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_163c4cf19eca64361a5e5f766ff2ea372d27f6341f249c9807a5595dcd82b04e",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_366",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9c08f442c22844934e8c1c84a752b9a86bf2d1124fb5a67532f175a3eee78157"
+  },
+  "collection": "codeql_java_metaops"
+}

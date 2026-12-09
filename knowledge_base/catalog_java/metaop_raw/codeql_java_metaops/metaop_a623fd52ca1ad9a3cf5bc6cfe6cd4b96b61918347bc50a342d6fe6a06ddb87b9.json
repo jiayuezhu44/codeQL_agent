@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a623fd52ca1ad9a3cf5bc6cfe6cd4b96b61918347bc50a342d6fe6a06ddb87b9",
+  "raw_text": "/**\n * @name Get false successor of a condition\n * @description Reports a condition whose false successor reaches a branch containing hit().\n * @kind problem\n * @id java_metaop_391\n */\nimport java\n\nfrom IfStmt i, ConditionNode c, ControlFlowNode f, MethodCall call\nwhere\n  c.getAstNode() = i.getCondition() and\n  f = c.getAFalseSuccessor() and\n  call.getMethod().hasName(\"hit\") and\n  call.getEnclosingCallable() = i.getEnclosingCallable() and\n  call.getBasicBlock() = f.getBasicBlock()\nselect i, \"The false successor of this condition reaches a branch containing hit().\"\n",
+  "text": "# 获取条件节点的 false 后继\n\n获取条件节点的 false 后继\nGet false successor of a condition\nTARGET=同一条件 c 的false 分支指向 hit() 所在分支入口\n\n/**\n * @name Get false successor of a condition\n * @description Reports a condition whose false successor reaches a branch containing hit().\n * @kind problem\n * @id java_metaop_391\n */\nimport java\n\nfrom IfStmt i, ConditionNode c, ControlFlowNode f, MethodCall call\nwhere\n  c.getAstNode() = i.getCondition() and\n  f = c.getAFalseSuccessor() and\n  call.getMethod().hasName(\"hit\") and\n  call.getEnclosingCallable() = i.getEnclosingCallable() and\n  call.getBasicBlock() = f.getBasicBlock()\nselect i, \"The false successor of this condition reaches a branch containing hit().\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_391",
+    "name": "获取条件节点的 false 后继",
+    "description": "获取条件节点的 false 后继\nGet false successor of a condition\nTARGET=同一条件 c 的false 分支指向 hit() 所在分支入口",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_391.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a623fd52ca1ad9a3cf5bc6cfe6cd4b96b61918347bc50a342d6fe6a06ddb87b9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_391",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "225a3ffcdf714a563eed322550cfc385fadd1f59cc9fd5155a79090db5926cf6"
+  },
+  "collection": "codeql_java_metaops"
+}

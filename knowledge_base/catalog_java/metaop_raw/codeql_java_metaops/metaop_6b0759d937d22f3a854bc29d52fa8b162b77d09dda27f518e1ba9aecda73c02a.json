@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6b0759d937d22f3a854bc29d52fa8b162b77d09dda27f518e1ba9aecda73c02a",
+  "raw_text": "/**\n * @name Get finally branch of try statement\n * @description Reports the finally block associated with each try statement.\n * @kind problem\n * @id java_metaop_270\n */\n\nimport java\n\nfrom TryStmt t, BlockStmt finallyBlock\nwhere finallyBlock = t.getFinally()\nselect finallyBlock, \"Finally branch of this try statement.\"\n\n",
+  "text": "# 获取finally branch的try 语句\n\n获取finally branch的try 语句\nGet the finally branch of try statement\nTARGET=finally\n\n/**\n * @name Get finally branch of try statement\n * @description Reports the finally block associated with each try statement.\n * @kind problem\n * @id java_metaop_270\n */\n\nimport java\n\nfrom TryStmt t, BlockStmt finallyBlock\nwhere finallyBlock = t.getFinally()\nselect finallyBlock, \"Finally branch of this try statement.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_270",
+    "name": "获取finally branch的try 语句",
+    "description": "获取finally branch的try 语句\nGet the finally branch of try statement\nTARGET=finally",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_270.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6b0759d937d22f3a854bc29d52fa8b162b77d09dda27f518e1ba9aecda73c02a",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_270",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8a01ddc6ab58dcf1898d931fe58817450e072ebea5b174043b40302a5fdc0741"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0f9541b04c63f6b7470e4a40a9d977192b86076b0e68b144210eb6bb850045e3",
+  "raw_text": "/**\n * @name Method overrides another method\n * @description Identifies a method declaration that overrides an inherited method.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-369\n */\n\nimport java\n\nfrom Method overriding, Method overridden\nwhere overriding.overrides(overridden)\nselect overriding, \"This method overrides an inherited method.\"\n",
+  "text": "# 判断方法是否重写另一个方法\n\n判断方法是否重写另一个方法\nCheck whether a method overrides another method\nTARGET=overrides(B.m,A.m)\n\n/**\n * @name Method overrides another method\n * @description Identifies a method declaration that overrides an inherited method.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-369\n */\n\nimport java\n\nfrom Method overriding, Method overridden\nwhere overriding.overrides(overridden)\nselect overriding, \"This method overrides an inherited method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_369",
+    "name": "判断方法是否重写另一个方法",
+    "description": "判断方法是否重写另一个方法\nCheck whether a method overrides another method\nTARGET=overrides(B.m,A.m)",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_369.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0f9541b04c63f6b7470e4a40a9d977192b86076b0e68b144210eb6bb850045e3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_369",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "486a9ee341a9c846fe39cf061a1dcf71b2db49b0552958343f95ada36687eab2"
+  },
+  "collection": "codeql_java_metaops"
+}

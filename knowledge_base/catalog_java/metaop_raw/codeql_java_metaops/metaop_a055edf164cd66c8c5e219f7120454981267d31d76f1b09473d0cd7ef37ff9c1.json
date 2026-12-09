@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a055edf164cd66c8c5e219f7120454981267d31d76f1b09473d0cd7ef37ff9c1",
+  "raw_text": "/**\n * @name Constructors with formal parameters\n * @description Reports constructors that declare at least one formal parameter.\n * @kind problem\n * @id java_metaop_098\n */\n\nimport java\n\nfrom Constructor c\nwhere c.getNumberOfParameters() > 0\nselect c, \"This constructor declares one or more formal parameters.\"\n\n",
+  "text": "# 获取数量：形式参数s的constructor\n\n获取数量：形式参数s的constructor\nGet the number of formal parameters of constructor\nTARGET=callable parameters\n\n/**\n * @name Constructors with formal parameters\n * @description Reports constructors that declare at least one formal parameter.\n * @kind problem\n * @id java_metaop_098\n */\n\nimport java\n\nfrom Constructor c\nwhere c.getNumberOfParameters() > 0\nselect c, \"This constructor declares one or more formal parameters.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_098",
+    "name": "获取数量：形式参数s的constructor",
+    "description": "获取数量：形式参数s的constructor\nGet the number of formal parameters of constructor\nTARGET=callable parameters",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_098.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a055edf164cd66c8c5e219f7120454981267d31d76f1b09473d0cd7ef37ff9c1",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_098",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "6e9087ef3cebbfb6a239d30116eb0b29b08ae7f2ce416524604077a0f779a0ea"
+  },
+  "collection": "codeql_java_metaops"
+}

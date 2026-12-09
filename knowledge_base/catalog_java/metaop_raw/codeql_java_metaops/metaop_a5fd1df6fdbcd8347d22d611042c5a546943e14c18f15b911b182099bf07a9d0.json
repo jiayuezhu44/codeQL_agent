@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_a5fd1df6fdbcd8347d22d611042c5a546943e14c18f15b911b182099bf07a9d0",
+  "raw_text": "/**\n * @name Lambda expressions with String parameters\n * @description Identifies a formal parameter of a lambda expression whose type is java.lang.String.\n * @kind problem\n * @id java_metaop_296\n */\nimport java\n\nfrom LambdaExpr lambda, Parameter p, RefType t\nwhere\n  p.getCallable() = lambda.asMethod() and\n  t = p.getType() and\n  t.hasQualifiedName(\"java.lang\", \"String\")\nselect p, \"Lambda parameter has type java.lang.String.\"\n",
+  "text": "# 获取类型：形式参数的lambda 表达式\n\n获取类型：形式参数的lambda 表达式\nGet the type of formal parameter of lambda expression\nTARGET=lambda 参数 p 的类型; 断言返回值/关系=java.lang.String\n\n/**\n * @name Lambda expressions with String parameters\n * @description Identifies a formal parameter of a lambda expression whose type is java.lang.String.\n * @kind problem\n * @id java_metaop_296\n */\nimport java\n\nfrom LambdaExpr lambda, Parameter p, RefType t\nwhere\n  p.getCallable() = lambda.asMethod() and\n  t = p.getType() and\n  t.hasQualifiedName(\"java.lang\", \"String\")\nselect p, \"Lambda parameter has type java.lang.String.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_296",
+    "name": "获取类型：形式参数的lambda 表达式",
+    "description": "获取类型：形式参数的lambda 表达式\nGet the type of formal parameter of lambda expression\nTARGET=lambda 参数 p 的类型; 断言返回值/关系=java.lang.String",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_296.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_a5fd1df6fdbcd8347d22d611042c5a546943e14c18f15b911b182099bf07a9d0",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_296",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f597e4bcf878cd7fb84d90816ac157784fca551395c69f67032761442fabcc6b"
+  },
+  "collection": "codeql_java_metaops"
+}

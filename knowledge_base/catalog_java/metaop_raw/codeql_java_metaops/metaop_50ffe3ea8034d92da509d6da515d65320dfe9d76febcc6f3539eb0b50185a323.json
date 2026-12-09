@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_50ffe3ea8034d92da509d6da515d65320dfe9d76febcc6f3539eb0b50185a323",
+  "raw_text": "/**\n * @name Get class Javadoc\n * @description Identifies Java class declarations with an associated Javadoc comment.\n * @kind problem\n * @id java_metaop_005\n */\n\nimport java\n\nfrom Class c, Javadoc j\nwhere j.getCommentedElement() = c\nselect c, \"Class has Javadoc\"\n\n",
+  "text": "# 获取类\n\n获取类\nGet the javadoc comment of class\nTARGET=class Target\n\n/**\n * @name Get class Javadoc\n * @description Identifies Java class declarations with an associated Javadoc comment.\n * @kind problem\n * @id java_metaop_005\n */\n\nimport java\n\nfrom Class c, Javadoc j\nwhere j.getCommentedElement() = c\nselect c, \"Class has Javadoc\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_005",
+    "name": "获取类",
+    "description": "获取类\nGet the javadoc comment of class\nTARGET=class Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_005.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_50ffe3ea8034d92da509d6da515d65320dfe9d76febcc6f3539eb0b50185a323",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_005",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8e0619b7e3065da389a5f109297e37a369e674ee7cc1a61ff68928bfea5f599d"
+  },
+  "collection": "codeql_java_metaops"
+}

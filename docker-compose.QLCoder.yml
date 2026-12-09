@@ -1,0 +1,28 @@
+# Run with: docker compose -p codeql_qlcoder -f docker-compose.QLCoder.yml ...
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    volumes:
+      - ./knowledge_base/chroma_db_java:/data
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+      CHROMA_SERVER_AUTHN_CREDENTIALS: ${CHROMA_AUTH_TOKEN:-test}
+      CHROMA_SERVER_AUTHN_PROVIDER: chromadb.auth.token_authn.TokenAuthenticationServerProvider
+  app:
+    extends:
+      file: docker-compose.yml
+      service: app
+    image: codeql_agent-qlcoder:latest
+    build:
+      context: .
+      dockerfile: Dockerfile.QLCoder
+    volumes:
+      - ./src:/app/src:ro
+      - ./scripts:/app/scripts:ro
+      - ./output/QLCoder:/app/output/QLCoder
+      - ${QLCODER_SOURCE_ROOT:-../other_file/article/QLCoder/qlcoder}:/qlcoder
+    environment:
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      CHROMA_DB_PATH: /app/knowledge_base/chroma_db_java

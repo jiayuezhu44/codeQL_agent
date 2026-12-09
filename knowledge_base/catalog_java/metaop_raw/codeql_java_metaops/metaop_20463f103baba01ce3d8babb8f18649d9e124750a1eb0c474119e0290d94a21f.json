@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_20463f103baba01ce3d8babb8f18649d9e124750a1eb0c474119e0290d94a21f",
+  "raw_text": "/**\n * @name Package-private interface\n * @description Detects interface declarations without an explicit access modifier.\n * @kind problem\n * @id java_metaop_030\n */\n\nimport java\n\nfrom Interface i\nwhere not i.hasModifier(\"public\") and not i.hasModifier(\"protected\") and not i.hasModifier(\"private\")\nselect i, \"Interface is package-private by default.\"\n",
+  "text": "# 判断接口为default 包-private\n\n判断接口为default 包-private\nCheck whether the interface is default package-private\nTARGET=Target\n\n/**\n * @name Package-private interface\n * @description Detects interface declarations without an explicit access modifier.\n * @kind problem\n * @id java_metaop_030\n */\n\nimport java\n\nfrom Interface i\nwhere not i.hasModifier(\"public\") and not i.hasModifier(\"protected\") and not i.hasModifier(\"private\")\nselect i, \"Interface is package-private by default.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_030",
+    "name": "判断接口为default 包-private",
+    "description": "判断接口为default 包-private\nCheck whether the interface is default package-private\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_030.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_20463f103baba01ce3d8babb8f18649d9e124750a1eb0c474119e0290d94a21f",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_030",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "dddf83ad783cf689ce3774763da18bcc5c6a24b8fa727f0d9c02d341fde4a368"
+  },
+  "collection": "codeql_java_metaops"
+}

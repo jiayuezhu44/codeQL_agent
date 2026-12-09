@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4048dc8b44bf86872fb06e6d5cca7a25ea7100e53d175bcf279c03f56569d8b9",
+  "raw_text": "/**\n * @name Get caller callable of a call site\n * @description Reports the callable containing the call to b().\n * @kind problem\n * @id java/metaop/caller-callable\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Call call, Callable caller\nwhere call.getCaller() = caller and caller.getName() = \"a\"\nselect caller, \"Caller of this call site\"\n",
+  "text": "# 获取调用点所在的调用者方法\n\n获取调用点所在的调用者方法\nGet caller callable of a call site\nTARGET=caller of call site b() = a\n\n/**\n * @name Get caller callable of a call site\n * @description Reports the callable containing the call to b().\n * @kind problem\n * @id java/metaop/caller-callable\n * @problem.severity recommendation\n */\n\nimport java\n\nfrom Call call, Callable caller\nwhere call.getCaller() = caller and caller.getName() = \"a\"\nselect caller, \"Caller of this call site\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_356",
+    "name": "获取调用点所在的调用者方法",
+    "description": "获取调用点所在的调用者方法\nGet caller callable of a call site\nTARGET=caller of call site b() = a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_356.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4048dc8b44bf86872fb06e6d5cca7a25ea7100e53d175bcf279c03f56569d8b9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_356",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "0497f908e6070f9fc1711dd6db1df17817e72ce1d22e112c5c70a0f5fd05e8fa"
+  },
+  "collection": "codeql_java_metaops"
+}

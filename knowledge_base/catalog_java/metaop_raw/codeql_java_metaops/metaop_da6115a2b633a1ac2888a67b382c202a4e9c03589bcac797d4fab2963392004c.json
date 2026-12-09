@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_da6115a2b633a1ac2888a67b382c202a4e9c03589bcac797d4fab2963392004c",
+  "raw_text": "/**\n * @name Local variable declared as int\n * @description Identifies local variable declarations with primitive int type.\n * @kind problem\n * @id java_metaop_154\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType().(PrimitiveType).hasName(\"int\")\nselect v, \"Local variable is declared as int.\"\n",
+  "text": "# 判断局部变量为int 类型\n\n判断局部变量为int 类型\nCheck whether the local variable is int type\nTARGET=local target\n\n/**\n * @name Local variable declared as int\n * @description Identifies local variable declarations with primitive int type.\n * @kind problem\n * @id java_metaop_154\n */\n\nimport java\n\nfrom LocalVariableDecl v\nwhere v.getType().(PrimitiveType).hasName(\"int\")\nselect v, \"Local variable is declared as int.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_154",
+    "name": "判断局部变量为int 类型",
+    "description": "判断局部变量为int 类型\nCheck whether the local variable is int type\nTARGET=local target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_154.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_da6115a2b633a1ac2888a67b382c202a4e9c03589bcac797d4fab2963392004c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_154",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "9ff28fffcec94fa83db0e2436387260ac2c54238b3beed80aa60d995ae9e9771"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_fbb45ede08c226e008d76036fcfb2eb7e2279195998aa47223b94a76bd65461c",
+  "raw_text": "/**\n * @name Calls to private methods\n * @description Checks whether the called method is private.\n * @kind problem\n * @id java_metaop_219\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().isPrivate()\nselect call, \"Call targets a private method.\"\n",
+  "text": "# 判断called 方法是否为 private\n\n判断called 方法是否为 private\nCheck whether the called method is private\nTARGET=called method target\n\n/**\n * @name Calls to private methods\n * @description Checks whether the called method is private.\n * @kind problem\n * @id java_metaop_219\n */\nimport java\n\nfrom MethodCall call\nwhere call.getMethod().isPrivate()\nselect call, \"Call targets a private method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_219",
+    "name": "判断called 方法是否为 private",
+    "description": "判断called 方法是否为 private\nCheck whether the called method is private\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_219.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_fbb45ede08c226e008d76036fcfb2eb7e2279195998aa47223b94a76bd65461c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_219",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "a0d0bcd99dad96d03506edd5de947ecc61a4d17b5ef7a8a14a2f9fb31ed25537"
+  },
+  "collection": "codeql_java_metaops"
+}

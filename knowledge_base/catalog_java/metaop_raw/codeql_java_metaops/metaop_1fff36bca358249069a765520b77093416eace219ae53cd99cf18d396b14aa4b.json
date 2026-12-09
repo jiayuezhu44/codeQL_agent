@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1fff36bca358249069a765520b77093416eace219ae53cd99cf18d396b14aa4b",
+  "raw_text": "/**\n * @name JUnit Jupiter test method\n * @description Identifies methods annotated with the JUnit Jupiter @Test annotation.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-112\n */\n\nimport java\n\nfrom Method method, Annotation annotation\nwhere\n  annotation = method.getAnAnnotation() and\n  annotation.getType().hasQualifiedName(\"org.junit.jupiter.api\", \"Test\")\nselect method, \"This is a JUnit test method.\"\n",
+  "text": "# 判断方法为a junit 方法\n\n判断方法为a junit 方法\nCheck whether the method is a junit method\nTARGET=method target\n\n/**\n * @name JUnit Jupiter test method\n * @description Identifies methods annotated with the JUnit Jupiter @Test annotation.\n * @kind problem\n * @problem.severity recommendation\n * @id java/metaop-112\n */\n\nimport java\n\nfrom Method method, Annotation annotation\nwhere\n  annotation = method.getAnAnnotation() and\n  annotation.getType().hasQualifiedName(\"org.junit.jupiter.api\", \"Test\")\nselect method, \"This is a JUnit test method.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_112",
+    "name": "判断方法为a junit 方法",
+    "description": "判断方法为a junit 方法\nCheck whether the method is a junit method\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_112.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1fff36bca358249069a765520b77093416eace219ae53cd99cf18d396b14aa4b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_112",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "4936727b8c33a14c5e1e487f9356ee862f9067622672bc3b15c1bc9d7b78f2dd"
+  },
+  "collection": "codeql_java_metaops"
+}

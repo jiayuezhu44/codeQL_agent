@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_6efff9451e1decd9a46bc1f0e3b691203ba85c061ee392fc07611b1e316cd4a7",
+  "raw_text": "/**\n * @name Boolean literal is true\n * @description Identifies boolean literals whose value is true.\n * @kind problem\n * @id java_metaop_342\n */\nimport java\n\nfrom BooleanLiteral literal\nwhere literal.getBooleanValue() = true\nselect literal, \"Boolean literal is true.\"\n",
+  "text": "# 判断boolean 字面量为true\n\n判断boolean 字面量为true\nCheck whether the boolean literal is true\nTARGET=boolean literal\n\n/**\n * @name Boolean literal is true\n * @description Identifies boolean literals whose value is true.\n * @kind problem\n * @id java_metaop_342\n */\nimport java\n\nfrom BooleanLiteral literal\nwhere literal.getBooleanValue() = true\nselect literal, \"Boolean literal is true.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_342",
+    "name": "判断boolean 字面量为true",
+    "description": "判断boolean 字面量为true\nCheck whether the boolean literal is true\nTARGET=boolean literal",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_342.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_6efff9451e1decd9a46bc1f0e3b691203ba85c061ee392fc07611b1e316cd4a7",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_342",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "995f0b2b005eca3c70724c14104be04eba1792c82e02e02f80187a5de71b0bd5"
+  },
+  "collection": "codeql_java_metaops"
+}

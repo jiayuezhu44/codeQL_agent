@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2b00ce030ced9c298a426cd3ba699480ba2a038129330528086116605de870ad",
+  "raw_text": "/**\n * @kind problem\n * @id java_metaop_009\n * @problem.severity warning\n */\nimport java\n\nfrom Class target\nwhere target.getName() = \"Target\" and target.isProtected()\nselect target, \"This class is protected.\"\n",
+  "text": "# 判断类是否为 protected\n\n判断类是否为 protected\nCheck whether the class is protected\nTARGET=Target\n\n/**\n * @kind problem\n * @id java_metaop_009\n * @problem.severity warning\n */\nimport java\n\nfrom Class target\nwhere target.getName() = \"Target\" and target.isProtected()\nselect target, \"This class is protected.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_009",
+    "name": "判断类是否为 protected",
+    "description": "判断类是否为 protected\nCheck whether the class is protected\nTARGET=Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_009.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2b00ce030ced9c298a426cd3ba699480ba2a038129330528086116605de870ad",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_009",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "8ffbf778b2de5104f307b2edc9423ef6828ad886cad6b7628c23fbb4f25ae3eb"
+  },
+  "collection": "codeql_java_metaops"
+}

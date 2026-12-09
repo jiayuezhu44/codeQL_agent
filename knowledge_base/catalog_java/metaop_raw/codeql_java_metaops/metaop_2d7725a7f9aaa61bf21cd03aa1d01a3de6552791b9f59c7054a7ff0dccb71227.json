@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2d7725a7f9aaa61bf21cd03aa1d01a3de6552791b9f59c7054a7ff0dccb71227",
+  "raw_text": "/**\n * @name Transitive callers of a method\n * @description Reports methods that call another method through at least one intermediate callable.\n * @kind problem\n * @id java_metaop_364\n */\n\nimport java\n\nfrom Callable target, Callable caller, Callable intermediate\nwhere caller != target and\n  intermediate != caller and\n  intermediate != target and\n  caller.polyCalls(intermediate) and\n  intermediate.polyCalls+(target)\nselect caller, \"This method calls $@ transitively.\", target, target.getName()\n",
+  "text": "# 获取方法的所有传递 caller\n\n获取方法的所有传递 caller\nGet transitive callers of a method\nTARGET=transitive caller of c includes a\n\n/**\n * @name Transitive callers of a method\n * @description Reports methods that call another method through at least one intermediate callable.\n * @kind problem\n * @id java_metaop_364\n */\n\nimport java\n\nfrom Callable target, Callable caller, Callable intermediate\nwhere caller != target and\n  intermediate != caller and\n  intermediate != target and\n  caller.polyCalls(intermediate) and\n  intermediate.polyCalls+(target)\nselect caller, \"This method calls $@ transitively.\", target, target.getName()\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_364",
+    "name": "获取方法的所有传递 caller",
+    "description": "获取方法的所有传递 caller\nGet transitive callers of a method\nTARGET=transitive caller of c includes a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_364.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2d7725a7f9aaa61bf21cd03aa1d01a3de6552791b9f59c7054a7ff0dccb71227",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_364",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3de61e50be8873a85eca4e179057e17baebc61e72bdf14f1e9fe3a1f332b04d0"
+  },
+  "collection": "codeql_java_metaops"
+}

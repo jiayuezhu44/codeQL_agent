@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7e5b2231cbca385454af46b08f984918867a7d9b1face3b94970d67eeab0e70b",
+  "raw_text": "/**\n * @id java_metaop_468.local-flow\n * @kind problem\n * @problem.severity warning\n * @description Check local data flow from integer literal 1 through x and y to z\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl xDecl, LocalVariableDecl yDecl, LocalVariableDecl zDecl,\n     IntegerLiteral source\nwhere\n  source.getValue() = \"1\" and\n  DataFlow::localFlow(DataFlow::exprNode(source), DataFlow::exprNode(xDecl.getInitializer())) and\n  DataFlow::localFlow(DataFlow::exprNode(xDecl.getInitializer()), DataFlow::exprNode(yDecl.getInitializer())) and\n  DataFlow::localFlow(DataFlow::exprNode(yDecl.getInitializer()), DataFlow::exprNode(zDecl.getInitializer())) and\n  xDecl.getName() = \"x\" and\n  yDecl.getName() = \"y\" and\n  zDecl.getName() = \"z\"\nselect zDecl, \"A value from the integer literal 1 flows through x and y to z.\"\n",
+  "text": "# 判断两个节点是否存在局部数据流\n\n判断两个节点是否存在局部数据流\nCheck local data flow\nTARGET=local flow x=1 -> z through y\n\n/**\n * @id java_metaop_468.local-flow\n * @kind problem\n * @problem.severity warning\n * @description Check local data flow from integer literal 1 through x and y to z\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nfrom LocalVariableDecl xDecl, LocalVariableDecl yDecl, LocalVariableDecl zDecl,\n     IntegerLiteral source\nwhere\n  source.getValue() = \"1\" and\n  DataFlow::localFlow(DataFlow::exprNode(source), DataFlow::exprNode(xDecl.getInitializer())) and\n  DataFlow::localFlow(DataFlow::exprNode(xDecl.getInitializer()), DataFlow::exprNode(yDecl.getInitializer())) and\n  DataFlow::localFlow(DataFlow::exprNode(yDecl.getInitializer()), DataFlow::exprNode(zDecl.getInitializer())) and\n  xDecl.getName() = \"x\" and\n  yDecl.getName() = \"y\" and\n  zDecl.getName() = \"z\"\nselect zDecl, \"A value from the integer literal 1 flows through x and y to z.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_468",
+    "name": "判断两个节点是否存在局部数据流",
+    "description": "判断两个节点是否存在局部数据流\nCheck local data flow\nTARGET=local flow x=1 -> z through y",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_468.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7e5b2231cbca385454af46b08f984918867a7d9b1face3b94970d67eeab0e70b",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_468",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "c81d84bea178092c62657adc328ea16747cf166f9b759bf2f67b5c8e8e605d0d"
+  },
+  "collection": "codeql_java_metaops"
+}

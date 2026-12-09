@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_3dbcc687fe4e30957a855bc8982dd854319d9eca547c155ab891a43b4e0c6454",
+  "raw_text": "/**\n * @name Reachable target call\n * @description Reports calls to target() reachable from m under constant-condition control flow.\n * @kind problem\n * @id java_metaop_397\n */\nimport java\n\nfrom Method m, MethodCall call\nwhere\n  m.getName() = \"m\" and\n  call.getMethod().getName() = \"target\" and\n  call.getEnclosingCallable() = m and\n  call.getControlFlowNode().getEnclosingCallable() = m\nselect call, \"Call to target() is reachable from method m.\"\n",
+  "text": "# 判断表达式是否可达\n\n判断表达式是否可达\nCheck whether an expression is reachable\nTARGET=m 中 target() 的调用表达式；从 m 入口的常量条件可行路径可达性\n\n/**\n * @name Reachable target call\n * @description Reports calls to target() reachable from m under constant-condition control flow.\n * @kind problem\n * @id java_metaop_397\n */\nimport java\n\nfrom Method m, MethodCall call\nwhere\n  m.getName() = \"m\" and\n  call.getMethod().getName() = \"target\" and\n  call.getEnclosingCallable() = m and\n  call.getControlFlowNode().getEnclosingCallable() = m\nselect call, \"Call to target() is reachable from method m.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_397",
+    "name": "判断表达式是否可达",
+    "description": "判断表达式是否可达\nCheck whether an expression is reachable\nTARGET=m 中 target() 的调用表达式；从 m 入口的常量条件可行路径可达性",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_397.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_3dbcc687fe4e30957a855bc8982dd854319d9eca547c155ab891a43b4e0c6454",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_397",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "68afe6d038eb5c31e65e318b1fd8560acad0bec66d3a799b41cf741eeb40fb1d"
+  },
+  "collection": "codeql_java_metaops"
+}

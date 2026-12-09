@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_386e59dcc753526cdb1c2adf55816629d87f8d3f988fb07a1bc6b3395f3c579c",
+  "raw_text": "/**\n * @name Getter setter value flow\n * @description Detects values passed to a setter that flow through a getter to a sink.\n * @kind problem\n * @id java_metaop_505\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule GetterSetterFlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(MethodCall setter |\n      setter.getMethod().getName() = \"set\" and\n      source.asExpr() = setter.getArgument(0)\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall sinkCall |\n      sinkCall.getMethod().getName() = \"sink\" and\n      sink.asExpr() = sinkCall.getArgument(0)\n    )\n  }\n}\n\nmodule GetterSetterFlow = DataFlow::Global<GetterSetterFlowConfig>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere GetterSetterFlow::flow(source, sink)\nselect sink.asExpr(), \"Setter argument flows to this sink.\"\n",
+  "text": "# 判断 getter/setter 跨方法值传播\n\n判断 getter/setter 跨方法值传播\nCheck value flow through getter/setter methods\nTARGET=input -> setter -> getter -> sink\n\n/**\n * @name Getter setter value flow\n * @description Detects values passed to a setter that flow through a getter to a sink.\n * @kind problem\n * @id java_metaop_505\n */\nimport java\nimport semmle.code.java.dataflow.DataFlow\n\nmodule GetterSetterFlowConfig implements DataFlow::ConfigSig {\n  predicate isSource(DataFlow::Node source) {\n    exists(MethodCall setter |\n      setter.getMethod().getName() = \"set\" and\n      source.asExpr() = setter.getArgument(0)\n    )\n  }\n\n  predicate isSink(DataFlow::Node sink) {\n    exists(MethodCall sinkCall |\n      sinkCall.getMethod().getName() = \"sink\" and\n      sink.asExpr() = sinkCall.getArgument(0)\n    )\n  }\n}\n\nmodule GetterSetterFlow = DataFlow::Global<GetterSetterFlowConfig>;\n\nfrom DataFlow::Node source, DataFlow::Node sink\nwhere GetterSetterFlow::flow(source, sink)\nselect sink.asExpr(), \"Setter argument flows to this sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_505",
+    "name": "判断 getter/setter 跨方法值传播",
+    "description": "判断 getter/setter 跨方法值传播\nCheck value flow through getter/setter methods\nTARGET=input -> setter -> getter -> sink",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_505.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_386e59dcc753526cdb1c2adf55816629d87f8d3f988fb07a1bc6b3395f3c579c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_505",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "af5e8322f4d68d717723354d832352ba2f49e43909e6b50f4c8259270371361b"
+  },
+  "collection": "codeql_java_metaops"
+}

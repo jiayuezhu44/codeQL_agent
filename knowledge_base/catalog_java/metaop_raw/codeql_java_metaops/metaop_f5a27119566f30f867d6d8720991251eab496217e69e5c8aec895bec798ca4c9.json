@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_f5a27119566f30f867d6d8720991251eab496217e69e5c8aec895bec798ca4c9",
+  "raw_text": "/**\n * @name Catch handles specified exception type\n * @description Finds catch clauses that can handle FileNotFoundException.\n * @kind problem\n * @id java_metaop_547\n */\nimport java\n\nfrom CatchClause c, RefType caught\nwhere\n  caught = c.getACaughtType() and\n  caught.hasQualifiedName(\"java.io\", \"IOException\")\nselect c, \"This catch clause handles FileNotFoundException.\"\n\n",
+  "text": "# 判断 catch 是否捕获给定异常类型\n\n判断 catch 是否捕获给定异常类型\nCheck whether catch handles exception type\nTARGET=catch(IOException) can catch FileNotFoundException\n\n/**\n * @name Catch handles specified exception type\n * @description Finds catch clauses that can handle FileNotFoundException.\n * @kind problem\n * @id java_metaop_547\n */\nimport java\n\nfrom CatchClause c, RefType caught\nwhere\n  caught = c.getACaughtType() and\n  caught.hasQualifiedName(\"java.io\", \"IOException\")\nselect c, \"This catch clause handles FileNotFoundException.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_547",
+    "name": "判断 catch 是否捕获给定异常类型",
+    "description": "判断 catch 是否捕获给定异常类型\nCheck whether catch handles exception type\nTARGET=catch(IOException) can catch FileNotFoundException",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_547.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_f5a27119566f30f867d6d8720991251eab496217e69e5c8aec895bec798ca4c9",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_547",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "3aacaa9cb60ed1664400903b486d5d0dd1e251fc63a311fc379fa99dccc2ca25"
+  },
+  "collection": "codeql_java_metaops"
+}

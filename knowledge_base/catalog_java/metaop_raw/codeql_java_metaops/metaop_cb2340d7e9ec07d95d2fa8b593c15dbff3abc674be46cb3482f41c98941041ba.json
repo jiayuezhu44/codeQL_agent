@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_cb2340d7e9ec07d95d2fa8b593c15dbff3abc674be46cb3482f41c98941041ba",
+  "raw_text": "/**\n * @name Calls to static methods\n * @description Checks whether the called method is static.\n * @kind problem\n * @id java_metaop_222\n */\nimport java\n\nfrom StaticMethodCall call\nselect call, \"The called method is static.\"\n",
+  "text": "# 判断被调用方法为static\n\n判断被调用方法为static\nCheck whether the called method is static\nTARGET=called method target\n\n/**\n * @name Calls to static methods\n * @description Checks whether the called method is static.\n * @kind problem\n * @id java_metaop_222\n */\nimport java\n\nfrom StaticMethodCall call\nselect call, \"The called method is static.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_222",
+    "name": "判断被调用方法为static",
+    "description": "判断被调用方法为static\nCheck whether the called method is static\nTARGET=called method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_222.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_cb2340d7e9ec07d95d2fa8b593c15dbff3abc674be46cb3482f41c98941041ba",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_222",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "78e814958a777297f852ef2feba8fe344635144e0034c9d568711a1918cbd8c4"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_45f546eda3670cf12bcf8d5e1df8f84b6a3725b9eee9ba0f709c00fa3e276093",
+  "raw_text": "/**\n * @name Get the right operand of an integer addition expression\n * @description Reports the variable reference used as the right operand of an integer addition expression when it is named `b`.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-279\n */\n\nimport java\n\nfrom AddExpr add, VarRead right\nwhere\n  add.getType().hasName(\"int\") and\n  right = add.getRightOperand() and\n  right.getVariable().getName() = \"b\"\nselect right, \"Right operand of integer addition expression.\"\n",
+  "text": "# 获取right 操作数：二元表达式\n\n获取right 操作数：二元表达式\nGet the right operand of infix expression\nTARGET=加法右操作数引用; 断言返回值/关系=b\n\n/**\n * @name Get the right operand of an integer addition expression\n * @description Reports the variable reference used as the right operand of an integer addition expression when it is named `b`.\n * @kind problem\n * @problem.severity warning\n * @id java/metaop-279\n */\n\nimport java\n\nfrom AddExpr add, VarRead right\nwhere\n  add.getType().hasName(\"int\") and\n  right = add.getRightOperand() and\n  right.getVariable().getName() = \"b\"\nselect right, \"Right operand of integer addition expression.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_279",
+    "name": "获取right 操作数：二元表达式",
+    "description": "获取right 操作数：二元表达式\nGet the right operand of infix expression\nTARGET=加法右操作数引用; 断言返回值/关系=b",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_279.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_45f546eda3670cf12bcf8d5e1df8f84b6a3725b9eee9ba0f709c00fa3e276093",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_279",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ff9ee2fbb47a4ea7c017c923db35436661338b78fc7fd81d24a7d2b5538f9870"
+  },
+  "collection": "codeql_java_metaops"
+}

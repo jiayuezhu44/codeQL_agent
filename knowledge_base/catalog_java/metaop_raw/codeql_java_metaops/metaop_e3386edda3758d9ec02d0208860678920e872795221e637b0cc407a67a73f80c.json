@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e3386edda3758d9ec02d0208860678920e872795221e637b0cc407a67a73f80c",
+  "raw_text": "/**\n * @name Get global-flow sinks\n * @description Gets the first argument to C.sink called from m.\n * @kind problem\n * @id java_metaop_509\n */\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().getName() = \"sink\" and\n  call.getMethod().getDeclaringType().getName() = \"C\" and\n  call.getEnclosingCallable().getName() = \"m\"\nselect call.getArgument(0), \"Global-flow sink.\"\n",
+  "text": "# 获取全局流的 sink 节点集合\n\n获取全局流的 sink 节点集合\nGet global-flow sinks\n配置契约：isSink(node) 仅匹配 C.sink 第 0 个实参；TARGET=m 中调用的第 0 个实参\n\n/**\n * @name Get global-flow sinks\n * @description Gets the first argument to C.sink called from m.\n * @kind problem\n * @id java_metaop_509\n */\nimport java\n\nfrom MethodCall call\nwhere\n  call.getMethod().getName() = \"sink\" and\n  call.getMethod().getDeclaringType().getName() = \"C\" and\n  call.getEnclosingCallable().getName() = \"m\"\nselect call.getArgument(0), \"Global-flow sink.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_509",
+    "name": "获取全局流的 sink 节点集合",
+    "description": "获取全局流的 sink 节点集合\nGet global-flow sinks\n配置契约：isSink(node) 仅匹配 C.sink 第 0 个实参；TARGET=m 中调用的第 0 个实参",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_509.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e3386edda3758d9ec02d0208860678920e872795221e637b0cc407a67a73f80c",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_509",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2cf82a4a7bddb93f2748923d7a4b168a1d4b9cfccc4361939cd4c23846e415f8"
+  },
+  "collection": "codeql_java_metaops"
+}

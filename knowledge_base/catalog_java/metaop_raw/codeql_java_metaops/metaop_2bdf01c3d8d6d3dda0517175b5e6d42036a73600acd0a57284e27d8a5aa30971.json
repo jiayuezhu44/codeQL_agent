@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_2bdf01c3d8d6d3dda0517175b5e6d42036a73600acd0a57284e27d8a5aa30971",
+  "raw_text": "/**\n * @id java_metaop_430\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom ControlFlowNode a, ControlFlowNode b, LocalVariableDeclExpr aDecl, LocalVariableDeclExpr bDecl\nwhere\n  a = aDecl.getControlFlowNode() and\n  b = bDecl.getControlFlowNode() and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  b.strictlyPostDominates(a) and\n  a != b\nselect a, \"This control-flow node is strictly post-dominated by another node.\"\n",
+  "text": "# 判断控制流节点 A 是否严格后支配 B\n\n判断控制流节点 A 是否严格后支配 B\nCheck strict node post-dominance\nTARGET=node b strictly post-dominates a\n\n/**\n * @id java_metaop_430\n * @kind problem\n * @problem.severity warning\n */\nimport java\n\nfrom ControlFlowNode a, ControlFlowNode b, LocalVariableDeclExpr aDecl, LocalVariableDeclExpr bDecl\nwhere\n  a = aDecl.getControlFlowNode() and\n  b = bDecl.getControlFlowNode() and\n  a.getEnclosingCallable() = b.getEnclosingCallable() and\n  b.strictlyPostDominates(a) and\n  a != b\nselect a, \"This control-flow node is strictly post-dominated by another node.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_430",
+    "name": "判断控制流节点 A 是否严格后支配 B",
+    "description": "判断控制流节点 A 是否严格后支配 B\nCheck strict node post-dominance\nTARGET=node b strictly post-dominates a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_430.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_2bdf01c3d8d6d3dda0517175b5e6d42036a73600acd0a57284e27d8a5aa30971",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_430",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "5b3d67911ab5e72cf1157eb33692170bae346c2fe103b08029b2c3d3df105176"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_06b9379bdaba9c6e0b7e2c9c47055650c053ecbbe31e295ef3225878f15d51af",
+  "raw_text": "/**\n * @name Constructor has annotation x\n * @description Checks whether a constructor has annotation x.\n * @kind problem\n * @id java_metaop_103\n */\nimport java\n\nfrom Constructor c, Annotation a\nwhere a = c.getAnAnnotation() and a.getType().hasName(\"Mark\")\nselect c, \"Constructor has annotation x.\"\n",
+  "text": "# 判断constructor具有x 注解\n\n判断constructor具有x 注解\nCheck whether the constructor has x annotation\nTARGET=callable\n\n/**\n * @name Constructor has annotation x\n * @description Checks whether a constructor has annotation x.\n * @kind problem\n * @id java_metaop_103\n */\nimport java\n\nfrom Constructor c, Annotation a\nwhere a = c.getAnAnnotation() and a.getType().hasName(\"Mark\")\nselect c, \"Constructor has annotation x.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_103",
+    "name": "判断constructor具有x 注解",
+    "description": "判断constructor具有x 注解\nCheck whether the constructor has x annotation\nTARGET=callable",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_103.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_06b9379bdaba9c6e0b7e2c9c47055650c053ecbbe31e295ef3225878f15d51af",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_103",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "04fd00bb938521f22a8f24d210f10bdf3847673f08442cfb0d8965924511a0be"
+  },
+  "collection": "codeql_java_metaops"
+}

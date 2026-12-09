@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_4a3cacaf6b2f123bd7f972277ab09ac0d678a93022c0ff0d83dfdc7be4157cfa",
+  "raw_text": "/**\n * @name Record has Javadoc\n * @description Gets the Javadoc comment of a record.\n * @kind problem\n * @id java/record-javadoc\n */\nimport java\n\nfrom Record record\nwhere record.getDoc().getJavadoc() instanceof Javadoc\nselect record, \"Record has a Javadoc comment.\"\n",
+  "text": "# 获取record\n\n获取record\nGet the javadoc comment of record\nTARGET=record Target\n\n/**\n * @name Record has Javadoc\n * @description Gets the Javadoc comment of a record.\n * @kind problem\n * @id java/record-javadoc\n */\nimport java\n\nfrom Record record\nwhere record.getDoc().getJavadoc() instanceof Javadoc\nselect record, \"Record has a Javadoc comment.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_305",
+    "name": "获取record",
+    "description": "获取record\nGet the javadoc comment of record\nTARGET=record Target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_305.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_4a3cacaf6b2f123bd7f972277ab09ac0d678a93022c0ff0d83dfdc7be4157cfa",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_305",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f5b6e97a05ff74597393b6c55a1631e52f932bce880b1e1f772e2df2f64f679e"
+  },
+  "collection": "codeql_java_metaops"
+}

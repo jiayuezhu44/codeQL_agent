@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c7795c8ab1eb225a3353015cf7bd2311cbb5654123de22c5db034df4d5cc2da5",
+  "raw_text": "/**\n * @name Use may observe multiple definitions\n * @description Reports a variable read reachable from an SSA phi with multiple inputs.\n * @kind problem\n * @id java_metaop_454\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead read, SsaPhiNode phi, SsaVariable d1, SsaVariable d2\nwhere\n  phi.getAFirstUse() = read and\n  phi.getAnInput() = d1 and\n  phi.getAnInput() = d2 and\n  d1 != d2\nselect read, \"This use may observe multiple definitions.\"\n\n",
+  "text": "# 判断使用是否可能看到多个定义\n\n判断使用是否可能看到多个定义\nCheck whether use may observe multiple definitions\nTARGET=汇合使用处的 phi 定义及其多个输入定义\n\n/**\n * @name Use may observe multiple definitions\n * @description Reports a variable read reachable from an SSA phi with multiple inputs.\n * @kind problem\n * @id java_metaop_454\n */\nimport java\nimport semmle.code.java.dataflow.SSA\n\nfrom VarRead read, SsaPhiNode phi, SsaVariable d1, SsaVariable d2\nwhere\n  phi.getAFirstUse() = read and\n  phi.getAnInput() = d1 and\n  phi.getAnInput() = d2 and\n  d1 != d2\nselect read, \"This use may observe multiple definitions.\"\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_454",
+    "name": "判断使用是否可能看到多个定义",
+    "description": "判断使用是否可能看到多个定义\nCheck whether use may observe multiple definitions\nTARGET=汇合使用处的 phi 定义及其多个输入定义",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_454.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c7795c8ab1eb225a3353015cf7bd2311cbb5654123de22c5db034df4d5cc2da5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_454",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "ee2f757292e4ba0860ca59d811aaa16caae4693ee57d7fd33b7ba4f763abdf20"
+  },
+  "collection": "codeql_java_metaops"
+}

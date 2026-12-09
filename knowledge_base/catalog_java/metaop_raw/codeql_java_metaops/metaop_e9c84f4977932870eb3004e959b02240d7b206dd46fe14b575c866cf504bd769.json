@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_e9c84f4977932870eb3004e959b02240d7b206dd46fe14b575c866cf504bd769",
+  "raw_text": "/**\n * @name Methods returning Widget\n * @description Finds methods whose declared return type is Widget.\n * @kind problem\n * @id java_metaop_081\n */\nimport java\n\nfrom Method m, Class c\nwhere c.getName() = \"Widget\" and m.getReturnType() = c\nselect m, \"This method returns Widget.\"\n",
+  "text": "# 判断返回类型的方法为x 类 type\n\n判断返回类型的方法为x 类 type\nCheck whether the return type of method is x class type\nTARGET=method target\n\n/**\n * @name Methods returning Widget\n * @description Finds methods whose declared return type is Widget.\n * @kind problem\n * @id java_metaop_081\n */\nimport java\n\nfrom Method m, Class c\nwhere c.getName() = \"Widget\" and m.getReturnType() = c\nselect m, \"This method returns Widget.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_081",
+    "name": "判断返回类型的方法为x 类 type",
+    "description": "判断返回类型的方法为x 类 type\nCheck whether the return type of method is x class type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_081.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_e9c84f4977932870eb3004e959b02240d7b206dd46fe14b575c866cf504bd769",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_081",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "2374d896f473aac7687c9da1a5527985923a440f4735b5682261901b379a0d41"
+  },
+  "collection": "codeql_java_metaops"
+}

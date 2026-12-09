@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_7c4ee71bdb3ae79db5dd6327c77fbe535c29137a66e1fbda2a3bc8906322db2d",
+  "raw_text": "/**\n * @id java_metaop_292\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.hasExprBody()\nselect lambda, \"Lambda expression with an expression body.\"\n",
+  "text": "# 获取主体：lambda if it为an expression\n\n获取主体：lambda if it为an expression\nGet the body of lambda if it is an expression\nTARGET=lambda\n\n/**\n * @id java_metaop_292\n * @kind problem\n * @severity recommendation\n */\nimport java\n\nfrom LambdaExpr lambda\nwhere lambda.hasExprBody()\nselect lambda, \"Lambda expression with an expression body.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_292",
+    "name": "获取主体：lambda if it为an expression",
+    "description": "获取主体：lambda if it为an expression\nGet the body of lambda if it is an expression\nTARGET=lambda",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_292.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_7c4ee71bdb3ae79db5dd6327c77fbe535c29137a66e1fbda2a3bc8906322db2d",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_292",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "bcffd6348576327e96ae35caa7620090eaef88feb0eba0c385ef8a3dea556296"
+  },
+  "collection": "codeql_java_metaops"
+}

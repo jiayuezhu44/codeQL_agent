@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0ac94462576f4a1a0b1c1d4f0861460168ab02c11f5b262e07e072a45c795280",
+  "raw_text": "/**\n * @name Read of a volatile field\n * @description Checks for reads of fields declared volatile.\n * @kind problem\n * @id java/volatile-field-read\n * @problem.severity warning\n */\n\nimport java\n\nfrom FieldRead read\nwhere read.getField().isVolatile()\nselect read, \"Read of volatile field.\"\n",
+  "text": "# 判断访问是否为 volatile 字段访问\n\n判断访问是否为 volatile 字段访问\nCheck volatile field access\nTARGET=read shared volatile access\n\n/**\n * @name Read of a volatile field\n * @description Checks for reads of fields declared volatile.\n * @kind problem\n * @id java/volatile-field-read\n * @problem.severity warning\n */\n\nimport java\n\nfrom FieldRead read\nwhere read.getField().isVolatile()\nselect read, \"Read of volatile field.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_566",
+    "name": "判断访问是否为 volatile 字段访问",
+    "description": "判断访问是否为 volatile 字段访问\nCheck volatile field access\nTARGET=read shared volatile access",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_566.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0ac94462576f4a1a0b1c1d4f0861460168ab02c11f5b262e07e072a45c795280",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_566",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1c2f00830a2f97b25195295706b44b7778f47b3de8460b04e922f84428b4acfa"
+  },
+  "collection": "codeql_java_metaops"
+}

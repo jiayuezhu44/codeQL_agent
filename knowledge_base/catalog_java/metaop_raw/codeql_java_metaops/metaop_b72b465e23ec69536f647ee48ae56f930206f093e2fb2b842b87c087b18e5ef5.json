@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_b72b465e23ec69536f647ee48ae56f930206f093e2fb2b842b87c087b18e5ef5",
+  "raw_text": "/**\n * @name Possible virtual dispatch target\n * @description Gets possible implementation methods for virtual method calls.\n * @kind problem\n * @id java/possible-virtual-dispatch-target\n * @severity recommendation\n */\nimport java\nimport semmle.code.java.dispatch.VirtualDispatch\n\nfrom VirtualMethodCall call, Callable target\nwhere\n  target = viableCallable(call) and\n  target != call.getMethod() and\n  target.(Method).overrides*(call.getMethod())\nselect target, \"This method is a possible virtual dispatch target.\"\n",
+  "text": "# 获取虚调用可能分派到的实现方法\n\n获取虚调用可能分派到的实现方法\nGet possible virtual dispatch targets\nTARGET=possible dispatch target includes B.m\n\n/**\n * @name Possible virtual dispatch target\n * @description Gets possible implementation methods for virtual method calls.\n * @kind problem\n * @id java/possible-virtual-dispatch-target\n * @severity recommendation\n */\nimport java\nimport semmle.code.java.dispatch.VirtualDispatch\n\nfrom VirtualMethodCall call, Callable target\nwhere\n  target = viableCallable(call) and\n  target != call.getMethod() and\n  target.(Method).overrides*(call.getMethod())\nselect target, \"This method is a possible virtual dispatch target.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_376",
+    "name": "获取虚调用可能分派到的实现方法",
+    "description": "获取虚调用可能分派到的实现方法\nGet possible virtual dispatch targets\nTARGET=possible dispatch target includes B.m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_376.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_b72b465e23ec69536f647ee48ae56f930206f093e2fb2b842b87c087b18e5ef5",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_376",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "467e5626e6c3e45837a1e789eb64208cd514f88c0f40233d1397e9f3d2e903c5"
+  },
+  "collection": "codeql_java_metaops"
+}

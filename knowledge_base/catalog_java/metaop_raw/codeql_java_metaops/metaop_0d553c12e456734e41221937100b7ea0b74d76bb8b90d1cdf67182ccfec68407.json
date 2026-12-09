@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_0d553c12e456734e41221937100b7ea0b74d76bb8b90d1cdf67182ccfec68407",
+  "raw_text": "/**\n * @name Get implicit-call SSA definition\n * @description Reports calls that may define a field between two reads of that field.\n * @kind problem\n * @problem.severity warning\n * @id codeql/java_metaop_443\n */\nimport java\n\npredicate fieldRead(FieldRead r, Field f) { r.getField() = f }\npredicate fieldWrite(FieldWrite w, Field f) { w.getField() = f }\n\nfrom VirtualMethodCall call, Field f, FieldRead first, FieldRead second,\n     Method target, FieldWrite write\nwhere\n  fieldRead(first, f) and fieldRead(second, f) and\n  first.getEnclosingCallable() = call.getEnclosingCallable() and\n  second.getEnclosingCallable() = call.getEnclosingCallable() and\n  first.getLocation().getStartLine() = call.getLocation().getStartLine() and\n  call.getLocation().getStartLine() = second.getLocation().getStartLine() and\n  first.getLocation().getStartColumn() < call.getLocation().getStartColumn() and\n  call.getLocation().getStartColumn() < second.getLocation().getStartColumn() and\n  call.getMethod() = target and\n  fieldWrite(write, f) and write.getEnclosingCallable() = target\nselect call, \"This call may define field $@ before its later read.\", f, f.getName()\n\n",
+  "text": "# 获取调用导致的隐式 SSA 定义\n\n获取调用导致的隐式 SSA 定义\nGet implicit-call SSA definition\nTARGET=call set() may define field f before read\n\n/**\n * @name Get implicit-call SSA definition\n * @description Reports calls that may define a field between two reads of that field.\n * @kind problem\n * @problem.severity warning\n * @id codeql/java_metaop_443\n */\nimport java\n\npredicate fieldRead(FieldRead r, Field f) { r.getField() = f }\npredicate fieldWrite(FieldWrite w, Field f) { w.getField() = f }\n\nfrom VirtualMethodCall call, Field f, FieldRead first, FieldRead second,\n     Method target, FieldWrite write\nwhere\n  fieldRead(first, f) and fieldRead(second, f) and\n  first.getEnclosingCallable() = call.getEnclosingCallable() and\n  second.getEnclosingCallable() = call.getEnclosingCallable() and\n  first.getLocation().getStartLine() = call.getLocation().getStartLine() and\n  call.getLocation().getStartLine() = second.getLocation().getStartLine() and\n  first.getLocation().getStartColumn() < call.getLocation().getStartColumn() and\n  call.getLocation().getStartColumn() < second.getLocation().getStartColumn() and\n  call.getMethod() = target and\n  fieldWrite(write, f) and write.getEnclosingCallable() = target\nselect call, \"This call may define field $@ before its later read.\", f, f.getName()\n\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_443",
+    "name": "获取调用导致的隐式 SSA 定义",
+    "description": "获取调用导致的隐式 SSA 定义\nGet implicit-call SSA definition\nTARGET=call set() may define field f before read",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_443.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_0d553c12e456734e41221937100b7ea0b74d76bb8b90d1cdf67182ccfec68407",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_443",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "e57ae5fbc97e5a4a9240223a014bbc0d602e590c9c6dc2cca8b83cea73826099"
+  },
+  "collection": "codeql_java_metaops"
+}

@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_1c2cfbc541e4cfc6eb742896ce6696b452aed627a02d2ce77f2cd07d56829167",
+  "raw_text": "/**\n * @name Methods returning record types\n * @description Finds methods whose declared return type is a record.\n * @kind problem\n * @id java/java_metaop_084\n * @severity recommendation\n */\n\nimport java\n\nfrom Method m, Record r\nwhere m.getReturnType() = r\nselect m, \"Method returns a record type.\"\n",
+  "text": "# 判断返回类型的方法为record 类型\n\n判断返回类型的方法为record 类型\nCheck whether the return type of method is record type\nTARGET=method target\n\n/**\n * @name Methods returning record types\n * @description Finds methods whose declared return type is a record.\n * @kind problem\n * @id java/java_metaop_084\n * @severity recommendation\n */\n\nimport java\n\nfrom Method m, Record r\nwhere m.getReturnType() = r\nselect m, \"Method returns a record type.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_084",
+    "name": "判断返回类型的方法为record 类型",
+    "description": "判断返回类型的方法为record 类型\nCheck whether the return type of method is record type\nTARGET=method target",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_084.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_1c2cfbc541e4cfc6eb742896ce6696b452aed627a02d2ce77f2cd07d56829167",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_084",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "1d7edfdedda7543bcc4dd27da978914af25ed91b2087d21c87ce844739bac595"
+  },
+  "collection": "codeql_java_metaops"
+}

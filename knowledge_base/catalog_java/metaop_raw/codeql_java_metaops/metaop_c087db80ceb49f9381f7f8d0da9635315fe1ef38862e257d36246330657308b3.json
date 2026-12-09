@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_c087db80ceb49f9381f7f8d0da9635315fe1ef38862e257d36246330657308b3",
+  "raw_text": "/**\n * @name Get one catch clause of a try statement\n * @description Finds each catch clause belonging to a try statement.\n * @kind problem\n * @problem.severity warning\n * @id java/catch-clause-of-try\n */\nimport java\n\nfrom CatchClause cc\nselect cc, \"Catch clause belonging to a try statement\"\n",
+  "text": "# 获取 try 的一个 catch 子句\n\n获取 try 的一个 catch 子句\nGet one catch clause of a try statement\nTARGET=a catch clause belonging to the try in m\n\n/**\n * @name Get one catch clause of a try statement\n * @description Finds each catch clause belonging to a try statement.\n * @kind problem\n * @problem.severity warning\n * @id java/catch-clause-of-try\n */\nimport java\n\nfrom CatchClause cc\nselect cc, \"Catch clause belonging to a try statement\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_545",
+    "name": "获取 try 的一个 catch 子句",
+    "description": "获取 try 的一个 catch 子句\nGet one catch clause of a try statement\nTARGET=a catch clause belonging to the try in m",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_545.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_c087db80ceb49f9381f7f8d0da9635315fe1ef38862e257d36246330657308b3",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_545",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "249e030dc2b49e1a08f3f9021dfa897e43d78b6bde68052f6fe7086e4f719ae3"
+  },
+  "collection": "codeql_java_metaops"
+}

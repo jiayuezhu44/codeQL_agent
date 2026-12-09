@@ -1,0 +1,21 @@
+{
+  "schema_version": 1,
+  "id": "metaop_948ee21fe7922189d2da391f09742208936006a2bb8931bd0e6c17201afa7d44",
+  "raw_text": "/**\n * @name Get the left operand of an addition referencing parameter a\n * @description Reports the left operand of an addition when it references parameter a.\n * @kind problem\n * @id java_metaop_278\n */\nimport java\n\nfrom AddExpr add, VarAccess left, Parameter a\nwhere\n  left = add.getLeftOperand() and\n  left.getVariable() = a and\n  a.getName() = \"a\"\nselect left, \"This is the left operand referencing parameter a.\"\n",
+  "text": "# 获取left 操作数：二元表达式\n\n获取left 操作数：二元表达式\nGet the left operand of infix expression\nTARGET=加法左操作数引用; 断言返回值/关系=a\n\n/**\n * @name Get the left operand of an addition referencing parameter a\n * @description Reports the left operand of an addition when it references parameter a.\n * @kind problem\n * @id java_metaop_278\n */\nimport java\n\nfrom AddExpr add, VarAccess left, Parameter a\nwhere\n  left = add.getLeftOperand() and\n  left.getVariable() = a and\n  a.getName() = \"a\"\nselect left, \"This is the left operand referencing parameter a.\"\n",
+  "metadata": {
+    "catalog_id": "metaop:java_metaop_278",
+    "name": "获取left 操作数：二元表达式",
+    "description": "获取left 操作数：二元表达式\nGet the left operand of infix expression\nTARGET=加法左操作数引用; 断言返回值/关系=a",
+    "source_path": "/app/knowledge_base/java_metaops_built/implementations/java_metaop_278.ql",
+    "collection_name": "codeql_java_metaops",
+    "document_id": "metaop_948ee21fe7922189d2da391f09742208936006a2bb8931bd0e6c17201afa7d44",
+    "type": "metaop",
+    "language": "java",
+    "artifact_type": "validated_ql_query",
+    "meta_op_id": "java_metaop_278",
+    "validation_claim": "positive_and_negative_cases_passed",
+    "source_sha256": "f3f083d449736b0a0ec25198c99cd3b4263568444c93b7b5c21bf79b0793c352"
+  },
+  "collection": "codeql_java_metaops"
+}
