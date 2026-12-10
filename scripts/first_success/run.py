@@ -282,6 +282,17 @@ def digest(path):
     return hashlib.sha256(Path(path).read_bytes()).hexdigest()
 
 
+def only_unmounted_autochecker_sources_changed(changed, tasks, qlcoder_root):
+    """Return true when an AutoChecker-only resume changed code it never mounts."""
+    if {task['method'] for task in tasks} != {'autochecker_metaop'} or not changed:
+        return False
+    unmounted_roots = ((ROOT / 'src').resolve(), (qlcoder_root / 'src').resolve())
+    return all(
+        any(Path(path).resolve().is_relative_to(root) for root in unmounted_roots)
+        for path in changed
+    )
+
+
 def select_tasks(args, protocol):
     tasks = []
     fingerprints = {}
@@ -624,11 +635,30 @@ def main():
                         for path in batch.glob('python/autochecker_metaop/*/result.json')
                         for item in [read(path)]
                     )
-                    if changed and set(changed) <= allowed and recoverable:
-                        save(batch / 'resume_code_change.json', dict(
-                            reason='AutoChecker interrupted-stream recovery support',
-                            changed=changed))
-                        print('Allowing audited AutoChecker recovery script update.', flush=True)
+                    recovery_changes = {
+                        path: value for path, value in changed.items()
+                        if recoverable and path in allowed
+                    }
+                    unmounted_changes = {
+                        path: value for path, value in changed.items()
+                        if path not in recovery_changes
+                    }
+                    unmounted_ok = (
+                        not unmounted_changes or
+                        only_unmounted_autochecker_sources_changed(
+                            unmounted_changes, tasks, args.qlcoder_root)
+                    )
+                    if changed and unmounted_ok:
+                        save(batch / 'resume_fingerprint_change.json', dict(
+                            reason=(
+                                'Audited AutoChecker recovery scripts and/or project sources '
+                                'that are not mounted by the AutoChecker container changed'
+                            ),
+                            recovery_changes=recovery_changes,
+                            unmounted_changes=unmounted_changes,
+                        ))
+                        print('Allowing audited AutoChecker resume fingerprint changes.',
+                              flush=True)
                         continue
                 raise RuntimeError('Resume differs from frozen manifest: ' + key)
     elif batch.exists():
