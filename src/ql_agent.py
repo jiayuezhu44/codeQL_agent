@@ -6,6 +6,9 @@ import sys
 import os
 import re
 import logging
+import time
+import uuid
+import math
 from typing import Dict
 from pathlib import Path
 from types import SimpleNamespace
@@ -20,6 +23,8 @@ try:
     from .task_context import build_planning_context
     from .iteration_history import extract_initial_plan, extract_iteration_plan, build_history
     from .agent_backends import ABLATION_MODES, create_backend
+    from .workflow_checkpoint import WorkflowCheckpoint, experiment_identity, file_hash
+    from .agent_backends.pi_compaction import compaction_mode, select_feedback_history
     from .config import CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
     from .query_subagents_evaluation import run_query_with_evaluation_results, compile_query_once
 except ImportError:
@@ -29,6 +34,8 @@ except ImportError:
     from task_context import build_planning_context
     from iteration_history import extract_initial_plan, extract_iteration_plan, build_history
     from agent_backends import ABLATION_MODES, create_backend
+    from workflow_checkpoint import WorkflowCheckpoint, experiment_identity, file_hash
+    from agent_backends.pi_compaction import compaction_mode, select_feedback_history
     from config import CHROMA_DB_PATH, CODEQL_LSP_MCP_PATH
     from query_subagents_evaluation import run_query_with_evaluation_results, compile_query_once
 
@@ -63,11 +70,24 @@ class QLAgentIterative:
         self.backend = create_backend(agent_type, model, self.logger, ablation_mode=ablation_mode,
                                       use_codeql_compile_mcp=use_codeql_compile_mcp)
         self.iteration_results = []
+        self.agent_type = agent_type
+        self._checkpoint = None
 
     def setup_logging(self, output_dir: str):
         """Setup detailed logging for debugging"""
         timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
         log_file = os.path.join(output_dir, f"iterative_vuln_analysis_{timestamp}.log")
+
+        if self.agent_type == "pi":
+            self.logger = logging.getLogger(f"{__name__}.pi.{uuid.uuid4().hex}")
+            self.logger.setLevel(logging.DEBUG)
+            self.logger.propagate = False
+            for handler in (logging.FileHandler(log_file, encoding="utf-8"), logging.StreamHandler(sys.stdout)):
+                handler.setFormatter(logging.Formatter('%(asctime)s - %(levelname)s - %(message)s'))
+                self.logger.addHandler(handler)
+            self.backend.logger = self.logger
+            self.logger.info("Log file: %s", log_file)
+            return
 
         logging.basicConfig(
             level=logging.DEBUG,
@@ -95,6 +115,69 @@ class QLAgentIterative:
         self.logger.debug("CLI invocation owns MCP cleanup")
 
     async def run_iterative_analysis(self, task, use_cache: bool = True) -> Dict:
+        if task.max_iteration < 1:
+            raise ValueError("max_iteration must be positive")
+        self.iteration_results = []
+        self._checkpoint = None
+        self._run_started = time.monotonic()
+        self._previous_elapsed = 0
+        if self.agent_type != "pi":
+            return await self._run_iterative_analysis(task, use_cache)
+        timeout = float(os.environ.get("PI_RUN_TIMEOUT_SECONDS", "7200"))
+        if not math.isfinite(timeout) or timeout <= 0:
+            raise ValueError("PI_RUN_TIMEOUT_SECONDS must be positive")
+        resume = getattr(task, "resume_results_dir", None)
+        if resume:
+            self.output_dir = os.path.abspath(resume)
+            self.temp_dir = os.path.dirname(self.output_dir)
+            self._checkpoint = WorkflowCheckpoint(resume, experiment_identity(task, self.backend, use_cache), True)
+            saved = self._checkpoint.data
+            if not saved["planning_complete"]:
+                raise ValueError("No completed planning checkpoint; start a new run")
+            if saved["status"] == "succeeded":
+                raise ValueError("This run already succeeded; start a new run for a repetition")
+            completed = saved["completed_iteration"]
+            if completed >= task.max_iteration:
+                raise ValueError("Iteration budget is exhausted; start a new run for a new experiment")
+            requested = getattr(task, "resume_after_iteration", None)
+            if requested is not None and int(requested) != completed:
+                raise ValueError("Resume iteration differs from the last completed checkpoint")
+            task.resume_after_iteration = completed
+            self._previous_elapsed = saved["elapsed_seconds"]
+            if saved.get("active_since") is not None:
+                # Conservatively charge time since the last durable boundary
+                # after an unclean process exit (including downtime).
+                self._previous_elapsed += max(0, time.time() - saved["active_since"])
+            self._checkpoint.save(active_since=time.time(), elapsed_seconds=self._previous_elapsed)
+        remaining = timeout - self._previous_elapsed
+        try:
+            if remaining <= 0:
+                raise asyncio.TimeoutError
+            result = await asyncio.wait_for(self._run_iterative_analysis(task, use_cache), remaining)
+            if self._checkpoint:
+                self._checkpoint.save(status="succeeded" if result.get("success") else "failed",
+                                      elapsed_seconds=self._elapsed(), active_since=None, error=result.get("error"))
+            return result
+        except (asyncio.TimeoutError, asyncio.CancelledError) as exc:
+            reason = "run_timeout" if isinstance(exc, asyncio.TimeoutError) else "cancelled"
+            if self._checkpoint:
+                self._checkpoint.save(status=reason, elapsed_seconds=self._elapsed(), active_since=None)
+            if isinstance(exc, asyncio.CancelledError):
+                raise
+            return {"success": False, "error": reason, "analysis_dir": self.temp_dir,
+                    "output_dir": getattr(self, "output_dir", None),
+                    "total_iterations": len(self.iteration_results)}
+        finally:
+            await self.backend.cleanup()
+            if self.logger.name.startswith(f"{__name__}.pi."):
+                for handler in list(self.logger.handlers):
+                    handler.close()
+                    self.logger.removeHandler(handler)
+
+    def _elapsed(self):
+        return self._previous_elapsed + time.monotonic() - self._run_started
+
+    async def _run_iterative_analysis(self, task, use_cache: bool = True) -> Dict:
         """Run iterative analysis with context windows and automated testing"""
         
         start_time = datetime.now()
@@ -111,6 +194,8 @@ class QLAgentIterative:
             os.makedirs(output_base, exist_ok=True)
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
             dir_name = f"ql_agent_{task.rule_id}_{timestamp}_{task.max_iteration}-iterations_{task.model}_{self.backend.ablation_mode}"
+            if self.agent_type == "pi":
+                dir_name += "_" + uuid.uuid4().hex[:12]
             self.temp_dir = os.path.join(output_base, dir_name)
             os.makedirs(self.temp_dir, exist_ok=True)
         
@@ -118,6 +203,8 @@ class QLAgentIterative:
         collection_name = None
         if use_cache and self.backend.ablation_mode not in ("no_tools", "no_rag", "no_rag_no_feedback"):
             collection_name = f"rule_analysis_{task.rule_id.lower().replace('-', '_')}_{self.run_id}"
+            if self.agent_type == "pi" and self._checkpoint:
+                collection_name = self._checkpoint.data.get("collection_name") or collection_name
             self.collection_name = collection_name
         
         try:
@@ -127,6 +214,10 @@ class QLAgentIterative:
             output_dir = output_dir if resume_results_dir else os.path.join(self.temp_dir, "results")
             self.output_dir = output_dir
             os.makedirs(output_dir, exist_ok=True)
+            if self.agent_type == "pi" and not resume_results_dir:
+                self._checkpoint = WorkflowCheckpoint(
+                    output_dir, experiment_identity(task, self.backend, use_cache))
+                self._checkpoint.save(active_since=time.time(), collection_name=collection_name)
             self.setup_logging(output_dir)
 
             # Update task with the actual working directory that will be used
@@ -145,7 +236,7 @@ class QLAgentIterative:
             config_path = self.backend.setup_workspace(output_dir, task)
             if resume_results_dir:
                 start_iteration = int(getattr(task, "resume_after_iteration", 0)) + 1
-                if start_iteration < 2 or start_iteration > task.max_iteration:
+                if start_iteration < 1 or start_iteration > task.max_iteration:
                     raise ValueError(
                         f"Invalid continuation range: start={start_iteration}, max={task.max_iteration}"
                     )
@@ -179,13 +270,15 @@ class QLAgentIterative:
             phase2_output = phase2_text
             if not resume_results_dir:
                 Path(output_dir, "analysis_plan.txt").write_text(phase2_output, encoding="utf-8")
+                if self._checkpoint:
+                    self._checkpoint.boundary(0, self._elapsed())
 
             ast_context = ""
             ast_csv_path = (
                 str(Path(output_dir, "ast_nodes.csv")) if resume_results_dir
                 else phase1_result.get("output_files", {}).get("ast_csv")
             )
-            if ast_csv_path:
+            if ast_csv_path and Path(ast_csv_path).is_file():
                 with open(ast_csv_path, "r", encoding="utf-8") as ast_file:
                     ast_context = (
                         "\n\n## Complete AST nodes for the single source file\n\n"
@@ -231,7 +324,9 @@ class QLAgentIterative:
             
         except Exception as e:
             self.logger.error(f"Iterative analysis failed: {e}")
-            return {"success": False, "error": str(e), "analysis_dir": self.temp_dir}
+            return {"success": False, "error": str(e), "analysis_dir": self.temp_dir,
+                    "output_dir": getattr(self, "output_dir", None),
+                    "total_iterations": len(self.iteration_results)}
         finally:
             await self.cleanup_mcp_servers()
     
@@ -266,7 +361,8 @@ class QLAgentIterative:
             config_path, phase2_prompt, output_dir, task, 2, "phase2"
         )
         if not phase2_result["success"]:
-            raise RuntimeError("Phase 2 failed; see phase2_output.txt and phase2_stderr.txt")
+            reason = phase2_result.get("stop_reason") or "runner_error"
+            raise RuntimeError(f"Phase 2 failed ({reason}); see phase2_output.txt and phase2_stderr.txt")
 
         if ablation not in ("no_tools", "no_rag", "no_rag_no_feedback") and use_cache and phase2_result["success"]:
             phase2_cache_result = dict(phase2_result)
@@ -305,23 +401,33 @@ class QLAgentIterative:
                 if not feedback_path.is_file():
                     raise FileNotFoundError(f"Missing continuation feedback: {feedback_path}")
                 feedback_history.append(feedback_path.read_text(encoding="utf-8"))
+                if hasattr(self.backend, "register_feedback"):
+                    self.backend.register_feedback(feedback_history[-1])
             previous_feedback = feedback_history[-1]
             plan_path = Path(output_dir, f"plan_iter_{start_iteration - 1}.txt")
             query_path = Path(output_dir, f"{task.rule_id}-query-iter-{start_iteration - 1}.ql")
-            if not plan_path.is_file() or not query_path.is_file():
+            if not plan_path.is_file():
                 raise FileNotFoundError(
                     f"Missing continuation plan/query for iteration {start_iteration - 1}"
                 )
             current_plan = plan_path.read_text(encoding="utf-8")
             self.iteration_results.append(IterationResult(
                 iteration_number=start_iteration - 1,
-                query_path=str(query_path),
+                query_path=str(query_path) if query_path.is_file() else None,
                 plan=current_plan,
                 plan_status="restored",
             ))
 
         for iteration in range(start_iteration, task.max_iteration + 1):
             self.logger.info(f"Starting iteration {iteration}/{task.max_iteration}")
+            if self.agent_type == "pi":
+                # A partially written query from an interrupted attempt cannot
+                # count as this fresh session's generated artifact.
+                stale = Path(output_dir, f"{task.rule_id}-query-iter-{iteration}.ql")
+                if stale.exists():
+                    archive = Path(output_dir, ".interrupted", uuid.uuid4().hex)
+                    archive.mkdir(parents=True)
+                    stale.replace(archive / stale.name)
 
             # Create iteration-specific prompt
             if iteration == 1:
@@ -339,19 +445,30 @@ class QLAgentIterative:
                     if previous_path and os.path.isfile(previous_path):
                         with open(previous_path, "r", encoding="utf-8") as query_file:
                             previous_query = query_file.read()
-                prompt = self._create_refinement_prompt(
-                    task, previous_feedback, iteration, collection_name,
-                    previous_query=(
-                        previous_query
-                        if self.backend.ablation_mode == "no_rag_no_feedback"
-                        else ""
-                    ),
-                    phase2_output=current_plan,
-                    ast_output=ast_context,
-                    history_context=(
-                        build_history(phase2_output, feedback_history)
-                        if self.backend.ablation_mode != "no_rag_no_feedback" else ""
-                    ))
+                def refinement_prompt(retained_feedback):
+                    return self._create_refinement_prompt(
+                        task, previous_feedback, iteration, collection_name,
+                        previous_query=(
+                            previous_query
+                            if self.backend.ablation_mode == "no_rag_no_feedback"
+                            else ""
+                        ),
+                        phase2_output=current_plan,
+                        ast_output=ast_context,
+                        history_context=(
+                            build_history(phase2_output, retained_feedback)
+                            if self.backend.ablation_mode != "no_rag_no_feedback" else ""
+                        ))
+                if (self.agent_type == "pi" and compaction_mode(os.environ) in ("priority", "layered")
+                        and self.backend.ablation_mode != "no_rag_no_feedback"):
+                    prompt, selection = select_feedback_history(feedback_history, refinement_prompt)
+                    Path(output_dir, f"feedback_selection_iter_{iteration}.json").write_text(
+                        json.dumps(selection, ensure_ascii=False, indent=2), encoding="utf-8")
+                    if not selection["satisfied"]:
+                        return {"success": False, "error": "context_limit", "iterations_used": iteration,
+                                "detail": "Latest feedback and fixed prompt exceed compaction target"}
+                else:
+                    prompt = refinement_prompt(feedback_history)
 
 
             # AST is passed through the Backend once, not appended again.
@@ -361,6 +478,8 @@ class QLAgentIterative:
             result = await self._execute_single_context_window(
                 config_path, prompt, output_dir, task, 3, f"phase3_iter_{iteration}"
             )
+            if result.get("stop_reason") in ("timeout", "max_turns", "context_limit", "output_limit", "cancelled"):
+                return {"success": False, "error": result["stop_reason"], "iterations_used": iteration}
             
             # Debug the result
             self.logger.info(f"Context window result: success={result.get('success')}, output_length={len(result.get('output', ''))}")
@@ -396,6 +515,8 @@ class QLAgentIterative:
             
             # Save feedback for every iteration, including the successful one.
             previous_feedback = self._generate_feedback(iteration_result, task)
+            if hasattr(self.backend, "register_feedback"):
+                self.backend.register_feedback(previous_feedback or "")
             feedback_history.append(previous_feedback)
             self.logger.info(f"Generated feedback for iteration {iteration}: {len(previous_feedback) if previous_feedback else 0} chars")
             
@@ -405,6 +526,9 @@ class QLAgentIterative:
             with open(feedback_path, 'w', encoding="utf-8") as f:
                 f.write(previous_feedback or "No feedback generated")
             self.logger.info(f"Saved iteration {iteration} feedback: {feedback_path}")
+            if getattr(self, "_checkpoint", None):
+                self._checkpoint.boundary(iteration, self._elapsed(),
+                                          self._is_iteration_successful(iteration_result))
 
             if use_cache and self.backend.ablation_mode not in ("no_tools", "no_rag", "no_rag_no_feedback"):
                 save_output_to_chroma(
@@ -438,7 +562,7 @@ class QLAgentIterative:
     async def _execute_single_context_window(self, config_path: str, prompt: str,
                                            output_dir: str, task,
                                            phase_num: int, phase_name: str) -> Dict:
-        """Execute a single context window (up to 50 turns)"""
+        """Execute a fresh phase session; the backend enforces its turn budget."""
         
         # Create prompt file
         prompt_path = os.path.join(output_dir, f"{phase_name}_prompt.txt")
@@ -479,6 +603,7 @@ class QLAgentIterative:
             "timestamp": datetime.now().isoformat(),
             "api_usage": api_usage
         }
+        metrics.update(stop_reason=result.get("stop_reason"), session_id=result.get("session_id"))
         
         metrics_path = os.path.join(output_dir, f"{phase_name}_metrics.json")
         with open(metrics_path, 'w', encoding="utf-8") as f:
@@ -490,7 +615,8 @@ class QLAgentIterative:
             "output": stdout_str,
             "stderr": stderr_str,
             "context_length": len(stdout_str),
-            "metrics_file": metrics_path
+            "metrics_file": metrics_path,
+            "stop_reason": result.get("stop_reason")
         }
               
     async def _test_iteration_query(self, context_result: Dict, task,
@@ -1137,7 +1263,7 @@ class QLAgentIterativeCLI:
                            cache_phase_output: bool = True,
                            model: str = "sonnet-4",
                            resume_results_dir: str = None,
-                           resume_after_iteration: int = 0) -> bool:
+                           resume_after_iteration: int = None) -> bool:
         task_file = Path(task_path).resolve()
         data = json.loads(task_file.read_text(encoding="utf-8"))
         if data.get("schema_version") != 1 or data.get("language") not in ("python", "java"):
@@ -1169,6 +1295,7 @@ class QLAgentIterativeCLI:
             metaop_collection=data.get("metaop_collection"),
             resume_results_dir=resume_results_dir,
             resume_after_iteration=resume_after_iteration,
+            task_manifest_sha256=file_hash(task_file),
         )
 
         print("Starting iterative rule analysis")
@@ -1214,14 +1341,19 @@ async def main():
     parser.add_argument("--no-cache-phase-output", dest="cache_phase_output", action="store_false")
     parser.add_argument("--model", default="gpt-5.6-luna",
                         help="Model ID supported by the configured agent/provider")
-    parser.add_argument("--agent", default="codex", choices=["claude", "gemini", "codex"],
+    parser.add_argument("--agent", default="codex", choices=["claude", "gemini", "codex", "pi"],
                         help="Agent backend to use")
+    parser.add_argument("--resume-results-dir", help="Resume Pi from a completed workflow checkpoint")
+    parser.add_argument("--resume-after-iteration", type=int, default=None,
+                        help="Optional assertion of the checkpoint iteration (0 means planning completed)")
     parser.add_argument("--ablation-mode", default="full",
                         choices=ABLATION_MODES,
                         help="Ablation mode (default: full)")
 
     parser.add_argument("--use-codeql-compile-mcp", action="store_true",
                         default=True, help=argparse.SUPPRESS)
+    parser.add_argument("--no-codeql-compile-mcp", dest="use_codeql_compile_mcp",
+                        action="store_false", help="Disable agent-side compile MCP (Pi day 2)")
     args = parser.parse_args()
 
     cli = QLAgentIterativeCLI(agent_type=args.agent, model=args.model,
@@ -1232,7 +1364,9 @@ async def main():
         output_dir=args.output_dir,
         max_iteration=args.max_iteration,
         cache_phase_output=args.cache_phase_output,
-        model=args.model
+        model=args.model,
+        resume_results_dir=args.resume_results_dir,
+        resume_after_iteration=args.resume_after_iteration,
     )
 
     return 0 if success else 1

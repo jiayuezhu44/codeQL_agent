@@ -267,7 +267,7 @@ server.setRequestHandler(CallToolRequestSchema, async (request) => {
         }
         if (typeof args.file_uri === "string") {
             const path = fileURLToPath(args.file_uri);
-            if (inside(path, outputRoot) && !inside(path, currentOutput)) throw new Error("Other experiment outputs are inaccessible");
+            if (!inside(path, currentOutput)) throw new Error("Only files in the current task output are accessible");
         }
     }
 

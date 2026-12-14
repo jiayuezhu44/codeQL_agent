@@ -17,6 +17,5 @@ MCP is configured for the invocation; Phase 1 tools are not technically isolated
 Initial prompt requests diagnostics; retry retains optional LSP guidance from QLCoder.
 External query compilation and evaluation remain authoritative.
 
-Known upstream limitation: getDiagnostics waits for a new nonempty diagnostic notification.
-An empty (clean) diagnostic result may time out; a timeout must not be interpreted as a clean query.
-This behavior is not changed in this minimal integration.
+`getDiagnostics` waits for a new diagnostics notification and accepts both empty and nonempty diagnostic lists.
+A timeout now means the language server did not publish a diagnostics response within the configured interval.

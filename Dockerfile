@@ -5,7 +5,7 @@ ARG APP_GID=1000
 ARG CODEQL_EXPECTED_VERSION=2.27.2
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-        ca-certificates curl git gnupg procps unzip \
+        ca-certificates curl git gnupg procps unzip bubblewrap \
     && mkdir -p /etc/apt/keyrings \
     && curl -fsSL https://deb.nodesource.com/gpgkey/nodesource-repo.gpg.key \
        | gpg --dearmor -o /etc/apt/keyrings/nodesource.gpg \
@@ -30,6 +30,7 @@ RUN groupadd --gid "${APP_GID}" appuser \
 # .dockerignore, so every newly created container starts with an empty output.
 COPY --chown=appuser:appuser . /app
 RUN cd /app/tools/codeql-lsp-mcp && npm ci && npm run build
+RUN cd /app/tools/pi-agent && npm ci && npm run check && npm test
 # The host checkout contains Windows tools. Overlay the Linux bundle only in
 # the image; never replace the host's Windows CodeQL installation.
 RUN --mount=type=bind,from=codeql_linux,source=codeql-bundle-linux64.tar.gz,target=/tmp/codeql-linux.tar.gz \
@@ -38,7 +39,8 @@ RUN --mount=type=bind,from=codeql_linux,source=codeql-bundle-linux64.tar.gz,targ
     && test "$(/app/codeql_runtime/codeql/codeql version --format=terse)" = "$CODEQL_EXPECTED_VERSION" \
     && test -d /app/codeql_runtime/codeql/qlpacks/codeql/python-all/7.2.7 \
     && test -d /app/codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12
-RUN mkdir -p /app/output && chown -R appuser:appuser /app/output
+RUN mkdir -p /app/output /home/appuser/.pi/agent \
+    && chown -R appuser:appuser /app/output /home/appuser/.pi
 
 ENV QLCODER_ROOT=/app
 ENV PYTHONPATH=/app

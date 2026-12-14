@@ -1,0 +1,8 @@
+{
+  "name": "ours-pi-runner",
+  "private": true,
+  "type": "module",
+  "scripts": { "check": "tsc --noEmit", "test": "tsx --test path-policy.test.ts compaction.test.ts tool-mode.test.ts", "start": "tsx runner.ts" },
+  "dependencies": { "@earendil-works/pi-coding-agent": "1.10.0" },
+  "devDependencies": { "@types/node": "^22.19.0", "tsx": "^4.21.0", "typescript": "^5.9.3" }
+}

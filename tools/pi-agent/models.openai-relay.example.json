@@ -1,0 +1,21 @@
+{
+  "$schema": "https://pi.dev/schemas/models.schema.json",
+  "providers": {
+    "openai-relay": {
+      "name": "OpenAI Relay",
+      "baseUrl": "https://YOUR_RELAY_HOST/v1",
+      "api": "openai-completions",
+      "apiKey": "$PI_API_KEY",
+      "models": [
+        {
+          "id": "YOUR_MODEL_ID",
+          "name": "YOUR_MODEL_ID",
+          "reasoning": false,
+          "input": ["text"],
+          "contextWindow": 128000,
+          "maxTokens": 16384
+        }
+      ]
+    }
+  }
+}

@@ -112,6 +112,9 @@ class AgentBackend(ABC):
 def create_backend(agent_type: str, model: str, logger: logging.Logger,
                    ablation_mode: str = "full", use_codeql_compile_mcp: bool = True) -> AgentBackend:
     """Factory function to create the appropriate backend."""
+    if agent_type == "pi":
+        from .pi_backend import PiBackend
+        return PiBackend(model, logger, ablation_mode, use_codeql_compile_mcp)
     if use_codeql_compile_mcp and agent_type != "codex":
         raise ValueError("Compile MCP is currently supported only by the Codex backend")
     if agent_type == "claude":
@@ -126,5 +129,5 @@ def create_backend(agent_type: str, model: str, logger: logging.Logger,
                             use_codeql_compile_mcp=use_codeql_compile_mcp)
     else:
         raise ValueError(
-            f"Unknown agent type: {agent_type!r}. Available: claude, gemini, codex"
+            f"Unknown agent type: {agent_type!r}. Available: claude, gemini, codex, pi"
         )

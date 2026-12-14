@@ -1,0 +1,65 @@
+# Pi uses the same image, runtime, user and Chroma service as Codex. Run with:
+# docker compose -p codeql_pi -f docker-compose.pi.yml run --rm app ...
+services:
+  chroma:
+    image: chromadb/chroma:1.5.9
+    restart: unless-stopped
+    ports:
+      - "${PI_CHROMA_PORT_HOST:-8001}:8000"
+    volumes:
+      - ./knowledge_base/chroma_db:/data
+    environment:
+      IS_PERSISTENT: "TRUE"
+      ANONYMIZED_TELEMETRY: "FALSE"
+      CHROMA_SERVER_AUTHN_CREDENTIALS: ${CHROMA_AUTH_TOKEN:-test}
+      CHROMA_SERVER_AUTHN_PROVIDER: chromadb.auth.token_authn.TokenAuthenticationServerProvider
+
+  app:
+    image: codeql_agent-pi:latest
+    build:
+      context: .
+      dockerfile: Dockerfile
+      additional_contexts:
+        codeql_linux: ${CODEQL_LINUX_CONTEXT:-./runtime/.runtime/codeql-linux}
+      args:
+        APP_UID: ${APP_UID:-1000}
+        APP_GID: ${APP_GID:-1000}
+    depends_on:
+      - chroma
+    working_dir: /app
+    init: true
+    volumes:
+      - ./output/pi:/app/output
+      - ${PI_AGENT_DIR_HOST:-~/.pi/agent}/models.json:/home/appuser/.pi/agent/models.json:ro
+    environment:
+      PYTHONPATH: /app
+      HOME: /home/appuser
+      PI_AGENT_DIR: /home/appuser/.pi/agent
+      PI_PROVIDER: ${PI_PROVIDER:-openai-relay}
+      PI_API_KEY: ${PI_API_KEY:-}
+      PI_NODE_PATH: /usr/bin/node
+      PI_THINKING_LEVEL: ${PI_THINKING_LEVEL:-medium}
+      PI_TOOL_MODE: ${PI_TOOL_MODE:-files}
+      PI_TIMEOUT_SECONDS: ${PI_TIMEOUT_SECONDS:-900}
+      PI_MAX_TURNS: ${PI_MAX_TURNS:-50}
+      PI_COMPACTION_MODE: ${PI_COMPACTION_MODE:-off}
+      PI_RUN_TIMEOUT_SECONDS: ${PI_RUN_TIMEOUT_SECONDS:-7200}
+      PI_SANDBOX: bwrap
+      CODEQL_HOME: /app/codeql_runtime/codeql
+      CODEQL_PATH: /app/codeql_runtime/codeql/codeql
+      CODEQL_LSP_MCP_PATH: /app/tools/codeql-lsp-mcp
+      QUERY_QLPACK_PATH: /app/codeql_runtime/codeql/qlpacks/codeql/python-queries/1.8.12
+      LIBRARY_QLPACK_PATH: /app/codeql_runtime/codeql/qlpacks/codeql/python-all/7.2.7/semmle
+      CHROMA_HOST: chroma
+      CHROMA_PORT: "8000"
+      CHROMA_AUTH_TOKEN: ${CHROMA_AUTH_TOKEN:-test}
+      CHROMA_DB_PATH: /app/knowledge_base/chroma_db
+      CODEQL_METAOP_COLLECTION: ${CODEQL_METAOP_COLLECTION:-codeql_python_metaops}
+      CODEQL_CATALOG_COLLECTION: ${CODEQL_CATALOG_COLLECTION:-codeql_ql_metaop_catalog}
+      EXPERIMENT_OUTPUT_ROOT: /app/output
+    # Like Codex, Pi now uses a nested namespace sandbox. It fails closed
+    # if the host does not permit bubblewrap's user namespace operations.
+    security_opt:
+      - seccomp=unconfined
+    stdin_open: true
+    tty: true

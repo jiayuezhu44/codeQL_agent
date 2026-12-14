@@ -181,9 +181,10 @@ export class CodeQLLanguageServer {
                     this.log(`First diagnostic: ${JSON.stringify(params.diagnostics[0])}`);
                 }
 
-                // Notify listeners when we have diagnostics 
+                // An empty diagnostics list is a valid LSP response: it means the
+                // document currently has no reported problems.
                 const listeners = this.diagnosticsListeners.get(params.uri);
-                if (listeners && listeners.length > 0 && params.diagnostics.length > 0) {
+                if (listeners && listeners.length > 0) {
                     this.log(`Notifying ${listeners.length} listener(s) for ${params.uri}`);
                     for (const listener of listeners) {
                         listener(params);

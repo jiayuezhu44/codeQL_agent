@@ -7,4 +7,7 @@ output
 docker_output
 knowledge_base
 __pycache__
+**/node_modules
 *.pyc
+.env
+.env.*
