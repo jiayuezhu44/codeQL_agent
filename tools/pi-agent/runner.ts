@@ -143,6 +143,7 @@ async function main() {
   emit({ type: "session_start", sessionId, phase: request.phase,
     persistence: "memory", initialMessageCount: session.messages.length,
     provider: request.provider, model: model.id, thinkingLevel,
+    catalogMode: request.catalogMode ?? "compact",
     toolMode: toolConfig.mode,
     contextWindow: model.contextWindow, maxTokens: model.maxTokens,
     compaction: compactionMode !== "off", compactionMode, compactionParameters: PARAMETERS,

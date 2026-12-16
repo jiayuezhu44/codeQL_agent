@@ -56,6 +56,44 @@ class PiBackendTest(unittest.TestCase):
         self.assertIn("mcp__codeql_compile__codeql_compile", prompt)
         self.assertNotIn("mcp__codeql__mcp__", prompt)
 
+    def test_atomic_catalog_uses_compact_page_and_exact_resolution(self):
+        backend = PiBackend("test", logging.getLogger(), "rag_atomic_mcp", True)
+        task = {"rule_id": "eval-detected", "description": "Detect eval",
+                "working_dir": "/tmp/pi-test"}
+        phase2 = backend.create_phase2_prompt(task)
+        self.assertIn("mcp__chroma__chroma_get_catalog_page", phase2)
+        self.assertIn("limit=80, offset=0", phase2)
+        self.assertIn("returned `next_offset`", phase2)
+        self.assertNotIn(
+            'mcp__chroma__chroma_get_documents(collection_name="codeql_ql_metaop_catalog"',
+            phase2)
+        phase3 = backend.create_phase3_initial_prompt(
+            task, False, "", phase2_output="selected metaop:python_metaop_002")
+        self.assertIn("mcp__chroma__chroma_resolve_catalog_entries", phase3)
+
+    def test_atomic_catalog_full_mode_preserves_fields_with_safe_pages(self):
+        backend = PiBackend("test", logging.getLogger(), "rag_atomic_mcp", True)
+        task = {"rule_id": "eval-detected", "description": "Detect eval",
+                "working_dir": "/tmp/pi-test"}
+        with patch.dict(os.environ, {"PI_CATALOG_MODE": "full"}):
+            backend.setup_workspace(ROOT / "tmp", task)
+            phase2 = backend.create_phase2_prompt(task)
+            phase3 = backend.create_phase3_initial_prompt(
+                task, False, "", phase2_output="selected metaop:python_metaop_002")
+            server_args = backend._mcp_servers("phase2", {})["chroma"]["args"]
+        self.assertIn("mcp__chroma__chroma_get_catalog_page_full", phase2)
+        self.assertIn("limit=10, offset=0", phase2)
+        self.assertNotIn("mcp__chroma__chroma_get_catalog_page(", phase2)
+        self.assertNotIn("mcp__chroma__chroma_resolve_catalog_entries", phase3)
+        self.assertIn("--catalog-mode", server_args)
+        self.assertIn("full", server_args)
+
+    def test_invalid_catalog_mode_fails_before_model_call(self):
+        backend = PiBackend("test", logging.getLogger(), "rag_atomic_mcp", True)
+        with patch.dict(os.environ, {"PI_CATALOG_MODE": "invalid"}):
+            with self.assertRaisesRegex(ValueError, "PI_CATALOG_MODE"):
+                backend.setup_workspace(ROOT / "tmp", {})
+
     def test_shared_prompts_do_not_advertise_compile_mcp(self):
         backend = self.backend()
         task = {"rule_id": "eval-detected", "description": "Detect eval", "working_dir": "/tmp/pi-test"}

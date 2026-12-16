@@ -5,6 +5,9 @@ from . import codex_prompt_my6 as prompts
 
 
 class QueryPromptMixin:
+    def _catalog_mode(self) -> str:
+        return getattr(self, "catalog_mode", "compact")
+
     def _prompt_mode(self) -> str:
         if self.ablation_mode in ("no_tools", "no_rag", "no_rag_no_feedback", "no_docs"):
             return "no_rag"
@@ -88,6 +91,7 @@ class QueryPromptMixin:
             guides_collection=settings["guides_collection"],
             reference_collection=settings["reference_collection"],
             catalog_collection=settings["catalog_collection"],
+            catalog_mode=self._catalog_mode(),
             include_metaops=self._include_metaops(),
             cwe_collection=settings["cwe_collection"],
             cve_collection=settings["cve_collection"],
@@ -126,7 +130,9 @@ class QueryPromptMixin:
         if mode == "rag_whole":
             return prompts.phase3_with_rag_whole(task, include_ql=self._include_ql(), **common)
         # Phase 3 uses the Phase 2 selections, not the complete catalog.
-        return prompts.phase3_with_rag_atomic(task, **common)
+        return prompts.phase3_with_rag_atomic(
+            task, catalog_collection=settings["catalog_collection"],
+            catalog_mode=self._catalog_mode(), **common)
 
     def create_refinement_prompt(self, task, previous_feedback: str,
                                  iteration: int, collection_name: str,
@@ -169,9 +175,9 @@ class QueryPromptMixin:
             return prompts.refinement_with_rag_whole(
                 task, previous_feedback, iteration, include_ql=self._include_ql(), **common)
         # Retry does not load/inject the complete catalog unless rematch is requested.
-        extra = {}
+        extra = {"catalog_collection": settings["catalog_collection"],
+                 "catalog_mode": self._catalog_mode()}
         if enable_catalog_rematch:
-            extra = dict(catalog_collection=settings["catalog_collection"],
-                         enable_catalog_rematch=True)
+            extra["enable_catalog_rematch"] = True
         return prompts.refinement_with_rag_atomic(
             task, previous_feedback, iteration, **common, **extra)

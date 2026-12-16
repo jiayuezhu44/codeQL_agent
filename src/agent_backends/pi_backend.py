@@ -24,6 +24,7 @@ class PiBackend(QueryPromptMixin, AgentBackend):
         self.use_codeql_compile_mcp = use_codeql_compile_mcp and ablation_mode != "no_tools"
         self._processes = set()
         self._feedback_blocks = []
+        self.catalog_mode = "compact"
 
     def register_feedback(self, feedback):
         self._feedback_blocks.append({"text": feedback, "outcome": feedback_outcome(feedback)})
@@ -50,7 +51,11 @@ class PiBackend(QueryPromptMixin, AgentBackend):
             allowed = sorted({settings[k] for k in keys if settings[k]})
             library_only = sorted({settings[k] for k in ("local_queries_collection", "qll_collection") if settings[k]})
             servers["chroma"] = dict(command=sys.executable,
-                args=[str(root / "scripts/chroma_readonly_mcp.py"), "--max-calls", "50", "--allow", *allowed,
+                args=[str(root / "scripts/chroma_readonly_mcp.py"),
+                      "--max-calls", "120", "--catalog-mode", self.catalog_mode,
+                      *(["--catalog-collection", settings["catalog_collection"]]
+                        if self._prompt_mode() == "rag_atomic" else []),
+                      "--allow", *allowed,
                       *([] if self._include_ql() else ["--library-only", *library_only])],
                 env={"CHROMA_HOST": env.get("CHROMA_HOST", CHROMA_HOST or ""),
                      "CHROMA_PORT": env.get("CHROMA_PORT", str(CHROMA_PORT)),
@@ -73,7 +78,10 @@ class PiBackend(QueryPromptMixin, AgentBackend):
     @staticmethod
     def _tool_names(prompt):
         # Longest exact tokens first, avoiding changes to collection and file names.
-        names = {"chroma_query_documents": "chroma", "chroma_get_documents": "chroma"}
+        names = {name: "chroma" for name in (
+            "chroma_query_documents", "chroma_get_documents",
+            "chroma_get_catalog_page", "chroma_get_catalog_page_full",
+            "chroma_resolve_catalog_entries")}
         names.update({"codeql_" + n: "codeql" for n in
                       ("complete", "hover", "definition", "diagnostics", "format", "references", "open_file", "update_file", "set_workspace")})
         names["codeql_compile"] = "codeql_compile"
@@ -91,10 +99,14 @@ class PiBackend(QueryPromptMixin, AgentBackend):
 
     def setup_workspace(self, output_dir, task):
         self._feedback_blocks = []
+        self.catalog_mode = os.environ.get("PI_CATALOG_MODE", "compact").strip().lower()
+        if self.catalog_mode not in ("full", "compact"):
+            raise ValueError("PI_CATALOG_MODE must be full or compact")
         self.output_dir = str(Path(output_dir).resolve())
         self.knowledge_settings = self._prompt_settings(task)
         self.experiment_output_root = str(Path(os.environ.get("EXPERIMENT_OUTPUT_ROOT", str(Path(output_dir).parent))).resolve())
         self.logger.info("Pi file tools restricted to task output; use Docker for host isolation")
+        self.logger.info("Pi catalog mode: %s", self.catalog_mode)
         return None
 
     def get_tool_prefix(self):
@@ -147,6 +159,7 @@ class PiBackend(QueryPromptMixin, AgentBackend):
                        maxTurns=int(env.get("PI_MAX_TURNS", "50")),
                        provider=env.get("PI_PROVIDER", ""),
                        thinkingLevel=env.get("PI_THINKING_LEVEL", "medium"),
+                       catalogMode=self.catalog_mode,
                        experimentOutputRoot=getattr(
                            self, "experiment_output_root", str(Path(cwd).resolve().parent)),
                        mcpServers=self._mcp_servers(phase_name, env) if hasattr(self, "output_dir") else {})

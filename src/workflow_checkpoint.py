@@ -29,6 +29,7 @@ def experiment_identity(task, backend, use_cache):
         "provider": os.environ.get("PI_PROVIDER", ""),
         "thinking": os.environ.get("PI_THINKING_LEVEL", "medium"),
         "tool_mode": os.environ.get("PI_TOOL_MODE", "files"),
+        "catalog_mode": os.environ.get("PI_CATALOG_MODE", "compact"),
         "compile_mcp": backend.use_codeql_compile_mcp, "cache": use_cache,
         "knowledge": backend._prompt_settings(task),
         "compaction": os.environ.get("PI_COMPACTION_MODE", "off") != "off",

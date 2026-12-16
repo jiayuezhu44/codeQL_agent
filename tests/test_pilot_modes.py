@@ -140,10 +140,27 @@ class ReadOnlyMCPTest(unittest.IsolatedAsyncioTestCase):
                 raise AssertionError("Denied requests must not access Chroma")
         server = create_server(Client(), ["codeql_local_queries"])
         names = {tool.name for tool in await server.list_tools()}
-        self.assertEqual(names, {"chroma_query_documents", "chroma_get_documents"})
+        self.assertEqual(names, {
+            "chroma_query_documents", "chroma_get_documents",
+            "chroma_get_catalog_page", "chroma_resolve_catalog_entries",
+        })
         for forbidden in ("codeql_python_metaops", "codeql_ql_metaop_catalog"):
             with self.assertRaisesRegex(Exception, "not enabled"):
                 await server.call_tool("chroma_get_documents", {"collection_name": forbidden})
+            with self.assertRaisesRegex(Exception, "not enabled"):
+                await server.call_tool("chroma_get_catalog_page", {"collection_name": forbidden})
+        with self.assertRaisesRegex(Exception, "between 1 and 80"):
+            await server.call_tool("chroma_get_catalog_page", {
+                "collection_name": "codeql_local_queries", "limit": 100,
+            })
+
+        full_server = create_server(
+            Client(), ["codeql_local_queries"], catalog_mode="full")
+        full_names = {tool.name for tool in await full_server.list_tools()}
+        self.assertEqual(full_names, {
+            "chroma_query_documents", "chroma_get_documents",
+            "chroma_get_catalog_page_full",
+        })
 
 
 if __name__ == "__main__":

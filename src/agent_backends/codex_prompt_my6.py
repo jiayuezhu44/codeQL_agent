@@ -248,11 +248,31 @@ def phase2_with_rag_atomic(
     guides_collection: str = "codeql_language_guides",
     reference_collection: str = "codeql_ql_reference",
     catalog_collection: str = "codeql_ql_metaop_catalog",
+    catalog_mode: str = "compact",
     include_metaops: bool = True,
     cwe_collection: str = "", cve_collection: str = "") -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
-    catalog_filter = ('{"type": "catalog_entry"}' if include_metaops else
-                      '{"$and": [{"type": "catalog_entry"}, {"kind": "ql"}]}')
+    catalog_kinds = '["ql", "metaop"]' if include_metaops else '["ql"]'
+    if catalog_mode == "full":
+        catalog_instructions = f"""The catalog returns the original IDs, documents and all metadata fields; it is not a QLL API index.
+Read the complete enabled catalog through the full-fidelity catalog tool, in pages of 10.
+Start at offset 0 and always use the returned `next_offset` until
+`pagination_complete=true`; never guess or skip an offset. Do not request another page
+after `next_offset` becomes null. Ten is the enforced safe maximum that prevents Pi
+from truncating a page:
+`chroma_get_catalog_page_full(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=10, offset=0)`
+Use only entries actually returned by these calls. Do not infer or invent IDs."""
+    elif catalog_mode == "compact":
+        catalog_instructions = f"""The catalog provides compact IDs, names and capability descriptions; it is not a QLL API index.
+Compact keys are `id`=catalog ID, `k`=kind, `n`=name, `d`=QL description,
+`c`=MetaOp category, `r`=MetaOp implementation role and `v`=validation claim.
+Read the complete enabled catalog through the compact catalog tool, in pages of 80, before
+matching capabilities. Start at offset 0 and always use the returned `next_offset` until
+`pagination_complete=true`. Do not request another page after it becomes null:
+`chroma_get_catalog_page(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=80, offset=0)`
+Use only entries actually returned by these calls. Do not infer or invent IDs."""
+    else:
+        raise ValueError("catalog_mode must be 'full' or 'compact'")
     return (metaop_policy(include_metaops) + _phase2_header(task)
             + phase2_document_retrieval(
                 guides_collection, reference_collection,
@@ -271,14 +291,9 @@ Select entries from the catalog here; reading and verifying their full {knowledg
 implementations belongs to Phase 3.
 
 ## {knowledge_kind} Catalog: `{catalog_collection}`
-The catalog provides IDs, names and capability descriptions; it is not a QLL API index.
-Read the complete enabled catalog through Chroma `get`, in pages of 100, before
-matching capabilities. Start at offset 0 and increase the offset by 100 until
-an empty page is returned. A response with `pagination_complete=true` means the
-catalog is fully read: stop pagination immediately and continue with analysis.
-Do not call collection-listing tools:
-`chroma_get_documents(collection_name="{catalog_collection}", where={catalog_filter}, limit=100, offset=0)`
-Use only entries actually returned by these calls. Do not infer or invent IDs.
+{catalog_instructions}
+A response with `pagination_complete=true` means the catalog is fully read: stop
+pagination immediately and continue with analysis. Do not call collection-listing tools.
 
 {ql_metaop_matching_examples(include_metaops=include_metaops, language=_value(task, "language", default="python"))}
 ### Step 3: Coverage Check
@@ -369,7 +384,8 @@ Preserve detection conditions, relationships, exclusions and expected behavior.
 
 
 def _exact_reuse(
-    metaop_collection: str = "",
+    metaop_collection: str = "", catalog_collection: str = "",
+    catalog_mode: str = "compact",
     heading: str = "#### Reuse Selected QL / MetaOp Sources", include_metaops: bool = True, include_ql: bool = True) -> str:
     if not include_ql and not include_metaops:
         return ""
@@ -377,11 +393,19 @@ def _exact_reuse(
     metaop_hint = (f"MetaOp sources: use actual IDs in `{metaop_collection}` or their source files."
                    if include_metaops and metaop_collection else ("Use existing exact MetaOp source paths if available." if include_metaops else ""))
     ql_metadata = f"QL documents are marked with metadata `type=query` in the current dataset." if include_ql else ""
+    catalog_resolution = (f"""Phase 2 catalog selections contain compact catalog IDs only. Resolve all selected
+IDs before fetching implementations:
+`chroma_resolve_catalog_entries(collection_name="{catalog_collection}", catalog_ids=["<exact_catalog_id>"])`
+Use only the returned `collection_name` and `document_id`; report missing IDs as unresolved.
+""" if catalog_collection and catalog_mode == "compact" else
+        "Phase 2 full-fidelity catalog entries already include their exact source locators; preserve and use them directly.\n"
+        if catalog_collection and catalog_mode == "full" else "")
     return f"""{heading.replace('QL / MetaOp', knowledge_kind)}
 Use the {knowledge_kind} entries selected in Phase 2. Reuse any full sources
 already retrieved and verified. For selected entries whose full sources have not
 been inspected, fetch them using their actual `collection_name` plus `document_id`,
 or their `source_path` when no Chroma document is available.
+{catalog_resolution}
 For Chroma-backed entries, call:
 `chroma_get_documents(collection_name="<entry_collection_name>", ids=["<entry_document_id>"])`
 {ql_metadata}
@@ -597,6 +621,8 @@ def phase3_with_rag_atomic(task, phase2_output: str = "", ast_output: str = "",
                            metaop_collection: str = "", python_stdlib_collection: str = "codeql_python_stdlib",
                            guides_collection: str = "codeql_language_guides",
                            reference_collection: str = "codeql_ql_reference",
+                           catalog_collection: str = "codeql_ql_metaop_catalog",
+                           catalog_mode: str = "compact",
                            include_dataflow_skeleton: bool = False, include_metaops: bool = True,
                            use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False,
                            cwe_collection: str = "",
@@ -611,7 +637,8 @@ def phase3_with_rag_atomic(task, phase2_output: str = "", ast_output: str = "",
                                        cve_collection=cve_collection,
                                        cve_id=_value(task, "cve_id", "rule_id", default=""))
             + "\n### Step 1: Review Available Evidence\n"
-            + _exact_reuse(metaop_collection, include_metaops=include_metaops, heading="")
+            + _exact_reuse(metaop_collection, catalog_collection, catalog_mode,
+                           include_metaops=include_metaops, heading="")
             + f"""
 ### Step 2: API Questions for Planned Atomic Capabilities
 Use the atomic capabilities in the Phase 2 plan to identify specific implementation
@@ -779,15 +806,19 @@ def refinement_with_rag_atomic(task, previous_feedback: str, iteration: int,
                                *, collection_name: str = "", history_context: str = "",
                                cwe_collection: str = "",
                                cve_collection: str = "",
-                               enable_catalog_rematch: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False) -> str:
+                               enable_catalog_rematch: bool = False, include_metaops: bool = True, use_codeql_mcp: bool = False, use_codeql_compile_mcp: bool = False,
+                               catalog_mode: str = "compact") -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
-    catalog_filter = ('{"type": "catalog_entry"}' if include_metaops else
-                      '{"$and": [{"type": "catalog_entry"}, {"kind": "ql"}]}')
+    catalog_kinds = '["ql", "metaop"]' if include_metaops else '["ql"]'
+    rematch_tool = (f'chroma_get_catalog_page_full(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=10, offset=0)'
+                    if catalog_mode == "full" else
+                    f'chroma_get_catalog_page(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=80, offset=0)')
+    rematch_page_size = 10 if catalog_mode == "full" else 80
     rematch = (f"""
 #### {knowledge_kind} Catalog Rematch
-Re-read the enabled catalog through Chroma in pages of 100, increasing `offset`
-until an empty page is returned:
-`chroma_get_documents(collection_name="{catalog_collection}", where={catalog_filter}, limit=100, offset=0)`
+Re-read the enabled catalog through Chroma in pages of {rematch_page_size}, always using the returned
+`next_offset` until `pagination_complete=true`:
+`{rematch_tool}`
 Use only returned catalog entries; do not call collection-listing tools.
 """ if enable_catalog_rematch else "")
     return (metaop_policy(include_metaops) + _retry_header(task, previous_feedback, iteration, previous_query, phase2_output, ast_output,
@@ -810,7 +841,7 @@ Reuse already verified evidence and follow the mode-specific retrieval guidance 
                                        cve_collection=cve_collection,
                                        cve_id=_value(task, "cve_id", "rule_id", default=""))
             + rematch
-            + _exact_reuse(metaop_collection,
+            + _exact_reuse(metaop_collection, catalog_collection, catalog_mode,
                            include_metaops=include_metaops, heading="#### Reuse Selected QL / MetaOp Sources")
             + f"""#### API / QLL Verification
 For missing or incorrect API evidence, use the affected atomic capability

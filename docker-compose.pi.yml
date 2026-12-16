@@ -43,6 +43,7 @@ services:
       PI_TIMEOUT_SECONDS: ${PI_TIMEOUT_SECONDS:-900}
       PI_MAX_TURNS: ${PI_MAX_TURNS:-50}
       PI_COMPACTION_MODE: ${PI_COMPACTION_MODE:-off}
+      PI_CATALOG_MODE: ${PI_CATALOG_MODE:-compact}
       PI_RUN_TIMEOUT_SECONDS: ${PI_RUN_TIMEOUT_SECONDS:-7200}
       PI_SANDBOX: bwrap
       CODEQL_HOME: /app/codeql_runtime/codeql

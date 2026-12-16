@@ -27,14 +27,13 @@ Repeat the following block for every decomposed capability:
 #### Capability: [name]
 - Requirement:
 - Relationship to other capabilities:
-- Matched QL: preserve available `catalog_id`, `collection_name`, `document_id`
-  and `source_path` exactly as recorded in the catalog, or None
-- Matched MetaOp: preserve available `catalog_id`, `collection_name`,
-  `document_id` and `source_path` exactly as recorded in the catalog, or None
+- Matched QL: preserve its exact catalog `id` and `n` (name), or None
+- Matched MetaOp: preserve its exact catalog `id` and `n` (name), or None
 - Supported Detection Logic:
 - Remaining QLL / API need:
 
-Do not invent IDs or paths. A catalog description is provisional evidence;
+Do not invent IDs or names. Source locators are resolved from selected IDs in
+Phase 3. A catalog description is provisional evidence;
 full implementation verification belongs to Phase 3.
 """
         if atomic else
@@ -49,13 +48,11 @@ full implementation verification belongs to Phase 3.
     )
     if not include_metaops:
         reusable_knowledge = reusable_knowledge.replace(
-            "- Matched MetaOp: preserve available `catalog_id`, `collection_name`,\n"
-            "  `document_id` and `source_path` exactly as recorded in the catalog, or None\n", "")
+            "- Matched MetaOp: preserve its exact catalog `id` and `n` (name), or None\n", "")
         reusable_knowledge = reusable_knowledge.replace("QL / MetaOp", "QL")
     if not include_ql:
         reusable_knowledge = reusable_knowledge.replace(
-            "- Matched QL: preserve available `catalog_id`, `collection_name`, `document_id`\n"
-            "  and `source_path` exactly as recorded in the catalog, or None\n", "")
+            "- Matched QL: preserve its exact catalog `id` and `n` (name), or None\n", "")
         reusable_knowledge = reusable_knowledge.replace("QL / MetaOp", "MetaOp")
         if not include_metaops:
             reusable_knowledge = """### QLL / API Knowledge

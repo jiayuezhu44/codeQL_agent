@@ -115,8 +115,8 @@ class QLAgentIterative:
         self.logger.debug("CLI invocation owns MCP cleanup")
 
     async def run_iterative_analysis(self, task, use_cache: bool = True) -> Dict:
-        if task.max_iteration < 1:
-            raise ValueError("max_iteration must be positive")
+        if task.max_iteration < 0:
+            raise ValueError("max_iteration must be non-negative (0 means until success)")
         self.iteration_results = []
         self._checkpoint = None
         self._run_started = time.monotonic()
@@ -137,7 +137,7 @@ class QLAgentIterative:
             if saved["status"] == "succeeded":
                 raise ValueError("This run already succeeded; start a new run for a repetition")
             completed = saved["completed_iteration"]
-            if completed >= task.max_iteration:
+            if task.max_iteration > 0 and completed >= task.max_iteration:
                 raise ValueError("Iteration budget is exhausted; start a new run for a new experiment")
             requested = getattr(task, "resume_after_iteration", None)
             if requested is not None and int(requested) != completed:
@@ -193,7 +193,9 @@ class QLAgentIterative:
             output_base = os.path.join(self.working_dir, task.output_dir)
             os.makedirs(output_base, exist_ok=True)
             timestamp = datetime.now().strftime("%Y%m%d_%H%M%S")
-            dir_name = f"ql_agent_{task.rule_id}_{timestamp}_{task.max_iteration}-iterations_{task.model}_{self.backend.ablation_mode}"
+            iteration_label = (f"{task.max_iteration}-iterations"
+                               if task.max_iteration > 0 else "until-success")
+            dir_name = f"ql_agent_{task.rule_id}_{timestamp}_{iteration_label}_{task.model}_{self.backend.ablation_mode}"
             if self.agent_type == "pi":
                 dir_name += "_" + uuid.uuid4().hex[:12]
             self.temp_dir = os.path.join(output_base, dir_name)
@@ -209,7 +211,8 @@ class QLAgentIterative:
         
         try:
             self.logger.info(f"Starting iterative analysis for {task.rule_id}")
-            self.logger.info(f"Max iterations: {task.max_iteration}")
+            self.logger.info("Max iterations: %s",
+                             task.max_iteration if task.max_iteration > 0 else "until success")
              
             output_dir = output_dir if resume_results_dir else os.path.join(self.temp_dir, "results")
             self.output_dir = output_dir
@@ -236,7 +239,8 @@ class QLAgentIterative:
             config_path = self.backend.setup_workspace(output_dir, task)
             if resume_results_dir:
                 start_iteration = int(getattr(task, "resume_after_iteration", 0)) + 1
-                if start_iteration < 1 or start_iteration > task.max_iteration:
+                if (start_iteration < 1 or
+                        (task.max_iteration > 0 and start_iteration > task.max_iteration)):
                     raise ValueError(
                         f"Invalid continuation range: start={start_iteration}, max={task.max_iteration}"
                     )
@@ -418,8 +422,10 @@ class QLAgentIterative:
                 plan_status="restored",
             ))
 
-        for iteration in range(start_iteration, task.max_iteration + 1):
-            self.logger.info(f"Starting iteration {iteration}/{task.max_iteration}")
+        iteration = start_iteration
+        while task.max_iteration == 0 or iteration <= task.max_iteration:
+            budget_label = task.max_iteration if task.max_iteration > 0 else "until success"
+            self.logger.info(f"Starting iteration {iteration}/{budget_label}")
             if self.agent_type == "pi":
                 # A partially written query from an interrupted attempt cannot
                 # count as this fresh session's generated artifact.
@@ -550,13 +556,14 @@ class QLAgentIterative:
             
             # Log iteration summary
             self.logger.info(f"Iteration {iteration} summary: {previous_feedback[:200]}...")
+            iteration += 1
         
         # Max iterations reached
         self.logger.warning(f"Max iterations ({task.max_iteration}) reached without success")
         return {
             "success": False,
             "error": f"Max iterations ({task.max_iteration}) reached",
-            "iterations_used": task.max_iteration
+            "iterations_used": len(self.iteration_results)
         }
     
     async def _execute_single_context_window(self, config_path: str, prompt: str,
@@ -1300,7 +1307,7 @@ class QLAgentIterativeCLI:
 
         print("Starting iterative rule analysis")
         print(f"Rule ID: {task.rule_id}")
-        print(f"Max iterations: {max_iteration}")
+        print(f"Max iterations: {max_iteration if max_iteration > 0 else 'until success'}")
         print(f"Model: {model}")
         
         result = await self.agent.run_iterative_analysis(task, use_cache=cache_phase_output)
@@ -1336,7 +1343,8 @@ async def main():
     
     parser.add_argument("--task", required=True, help="Path to a prepared rule task.json")
     parser.add_argument("--output-dir", default="output", help="Output directory")
-    parser.add_argument("--max-iteration", default=5, type=int, help="Max iterations")
+    parser.add_argument("--max-iteration", default=5, type=int,
+                        help="Max iterations; 0 continues until success")
     parser.add_argument("--cache-phase-output", action="store_true", default=True)
     parser.add_argument("--no-cache-phase-output", dest="cache_phase_output", action="store_false")
     parser.add_argument("--model", default="gpt-5.6-luna",

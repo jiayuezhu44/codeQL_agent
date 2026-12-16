@@ -32,6 +32,8 @@ def main():
     parser.add_argument("--prepared-dir", type=Path, default=default_prepared)
     parser.add_argument("--model", default="gpt-5.6-luna",
                         help="Model ID supported by the configured provider")
+    parser.add_argument("--agent", choices=("codex", "pi"), default="codex",
+                        help="Agent backend (default: codex)")
     parser.add_argument("--max-iteration", type=int, default=5)
     selection = parser.add_mutually_exclusive_group()
     selection.add_argument("--row", type=int, help="One-based CSV example index (default: first)")
@@ -47,8 +49,8 @@ def main():
     args = parser.parse_args()
     if args.workers < 1:
         parser.error("--workers must be positive")
-    if args.max_iteration < 1:
-        parser.error("--max-iteration must be positive")
+    if args.max_iteration < 0:
+        parser.error("--max-iteration must be non-negative (0 means until success)")
     with args.csv.open(encoding="utf-8-sig", newline="") as stream:
         rows = list(csv.DictReader(stream))
     indices = list(range(1, len(rows) + 1)) if args.all else (args.rows if args.rows is not None else [args.row if args.row is not None else 1])
@@ -101,11 +103,12 @@ def main():
 
 
 def run_example(args, index, rule_id, task, output, env):
-    print(f"Example {index}: {rule_id}; modes={len(args.modes)}; iterations<={args.max_iteration}", flush=True)
+    budget = args.max_iteration if args.max_iteration > 0 else "until-success"
+    print(f"Example {index}: {rule_id}; modes={len(args.modes)}; iterations<={budget}", flush=True)
     summaries = []
     for mode in args.modes:
         command = [sys.executable, str(ROOT / "src/ql_agent.py"), "--task", str(task),
-                   "--agent", "codex", "--model", args.model, "--ablation-mode", mode,
+                   "--agent", args.agent, "--model", args.model, "--ablation-mode", mode,
                    "--max-iteration", str(args.max_iteration), "--no-cache-phase-output",
                    "--output-dir", str(output / mode),
                    "--use-codeql-compile-mcp"]
