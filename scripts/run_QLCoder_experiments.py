@@ -54,7 +54,8 @@ def main():
     selected.add_argument("--all", action="store_true")
     parser.add_argument("--modes", nargs="+", choices=MODES, default=list(MODES[:2]))
     parser.add_argument("--model", default="gpt-5.6-luna")
-    parser.add_argument("--max-iteration", type=int, default=5)
+    parser.add_argument("--max-iteration", type=int, default=5, choices=range(1, 101),
+                        metavar="1..100", help="Iteration limit per task (default: 5, hard maximum: 100)")
     parser.add_argument("--output-dir", type=Path, default=ROOT / "output" / "QLCoder")
     parser.add_argument("--prepare-only", action="store_true", help="Cache dual AST without calling the LLM")
     args = parser.parse_args()

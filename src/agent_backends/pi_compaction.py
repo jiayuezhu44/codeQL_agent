@@ -54,7 +54,7 @@ def select_feedback_history(history, build_prompt, *, trigger_tokens=244800,
                             target_chars=587520, target_tokens=195840):
     """Remove whole older rounds only when the constructed user prompt is too big.
 
-    Latest feedback stays pinned. Same-category ties discard oldest first.
+    The latest three feedback rounds stay pinned. Same-category ties discard oldest first.
     Token estimates match Pi's text-length/4 heuristic, not a provider tokenizer.
     """
     def estimate(text):
@@ -68,7 +68,7 @@ def select_feedback_history(history, build_prompt, *, trigger_tokens=244800,
     outcomes = [feedback_outcome(text) for text in history]
     fits = lambda: len(prompt) < target_chars and estimate(prompt) < target_tokens
     if triggered:
-        for index in sorted(range(max(0, len(history) - 1)), key=lambda i: (rank[outcomes[i]], i)):
+        for index in sorted(range(max(0, len(history) - 3)), key=lambda i: (rank[outcomes[i]], i)):
             if fits():
                 break
             kept.remove(index)

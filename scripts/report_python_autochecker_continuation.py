@@ -46,9 +46,38 @@ def observed_tokens(result: dict[str, Any]) -> int:
     return int(value)
 
 
-def build_merged_index(baseline_root: Path, continuation_batch: Path, output: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
-    continuation_root = continuation_batch / "python/autochecker_metaop"
-    entries = []
+def forward_filled_tokens(task_dir: Path) -> tuple[int, dict[int, int], int, int]:
+    """Fill a missing call with the preceding known per-call Token cost."""
+    cumulative = 0
+    last_known = None
+    missing_calls = 0
+    imputed_tokens = 0
+    candidate_totals = {}
+    events = (task_dir / "events.jsonl").read_text(encoding="utf-8").splitlines()
+    for line in events:
+        event = json.loads(line)
+        if event.get("event") == "usage":
+            value = int(event.get("total_tokens") or 0)
+            if value <= 0:
+                if last_known is None:
+                    raise ValueError(
+                        f"Cannot forward-fill the first missing Token call: {task_dir.name}"
+                    )
+                value = last_known
+                missing_calls += 1
+                imputed_tokens += value
+            else:
+                last_known = value
+            cumulative += value
+        elif event.get("event") == "candidate":
+            index = event.get("candidate_index") or event.get("attempt")
+            if index is not None:
+                candidate_totals[int(index)] = cumulative
+    return cumulative, candidate_totals, missing_calls, imputed_tokens
+
+
+def build_merged_index(baseline_root: Path, continuation_batches: list[Path], output: Path) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    selected_by_task = {}
     replacements = []
     baseline_total = 0
     for baseline_task in sorted(path for path in baseline_root.iterdir() if path.is_dir()):
@@ -57,39 +86,109 @@ def build_merged_index(baseline_root: Path, continuation_batch: Path, output: Pa
             continue
         baseline = read_json(baseline_result_path)
         baseline_total += observed_tokens(baseline)
-        selected = baseline_result_path
-        candidate = continuation_root / baseline_task.name / "result.json"
-        if candidate.is_file():
+        selected_by_task[baseline_task.name] = baseline_result_path
+    if len(selected_by_task) != 29:
+        raise RuntimeError(f"Expected 29 AutoChecker rules, found {len(selected_by_task)}")
+    for continuation_batch in continuation_batches:
+        continuation_root = continuation_batch / "python/autochecker_metaop"
+        for task_id, selected in list(selected_by_task.items()):
+            candidate = continuation_root / task_id / "result.json"
+            if not candidate.is_file():
+                continue
+            previous = read_json(selected)
             current = read_json(candidate)
             if current.get("status") not in ("success", "exhausted"):
                 raise RuntimeError(f"Continuation is not a valid terminal result: {candidate}")
-            if int(current.get("candidate_count") or 0) < int(baseline.get("candidate_count") or 0):
+            if int(current.get("candidate_count") or 0) < int(previous.get("candidate_count") or 0):
                 raise RuntimeError(f"Continuation lost candidate history: {candidate}")
-            selected = candidate
+            selected_by_task[task_id] = candidate
             replacements.append({
-                "task_id": baseline_task.name,
-                "before": str(baseline_result_path.resolve()),
+                "task_id": task_id,
+                "batch": str(continuation_batch.resolve()),
+                "before": str(selected.resolve()),
                 "after": str(candidate.resolve()),
-                "before_status": baseline.get("status"),
+                "before_status": previous.get("status"),
                 "after_status": current.get("status"),
-                "before_tokens": observed_tokens(baseline),
+                "before_tokens": observed_tokens(previous),
                 "after_tokens": observed_tokens(current),
             })
-        entries.append({"task_id": baseline_task.name, "source": str(selected.resolve())})
-    if len(entries) != 29:
-        raise RuntimeError(f"Expected 29 AutoChecker rules, found {len(entries)}")
+    entries = [
+        {"task_id": task_id, "source": str(selected.resolve())}
+        for task_id, selected in sorted(selected_by_task.items())
+    ]
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     selected_total = sum(observed_tokens(read_json(Path(item["source"]))) for item in entries)
     audit = {
         "baseline_root": str(baseline_root.resolve()),
-        "continuation_batch": str(continuation_batch.resolve()),
+        "continuation_batches": [str(path.resolve()) for path in continuation_batches],
         "baseline_observed_tokens": baseline_total,
         "selected_observed_tokens": selected_total,
         "replacement_count": len(replacements),
         "replacements": replacements,
     }
     return entries, audit
+
+
+def merge_index_continuations(
+    baseline_index: Path,
+    continuation_batches: list[Path],
+    method: str,
+    output: Path,
+) -> tuple[list[dict[str, Any]], dict[str, Any]]:
+    """Replace selected results in an existing 29-rule index with continuations."""
+    baseline_entries = read_json(baseline_index)
+    selected_by_task = {
+        str(item["task_id"]): Path(item["source"]).resolve()
+        for item in baseline_entries
+    }
+    if len(selected_by_task) != 29:
+        raise RuntimeError(f"Expected 29 indexed rules, found {len(selected_by_task)}")
+
+    replacements = []
+    baseline_total = sum(
+        observed_tokens(read_json(result_path))
+        for result_path in selected_by_task.values()
+    )
+    for continuation_batch in continuation_batches:
+        continuation_root = continuation_batch / "python" / method
+        for task_id, selected in list(selected_by_task.items()):
+            candidate = continuation_root / task_id / "result.json"
+            if not candidate.is_file():
+                continue
+            previous = read_json(selected)
+            current = read_json(candidate)
+            if current.get("status") not in ("success", "exhausted"):
+                raise RuntimeError(f"Continuation is not a valid terminal result: {candidate}")
+            if int(current.get("candidate_count") or 0) < int(previous.get("candidate_count") or 0):
+                raise RuntimeError(f"Continuation lost candidate history: {candidate}")
+            selected_by_task[task_id] = candidate.resolve()
+            replacements.append({
+                "task_id": task_id,
+                "batch": str(continuation_batch.resolve()),
+                "before": str(selected),
+                "after": str(candidate.resolve()),
+                "before_status": previous.get("status"),
+                "after_status": current.get("status"),
+                "before_tokens": observed_tokens(previous),
+                "after_tokens": observed_tokens(current),
+            })
+
+    entries = [
+        {"task_id": task_id, "source": str(selected)}
+        for task_id, selected in sorted(selected_by_task.items())
+    ]
+    output.parent.mkdir(parents=True, exist_ok=True)
+    output.write_text(json.dumps(entries, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    selected_total = sum(observed_tokens(read_json(Path(item["source"]))) for item in entries)
+    return entries, {
+        "baseline_index": str(baseline_index.resolve()),
+        "continuation_batches": [str(path.resolve()) for path in continuation_batches],
+        "baseline_observed_tokens": baseline_total,
+        "selected_observed_tokens": selected_total,
+        "replacement_count": len(replacements),
+        "replacements": replacements,
+    }
 
 
 def pair(values: list[float]) -> dict[str, float]:
@@ -111,6 +210,9 @@ def method_records(index: Path, ours: bool) -> tuple[list[dict[str, Any]], dict[
     for task_id, trace in sorted(traces.items()):
         result_path = Path(trace["source"])
         result = read_json(result_path)
+        filled_total, filled_candidates, missing_calls, imputed_tokens = forward_filled_tokens(
+            result_path.parent
+        )
         candidates = sorted(trace["candidates"], key=lambda row: (int(row["token"]), int(row["index"])))
         valid = [row for row in candidates if row.get("valid") and row.get("correct") is not None]
         if not valid:
@@ -125,8 +227,11 @@ def method_records(index: Path, ours: bool) -> tuple[list[dict[str, Any]], dict[
             "sample_correct": int(valid[-1]["correct"]),
             "first_round": candidate_round(first) if first else None,
             "all_rounds": int(result.get("candidate_count") or len(candidates)),
-            "first_tokens": int(first.get("total_tokens", first.get("observed_total_tokens"))) if first else None,
-            "all_tokens": observed_tokens(result),
+            "first_tokens": filled_candidates[candidate_round(first)] if first else None,
+            "all_tokens": filled_total,
+            "observed_tokens": observed_tokens(result),
+            "missing_token_calls": missing_calls,
+            "imputed_tokens": imputed_tokens,
             "first_seconds": float(first["elapsed_seconds"]) if first else None,
             "all_seconds": float(result.get("elapsed_seconds") or 0),
             "usage_complete": bool(result.get("usage_complete")),
@@ -254,14 +359,28 @@ def write_table(rows: list[dict[str, str]], output: Path, audit: dict[str, Any])
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--baseline-auto-root", type=Path, default=DEFAULT_BASELINE)
-    parser.add_argument("--continuation-batch", type=Path, required=True)
+    parser.add_argument("--continuation-batch", type=Path, action="append", required=True)
     parser.add_argument("--ours-index", type=Path, default=DEFAULT_OURS)
+    parser.add_argument("--ours-continuation-batch", type=Path, action="append", default=[])
     parser.add_argument("--output-dir", type=Path)
+    parser.add_argument("--skip-images", action="store_true")
     args = parser.parse_args()
-    output = (args.output_dir or args.continuation_batch / "report").resolve()
+    continuation_batches = [path.resolve() for path in args.continuation_batch]
+    output = (args.output_dir or continuation_batches[-1] / "report").resolve()
     merged_index = output / "merged_autochecker_index.json"
-    _, merge_audit = build_merged_index(args.baseline_auto_root.resolve(), args.continuation_batch.resolve(), merged_index)
-    ours_records, ours_notes = method_records(args.ours_index.resolve(), True)
+    _, merge_audit = build_merged_index(
+        args.baseline_auto_root.resolve(), continuation_batches, merged_index)
+    selected_ours_index = args.ours_index.resolve()
+    ours_merge_audit = None
+    if args.ours_continuation_batch:
+        selected_ours_index = output / "merged_ours_index.json"
+        _, ours_merge_audit = merge_index_continuations(
+            args.ours_index.resolve(),
+            [path.resolve() for path in args.ours_continuation_batch],
+            "ours_metaop",
+            selected_ours_index,
+        )
+    ours_records, ours_notes = method_records(selected_ours_index, True)
     auto_records, auto_notes = method_records(merged_index, False)
     by_method = {"ours": ours_records, "auto": auto_records}
     all_metrics = {method: metrics(records) for method, records in by_method.items()}
@@ -271,7 +390,8 @@ def main() -> int:
     audit = {
         "generated_at": datetime.now(timezone.utc).isoformat(),
         "merge": merge_audit,
-        "ours_index": str(args.ours_index.resolve()),
+        "ours_index": str(selected_ours_index),
+        "ours_merge": ours_merge_audit,
         "common_success_rules": sorted(common),
         "metrics": all_metrics,
         "loader_notes": {"ours": ours_notes, "auto": auto_notes},
@@ -280,14 +400,16 @@ def main() -> int:
     }
     rows = table_rows(all_metrics, len(common), sum(sample_counts[task] for task in common))
     write_table(rows, output, audit)
-    command = [str(image_python()), str(ROOT / "scripts/generate_token_efficiency_schemes.py"),
-               "--python-auto", str(merged_index), "--python-ours", str(args.ours_index.resolve()),
-               "--output-dir", str(output / "token_efficiency"), "--languages", "python"]
-    subprocess.run(command, check=True)
+    command = None
+    if not args.skip_images:
+        command = [str(image_python()), str(ROOT / "scripts/generate_token_efficiency_schemes.py"),
+                   "--python-auto", str(merged_index), "--python-ours", str(selected_ours_index),
+                   "--output-dir", str(output / "token_efficiency"), "--languages", "python"]
+        subprocess.run(command, check=True)
     (output / "report_manifest.json").write_text(json.dumps({
         "merged_index": str(merged_index),
         "table": [str(output / name) for name in ("comparison_table.md", "comparison_table.csv", "comparison_table.json")],
-        "figures": [str(output / "token_efficiency/python" / f"scheme{number}.png") for number in (1, 2, 3)],
+        "figures": [] if args.skip_images else [str(output / "token_efficiency/python" / f"scheme{number}.png") for number in (1, 2, 3)],
         "command": command,
     }, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print("Generated report:", output)

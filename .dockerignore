@@ -11,3 +11,20 @@ __pycache__
 *.pyc
 .env
 .env.*
+
+# Large research artifacts are not runtime inputs for the Pi Python-30 run.
+# Some CVE checkouts also contain Windows reparse points that BuildKit cannot
+# safely include in a Linux build context.
+cves
+.ppt-edit
+metaop_java_smoke_retry3
+reports
+tmp
+outputs
+
+# This image only needs the selected Python-30 benchmark. Excluding the other
+# prepared datasets avoids transferring tens of gigabytes to Docker Desktop.
+datasets/*
+!datasets/ha_selected_30.csv
+!datasets/ha_selected_30
+!datasets/ha_selected_30/**

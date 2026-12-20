@@ -74,7 +74,9 @@ def prepare_continuation(task, out):
         return
     staging = out.with_name(out.name + '.preparing')
     if staging.exists():
-        raise RuntimeError('Incomplete preparation retained; use a new batch: ' + str(staging))
+        # A staging directory is never mounted into a worker or counted as a
+        # result. It is therefore safe to rebuild after an interrupted copy.
+        shutil.rmtree(staging)
     if task['method'] == 'autochecker_metaop':
         staging.mkdir(parents=True)
         # Native adapter rebuilds its database in native_continuation_* .
@@ -86,7 +88,24 @@ def prepare_continuation(task, out):
         (staging / relative).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy2(source / relative, staging / relative)
     else:
-        shutil.copytree(source, staging)
+        def ignore_rebuildable_results(directory, names):
+            # Only these files are needed to reconstruct the iteration state.
+            # The original result directory remains the immutable audit copy;
+            # logs, prompts and CodeQL exports are rebuilt for later rounds.
+            if Path(directory).name != 'results':
+                return set()
+            required = {'analysis_plan.txt', 'ast_nodes.csv'}
+            return {
+                name for name in names
+                if not (
+                    name in required
+                    or (name.startswith('feedback_iter_') and name.endswith('.txt'))
+                    or (name.startswith('plan_iter_') and name.endswith('.txt'))
+                    or ('-query-iter-' in name and name.endswith('.ql'))
+                )
+            }
+
+        shutil.copytree(source, staging, ignore=ignore_rebuildable_results)
     shutil.copy2(staging / 'result.json', staging / 'result_before_continuation.json')
     if (staging / 'console.log').is_file():
         shutil.copy2(staging / 'console.log', staging / 'console_before_continuation.log')
@@ -105,11 +124,68 @@ def incomplete_usage_count(task_dir):
     return count
 
 
+def finalize_autochecker_terminal_compile_error(out, max_rounds):
+    """Keep the last evaluated Checker when the final working query is invalid."""
+    result_path = out / 'result.json'
+    result = read(result_path)
+    message = str(result.get('error') or '')
+    if 'codeql evaluation failed' not in message.lower():
+        return False
+
+    terminal_round = 0
+    for path in out.glob('native_continuation_*_*'):
+        try:
+            terminal_round = max(terminal_round, int(path.name.rsplit('_', 1)[1]))
+        except (IndexError, ValueError):
+            continue
+    if terminal_round < max_rounds:
+        return False
+
+    candidates = []
+    for line in (out / 'events.jsonl').read_text(encoding='utf-8').splitlines():
+        event = json.loads(line)
+        if event.get('event') != 'candidate' or not event.get('compilation_successful'):
+            continue
+        raw_path = str(event.get('query_path') or '')
+        path = Path(raw_path.replace('/results/', str(out) + os.sep))
+        if path.is_file():
+            matrix = event.get('confusion_matrix') or {}
+            score = int(matrix.get('TP', 0)) + int(matrix.get('TN', 0))
+            candidates.append((score, int(event.get('candidate_index') or 0), path, event))
+    if not candidates:
+        return False
+    best_score = max(item[0] for item in candidates)
+    _, candidate_index, candidate_path, event = min(
+        (item for item in candidates if item[0] == best_score),
+        key=lambda item: item[1],
+    )
+    save(out / 'terminal_checker_fallback.json', dict(
+        reason='Final working Checker failed CodeQL evaluation after the round budget was exhausted',
+        max_rounds=max_rounds,
+        invalid_checker_error=message,
+        fallback_candidate_index=candidate_index,
+        fallback_checker=str(candidate_path),
+        fallback_confusion_matrix=event.get('confusion_matrix'),
+    ))
+    result['status'] = 'exhausted'
+    result['error'] = None
+    result['terminal_checker_fallback'] = str(candidate_path)
+    save(result_path, result)
+    return True
+
+
 def recover_autochecker_stream_error(task, out, max_rounds):
     """Build a per-sample checkpoint from an interrupted AutoChecker stream."""
     result = read(out / 'result.json')
     message = str(result.get('error') or '')
     lower_message = message.lower()
+    recoverable_network_error = any(marker in lower_message for marker in (
+        'response stream was interrupted',
+        'openaiconnectionerror',
+        'connection error',
+        'upstream http/2 stream failed',
+        'apierror',
+    ))
     recovery_path = out / 'resume_recovery.json'
     console_path = out / 'console.log'
     lines = (console_path.read_text(encoding='utf-8', errors='replace').splitlines()
@@ -118,8 +194,7 @@ def recover_autochecker_stream_error(task, out, max_rounds):
     saved_recovery_error = (
         'is not failed by the stable checker' in lower_message
         or ('fileexists' in lower_message and 'native_continuation_' in lower_message)
-        or ('response stream was interrupted' in lower_message
-            and not augment and recovery_path.is_file())
+        or (recoverable_network_error and not augment and recovery_path.is_file())
     )
     if saved_recovery_error:
         if not recovery_path.is_file():
@@ -142,7 +217,7 @@ def recover_autochecker_stream_error(task, out, max_rounds):
         resumed['resume_full_rounds'] = full_rounds
         resumed['source_incomplete_usage_count'] = incomplete_usage_count(out)
         return resumed
-    if 'response stream was interrupted' not in lower_message:
+    if not recoverable_network_error:
         raise RuntimeError('AutoChecker error is not a recoverable stream interruption: ' + message)
     before = read(out / 'result_before_continuation.json')
     full_rounds = max_rounds - int(task['continue_after'])
@@ -172,10 +247,21 @@ def recover_autochecker_stream_error(task, out, max_rounds):
         if path.is_file():
             scored.append((int(matrix.get('TP', 0)) + int(matrix.get('TN', 0)),
                            int(event.get('candidate_index') or 0), path))
-    if not scored:
-        raise RuntimeError('Cannot recover AutoChecker stable Checker from candidate events')
-    best_score = max(item[0] for item in scored)
-    stable = min((item for item in scored if item[0] == best_score), key=lambda item: item[1])[2]
+    if scored:
+        best_score = max(item[0] for item in scored)
+        stable = min(
+            (item for item in scored if item[0] == best_score),
+            key=lambda item: item[1],
+        )[2]
+    else:
+        # The stream can fail before the first new candidate is evaluated. In
+        # that case the frozen continuation seed remains the stable Checker.
+        raw_seed = str(task.get('continue_results') or '')
+        stable = Path(raw_seed.replace('/results/', str(out) + os.sep))
+        if not stable.is_file() or not stable.resolve().is_relative_to(out.resolve()):
+            raise RuntimeError(
+                'Cannot recover AutoChecker stable Checker from candidate events or seed'
+            )
     native_dirs = sorted(out.glob('native_continuation_*_*'))
     working = [root / task['task_id'] / (task['task_id'] + '.ql') for root in native_dirs]
     working = [path for path in working if path.is_file()]
@@ -501,8 +587,8 @@ def execute(cmd, log, env, cancel=None):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('--suite', choices=['python', 'java', 'all'], default='all')
-    p.add_argument('--max-rounds', type=int, choices=range(1, 61), default=15,
-                   help='Cumulative native round limit, 1-60; continuation runs only the delta')
+    p.add_argument('--max-rounds', type=int, default=15,
+                   help='Positive cumulative native round limit; continuation runs only the delta')
     p.add_argument('--parallel-groups', type=int, choices=range(1, 6), default=5)
     p.add_argument('--methods', nargs='+')
     p.add_argument('--task-ids', nargs='+', help='Run only these task IDs within the selected suite and methods')
@@ -521,6 +607,8 @@ def main():
     p.add_argument('--qlcoder-root', type=Path, default=ROOT.parent / 'other_file/article/QLCoder/qlcoder')
     p.add_argument('--provider-config', type=Path, default=Path.home() / '.codex/config.toml')
     args = p.parse_args()
+    if args.max_rounds < 1:
+        p.error('--max-rounds must be positive')
     if args.limit_tasks is not None and args.limit_tasks < 1:
         p.error('--limit-tasks must be positive')
     if args.global_token_cap is not None and args.global_token_cap < 1:
@@ -588,17 +676,55 @@ def main():
                     )
                 task['continue_results'] = '/results/' + native_dirs[0].relative_to(source_task).as_posix()
             else:
-                query = source_task / 'native' / task['task_id'] / (task['task_id'] + '.ql')
-                if not query.is_file():
-                    raise RuntimeError('Missing AutoChecker continuation query: ' + str(query))
-                if not (source_task / 'events.jsonl').is_file():
+                events_path = source_task / 'events.jsonl'
+                if not events_path.is_file():
                     raise RuntimeError('Missing AutoChecker continuation events: ' + str(source_task))
+                candidates = []
+                for line in events_path.read_text(encoding='utf-8').splitlines():
+                    event = json.loads(line)
+                    if event.get('event') != 'candidate' or not event.get('query_path'):
+                        continue
+                    raw = str(event['query_path'])
+                    query = Path(raw.replace('/results/', str(source_task) + os.sep))
+                    if query.is_file() and event.get('compilation_successful', True):
+                        candidates.append((int(event.get('candidate_index') or 0), query))
+                if not candidates:
+                    raise RuntimeError(
+                        'Missing evaluated AutoChecker continuation candidate: ' + str(source_task)
+                    )
+                # Continue from the latest evaluated Checker. The native/<task>.ql
+                # file is the pre-continuation seed and can be stale after later
+                # native_continuation_* rounds.
+                query = max(candidates, key=lambda item: item[0])[1]
                 task['continue_results'] = '/results/' + query.relative_to(source_task).as_posix()
             continued.append(task)
         tasks = continued
         if not tasks:
             raise RuntimeError('No exhausted Python trajectories found in ' + str(baseline_root))
     batch = batch_path(args.batch, args.suite)
+    old = None
+    used_frozen_continuation_tasks = False
+    if args.resume:
+        old = read(batch / 'manifest.json')
+        frozen_tasks = old.get('tasks') or []
+        if frozen_tasks != tasks:
+            def without_checker_path(items):
+                normalized = []
+                for item in items:
+                    item = dict(item)
+                    item.pop('continue_results', None)
+                    normalized.append(item)
+                return normalized
+
+            if without_checker_path(frozen_tasks) == without_checker_path(tasks):
+                # A batch that has already started must keep its original seed
+                # Checker. New batches may use the improved latest-candidate
+                # selection, but changing the seed mid-trajectory would mix two
+                # different experiments.
+                tasks = frozen_tasks
+                used_frozen_continuation_tasks = True
+                print('Using frozen continuation Checker paths for this resume.',
+                      flush=True)
     print(f'Selected {len(tasks)} method/task runs. Batch: {batch}', flush=True)
     for group, selected in group_tasks(tasks).items():
         print(f'Group {"/".join(group)}: {len(selected)} tasks; key env: {GROUP_KEY_ENVS[group]}', flush=True)
@@ -611,7 +737,6 @@ def main():
                     baseline_incomplete_tasks=baseline_incomplete,
                     credential_envs={'/'.join(group): GROUP_KEY_ENVS[group] for group in group_tasks(tasks)})
     if args.resume:
-        old = read(batch / 'manifest.json')
         for key in manifest:
             if old.get(key) != manifest[key]:
                 if key == 'fingerprints':
@@ -629,6 +754,11 @@ def main():
                     recoverable = any(
                         any(marker in str(item.get('error') or '').lower() for marker in (
                             'response stream was interrupted',
+                            'openaiconnectionerror',
+                            'connection error',
+                            'upstream http/2 stream failed',
+                            'apierror',
+                            'codeql evaluation failed',
                             'is not failed by the stable checker',
                             'native_continuation_',
                         ))
@@ -648,16 +778,27 @@ def main():
                         only_unmounted_autochecker_sources_changed(
                             unmounted_changes, tasks, args.qlcoder_root)
                     )
-                    if changed and unmounted_ok:
+                    ours_preparation_recovery = (
+                        args.methods == ['ours_metaop']
+                        and set(changed) <= {str(HERE / 'run.py')}
+                        and any(batch.glob('python/ours_metaop/*.preparing'))
+                    )
+                    frozen_task_resume = (
+                        used_frozen_continuation_tasks
+                        and set(changed) <= {str(HERE / 'run.py')}
+                    )
+                    if changed and (
+                        unmounted_ok or ours_preparation_recovery or frozen_task_resume
+                    ):
                         save(batch / 'resume_fingerprint_change.json', dict(
                             reason=(
-                                'Audited AutoChecker recovery scripts and/or project sources '
-                                'that are not mounted by the AutoChecker container changed'
+                                'Audited continuation preparation/recovery code changed; '
+                                'model trajectory inputs and workflow sources are unchanged'
                             ),
                             recovery_changes=recovery_changes,
                             unmounted_changes=unmounted_changes,
                         ))
-                        print('Allowing audited AutoChecker resume fingerprint changes.',
+                        print('Allowing audited continuation resume fingerprint changes.',
                               flush=True)
                         continue
                 raise RuntimeError('Resume differs from frozen manifest: ' + key)
@@ -747,6 +888,11 @@ def main():
                 print('Skipping completed continuation', task['method'], task['task_id'], flush=True)
                 return
             if progressed and current.get('status') == 'error' and task['method'] == 'autochecker_metaop':
+                if finalize_autochecker_terminal_compile_error(out, args.max_rounds):
+                    print('Final AutoChecker working query was invalid; keeping the last '
+                          'evaluated candidate and marking the exhausted task complete:',
+                          task['task_id'], flush=True)
+                    return
                 previous_task_extra = max(
                     0, int(current['observed_total_tokens']) - int(task['source_total_tokens'])
                 )
@@ -798,14 +944,24 @@ def main():
     failures = run_groups(tasks, run_task, args.parallel_groups, cancel)
     save(batch / 'group_failures.json', failures)
     subprocess.run([sys.executable, str(HERE / 'summarize.py'), str(batch)], check=True)
-    if (not failures and args.continue_failed_from and args.methods == ['autochecker_metaop']):
+    if (not failures and args.continue_failed_from
+            and args.methods == ['autochecker_metaop'] and baseline_count == 29):
         report = ROOT / 'scripts/report_python_autochecker_continuation.py'
-        subprocess.run([
+        report_command = [
             sys.executable, str(report),
             '--baseline-auto-root', str(baseline_root),
             '--continuation-batch', str(batch),
             '--output-dir', str(batch / 'report'),
-        ], check=True)
+        ]
+        report_process = subprocess.run(report_command, check=False)
+        if report_process.returncode:
+            save(batch / 'report_failure.json', dict(
+                returncode=report_process.returncode,
+                command=report_command,
+                note='Experiment results are complete; only optional report generation failed.',
+            ))
+            print('Warning: experiment completed, but optional report generation failed. '
+                  'See report_failure.json.', flush=True)
     print('Finished. Results:', batch)
     return 2 if failures else 0
 

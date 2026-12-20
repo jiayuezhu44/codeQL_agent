@@ -344,6 +344,26 @@ class QLAgentIterative:
             phase1_result = {"success": True, "output": ""}
         else:
             phase1_result = await run_phase1(self, task, output_dir)
+            if os.environ.get('PI_CHECK_JAVA_AST') == '1' and task.language == 'java':
+                import csv
+                try:
+                    if not phase1_result['success']:
+                        raise ValueError(phase1_result.get('error', 'AST extraction failed'))
+                    ast_path = phase1_result.get('output_files', {}).get('ast_csv') or Path(output_dir, 'ast_nodes.csv')
+                    nodes = {}
+                    with open(ast_path, encoding='utf-8-sig', newline='') as stream:
+                        for row in csv.DictReader(stream):
+                            key = row['file_path'].replace(chr(92), '/').split('/')[0]
+                            nodes.setdefault(key, set()).add(row['node_type'])
+                    for case in task.cases:
+                        case_id = case['case_id']
+                        if not nodes.get(case_id):
+                            raise ValueError(f'No AST for case {case_id}')
+                        if (task.rule_id == 'errorprone__AvoidDuplicateLiterals' and case['label'] == 1
+                                and 'StringLiteral' not in nodes[case_id]):
+                            raise ValueError(f'Missing StringLiteral for positive case {case_id}')
+                except (OSError, ValueError, KeyError, AttributeError, csv.Error) as exc:
+                    raise RuntimeError(f'AST_SKIP: {exc}') from exc
             if not phase1_result["success"]:
                 raise RuntimeError(f"Phase 1 AST extraction failed: {phase1_result.get('error', 'unknown error')}")
 

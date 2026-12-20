@@ -19,7 +19,7 @@ RUN python -m venv /opt/venv
 ENV PATH="/opt/venv/bin:/app/codeql_runtime/codeql:${PATH}"
 
 COPY scripts/requirements-pilot.txt /tmp/requirements-pilot.txt
-RUN pip install --no-cache-dir -r /tmp/requirements-pilot.txt
+RUN pip install --no-cache-dir --timeout 180 --retries 10 -r /tmp/requirements-pilot.txt
 
 RUN groupadd --gid "${APP_GID}" appuser \
     && useradd --uid "${APP_UID}" --gid "${APP_GID}" --create-home appuser \

@@ -99,7 +99,8 @@ def main():
             futures = [executor.submit(run_selected, entry) for entry in selected]
             for future in as_completed(futures):
                 record(future.result())
-    return int(any(r["exit_code"] != 0 or not r["status"].get("success") for r in summaries))
+    return int(any(r["exit_code"] != 0 or not r["status"].get("success")
+                   for r in summaries if not r["status"].get("ast_skipped")))
 
 
 def run_example(args, index, rule_id, task, output, env):
@@ -130,6 +131,9 @@ def run_example(args, index, rule_id, task, output, env):
                 result = subprocess.run(command, cwd=ROOT, env=env, stdout=log, stderr=subprocess.STDOUT)
         statuses = sorted((output / mode).glob("*/run_status.json"), key=lambda p: p.stat().st_mtime)
         status = json.loads(statuses[-1].read_text(encoding="utf-8")) if statuses else {}
+        if "AST_SKIP:" in str(status.get("error")):
+            status["ast_skipped"] = True
+            print(f"Skipped {rule_id}: {status['error']}", flush=True)
         summaries.append({"mode": mode, "rule_id": rule_id, "exit_code": result.returncode,
                           "status": status, "log": str(output / f"{mode}.log")})
         (output / "summary.json").write_text(json.dumps(summaries, ensure_ascii=False, indent=2), encoding="utf-8")

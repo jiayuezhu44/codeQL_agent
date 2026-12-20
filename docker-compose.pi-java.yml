@@ -1,0 +1,5 @@
+services:
+  chroma:
+    ports: !reset []
+    volumes:
+      - ./knowledge_base/chroma_db_java:/data

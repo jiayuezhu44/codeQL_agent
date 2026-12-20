@@ -155,7 +155,19 @@ $summary = [ordered]@{
 }
 $summary | ConvertTo-Json -Depth 5 | Set-Content -LiteralPath (Join-Path $summaryDir "combined_budget.json") -Encoding UTF8
 
+$reportScript = Join-Path $PSScriptRoot "report_python_autochecker_continuation.py"
+$reportDir = Join-Path $summaryDir "report"
+& $python $reportScript `
+    --baseline-auto-root $originalRoot `
+    --continuation-batch (Join-Path $outputRoot $phaseOneBatch) `
+    --continuation-batch (Join-Path $outputRoot $phaseTwoBatch) `
+    --output-dir $reportDir
+if ($LASTEXITCODE -ne 0) {
+    Write-Warning "Experiments completed, but final combined report generation failed with exit code $LASTEXITCODE."
+}
+
 Write-Host "All requested continuations finished."
 Write-Host "Phase 1: $(Join-Path $outputRoot $phaseOneBatch)"
 Write-Host "Phase 2: $(Join-Path $outputRoot $phaseTwoBatch)"
 Write-Host "Combined budget: $(Join-Path $summaryDir 'combined_budget.json')"
+Write-Host "Combined report: $reportDir"

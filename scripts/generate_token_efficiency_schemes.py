@@ -352,6 +352,8 @@ def draw_scheme12(path: Path, dataset: dict[str, Any], data: dict[str, Any], sch
         return ImageFont.truetype(str(font_path(bold)), size)
 
     labels = dataset["labels"]
+    order = tuple(dataset.get("plot_order", ("ours", "baseline")))
+    colors = {**COLORS, **dataset.get("colors", {})}
     left, right = 165, 70
     plot_width = width - left - right
     panels = [
@@ -380,15 +382,17 @@ def draw_scheme12(path: Path, dataset: dict[str, Any], data: dict[str, Any], sch
         draw.text((12, top + panel_height // 2 - 12), ylabel, fill="#374151", font=font(17))
         x_scale = lambda value: left + value / x_max * plot_width if x_max else left
         y_scale = lambda value: top + panel_height - value * panel_height
-        for method in ("ours", "baseline"):
+        for method in order:
+            if not data[method]:
+                continue
             coords = step_coordinates(data[method], x_key, metric, x_scale, y_scale)
-            draw.line(coords, fill=COLORS[method], width=5, joint="curve")
+            draw.line(coords, fill=colors[method], width=5, joint="curve")
             end_x, end_y = coords[-1]
-            draw.ellipse((end_x - 6, end_y - 6, end_x + 6, end_y + 6), fill=COLORS[method])
-        for index, method in enumerate(("ours", "baseline")):
+            draw.ellipse((end_x - 6, end_y - 6, end_x + 6, end_y + 6), fill=colors[method])
+        for index, method in enumerate(order):
             x = width - right - 465
             y = top + 22 + index * 38
-            draw.line((x, y + 10, x + 55, y + 10), fill=COLORS[method], width=5)
+            draw.line((x, y + 10, x + 55, y + 10), fill=colors[method], width=5)
             draw.text((x + 70, y), labels[method], fill="#1f2937", font=font(18))
     bottom = panels[-1][0] + panels[-1][1]
     for tick in range(6):
@@ -404,6 +408,7 @@ def draw_scheme12(path: Path, dataset: dict[str, Any], data: dict[str, Any], sch
         + (" 各方法曲线止于自身最大实测单规则Token。" if scheme == 1 else "")
         + (f" AutoChecker有{inexact}个候选Token为网络异常后的观测下界。" if inexact else " 所有选中Token记录完整。")
     )
+    footnote = dataset.get("footnote", footnote)
     draw.text((70, height - 43), footnote, fill="#4b5563", font=font(15))
     image.save(path, format="PNG", optimize=True)
 
@@ -419,6 +424,8 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
         return ImageFont.truetype(str(font_path(bold)), size)
 
     labels = dataset["labels"]
+    order = tuple(dataset.get("plot_order", ("ours", "baseline")))
+    colors = {**COLORS, **dataset.get("colors", {})}
     left, right = 170, 70
     plot_width = width - left - right
     draw.text((70, 42), f"{dataset['language']} Token 效率：方案3", fill="#111827", font=font(36, True))
@@ -426,7 +433,11 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
 
     top, panel_height = 185, 400
     draw.text((left, top - 50), "规则级：每新增一条成功规则的边际 Token 成本", fill="#111827", font=font(25, True))
-    max_rank = max(len(data[method]["rule_marginal"]) for method in data)
+    max_rank = max(
+        row["success_count"]
+        for method in data
+        for row in data[method]["rule_marginal"]
+    )
     max_rule_y = max(row["marginal_token_per_rule"] for method in data for row in data[method]["rule_marginal"]) * 1.08
     for tick in range(6):
         ratio = tick / 5
@@ -436,7 +447,7 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
     draw.line((left, top, left, top + panel_height), fill="#6b7280", width=2)
     draw.line((left, top + panel_height, width - right, top + panel_height), fill="#6b7280", width=2)
     draw.text((8, top + panel_height // 2 - 12), "百万Token/新增规则", fill="#374151", font=font(16))
-    for method in ("ours", "baseline"):
+    for method in order:
         coords = []
         for row in data[method]["rule_marginal"]:
             x = left + (row["success_count"] - 1) / max(1, max_rank - 1) * plot_width
@@ -444,20 +455,20 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
             coords.append((x, y))
             radius = 6
             if row["token_exact"]:
-                draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=COLORS[method], outline="white", width=2)
+                draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill=colors[method], outline="white", width=2)
             else:
-                draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill="white", outline=COLORS[method], width=3)
+                draw.ellipse((x - radius, y - radius, x + radius, y + radius), fill="white", outline=colors[method], width=3)
         if len(coords) > 1:
-            draw.line(coords, fill=COLORS[method], width=4)
+            draw.line(coords, fill=colors[method], width=4)
     for rank in range(1, max_rank + 1):
         x = left + (rank - 1) / max(1, max_rank - 1) * plot_width
         if rank == 1 or rank % 2 == 0 or rank == max_rank:
             draw.text((x - 8, top + panel_height + 14), str(rank), fill="#4b5563", font=font(16))
     draw.text((width // 2 - 120, top + panel_height + 52), "累计成功规则数", fill="#374151", font=font(20))
-    for index, method in enumerate(("ours", "baseline")):
+    for index, method in enumerate(order):
         x = width - right - 460
         y = top + 20 + index * 38
-        draw.line((x, y + 10, x + 55, y + 10), fill=COLORS[method], width=5)
+        draw.line((x, y + 10, x + 55, y + 10), fill=colors[method], width=5)
         draw.text((x + 70, y), labels[method], fill="#1f2937", font=font(18))
 
     lower_top, lower_height = 765, 405
@@ -478,7 +489,7 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
         draw.text((55,y-13), f"{value/1_000_000:.2f}", fill="#4b5563", font=font(18))
     draw.line((left,lower_top,left,lower_top+lower_height), fill="#6b7280", width=2)
     draw.text((8,lower_top+lower_height//2-12), "百万Token/净增样本", fill="#374151", font=font(16))
-    for method in ("ours", "baseline"):
+    for method in order:
         points = []
         for row in data[method]["sample_marginal"]:
             value = row["marginal_token_per_sample"]
@@ -487,9 +498,9 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
             x = left + row["aggregate_token"] / max_cost * plot_width
             points.append((x,y_scale(value),row["token_exact"]))
         if len(points) > 1:
-            draw.line([(x,y) for x,y,_ in points], fill=COLORS[method], width=3)
+            draw.line([(x,y) for x,y,_ in points], fill=colors[method], width=3)
         for x,y,exact in points:
-            draw.ellipse((x-6,y-6,x+6,y+6), fill=COLORS[method] if exact else "white", outline=COLORS[method], width=2)
+            draw.ellipse((x-6,y-6,x+6,y+6), fill=colors[method] if exact else "white", outline=colors[method], width=2)
     for tick in range(6):
         value = max_cost * tick / 5
         x = left + tick / 5 * plot_width
@@ -497,9 +508,10 @@ def draw_scheme3(path: Path, dataset: dict[str, Any], data: dict[str, Any]) -> N
     draw.text((width // 2 - 245, lower_top + lower_height + 55), "全部规则实际累计模型 Token（百万，含失败任务）", fill="#374151", font=font(20))
     trailing = "；".join(
         f"{labels[method]}末次成功后额外{data[method]['trailing_token_without_new_rule'] / 1_000_000:.2f}M"
-        for method in ("ours", "baseline")
+        for method in order
     )
     footnote = f"ΔC/ΔQ保留正负值；ΔQ=0为空值；连线仅连接有效点，不表示中间测量。{trailing}。"
+    footnote = dataset.get("scheme3_footnote", dataset.get("footnote", footnote))
     draw.text((70, height - 40), footnote, fill="#4b5563", font=font(15))
     image.save(path, format="PNG", optimize=True)
 
