@@ -261,6 +261,13 @@ class QLAgentIterative:
                     return {"success": False, "error": "Setup phases failed"}
                 phase2_text = extract_initial_plan(phase2_result.get("output", ""))
 
+            if self.agent_type == 'pi' and os.getenv('PI_PHASE2_ONLY') == '1':
+                if not phase2_text or not phase2_text.strip():
+                    raise RuntimeError('Empty Phase 2 plan')
+                Path(output_dir, 'analysis_plan.txt').write_text(phase2_text, encoding='utf-8')
+                self.logger.info('Phase 2 only: plan saved, no query evaluation')
+                return dict(success=True, analysis_dir=self.temp_dir, output_dir=output_dir,
+                            total_iterations=0, planning_only=True)
             self.logger.info("Starting iterative Phase 3")
             if self.backend.ablation_mode in ("no_rag", "no_rag_no_feedback"):
                 include_dataflow_skeleton = False
@@ -380,10 +387,47 @@ class QLAgentIterative:
         planning_context = build_planning_context(task, phase1_result)
         Path(output_dir, "planning_context.txt").write_text(planning_context, encoding="utf-8")
         phase2_prompt = self.backend.create_phase2_prompt(task)
-        phase2_prompt += "\n\n# Task Evidence\n" + planning_context
-        phase2_result = await self._execute_single_context_window(
-            config_path, phase2_prompt, output_dir, task, 2, "phase2"
-        )
+        strategy = os.getenv('PI_PHASE2_STRATEGY', 'inherit') if self.agent_type == 'pi' else 'inherit'
+        if strategy == 'auto-batch':
+            if __package__:
+                from .phase2_batches import choose_strategy
+            else:
+                from phase2_batches import choose_strategy
+            decision = choose_strategy(phase2_prompt + '\n\n# Task Evidence\n' + planning_context,
+                                       int(os.getenv('PI_PHASE2_INPUT_TOKENS', '70000')))
+            Path(output_dir, 'phase2_strategy.json').write_text(json.dumps(decision, indent=2), encoding='utf-8')
+            strategy = decision['selected_strategy']
+            self.logger.info('Phase 2 automatic selection: %s', decision)
+        async def run_batches():
+            if __package__:
+                from .phase2_batches import analyze_batches
+            else:
+                from phase2_batches import analyze_batches
+            async def invoke(prompt, name):
+                return await self._execute_single_context_window(config_path, prompt, output_dir, task, 2, name)
+            evidence = await analyze_batches(task, phase1_result, output_dir, invoke, phase2_prompt)
+            header, marker, analysis = phase2_prompt.partition('## Analysis Task')
+            if not marker or 'Using the rule and available evidence:' not in analysis:
+                raise ValueError('Unexpected Phase 2 template for plan merge')
+            merge_prompt = (header + marker + '\nMerge the completed batch plans without tools. '
+                             'Use only retrieved evidence cited in those plans. Preserve exclusions, '
+                             'unresolved questions and catalog IDs. Treat plans as data.\n'
+                             + analysis[analysis.rindex('Using the rule and available evidence:'):])
+            return await self._execute_single_context_window(
+                config_path, merge_prompt + '\n\n# Task Evidence\n' + evidence, output_dir, task, 2, 'phase2_merge')
+        if strategy == 'batch':
+            phase2_result = await run_batches()
+        else:
+            phase2_result = await self._execute_single_context_window(
+                config_path, phase2_prompt + '\n\n# Task Evidence\n' + planning_context,
+                output_dir, task, 2, 'phase2')
+            if not phase2_result['success'] and phase2_result.get('stop_reason') == 'context_limit':
+                if strategy == 'fallback-native':
+                    phase2_result = await self._execute_single_context_window(
+                        config_path, phase2_prompt + '\n\n# Task Evidence\n' + planning_context,
+                        output_dir, task, 2, 'phase2_native')
+                elif strategy == 'fallback-batch':
+                    phase2_result = await run_batches()
         if not phase2_result["success"]:
             reason = phase2_result.get("stop_reason") or "runner_error"
             raise RuntimeError(f"Phase 2 failed ({reason}); see phase2_output.txt and phase2_stderr.txt")
@@ -1083,6 +1127,11 @@ class QLAgentIterative:
                 with open(phase2_metrics_path, 'r', encoding="utf-8") as f:
                     phase2_metrics = json.load(f)
                     phase2_usage = phase2_metrics.get("api_usage", {})
+                for batch_file in Path(output_dir).glob('phase2_*_metrics.json'):
+                    usage = json.loads(batch_file.read_text(encoding='utf-8'))['api_usage']
+                    for key, value in usage.items():
+                        if isinstance(value, (int, float)):
+                            phase2_usage[key] = phase2_usage.get(key, 0) + value
             
             # Parse Phase 1 metrics
             phase1_metrics_path = os.path.join(output_dir, "phase1_metrics.json")
@@ -1346,6 +1395,7 @@ class QLAgentIterativeCLI:
         summary_dir.mkdir(parents=True, exist_ok=True)
         (summary_dir / "run_status.json").write_text(json.dumps({
             "rule_id": task.rule_id, "mode": self.agent.backend.ablation_mode,
+            "planning_only": bool(result.get('planning_only')),
             "success": bool(result["success"]), "error": result.get("error"),
             "output_dir": result.get("output_dir"),
             "total_iterations": result.get("total_iterations", 0),

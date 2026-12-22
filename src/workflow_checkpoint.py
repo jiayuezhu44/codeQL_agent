@@ -34,6 +34,12 @@ def experiment_identity(task, backend, use_cache):
         "knowledge": backend._prompt_settings(task),
         "compaction": os.environ.get("PI_COMPACTION_MODE", "off") != "off",
         "compaction_mode": os.environ.get("PI_COMPACTION_MODE", "off"),
+        **({'planning_only': True} if os.getenv('PI_PHASE2_ONLY') == '1' else {}),
+        **({"phase2_strategy": os.environ['PI_PHASE2_STRATEGY'],
+            "batch_cases": os.environ.get('PI_BATCH_CASES', '20'),
+            "phase2_input_tokens": os.environ.get('PI_PHASE2_INPUT_TOKENS', '70000'),
+            "batch_tokens": os.environ.get('PI_BATCH_TOKENS', '50000')}
+           if os.environ.get('PI_PHASE2_STRATEGY', 'inherit') != 'inherit' else {}),
         "compaction_sha256": file_hash(Path(__file__).resolve().parents[1] / "tools/pi-agent/compaction.ts"),
         "feedback_compaction_sha256": file_hash(Path(__file__).resolve().parent / "agent_backends/pi_compaction.py"),
         "compaction_version": 2, "retry": False, "provider_retries": 0,

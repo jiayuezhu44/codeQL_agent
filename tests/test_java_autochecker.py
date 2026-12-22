@@ -31,20 +31,26 @@ class JavaTests(unittest.TestCase):
 
     def test_multi_database_and_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
-            cases = [dict(case_id=str(i), database_dir=str(i), annotations_file='annotations', label=label) for i,label in enumerate((1,0,1))]
+            cases = [dict(case_id=str(i), database_dir=str(i), annotations_file='annotations', source_dir=str(i), label=label) for i,label in enumerate((1,0,1))]
             task = SimpleNamespace(cases=cases, task_root=tmp)
+            Path(tmp, 'annotations').write_text(json.dumps({'samples': [
+                dict(sample_id='positive', label=1, file_path='Positive.java', anchor_line=1),
+                dict(sample_id='negative', label=0, file_path='Negative.java', anchor_line=2),
+            ]}), encoding='utf-8')
             calls = []
             async def runner(**kwargs):
                 calls.append(kwargs)
                 if kwargs['database_path'].endswith('2'):
                     return 'failed', {}, False
                 return 'ok', dict(num_results=1), True
-            _, result, success = asyncio.run(run_task_evaluation(task, runner, query_path='same.ql', output_dir=tmp, iteration_number=1))
+            feedback, result, success = asyncio.run(run_task_evaluation(task, runner, query_path='same.ql', output_dir=tmp, iteration_number=1))
             self.assertFalse(success)
             self.assertEqual((result['tp'],result['fp'],result['fn']), (1,1,0))
             self.assertEqual(result['failed_cases'], ['2'])
             self.assertEqual({c['query_path'] for c in calls}, {'same.ql'})
             self.assertEqual(len({c['output_dir'] for c in calls}), 3)
+            self.assertEqual(result['hit_negative_samples'][0]['sample_id'], 'negative')
+            self.assertNotIn('"cases"', feedback)
 
 if __name__ == '__main__':
     unittest.main()

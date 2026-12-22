@@ -250,7 +250,8 @@ def phase2_with_rag_atomic(
     catalog_collection: str = "codeql_ql_metaop_catalog",
     catalog_mode: str = "compact",
     include_metaops: bool = True,
-    cwe_collection: str = "", cve_collection: str = "") -> str:
+    cwe_collection: str = "", cve_collection: str = "",
+    local_queries_collection: str = 'codeql_local_queries') -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     catalog_kinds = '["ql", "metaop"]' if include_metaops else '["ql"]'
     if catalog_mode == "full":
@@ -262,6 +263,17 @@ after `next_offset` becomes null. Ten is the enforced safe maximum that prevents
 from truncating a page:
 `chroma_get_catalog_page_full(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=10, offset=0)`
 Use only entries actually returned by these calls. Do not infer or invent IDs."""
+    elif catalog_mode == "two-stage":
+        catalog_kinds = '["metaop"]'
+        catalog_instructions = f"""Browse MetaOp IDs, kinds, names and descriptions (id,k,n,d) via
+chroma_get_catalog_page(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=80, offset=0).
+Follow returned next_offset when continuing.
+Stop early when evidence suffices. Report any incomplete coverage. Do not infer absence from unread pages.
+Fetch full catalog records for shortlisted IDs before citing them via
+chroma_resolve_catalog_entries(collection_name="{catalog_collection}", catalog_ids=["<observed ID>"]) in groups of 1-5.
+Use only verified IDs. Never use file tools to record catalog notes."""
+        if not include_metaops:
+            catalog_instructions = ''
     elif catalog_mode == "compact":
         catalog_instructions = f"""The catalog provides compact IDs, names and capability descriptions; it is not a QLL API index.
 Compact keys are `id`=catalog ID, `k`=kind, `n`=name, `d`=QL description,
@@ -273,6 +285,23 @@ matching capabilities. Start at offset 0 and always use the returned `next_offse
 Use only entries actually returned by these calls. Do not infer or invent IDs."""
     else:
         raise ValueError("catalog_mode must be 'full' or 'compact'")
+    if catalog_mode == 'two-stage':
+        return (metaop_policy(include_metaops) + _phase2_header(task)
+                + phase2_document_retrieval(guides_collection, reference_collection,
+                    cwe_collection=cwe_collection, cve_collection=cve_collection,
+                    cve_id=_value(task, 'cve_id', 'rule_id', default=''))
+                + f'''### Step 2: Operation Decomposition and Matching
+Decompose the rule into atomic capabilities and relationships. Search existing QL queries by meaning using
+chroma_query_documents(collection_name="{local_queries_collection}", query_texts=["<rule semantics>"], n_results=3).
+Record exact returned QL document IDs and collection for Phase 3. Never invent catalog IDs for QL.
+{catalog_instructions}
+### Step 3: Coverage Check
+Map each capability to retrieved evidence. Report gaps and exclusions. Verify implementations in Phase 3.
+### Step 4: Rule Analysis and Planning
+''' + phase2_rule_analysis(use_rag=True, task=task)
+                + phase2_rag_expected_output(atomic=True, include_metaops=include_metaops).replace(
+                    'Matched QL: preserve its exact catalog `id` and `n` (name)',
+                    'Matched QL: preserve its exact vector result document ID and collection'))
     return (metaop_policy(include_metaops) + _phase2_header(task)
             + phase2_document_retrieval(
                 guides_collection, reference_collection,
@@ -282,7 +311,7 @@ Use only entries actually returned by these calls. Do not infer or invent IDs.""
             + f"""### Step 2: Catalog-Guided Operation Decomposition and Matching
 Decompose every requirement in the complete rule into the smallest capabilities
 needed for detection, while preserving required relationships between them.
-Use the COMPLETE {knowledge_kind} catalog to identify which capabilities have reusable
+Use the {'available' if catalog_mode == 'two-stage' else 'COMPLETE'} {knowledge_kind} catalog to identify which capabilities have reusable
 implementations; retain capabilities absent from the catalog as unmatched needs.
 For every capability, match only actual catalog {knowledge_kind} IDs or names and
 record any remaining QLL / API need. Do not invent a catalog entry merely to
@@ -393,7 +422,13 @@ def _exact_reuse(
     metaop_hint = (f"MetaOp sources: use actual IDs in `{metaop_collection}` or their source files."
                    if include_metaops and metaop_collection else ("Use existing exact MetaOp source paths if available." if include_metaops else ""))
     ql_metadata = f"QL documents are marked with metadata `type=query` in the current dataset." if include_ql else ""
-    catalog_resolution = (f"""Phase 2 catalog selections contain compact catalog IDs only. Resolve all selected
+    catalog_resolution = (f"""QL vector results already have document IDs. Fetch them directly from their
+reported collection with chroma_get_documents. Never pass QL document IDs to the catalog resolver.
+Only for MetaOp catalog IDs lacking source locators, resolve up to five IDs per call with
+chroma_resolve_catalog_entries(collection_name="{catalog_collection}", catalog_ids=["<MetaOp catalog ID>"]).
+Use returned collection_name and document_id. Report missing IDs as unresolved.
+""" if catalog_collection and catalog_mode == 'two-stage' else
+        f"""Phase 2 catalog selections contain compact catalog IDs only. Resolve all selected
 IDs before fetching implementations:
 `chroma_resolve_catalog_entries(collection_name="{catalog_collection}", catalog_ids=["<exact_catalog_id>"])`
 Use only the returned `collection_name` and `document_id`; report missing IDs as unresolved.
@@ -810,6 +845,8 @@ def refinement_with_rag_atomic(task, previous_feedback: str, iteration: int,
                                catalog_mode: str = "compact") -> str:
     knowledge_kind = "QL / MetaOp" if include_metaops else "QL"
     catalog_kinds = '["ql", "metaop"]' if include_metaops else '["ql"]'
+    if catalog_mode == 'two-stage':
+        catalog_kinds = '["metaop"]'
     rematch_tool = (f'chroma_get_catalog_page_full(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=10, offset=0)'
                     if catalog_mode == "full" else
                     f'chroma_get_catalog_page(collection_name="{catalog_collection}", include_kinds={catalog_kinds}, limit=80, offset=0)')

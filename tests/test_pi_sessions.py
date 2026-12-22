@@ -173,8 +173,10 @@ class PiSessionTest(unittest.TestCase):
 
     def test_priority_feedback_reaches_next_provider_request(self):
         self.trigger_compaction = True
-        self.known_feedback = ['ROUND1\n**Successfully targeted positive samples:**\n   - "TP_MARKER' + 't' * 500000 + '"\n',
-            'ROUND2\n**Missed positive samples (focus on these):**\n   - "FN_MARKER' + 'n' * 100000 + '"\n']
+        self.known_feedback = ['ROUND1\n**Successfully targeted positive samples:**\n   - "TP_MARKER' + 't' * 800000 + '"\n',
+            'ROUND2\nNo additional sample feedback.\n',
+            'ROUND3\nNo additional sample feedback.\n',
+            'ROUND4\n**Missed positive samples (focus on these):**\n   - "FN_MARKER' + 'n' * 100000 + '"\n']
         for mode in ('priority', 'layered'):
             with self.subTest(mode=mode):
                 self.requests.clear()

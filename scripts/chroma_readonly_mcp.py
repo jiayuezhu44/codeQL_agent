@@ -30,13 +30,15 @@ class _CallLimiter:
 
 def create_server(client, allowed_collections, library_only=(), max_calls=50,
                   catalog_mode="compact", catalog_collections=()):
-    if catalog_mode not in ("full", "compact"):
-        raise ValueError("catalog_mode must be 'full' or 'compact'")
+    if catalog_mode not in ("full", "compact", "two-stage"):
+        raise ValueError("Invalid catalog mode")
     allowed = frozenset(allowed_collections)
     catalogs = frozenset(catalog_collections)
     limiter = _CallLimiter(max_calls)
 
     def filtered(name, where):
+        if catalog_mode == 'two-stage' and name in catalogs:
+            raise ValueError('Use MetaOp pagination or exact candidate resolution')
         if name not in library_only:
             return where
         required = {"type": "library"}
@@ -100,6 +102,10 @@ def create_server(client, allowed_collections, library_only=(), max_calls=50,
         resolve only selected IDs with chroma_resolve_catalog_entries.
         """
         limiter.consume("chroma_get_catalog_page")
+        if catalog_mode == 'two-stage':
+            if collection_name not in catalogs or include_kinds not in (None, ['metaop']):
+                raise ValueError('Only the configured MetaOp catalog is enabled')
+            include_kinds = ['metaop']
         if limit < 1 or limit > 80:
             raise ValueError("Catalog page limit must be between 1 and 80")
         if offset < 0:
@@ -116,7 +122,10 @@ def create_server(client, allowed_collections, library_only=(), max_calls=50,
         for metadata in result.get("metadatas") or []:
             if metadata.get("kind") not in kinds:
                 continue
-            if metadata.get("kind") == "ql":
+            if catalog_mode == "two-stage":
+                entries.append(dict(id=metadata.get('catalog_id'), k=metadata['kind'],
+                                    n=metadata.get('name'), d=metadata.get('description')))
+            elif metadata.get("kind") == "ql":
                 entries.append({
                     "id": metadata.get("catalog_id"),
                     "k": "ql",
@@ -132,11 +141,14 @@ def create_server(client, allowed_collections, library_only=(), max_calls=50,
                     "r": metadata.get("implementation_role"),
                     "v": metadata.get("validation_claim"),
                 })
-        complete = len(result.get("ids") or []) < limit
+        if catalog_mode == 'two-stage':
+            while len(entries) > 1 and len(json.dumps(entries, ensure_ascii=False).encode()) > 18000:
+                entries.pop()
+        complete = len(result.get("ids") or []) < limit and len(entries) == len(result.get('ids') or [])
         payload = {
             "entries": entries,
             "offset": offset,
-            "next_offset": None if complete else offset + limit,
+            "next_offset": None if complete else offset + len(entries),
             "pagination_complete": complete,
         }
         # Returning compact JSON text avoids FastMCP pretty-printing enough
@@ -148,6 +160,16 @@ def create_server(client, allowed_collections, library_only=(), max_calls=50,
         """Resolve selected catalog IDs to exact source collection/document IDs."""
         limiter.consume("chroma_resolve_catalog_entries")
         requested = list(dict.fromkeys(catalog_ids))
+        if catalog_mode == 'two-stage':
+            if collection_name not in catalogs or not 1 <= len(requested) <= 5:
+                raise ValueError('Use the enabled catalog and 1-5 IDs per request')
+            rows = collection(collection_name).get(where={'$and': [
+                {'type': 'catalog_entry'}, {'kind':'metaop'}, {'catalog_id': {'$in': requested}}]},
+                include=['documents', 'metadatas'])
+            found = {m['catalog_id']: dict(m, metadata=m, document=d, id=i)
+                     for m, d, i in zip(rows['metadatas'], rows['documents'], rows['ids'])}
+            return json.dumps(dict(resolved=[found[k] for k in requested if k in found],
+                                   missing_catalog_ids=[k for k in requested if k not in found]), ensure_ascii=False)
         if not requested or len(requested) > 100:
             raise ValueError("catalog_ids must contain between 1 and 100 IDs")
         result = collection(collection_name).get(
@@ -218,7 +240,9 @@ def create_server(client, allowed_collections, library_only=(), max_calls=50,
         # IDs, documents and every metadata field are retained.
         return json.dumps(page, ensure_ascii=False, separators=(",", ":"))
 
-    if catalog_mode == "compact":
+    if catalog_mode == 'two-stage' and not catalogs:
+        return server
+    if catalog_mode in ("compact", "two-stage"):
         server.tool(annotations=read_only)(chroma_get_catalog_page)
         server.tool(annotations=read_only)(chroma_resolve_catalog_entries)
     else:
@@ -232,7 +256,7 @@ def main():
     parser.add_argument("--max-calls", type=int, default=50)
     parser.add_argument("--allow", nargs="+", required=True)
     parser.add_argument("--library-only", nargs="*", default=[])
-    parser.add_argument("--catalog-mode", choices=("full", "compact"),
+    parser.add_argument("--catalog-mode", choices=("full", "compact", "two-stage"),
                         default="compact")
     parser.add_argument("--catalog-collection", action="append", default=[])
     args = parser.parse_args()

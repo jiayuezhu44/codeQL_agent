@@ -50,7 +50,7 @@ def feedback_outcome(feedback):
     return "UNKNOWN"
 
 
-def select_feedback_history(history, build_prompt, *, trigger_tokens=244800,
+def select_feedback_history(history, build_prompt, *, trigger_tokens=220000,
                             target_chars=587520, target_tokens=195840):
     """Remove whole older rounds only when the constructed user prompt is too big.
 
@@ -66,7 +66,7 @@ def select_feedback_history(history, build_prompt, *, trigger_tokens=244800,
     removed = []
     rank = {"TP": 0, "TN": 0, "FP": 1, "FN": 2, "UNKNOWN": 3}
     outcomes = [feedback_outcome(text) for text in history]
-    fits = lambda: len(prompt) < target_chars and estimate(prompt) < target_tokens
+    fits = lambda: estimate(prompt) < target_tokens
     if triggered:
         for index in sorted(range(max(0, len(history) - 3)), key=lambda i: (rank[outcomes[i]], i)):
             if fits():

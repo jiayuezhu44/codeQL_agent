@@ -12,10 +12,11 @@ from agent_backends.pi_compaction import feedback_blocks, compaction_mode, selec
 class CompactionTest(unittest.TestCase):
     def test_feedback_rounds_are_atomic_and_latest_is_pinned(self):
         tp = 'ROUND1\n**Successfully targeted positive samples:**\n   - ' + 't' * 300 + '\nEND1'
-        fn = 'ROUND2\n**Missed positive samples (focus on these):**\n   - ' + 'n' * 300 + '\nEND2'
-        latest = 'ROUND3\nlatest compilation error\nEND3'
-        prompt, report = select_feedback_history([tp, fn, latest], lambda xs: 'TASK\n' + '\n'.join(xs),
-            trigger_tokens=100, target_chars=500, target_tokens=200)
+        fn = 'ROUND3\n**Missed positive samples (focus on these):**\n   - ' + 'n' * 300 + '\nEND3'
+        middle = 'ROUND2\nmiddle round\nEND2'
+        latest = 'ROUND4\nlatest compilation error\nEND4'
+        prompt, report = select_feedback_history([tp, middle, fn, latest], lambda xs: 'TASK\n' + '\n'.join(xs),
+            trigger_tokens=100, target_chars=500, target_tokens=150)
         self.assertEqual(report['removed_rounds'], [1])
         self.assertIn(fn, prompt)
         self.assertIn(latest, prompt)

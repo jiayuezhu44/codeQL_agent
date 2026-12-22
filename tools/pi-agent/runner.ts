@@ -4,6 +4,7 @@ import { randomUUID } from "node:crypto";
 import { createTaskPathPolicy } from "./path-policy.js";
 import { toolMode } from "./tool-mode.js";
 import { Compactor, installCompaction, PARAMETERS, type Mode } from "./compaction.js";
+import { catalogInstructions } from "./catalog-window.js";
 import {
   createAgentSession, createMcpExtension, DefaultResourceLoader, ModelRuntime,
   SessionManager, SettingsManager, type ResourceLoader, type McpServerConfig,
@@ -27,6 +28,7 @@ async function main() {
       !Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0) throw new Error("Invalid Pi budget");
   const sessionId = request.sessionId ?? randomUUID();
   const compactionMode: Mode = request.compactionMode ?? "off";
+  const windowed = compactionMode === "layered" && /^phase2(?:_batch_\d+)?$/.test(request.phase);
   if (!["off", "native", "priority", "layered"].includes(compactionMode)) throw new Error("Invalid PI_COMPACTION_MODE");
   let turns = 0;
   let stopReason: string | undefined;
@@ -85,7 +87,7 @@ async function main() {
       }),
       pi => {
         installCompaction(pi, compactionMode, new Compactor(request.cwd, request.experimentOutputRoot,
-          sessionId, request.feedbackBlocks ?? [], emit), stop);
+          sessionId, request.feedbackBlocks ?? [], emit), stop, windowed);
         pi.on("turn_start", (_event, ctx) => {
           if (turns >= maxTurns || stopReason) {
             stop(stopReason ?? "max_turns");
@@ -220,7 +222,7 @@ async function main() {
       }
     });
     if (stopReason) throw new Error(stopReason);
-    await session.prompt(request.prompt);
+    await session.prompt(windowed && request.catalogMode !== 'two-stage' ? catalogInstructions + "\n\n" + request.prompt : request.prompt);
     const text = session.getLastAssistantText() ?? "";
     const success = !failed && !stopReason && text.trim().length > 0;
     emit({ type: "result", success, text, stopReason, sessionId, turns });

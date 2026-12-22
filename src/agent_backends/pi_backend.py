@@ -54,7 +54,7 @@ class PiBackend(QueryPromptMixin, AgentBackend):
                 args=[str(root / "scripts/chroma_readonly_mcp.py"),
                       "--max-calls", "120", "--catalog-mode", self.catalog_mode,
                       *(["--catalog-collection", settings["catalog_collection"]]
-                        if self._prompt_mode() == "rag_atomic" else []),
+                        if self._prompt_mode() == "rag_atomic" and settings['catalog_collection'] else []),
                       "--allow", *allowed,
                       *([] if self._include_ql() else ["--library-only", *library_only])],
                 env={"CHROMA_HOST": env.get("CHROMA_HOST", CHROMA_HOST or ""),
@@ -100,8 +100,8 @@ class PiBackend(QueryPromptMixin, AgentBackend):
     def setup_workspace(self, output_dir, task):
         self._feedback_blocks = []
         self.catalog_mode = os.environ.get("PI_CATALOG_MODE", "compact").strip().lower()
-        if self.catalog_mode not in ("full", "compact"):
-            raise ValueError("PI_CATALOG_MODE must be full or compact")
+        if self.catalog_mode not in ("full", "compact", "two-stage"):
+            raise ValueError("Invalid PI_CATALOG_MODE")
         self.output_dir = str(Path(output_dir).resolve())
         self.knowledge_settings = self._prompt_settings(task)
         self.experiment_output_root = str(Path(os.environ.get("EXPERIMENT_OUTPUT_ROOT", str(Path(output_dir).parent))).resolve())
@@ -153,8 +153,10 @@ class PiBackend(QueryPromptMixin, AgentBackend):
                    str(runner / "runner.ts")]
         request = dict(prompt=prompt, cwd=str(Path(cwd).resolve()), model=self.model,
                        toolMode=env.get("PI_TOOL_MODE", "files"),
-                       compactionMode=compaction_mode(env),
-                       feedbackBlocks=[b for b in self._feedback_blocks[:-1] if b["text"] and b["text"] in prompt],
+                       compactionMode=('native' if phase_name == 'phase2_native' or (phase_name == 'phase2' and env.get('PI_PHASE2_STRATEGY') == 'native')
+                                       else compaction_mode(env)),
+                       feedbackBlocks=[b for b in self._feedback_blocks[:-3] if b["text"] and b["text"] in prompt
+                                       and all(b["text"] not in recent["text"] for recent in self._feedback_blocks[-3:])],
                        sessionId=uuid.uuid4().hex, phase=phase_name,
                        maxTurns=int(env.get("PI_MAX_TURNS", "50")),
                        provider=env.get("PI_PROVIDER", ""),
@@ -163,6 +165,8 @@ class PiBackend(QueryPromptMixin, AgentBackend):
                        experimentOutputRoot=getattr(
                            self, "experiment_output_root", str(Path(cwd).resolve().parent)),
                        mcpServers=self._mcp_servers(phase_name, env) if hasattr(self, "output_dir") else {})
+        if phase_name == 'phase2_merge':
+            request['mcpServers'] = {}
         timeout = float(env.get("PI_TIMEOUT_SECONDS", "900"))
         if not math.isfinite(timeout) or timeout <= 0 or request["maxTurns"] <= 0:
             raise ValueError("PI_TIMEOUT_SECONDS and PI_MAX_TURNS must be positive")
