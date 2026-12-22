@@ -19,6 +19,7 @@ _NO_LSP_MODES = ("no_tools",)
 
 MODELS = {
     "gpt-5": "gpt-5",
+    "gpt-5.6-luna": "gpt-5.6-luna",
 }
 
 

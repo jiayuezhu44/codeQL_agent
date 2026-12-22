@@ -28,6 +28,7 @@ import sys
 import csv
 import argparse
 import subprocess
+import time
 from typing import List, Dict, Optional
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -102,17 +103,23 @@ def clone_repository(github_url: str, clone_dir: str) -> bool:
     Returns:
         True if successful, False otherwise
     """
-    try:
-        subprocess.run(
-            ['git', 'clone', '--quiet', github_url, clone_dir],
-            check=True,
-            capture_output=True,
-            text=True
-        )
-        return True
-    except subprocess.CalledProcessError as e:
-        print(f"  Error cloning repository: {e.stderr}")
-        return False
+    for attempt in range(1, 4):
+        try:
+            subprocess.run(
+                ['git', 'clone', '--quiet', github_url, clone_dir],
+                check=True,
+                capture_output=True,
+                text=True,
+                encoding='utf-8',
+                errors='replace'
+            )
+            return True
+        except subprocess.CalledProcessError as e:
+            print(f"  Clone attempt {attempt}/3 failed: {e.stderr}")
+            if attempt < 3:
+                time.sleep(3 * attempt)
+
+    return False
 
 
 def generate_diff(repo_path: str, vulnerable_commit: str, fix_commit: str) -> Optional[str]:
@@ -133,6 +140,8 @@ def generate_diff(repo_path: str, vulnerable_commit: str, fix_commit: str) -> Op
             cwd=repo_path,
             capture_output=True,
             text=True,
+            encoding='utf-8',
+            errors='replace',
             check=True
         )
         return result.stdout
@@ -197,8 +206,9 @@ def process_cve(cve_id: str, cve_info: Dict, force: bool = False) -> bool:
             check=True,
             capture_output=True
         )
-    except subprocess.CalledProcessError:
-        pass  # May fail if already up to date
+    except subprocess.CalledProcessError as e:
+        stderr = e.stderr.decode('utf-8', errors='replace') if e.stderr else ''
+        print(f"  Warning: git fetch failed: {stderr}")
 
     # Get the latest fix commit
     if len(fix_commits) > 1:
@@ -267,7 +277,11 @@ def process_cves(cve_ids: List[str], cve_data: Dict[str, Dict],
             results[cve_id] = False
             continue
 
-        success = process_cve(cve_id, cve_data[cve_id], force=force)
+        try:
+            success = process_cve(cve_id, cve_data[cve_id], force=force)
+        except Exception as e:
+            print(f"  Error processing {cve_id}: {type(e).__name__}: {e}")
+            success = False
         results[cve_id] = success
 
     return results
@@ -319,7 +333,7 @@ def main():
     elif args.cves:
         cve_ids = [cve.strip() for cve in args.cves.split(',')]
     elif args.cve_file:
-        with open(args.cve_file, 'r', encoding='utf-8') as f:
+        with open(args.cve_file, 'r', encoding='utf-8-sig') as f:
             cve_ids = [line.strip() for line in f if line.strip() and not line.startswith('#')]
     else:  # args.all
         cve_ids = list(cve_data.keys())

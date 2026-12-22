@@ -2,6 +2,7 @@ import csv
 import os
 import argparse
 import subprocess
+import signal
 from pathlib import Path
 import sys
 from concurrent.futures import ProcessPoolExecutor, as_completed
@@ -56,25 +57,62 @@ def find_project_source_directory(cve_base_path):
 
     return None
 
+
+def codeql_database_exists(database_path):
+    """Return true only for finalised single-language or db-cluster databases."""
+    metadata_files = (
+        os.path.join(database_path, "codeql-database.yml"),
+        os.path.join(database_path, "db-java", "codeql-database.yml"),
+    )
+    for metadata_file in metadata_files:
+        if not os.path.isfile(metadata_file):
+            continue
+        try:
+            with open(metadata_file, "r", encoding="utf-8") as handle:
+                if any(line.strip().lower() == "finalised: true" for line in handle):
+                    return True
+        except OSError:
+            continue
+    return False
+
 def checkout_commit(project_source, commit_hash):
     logger = logging.getLogger(__name__)
+    checkout_timeout = int(os.environ.get("GIT_CHECKOUT_TIMEOUT_SECONDS", "600"))
+    stash_timeout = int(os.environ.get("GIT_STASH_TIMEOUT_SECONDS", str(checkout_timeout)))
+    index_lock = os.path.join(project_source, ".git", "index.lock")
+
+    # This script is the sole Git writer for each CVE repository. A previous
+    # timed-out checkout can leave this lock behind and block every later run.
+    if os.path.isfile(index_lock):
+        os.remove(index_lock)
+        logger.warning(f"Removed stale Git index lock: {index_lock}")
+
     try:
         msg = f"Checking out commit {commit_hash[:8]} in {project_source}"
         print(msg)
         logger.info(msg)
 
-        stash_result = subprocess.run([
-            'git', 'stash', 'push', '-m', f'Auto-stash before checkout {commit_hash[:8]}'
-        ], cwd=project_source, capture_output=True, text=True, timeout=30)
+        status_result = subprocess.run([
+            'git', '--no-optional-locks', 'status', '--porcelain', '--untracked-files=no'
+        ], cwd=project_source, capture_output=True, text=True, timeout=checkout_timeout)
 
-        if stash_result.returncode == 0:
+        if status_result.returncode != 0:
+            logger.error(f"Failed to inspect working tree: {status_result.stderr}")
+            return False
+        elif status_result.stdout.strip():
+            stash_result = subprocess.run([
+                'git', 'stash', 'push', '-m', f'Auto-stash before checkout {commit_hash[:8]}'
+            ], cwd=project_source, capture_output=True, text=True, timeout=stash_timeout)
+            if stash_result.returncode != 0:
+                logger.error(f"Failed to stash changes: {stash_result.stderr}")
+                return False
             logger.info(f"Stashed changes before checkout of {commit_hash[:8]}")
         else:
-            logger.debug(f"Stash result for {commit_hash[:8]}: {stash_result.stderr}")
+            logger.info(f"Working tree clean; skipping stash before {commit_hash[:8]}")
 
         result = subprocess.run([
             'git', 'checkout', commit_hash
-        ], cwd=project_source, capture_output=True, text=True, timeout=60)
+        ], cwd=project_source, capture_output=True, text=True, timeout=checkout_timeout)
 
         if result.returncode == 0:
             msg = f"Successfully checked out commit {commit_hash[:8]}"
@@ -87,6 +125,9 @@ def checkout_commit(project_source, commit_hash):
             logger.error(msg)
             return False
     except subprocess.TimeoutExpired:
+        if os.path.isfile(index_lock):
+            os.remove(index_lock)
+            logger.warning(f"Removed Git index lock after checkout timeout: {index_lock}")
         msg = f"Timeout checking out commit {commit_hash[:8]}"
         print(msg)
         logger.error(msg)
@@ -101,9 +142,8 @@ def create_codeql_database(cve_dir_path, version_type, cve_base_path, commit_has
     """Create CodeQL database using build-mode=none (no build required)"""
     logger = logging.getLogger(__name__)
 
-    db_java_path = os.path.join(cve_dir_path, "db-java")
-    if os.path.exists(db_java_path):
-        print(f"Database already exists at {db_java_path}")
+    if codeql_database_exists(cve_dir_path):
+        print(f"Database already exists at {cve_dir_path}")
         return True
 
     database_path = os.path.abspath(cve_dir_path)
@@ -132,8 +172,10 @@ def create_codeql_database(cve_dir_path, version_type, cve_base_path, commit_has
                 break
         print(f"Using fallback source path: {source_path}")
 
+    codeql_executable = os.environ.get("CODEQL_PATH", "codeql")
+    database_timeout = int(os.environ.get("CODEQL_DATABASE_TIMEOUT_SECONDS", "14400"))
     command = [
-        "codeql", "database", "create",
+        codeql_executable, "database", "create",
         database_path,
         "--source-root", source_path,
         "--language", "java",
@@ -145,23 +187,48 @@ def create_codeql_database(cve_dir_path, version_type, cve_base_path, commit_has
         print(f"Creating database at: {database_path}")
         print(f"Using source path: {source_path}")
         print(f"Using build-mode=none (no build required)")
+        print(f"Database creation timeout: {database_timeout} seconds")
 
-        res = subprocess.run(command, capture_output=True, text=True, timeout=600)  # 10 min timeout
+        process = subprocess.Popen(
+            command,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            start_new_session=(os.name == "posix"),
+        )
+        try:
+            stdout, stderr = process.communicate(timeout=database_timeout)
+        except subprocess.TimeoutExpired:
+            if os.name == "posix":
+                os.killpg(process.pid, signal.SIGTERM)
+            else:
+                process.terminate()
+            try:
+                process.communicate(timeout=10)
+            except subprocess.TimeoutExpired:
+                if os.name == "posix":
+                    os.killpg(process.pid, signal.SIGKILL)
+                else:
+                    process.kill()
+                process.communicate()
+            raise
 
-        if res.returncode == 0:
+        if process.returncode == 0:
             print(f"Successfully created CodeQL database")
             logger.info(f"Database creation successful: {database_path}")
             return True
         else:
             print(f"CodeQL database creation failed")
-            print(f"Stdout: {res.stdout}")
-            print(f"Stderr: {res.stderr}")
-            logger.error(f"Database creation failed: {res.stderr}")
+            print(f"Stdout: {stdout}")
+            print(f"Stderr: {stderr}")
+            logger.error(f"Database creation failed: {stderr}")
             return False
 
     except subprocess.TimeoutExpired:
-        print(f"Timeout during CodeQL database creation")
-        logger.error(f"Database creation timeout: {database_path}")
+        print(f"Timeout during CodeQL database creation after {database_timeout} seconds")
+        logger.error(
+            f"Database creation timeout after {database_timeout} seconds: {database_path}"
+        )
         return False
     except Exception as e:
         print(f"Exception during CodeQL database creation: {e}")
@@ -264,8 +331,8 @@ def process_cve_directory(cve_dir_path):
     vul_db_path = os.path.join(cve_dir_path, f"{cve_id}-vul")
     fix_db_path = os.path.join(cve_dir_path, f"{cve_id}-fix")
 
-    vul_db_exists = os.path.exists(os.path.join(vul_db_path, "db-java"))
-    fix_db_exists = os.path.exists(os.path.join(fix_db_path, "db-java"))
+    vul_db_exists = codeql_database_exists(vul_db_path)
+    fix_db_exists = codeql_database_exists(fix_db_path)
 
     if vul_db_exists and fix_db_exists:
         print(f"{cve_id} already has complete databases, skipping...")
