@@ -100,7 +100,7 @@ class PiBackend(QueryPromptMixin, AgentBackend):
     def setup_workspace(self, output_dir, task):
         self._feedback_blocks = []
         self.catalog_mode = os.environ.get("PI_CATALOG_MODE", "compact").strip().lower()
-        if self.catalog_mode not in ("full", "compact", "two-stage"):
+        if self.catalog_mode not in ("full", "compact"):
             raise ValueError("Invalid PI_CATALOG_MODE")
         self.output_dir = str(Path(output_dir).resolve())
         self.knowledge_settings = self._prompt_settings(task)

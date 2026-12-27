@@ -5,6 +5,7 @@ param(
     [ValidateRange(1000,195839)][int]$Phase2InputTokens = 70000,
     [ValidateRange(1,1000)][int]$BatchCases = 20,
     [ValidateRange(1000,150000)][int]$BatchTokens = 50000,
+    [string]$Model = 'gpt-5.6-luna',
     [switch]$Smoke,
     [switch]$Phase2FailuresOnly,
     [switch]$Phase3FailuresOnly,
@@ -12,12 +13,12 @@ param(
     [ValidateRange(0, 2147483647)][int]$MaxIterations = 0,
     [switch]$RetryStringConcat,
     [switch]$CheckOnly,
-    [ValidateSet('full','compact','two-stage')][string]$CatalogMode
+    [ValidateSet('full','compact')][string]$CatalogMode
 )
 $ErrorActionPreference = 'Stop'
 $root = Split-Path -Parent $PSScriptRoot
 $java = $Group -like 'java20-*'
-if (!$CatalogMode) { $CatalogMode = if ($java) {'two-stage'} else {'full'} }
+if (!$CatalogMode) { $CatalogMode = if ($java) {'compact'} else {'full'} }
 if (!$java -and $Phase2Strategy -in 'batch','fallback-batch','auto-batch') {throw 'Batch requires AutoChecker Java cases'}
 Write-Host "Phase 2: $Phase2Strategy | batch caps: $BatchCases cases, $BatchTokens estimated tokens"
 $whole = $Group -eq 'semgrep29-whole'
@@ -90,7 +91,7 @@ if ($Phase2FailuresOnly) { $out = $out.Replace('/app/output/',"/app/output/phase
 if ($Phase3FailuresOnly) { $out = $out.Replace('/app/output/', '/app/output/phase3-rerun-') }
 $pilot = @('app','python','-u','scripts/run_pilot_experiments.py','--preset',$preset,
     '--agent','pi','--csv',$csv,'--prepared-dir',$prepared,'--rows') + $rows + @(
-    '--modes',$mode,'--model','gpt-5.6-luna','--max-iteration',$iterations,'--workers','1',
+    '--modes',$mode,'--model',$Model,'--max-iteration',$iterations,'--workers','1',
     '--stream-logs','--output-dir',$out)
 Write-Host "$Group | $mode | files layered $CatalogMode | $($rows.Count) tasks | $out"
 if ($CheckOnly) {Write-Output ($pilot -join ' '); return}

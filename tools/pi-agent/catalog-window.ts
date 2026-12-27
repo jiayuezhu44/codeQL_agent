@@ -1,6 +1,7 @@
 import type { AgentMessage } from "@earendil-works/pi-agent-core";
 import { estimateTokens } from "@earendil-works/pi-coding-agent";
 
+// Soft limits for the context sent to Pi. Full page content remains in task-local archives.
 export const catalogPolicy = { recentPages: 2, rawTokens: 20000, indexTokens: 8000 };
 export const catalogInstructions = 'During catalog pagination, before the next tool call, write a single plain text line CATALOG_NOTES {"selected":{"catalog_id":"reason"},"candidates":{"catalog_id":"why potentially relevant"}} using only actual IDs from pages read, empty maps if none. These are provisional notes, not final matching. Keep paging as instructed. Old pages will be archived. Do not include notes in the final output.';
 const pageTool = /(?:^|__)chroma_get_catalog_page(?:_full)?$/;
@@ -8,6 +9,7 @@ const cost = (x: unknown) => Math.ceil(JSON.stringify(x).length / 4);
 type Tool = Extract<AgentMessage, {role:"toolResult"}>;
 type Row = {id:string; name?:string; full:unknown};
 type Page = {message:Tool; rows:Row[]; info:Record<string, unknown>; archive?:string};
+/** Parse only complete Catalog page results, in either compact or full format. */
 function decode(message:Tool, args:Record<string,unknown> = {}):Page | undefined {
   if (message.isError || !pageTool.test(message.toolName)) return;
   try {
@@ -34,6 +36,7 @@ export class CatalogWindow {
   constructor(private archive:(value:unknown)=>string, private emit:(event:unknown)=>void,
     private policy = catalogPolicy) {}
 
+  /** Index each call, result and model note once, even if Pi replays the history. */
   private observe(m:AgentMessage) {
     if (this.seen.has(m)) return;
     this.seen.add(m);
@@ -44,6 +47,7 @@ export class CatalogWindow {
         if (!line.trim().startsWith('CATALOG_NOTES ')) continue;
         try {
           const n = JSON.parse(line.trim().slice('CATALOG_NOTES '.length));
+          // Notes can only promote IDs already observed in a real Catalog page.
           for (const key of ['candidates','selected']) for (const [id,reason] of Object.entries(n[key] ?? {})) {
             if (!this.entries.has(id) || typeof reason !== 'string' || !reason.trim()) continue;
             if (key === 'candidates' && this.notes.get(id)?.selected) continue;
@@ -59,21 +63,25 @@ export class CatalogWindow {
     for (const row of page.rows) this.entries.set(row.id,row);
   }
 
+  /** Keep recent pages in context and replace older pages with a compact index. */
   project(messages:AgentMessage[]) {
+    // Let every newly returned page reach the model once before considering eviction.
     const firstSeen = new Set(messages.flatMap(m => m.role === 'toolResult' && !this.pages.has(m.toolCallId) ? [m.toolCallId] : []));
     messages.forEach(m => this.observe(m));
     let raw = 0, count = 0;
     const pages = [...this.pages.values()];
+    // Visit newest first so the raw page budget favors recent evidence.
     for (const page of pages.reverse()) {
       if (page.archive) continue;
       const size = estimateTokens(page.message);
       if (firstSeen.has(page.message.toolCallId) || count === 0 || (count < this.policy.recentPages && raw + size <= this.policy.rawTokens)) {
         raw += size; count++; continue;
       }
-      page.archive = this.archive(page.message);
+      page.archive = this.archive(page.message); // Persist the original tool result before shortening it.
     }
     const archived = pages.filter(p => p.archive);
     if (!archived.length) return {messages, memory:undefined};
+    // Keep selected evidence, candidate reasons and an index of the remaining IDs.
     const selected:unknown[] = [], candidates:unknown[] = [], unmarked:unknown[] = [];
     const added = new Set<string>();
     for (const page of archived) for (const row of page.rows) {
@@ -86,6 +94,7 @@ export class CatalogWindow {
     }
     const progress = archived.map(p => ({...p.info, path:p.archive}));
     const index = {progress, selected, candidates, unmarked};
+    // If even the index is too large, archive it and keep a pointer in context.
     if (cost(index) > this.policy.indexTokens) {
       const path = this.archive(index);
       index.unmarked = [{fullIndex:path}];
@@ -96,6 +105,7 @@ export class CatalogWindow {
       archivedPages:archived.length,selected:selected.length,candidates:candidates.length});
     return {memory, messages:this.replaceArchived(messages)};
   }
+  /** Preserve message and tool-call IDs while shrinking archived tool contents. */
   replaceArchived(messages:AgentMessage[]):AgentMessage[] {
     return messages.map(m => {
       if (m.role !== 'toolResult') return m;

@@ -71,6 +71,15 @@ class PiBackendTest(unittest.TestCase):
             task, False, "", phase2_output="selected metaop:python_metaop_002")
         self.assertIn("mcp__chroma__chroma_resolve_catalog_entries", phase3)
 
+    def test_atomic_no_metaop_reads_ql_catalog_only(self):
+        backend = PiBackend("test", logging.getLogger(), "rag_atomic_no_metaop_mcp", True)
+        task = {"rule_id": "eval-detected", "description": "Detect eval",
+                "working_dir": "/tmp/pi-test"}
+        phase2 = backend.create_phase2_prompt(task)
+        self.assertIn('include_kinds=["ql"]', phase2)
+        self.assertNotIn('include_kinds=["ql", "metaop"]', phase2)
+        self.assertNotIn("Search existing QL queries by meaning", phase2)
+
     def test_atomic_catalog_full_mode_preserves_fields_with_safe_pages(self):
         backend = PiBackend("test", logging.getLogger(), "rag_atomic_mcp", True)
         task = {"rule_id": "eval-detected", "description": "Detect eval",
@@ -91,6 +100,9 @@ class PiBackendTest(unittest.TestCase):
     def test_invalid_catalog_mode_fails_before_model_call(self):
         backend = PiBackend("test", logging.getLogger(), "rag_atomic_mcp", True)
         with patch.dict(os.environ, {"PI_CATALOG_MODE": "invalid"}):
+            with self.assertRaisesRegex(ValueError, "PI_CATALOG_MODE"):
+                backend.setup_workspace(ROOT / "tmp", {})
+        with patch.dict(os.environ, {"PI_CATALOG_MODE": "two-stage"}):
             with self.assertRaisesRegex(ValueError, "PI_CATALOG_MODE"):
                 backend.setup_workspace(ROOT / "tmp", {})
 

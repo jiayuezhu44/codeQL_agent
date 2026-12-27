@@ -66,8 +66,6 @@ class QueryPromptMixin:
                 "MetaOp is enabled, but no MetaOp implementation collection "
                 "is configured. Set CODEQL_METAOP_COLLECTION or disable MetaOp."
             )
-        if self._catalog_mode() == 'two-stage' and not self._include_metaops():
-            settings['catalog_collection'] = ''
         return settings
 
     def create_phase2_prompt(self, task) -> str:
@@ -94,7 +92,6 @@ class QueryPromptMixin:
             reference_collection=settings["reference_collection"],
             catalog_collection=settings["catalog_collection"],
             catalog_mode=self._catalog_mode(),
-            local_queries_collection=settings['local_queries_collection'],
             include_metaops=self._include_metaops(),
             cwe_collection=settings["cwe_collection"],
             cve_collection=settings["cve_collection"],

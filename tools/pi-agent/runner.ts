@@ -28,6 +28,7 @@ async function main() {
       !Number.isFinite(timeoutSeconds) || timeoutSeconds <= 0) throw new Error("Invalid Pi budget");
   const sessionId = request.sessionId ?? randomUUID();
   const compactionMode: Mode = request.compactionMode ?? "off";
+  // Phase 2 batches also get a Catalog window; merge and Phase 3 do not.
   const windowed = compactionMode === "layered" && /^phase2(?:_batch_\d+)?$/.test(request.phase);
   if (!["off", "native", "priority", "layered"].includes(compactionMode)) throw new Error("Invalid PI_COMPACTION_MODE");
   let turns = 0;
@@ -222,7 +223,8 @@ async function main() {
       }
     });
     if (stopReason) throw new Error(stopReason);
-    await session.prompt(windowed && request.catalogMode !== 'two-stage' ? catalogInstructions + "\n\n" + request.prompt : request.prompt);
+    // Ask for short notes about observed IDs before older Catalog pages leave context.
+    await session.prompt(windowed ? catalogInstructions + "\n\n" + request.prompt : request.prompt);
     const text = session.getLastAssistantText() ?? "";
     const success = !failed && !stopReason && text.trim().length > 0;
     emit({ type: "result", success, text, stopReason, sessionId, turns });

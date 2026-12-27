@@ -168,6 +168,7 @@ export class Compactor {
 
 export function installCompaction(pi: ExtensionAPI, mode: Mode, compactor: Compactor,
   stop: (reason: string) => void, windowed = false) {
+  // CatalogWindow runs only during Phase 2 with layered compaction.
   const catalog = windowed && mode === "layered" ? new CatalogWindow(v => compactor.archive(v), compactor.emit) : undefined;
   let memory: AgentMessage[] = [];
   let beforeChars = 0;
@@ -221,10 +222,12 @@ export function installCompaction(pi: ExtensionAPI, mode: Mode, compactor: Compa
       systemMessages = event.messages.filter(m => m.role === "system");
       let messages = event.messages;
       if (catalog) {
+        // Project Catalog pages before the general token-budget compactor runs.
         const result = catalog.project(messages);
         memory = result.memory ? [result.memory] : [];
         messages = result.messages.slice();
         const first = messages.findIndex(m => m.role !== "system");
+        // Inject the archive index after system instructions on this request only.
         messages.splice(first < 0 ? messages.length : first, 0, ...memory);
       }
       const pressure = pending || tokens(messages) >= PARAMETERS.triggerTokens;

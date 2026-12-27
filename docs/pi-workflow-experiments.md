@@ -7,8 +7,8 @@
 - Python Feedback 压缩触发线改为 220,000 估算 Token，目标为 195,840，仅按 Token 判断，保护最近三轮。PI 内层同步保护三轮。
 - PI 补救压缩扣除系统消息与摘要预算。旧摘要中的 Catalog 页面允许再次归档。完整请求在调用模型前检查预算。
 - Full 模式新增 Catalog 滑动窗口。最近两页与原文 20,000 Token、索引 8,000 Token 均为软预算。原文保存到任务目录。
-- two-stage 模式两组均检索已有 QL，初次建议 Top 3。只有 MetaOp 组读取 MetaOp 目录，每页最多 80 条，候选详情每次最多 5 条，允许提前停止。
-- Phase 3 分别处理 QL Document ID 和 MetaOp Catalog ID。
+- Compact 模式分页读取完整能力目录。MetaOp 组读取 QL 与 MetaOp 条目，No MetaOp 组仅读取 QL 条目。
+- Phase 3 将选中的 Catalog ID 解析为实际知识库文档 ID，再核对实现。
 - AutoChecker 完整逐样本评测仍保存磁盘。Feedback 排除 cases 嵌套列表，保留总指标和 FN/FP 样本定位。
 - AutoChecker 支持完整原 Phase 2 的分批分析及最终计划合并。
 - 启动脚本支持历史失败筛选、逆序规则、新源码挂载和模型配置预检查。
@@ -29,24 +29,24 @@ $env:PI_API_KEY="你的API_KEY"
 
 ## 完整实验命令
 
-以下组均使用 Atomic + MetaOp、Files、two-stage，候选迭代上限为 100。每个命令在独立终端执行并设置 API Key。
+以下组均使用 Atomic + MetaOp、Files，候选迭代上限为 100。Ours 使用 full Catalog，Java 使用 compact Catalog。每个命令在独立终端执行并设置 API Key。
 
 Ours 原29条规则，222个样本。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality.ps1 -Group semgrep29-atomic-metaop -CatalogMode two-stage -Phase2Strategy inherit -MaxIterations 100
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality.ps1 -Group semgrep29-atomic-metaop -CatalogMode full -Phase2Strategy inherit -MaxIterations 100
 ```
 
 AutoChecker 22条规则，Phase 2 Native，Phase 3 Layered。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality.ps1 -Group java20-metaop -CatalogMode two-stage -Phase2Strategy native -MaxIterations 100
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality.ps1 -Group java20-metaop -CatalogMode compact -Phase2Strategy native -MaxIterations 100
 ```
 
 AutoChecker 22条规则，Phase 2 自动分批加 Layered，Phase 3 Layered，规则倒序。
 
 ```powershell
-powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality.ps1 -Group java20-metaop -CatalogMode two-stage -Phase2Strategy auto-batch -Phase2InputTokens 70000 -BatchCases 20 -BatchTokens 50000 -MaxIterations 100 -ReverseRows
+powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality.ps1 -Group java20-metaop -CatalogMode compact -Phase2Strategy auto-batch -Phase2InputTokens 70000 -BatchCases 20 -BatchTokens 50000 -MaxIterations 100 -ReverseRows
 ```
 
 这是 Phase 2 完整策略对照，包含自动分批的影响。QLCoder 专用入口目前仍固定 Codex 后端，这次没有接入 PI，不能用上述命令替代其双版本数据适配与评测。
@@ -56,7 +56,7 @@ powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\scripts\run_pi_quality
 | 参数 | 默认值 | 含义 |
 |---|---|---|
 | Group | 必填 | java20-metaop、java20-no-metaop、python-quality、semgrep29-whole、semgrep29-atomic-metaop、semgrep29-atomic-no-metaop |
-| CatalogMode | Java two-stage，其他 full | full、compact 或 two-stage。Ours 新方案需显式指定 two-stage |
+| CatalogMode | Java compact，其他 full | full 或 compact。MetaOp 组读取 QL 与 MetaOp，No MetaOp 组仅读取 QL |
 | Phase2Strategy | inherit | inherit、native、batch、auto-batch、fallback-native、fallback-batch |
 | Phase2InputTokens | 70000 | auto-batch 初始完整用户提示预算，包含规则、源码、AST |
 | BatchCases | 20 | 每批最多 Case |
@@ -88,4 +88,4 @@ AST_SKIP 不等于规则成功。正式统计需分别报告原始任务数、�
 
 ## 已知限制
 
-Token 使用长度估算，实际服务计费可能不同。Full 模式仍可能出现模型额外写 Catalog 笔记。单Case超过批预算或合并计划超过60000估算Token仍会报错。无安全切点时可能停止。two-stage 实际检索质量尚需模型实验验证。不同数据集应保持各自评测协议，不能直接合并解释样本正确率。
+Token 使用长度估算，实际服务计费可能不同。Full 模式仍可能出现模型额外写 Catalog 笔记。单Case超过批预算或合并计划超过60000估算Token仍会报错。无安全切点时可能停止。不同数据集应保持各自评测协议，不能直接合并解释样本正确率。
