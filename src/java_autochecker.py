@@ -1,5 +1,9 @@
 """Java rule tasks with isolated case databases and aggregate feedback."""
+import asyncio
+import hashlib
 import json
+import os
+import tempfile
 from pathlib import Path
 
 def planning_context(task, ast_result):
@@ -13,27 +17,113 @@ def planning_context(task, ast_result):
     parts.append(Path(ast_result['output_files']['ast_csv']).read_text(encoding='utf-8'))
     return '\n\n'.join(parts)
 
+def _sha256_file(path):
+    digest = hashlib.sha256()
+    with open(path, 'rb') as stream:
+        for chunk in iter(lambda: stream.read(1024 * 1024), b''):
+            digest.update(chunk)
+    return digest.hexdigest()
+
+
+def _ast_cache_key(case, task, database, query_text, codeql_version):
+    source_root = Path(task.task_root) / case['source_dir']
+    sources = []
+    for path in sorted(p for p in source_root.rglob('*.java') if p.is_file()):
+        sources.append((path.relative_to(source_root).as_posix(), _sha256_file(path)))
+    database_inputs = []
+    for name in ('codeql-database.yml', 'baseline-info.json', 'src.zip'):
+        path = database / name
+        database_inputs.append((name, _sha256_file(path) if path.is_file() else None))
+    identity = {'cache_schema': 'java-ast-v1', 'case_id': str(case['case_id']),
+        'sources': sources, 'database_inputs': database_inputs, 'query': query_text,
+        'codeql_version': codeql_version}
+    encoded = json.dumps(identity, sort_keys=True, separators=(',', ':')).encode('utf-8')
+    return hashlib.sha256(encoded).hexdigest()
+
+
+def _load_cached_nodes(path):
+    data = json.loads(path.read_text(encoding='utf-8'))
+    required = {'element', 'node_type', 'file_path', 'start_line', 'end_line', 'start_column', 'end_column'}
+    if not isinstance(data, list) or any(not isinstance(row, dict) or set(row) != required for row in data):
+        raise ValueError('AST cache payload has an invalid schema')
+    return data
+
+
+def _store_cached_nodes(path, nodes):
+    path.parent.mkdir(parents=True, exist_ok=True)
+    payload = json.dumps(nodes, ensure_ascii=False, separators=(',', ':'))
+    fd, temporary = tempfile.mkstemp(prefix=path.name + '.', suffix='.tmp', dir=path.parent)
+    try:
+        with os.fdopen(fd, 'w', encoding='utf-8') as stream:
+            stream.write(payload)
+            stream.flush()
+            os.fsync(stream.fileno())
+        os.replace(temporary, path)
+    finally:
+        if os.path.exists(temporary):
+            os.unlink(temporary)
+
+
+async def _codeql_version(codeql_path):
+    process = await asyncio.create_subprocess_exec(codeql_path, 'version',
+        stdout=asyncio.subprocess.PIPE, stderr=asyncio.subprocess.PIPE)
+    stdout, stderr = await process.communicate()
+    if process.returncode:
+        raise RuntimeError(f'Could not read CodeQL version: {stderr.decode(errors="replace")}')
+    return stdout.decode('utf-8', errors='replace').strip()
+
+
 async def extract_ast(agent, task, output_dir):
     try:
         from .ast_extraction import run_codeql_query_with_bqrs, parse_codeql_csv_output, save_single_file_ast_nodes, CODEQL_PATH
     except ImportError:
         from ast_extraction import run_codeql_query_with_bqrs, parse_codeql_csv_output, save_single_file_ast_nodes, CODEQL_PATH
     root = Path(output_dir)
+    root.mkdir(parents=True, exist_ok=True)
+    query_text = 'import java\nfrom Element e, Location l where l = e.getLocation() and e.fromSource() select e.toString(), e.getAQlClass(), l.getFile().getRelativePath(), l.getStartLine(), l.getEndLine(), l.getStartColumn(), l.getEndColumn()\n'
     query = root/'print_java_ast.ql'
-    query.write_text('import java\nfrom Element e, Location l where l = e.getLocation() and e.fromSource() select e.toString(), e.getAQlClass(), l.getFile().getRelativePath(), l.getStartLine(), l.getEndLine(), l.getStartColumn(), l.getEndColumn()\n', encoding='utf-8')
+    query.write_text(query_text, encoding='utf-8')
     nodes = []
+    cache_root_value = os.environ.get('PI_AST_CACHE_DIR')
+    cache_root = Path(cache_root_value) if cache_root_value else Path(task.task_root).parent / '.ast_cache'
+    try:
+        codeql_version = await _codeql_version(CODEQL_PATH)
+        cache_root.mkdir(parents=True, exist_ok=True)
+        cache_available = True
+    except Exception as exc:
+        agent.logger.warning('Java AST persistent cache unavailable; extracting normally: %s', exc)
+        cache_available = False
+        codeql_version = 'unavailable'
     try:
         for case in task.cases:
             database = Path(task.task_root)/case['database_dir']
             if not (database/'db-java').is_dir():
                 raise ValueError(f'Missing Java database: {database}')
-            content = await run_codeql_query_with_bqrs(str(query), str(database), output_dir, agent.logger, CODEQL_PATH)
-            case_nodes = parse_codeql_csv_output(content, agent.logger)
-            if not case_nodes:
-                raise ValueError(f"No AST nodes for case {case['case_id']}")
+            cache_file = None
+            case_nodes = None
+            if cache_available:
+                try:
+                    cache_key = _ast_cache_key(case, task, database, query_text, codeql_version)
+                    cache_file = cache_root / f'{cache_key}.json'
+                    if cache_file.is_file():
+                        case_nodes = _load_cached_nodes(cache_file)
+                        agent.logger.info('Java AST cache hit: case=%s key=%s', case['case_id'], cache_key[:12])
+                except (OSError, ValueError, TypeError, json.JSONDecodeError) as exc:
+                    agent.logger.warning('Ignoring invalid Java AST cache for case %s: %s', case['case_id'], exc)
+                    case_nodes = None
+            if case_nodes is None:
+                content = await run_codeql_query_with_bqrs(str(query), str(database), output_dir, agent.logger, CODEQL_PATH)
+                case_nodes = parse_codeql_csv_output(content, agent.logger)
+                if not case_nodes:
+                    raise ValueError(f"No AST nodes for case {case['case_id']}")
+                if cache_available and cache_file is not None:
+                    try:
+                        _store_cached_nodes(cache_file, case_nodes)
+                        agent.logger.info('Java AST cache stored: case=%s key=%s', case['case_id'], cache_file.stem[:12])
+                    except OSError as exc:
+                        agent.logger.warning('Could not persist Java AST cache for case %s: %s', case['case_id'], exc)
             for node in case_nodes:
-                node['file_path'] = case['case_id'] + '/' + node['file_path']
-            nodes.extend(case_nodes)
+                nodes.append({**node, 'file_path': case['case_id'] + '/' + node['file_path']})
         target = root/'ast_nodes.csv'
         save_single_file_ast_nodes(nodes, str(target))
         return dict(success=True, output=f'Java AST: {len(nodes)} nodes across {len(task.cases)} cases', output_files=dict(ast_csv=str(target)))

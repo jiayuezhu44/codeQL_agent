@@ -107,7 +107,7 @@ $null = Get-Content -LiteralPath $modelFile -Raw | ConvertFrom-Json
 $env:PI_AGENT_DIR_HOST = (Resolve-Path -LiteralPath $modelDir).Path
 $compose = @('compose','--project-directory',$root,'-p','codeql_pi','-f',"$root/docker-compose.pi.yml")
 $opts = @('run','--rm','-T','--no-deps','-e','PI_API_KEY','-e','PI_TOOL_MODE=files',
-    '-e','PI_COMPACTION_MODE=layered','-e',"PI_CATALOG_MODE=$CatalogMode",'-e','PI_MAX_TURNS=120',
+    '-e','PI_COMPACTION_MODE=layered','-e',"PI_CATALOG_MODE=$CatalogMode",'-e','PI_AST_CACHE_DIR=/app/output/ast-cache/java','-e','PI_MAX_TURNS=120',
     '-e',"PI_PHASE2_STRATEGY=$Phase2Strategy",'-e',"PI_BATCH_CASES=$BatchCases",'-e',"PI_BATCH_TOKENS=$BatchTokens",
     '-e',"PI_PHASE2_INPUT_TOKENS=$Phase2InputTokens",
     '-e','PI_TIMEOUT_SECONDS=7200','-e','PI_RUN_TIMEOUT_SECONDS=604800',

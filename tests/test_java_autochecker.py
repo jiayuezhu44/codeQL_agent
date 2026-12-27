@@ -3,6 +3,7 @@ import json
 import sys
 import tempfile
 import unittest
+from unittest.mock import patch
 from pathlib import Path
 from types import SimpleNamespace
 
@@ -10,6 +11,8 @@ ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT/'src'))
 sys.path.insert(0, str(ROOT/'src/agent_backends'))
 import codex_prompt_my6 as prompts
+import ast_extraction
+import java_autochecker
 from java_autochecker import run_task_evaluation
 
 class JavaTests(unittest.TestCase):
@@ -28,6 +31,50 @@ class JavaTests(unittest.TestCase):
                         self.assertNotIn('import python', text)
                         self.assertNotIn('getANamedArg', text)
                         self.assertNotIn('requests.get', text)
+
+    def test_java_ast_persistent_cache_reuses_and_invalidates(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root = Path(tmp)
+            task_root = root / 'prepared' / 'rule'
+            case = dict(case_id='case-1', database_dir='database', source_dir='source', label=1)
+            database = task_root / case['database_dir']
+            (database / 'db-java').mkdir(parents=True)
+            (database / 'codeql-database.yml').write_text('creationMetadata:\n  cliVersion: 2.27.2\n', encoding='utf-8')
+            (database / 'baseline-info.json').write_text('{}', encoding='utf-8')
+            (database / 'src.zip').write_bytes(b'source archive')
+            source = task_root / case['source_dir']
+            source.mkdir(parents=True)
+            source_file = source / 'Example.java'
+            source_file.write_text('class Example {}', encoding='utf-8')
+            task = SimpleNamespace(task_root=str(task_root), cases=[case])
+            cache = root / 'ast-cache'
+            agent = SimpleNamespace(logger=SimpleNamespace(info=lambda *a: None, warning=lambda *a: None))
+            codeql_csv = ('element,node_type,file_path,start_line,end_line,start_column,end_column\n'
+                          'node,Element,Example.java,1,1,1,2\n')
+            calls = []
+
+            async def query(*args):
+                calls.append(args)
+                return codeql_csv
+
+            async def version(_path):
+                return 'CodeQL CLI 2.27.2'
+
+            with patch.dict('os.environ', {'PI_AST_CACHE_DIR': str(cache)}), \
+                 patch.object(ast_extraction, 'run_codeql_query_with_bqrs', query), \
+                 patch.object(java_autochecker, '_codeql_version', version):
+                first = asyncio.run(java_autochecker.extract_ast(agent, task, str(root / 'run-1')))
+                second = asyncio.run(java_autochecker.extract_ast(agent, task, str(root / 'run-2')))
+                self.assertTrue(first['success'], first)
+                self.assertTrue(second['success'], second)
+                self.assertEqual(len(calls), 1)
+                self.assertEqual(Path(second['output_files']['ast_csv']).read_text(encoding='utf-8'),
+                                 Path(first['output_files']['ast_csv']).read_text(encoding='utf-8'))
+
+                source_file.write_text('class Example { int changed; }', encoding='utf-8')
+                third = asyncio.run(java_autochecker.extract_ast(agent, task, str(root / 'run-3')))
+                self.assertTrue(third['success'], third)
+                self.assertEqual(len(calls), 2)
 
     def test_multi_database_and_failure(self):
         with tempfile.TemporaryDirectory() as tmp:
